@@ -1,8 +1,9 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { aceitarContratoConteudosAction } from "@/actions/legal/aceitar-contrato-conteudos";
+import { destinoAposAceiteContrato } from "@/lib/membership/destino-entrada";
 import {
   URL_CONTRATO_CONTEUDOS_PDF,
   VERSAO_CONTRATO_CONTEUDOS,
@@ -15,6 +16,7 @@ import {
 export function ContratoConteudosModal() {
   const dialog = useRef<HTMLDialogElement>(null);
   const router = useRouter();
+  const pathname = usePathname();
   const [aceitou, setAceitou] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -33,7 +35,10 @@ export function ContratoConteudosModal() {
         setErro(result.erro);
         return;
       }
-      router.refresh();
+      // F129 — na entrada padrão, o refresh revelaria o feed. Link direto fica.
+      const destino = destinoAposAceiteContrato(pathname);
+      if (destino) router.replace(destino);
+      else router.refresh();
     });
   }
 
