@@ -7,6 +7,7 @@ import {
 import { entradaContaRestrita } from "@/lib/membership/restrito";
 import { AULAS_FREE_HREF } from "@/lib/aulas/access";
 import { listCompletedLessonIds, listPurchasedModuleIds } from "@/lib/aulas";
+import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { EmptyState } from "@/components/empty-state";
 import { AulaBreadcrumb } from "@/components/aula-breadcrumb";
@@ -26,15 +27,19 @@ export default async function AulasModulePage({ params }: Props) {
   const member = await requireActiveMemberOrRedirect({ restritoOk: true });
   const isPaid = isPaidMembership(member.membership);
   const restrito = isRestritoMembership(member.membership);
-  const [modules, completed, purchased] = await Promise.all([
+  const [modules, completed, purchased, garantia] = await Promise.all([
     listPublishedModules(),
     listCompletedLessonIds(member.user.id),
     listPurchasedModuleIds({ email: member.user.email, isPaid }),
+    carregarGarantiaCrm({
+      email: member.user.email,
+      membership: member.membership,
+    }),
   ]);
 
   // F126 — compra avulsa vira `freeAccess` no card; o gate abaixo já lê isso.
   const catalog = modules.map((mod) =>
-    mapModule(mod, completed, false, purchased, restrito),
+    mapModule(mod, completed, false, purchased, restrito, garantia.curto),
   );
   const mod = findModuleBySlug(catalog, moduleSlug);
   if (!mod) notFound();
