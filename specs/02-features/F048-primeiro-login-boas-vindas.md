@@ -20,7 +20,13 @@ Membros já existentes recebem `welcomeSeenAt` preenchido na migration
 Callback explícito (ex. `/posts/…`) não passa pelo feed — não força
 Boas-vindas nessa sessão (comportamento aceitável).
 
+## Emenda F129
+
+Tier `pro`, `elite` ou `paid` com `welcomeSeenAt` nulo não vai para
+Boas-vindas: cai em `/metodo` (Comece por aqui). O `welcomeSeenAt` é gravado
+ao abrir essa página. Free segue o comportamento acima.
+
 ## Critérios
-- [x] Novo membro: primeiro hit em `/` → Boas-vindas
+- [x] Novo membro free: primeiro hit em `/` → Boas-vindas
 - [x] Visitar Boas-vindas marca `welcomeSeenAt`
 - [x] Membros antigos não são redirecionados em massa
