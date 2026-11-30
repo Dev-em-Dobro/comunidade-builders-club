@@ -59,9 +59,8 @@ export function ContratoConteudosModal() {
         className="mt-4 space-y-3 text-sm leading-relaxed"
       >
         <p>
-          Sua compra inclui o <strong>DevQuest</strong> e o{" "}
-          <strong>Builders Club</strong>. Antes de usar a plataforma, leia e
-          aceite o contrato de conteúdos digitais.
+          Antes de usar a plataforma, leia e aceite o contrato de conteúdos
+          digitais.
         </p>
         <p>
           O documento completo está em PDF — abra numa aba, leia com calma e

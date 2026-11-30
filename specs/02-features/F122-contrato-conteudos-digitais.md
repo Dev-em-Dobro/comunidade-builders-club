@@ -34,6 +34,8 @@ também não.
   ciente garantia (F090, overlay no shell).
 - PDF fica em `public/legal/` para download autenticado na prática via link
   absoluto do app; a cópia em `docs/` é a fonte versionada no repositório.
+- O modal não lista os produtos da compra. O primeiro parágrafo é só:
+  “Antes de usar a plataforma, leia e aceite o contrato de conteúdos digitais.”
 
 ## Critérios
 - [x] Spec antes do código
@@ -43,5 +45,7 @@ também não.
 - [x] Free / sem data de compra não vê o modal
 - [x] Aceite grava `legal_acceptance` (documento, versão, userId, IP, UA)
 - [x] Link abre o PDF; checkbox + botão “Aceitar e continuar”
+- [x] O primeiro parágrafo pede só a leitura e o aceite, sem citar os produtos
+      da compra
 - [x] Testes unitários do predicado de corte / necessidade de aceite
 - [ ] Verificado em HML com conta paga de teste (compra ≥ 28/10)
