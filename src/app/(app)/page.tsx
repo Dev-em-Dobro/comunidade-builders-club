@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { requireActiveMemberOrRedirect } from "@/lib/membership/require-member";
 import { listPosts } from "@/lib/posts";
 import { hrefPlanos, isPaidMembership } from "@/lib/membership/capabilities";
+import { destinoDoFeed } from "@/lib/membership/destino-entrada";
 import {
   AULA_THREADS_SPACE_SLUG,
   PRESENTES_SPACE_SLUG,
@@ -87,10 +88,13 @@ async function HomeFeed({
 export default async function HomePage({ searchParams }: Props) {
   const member = await requireActiveMemberOrRedirect();
 
-  // F048 — primeiro acesso: onboarding em Boas-vindas (não o feed).
-  if (!member.profile.welcomeSeenAt) {
-    redirect(`/spaces/${WELCOME_SPACE_SLUG}`);
-  }
+  // F048 / F129 — sem callbackUrl o login cai aqui. Free → Boas-vindas.
+  // PRO/Elite/paid no primeiro acesso da conta → Comece por aqui.
+  const destino = destinoDoFeed({
+    tier: member.membership.tier,
+    welcomeSeenAt: member.profile.welcomeSeenAt,
+  });
+  if (destino) redirect(destino);
 
   const { error, upgrade } = await searchParams;
   if (error) redirect("/");
