@@ -95,3 +95,16 @@ export function EnrollmentForm({ action, commitments, children }: {
     </form>
   );
 }
+
+/** <details> que começa aberto só no primeiro render; depois fica como a pessoa deixou. */
+export function Disclosure({ initiallyOpen, className, summary, children, id }: {
+  initiallyOpen: boolean; className?: string; summary: ReactNode; children: ReactNode; id?: string;
+}) {
+  const [open, setOpen] = useState(initiallyOpen);
+  return (
+    <details id={id} className={className} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      {summary}
+      {children}
+    </details>
+  );
+}

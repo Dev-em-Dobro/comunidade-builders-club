@@ -7,6 +7,11 @@ export const field = "input mt-1 block min-h-11 min-w-0";
 export const link = "font-medium text-accent underline-offset-4 hover:underline";
 export const eyebrow = "text-xs font-semibold uppercase tracking-[0.08em] text-muted";
 export const brandEyebrow = "text-xs font-semibold uppercase tracking-[0.08em] text-accent";
+/** "1 quente", "2 quentes": número + palavra no singular ou plural. */
+export function plural(count: number, one: string, many: string) {
+  return `${count.toLocaleString("pt-BR")} ${count === 1 ? one : many}`;
+}
+
 export const displayTitle = "font-[family-name:var(--font-outfit)] font-bold tracking-tight";
 
 export function ChallengeHeading({ eyebrow: kicker = "Desafio 45 dias", title, details, aside }: {
@@ -34,7 +39,7 @@ const TABS = [
 
 export function ChallengeNav({ current, contacts, staff }: { current: string; contacts?: number; staff?: boolean }) {
   return (
-    <nav aria-label="Desafio 45 dias" className="-mx-1 flex gap-1 overflow-x-auto border-b border-border px-1">
+    <nav aria-label="Desafio 45 dias" className="-mx-1 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border px-1">
       {TABS.map(([label, href]) => {
         const active = current === href;
         return (

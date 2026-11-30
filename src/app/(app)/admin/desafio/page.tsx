@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { decideEnrollment } from "@/actions/desafio";
 import { ActionButton, ChallengeForm } from "@/components/desafio/forms";
-import { Farol, Field, StatCard, brandEyebrow, displayTitle, field, panel } from "@/components/desafio/ui";
+import { Farol, Field, StatCard, brandEyebrow, displayTitle, field, panel, plural } from "@/components/desafio/ui";
 import { canDecideEnrollments, challengeNow, requireChallengeStaff } from "@/lib/desafio/acesso";
 import { challengeMoment, dayInSaoPaulo } from "@/lib/desafio/calendario";
 import { TEAM_FILTERS, filterRows, isTeamFilter, teamRow, teamTotals, type TeamRow } from "@/lib/desafio/equipe";
@@ -60,7 +60,7 @@ export default async function TeamChallengePage({ searchParams }: {
           <p className={brandEyebrow}>Admin · Desafio 45 dias</p>
           <h1 className="page-title">Acompanhamento da turma</h1>
           <p className="text-[15px] text-muted">
-            {moment.stage === "durante" ? `Dia ${moment.day.number} · semana ${moment.day.week.number}` : moment.stage === "antes" ? `Começa em ${moment.daysToStart} dias` : "Turma encerrada"}
+            {moment.stage === "durante" ? `Dia ${moment.day.number} · semana ${moment.day.week.number}` : moment.stage === "antes" ? `Começa em ${plural(moment.daysToStart, "dia", "dias")}` : "Turma encerrada"}
             {dashboard.orionAvailable ? " · números do Orion com cache de até 10 min" : " · números do Orion indisponíveis agora"}
             {!canDecide && " · instructor: somente leitura"}
           </p>
@@ -79,8 +79,8 @@ export default async function TeamChallengePage({ searchParams }: {
 
       <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-5">
         <StatCard label="Inscritos" value={totals.enrolled} detail={`${totals.pending} aguardando aprovação`} />
-        <StatCard label="Em dia" value={totals.onTrackPct === null ? "—" : `${totals.onTrackPct}%`} detail={`${totals.colors.green} verdes · ${totals.colors.yellow} amarelos · ${totals.colors.red} vermelhos`} />
-        <StatCard label="Abordagens" value={(totals.warm + totals.cold).toLocaleString("pt-BR")} detail={`${totals.warm.toLocaleString("pt-BR")} quentes · ${dashboard.orionAvailable ? totals.cold.toLocaleString("pt-BR") : "—"} frias`} />
+        <StatCard label="Em dia" value={totals.onTrackPct === null ? "—" : `${totals.onTrackPct}%`} detail={`${plural(totals.colors.green, "verde", "verdes")} · ${plural(totals.colors.yellow, "amarelo", "amarelos")} · ${plural(totals.colors.red, "vermelho", "vermelhos")}`} />
+        <StatCard label="Abordagens" value={(totals.warm + totals.cold).toLocaleString("pt-BR")} detail={`${plural(totals.warm, "quente", "quentes")} · ${dashboard.orionAvailable ? plural(totals.cold, "fria", "frias") : "— frias"}`} />
         <StatCard label="Propostas" value={totals.proposals} detail="quentes abertas + frias no Orion" />
         <StatCard label="Vendas" value={totals.sales} detail={`${totals.declaredSales} declaradas no check-in`} />
       </div>

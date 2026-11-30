@@ -5,6 +5,7 @@ import { EnrollmentForm } from "@/components/desafio/forms";
 import {
   ChallengeHeading, ChallengeNav, Check, Farol, Field, GoalBar, PhaseStrip, StatCard, YesNo,
   brandEyebrow, coldNotice, displayTitle, eyebrow, field, link, panel,
+  plural,
 } from "@/components/desafio/ui";
 import { challengeNow, getEnrollment, requireChallengeMember } from "@/lib/desafio/acesso";
 import {
@@ -65,14 +66,14 @@ export default async function ChallengePage({ searchParams }: {
   const title = moment.stage === "durante" ? `Dia ${moment.day.number} de 45`
     : moment.stage === "antes" ? `Começa em ${moment.daysToStart} ${moment.daysToStart === 1 ? "dia" : "dias"}` : "Desafio encerrado";
   const details = moment.stage === "durante"
-    ? `${longDay(today)} — ${moment.daysLeft === 0 ? "último dia da turma" : `faltam ${moment.daysLeft} dias para 14 de janeiro`}`
+    ? `${longDay(today)} — ${moment.daysLeft === 0 ? "último dia da turma" : `${moment.daysLeft === 1 ? "falta 1 dia" : `faltam ${moment.daysLeft} dias`} para 14 de janeiro`}`
     : moment.stage === "antes" ? "Largada na terça, 1º de dezembro, no encontro ao vivo." : "Turma de 1/12/2026 a 14/1/2027. Seu histórico continua aqui.";
   const mission = moment.stage === "durante" ? moment.day.mission
     : moment.stage === "antes" ? "Monte sua lista de 30+ contatos quentes e defina sua oferta para a largada." : "Registre o resultado final no check-in e celebre o que você construiu.";
 
   const tasks = [
     ...(waitingReply.length ? [{ label: `Responder ${waitingReply.length === 1 ? "o contato quente que retornou" : `os ${waitingReply.length} contatos quentes que retornaram`}`, done: false, href: "/desafio/contatos" }] : []),
-    ...(warmMissing > 0 && moment.stage !== "depois" ? [{ label: `Abordar mais ${warmMissing} contatos quentes nesta semana (mínimo ${current.warm})`, done: false, href: "/desafio/contatos" }] : []),
+    ...(warmMissing > 0 && moment.stage !== "depois" ? [{ label: `Abordar mais ${plural(warmMissing, "contato quente", "contatos quentes")} nesta semana (mínimo ${current.warm})`, done: false, href: "/desafio/contatos" }] : []),
     ...(current.warm > 0 && warmMissing === 0 ? [{ label: `Meta de ${current.warm} quentes da semana batida`, done: true, href: undefined }] : []),
     ...(pendingLessons[0] ? [{ label: `Assistir “${pendingLessons[0].lesson.title}”`, done: false, href: `/aulas/${pendingLessons[0].lesson.module.slug}/${pendingLessons[0].lesson.slug}` }] : []),
     ...(current.cold > 0 ? [coldKnown && coldMissing === 0
@@ -175,7 +176,7 @@ export default async function ChallengePage({ searchParams }: {
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {progress.funnel.map((step) => (
             <StatCard key={step.type} label={funnelLabels[step.type]} value={step.total}
-              detail={step.type === "fechado" && step.total === 0 ? "o primeiro vem aí" : `${step.warm} quentes · ${coldKnown ? step.cold : "—"} frios`} />
+              detail={step.type === "fechado" && step.total === 0 ? "o primeiro vem aí" : `${plural(step.warm, "quente", "quentes")} · ${coldKnown ? plural(step.cold, "frio", "frios") : "— frios"}`} />
           ))}
         </div>
       </section>
