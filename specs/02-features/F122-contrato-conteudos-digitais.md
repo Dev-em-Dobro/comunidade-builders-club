@@ -36,6 +36,8 @@ também não.
   absoluto do app; a cópia em `docs/` é a fonte versionada no repositório.
 - O modal não lista os produtos da compra. O primeiro parágrafo é só:
   “Antes de usar a plataforma, leia e aceite o contrato de conteúdos digitais.”
+- Depois do aceite, se o path é `/`, a navegação vai para `/metodo`
+  (F129). Outro path permanece — link direto não é trocado.
 
 ## Critérios
 - [x] Spec antes do código
