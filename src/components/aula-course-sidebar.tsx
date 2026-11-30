@@ -76,6 +76,8 @@ export function AulaCourseSidebar({
                   </span>
                   {!isPaid && !section.freeAccess ? (
                     <LockMark className="h-3.5 w-3.5 shrink-0 text-muted" />
+                  ) : section.travaGarantia ? (
+                    <LockMark className="h-3.5 w-3.5 shrink-0 text-muted" />
                   ) : null}
                 </button>
                 {open ? (
@@ -84,7 +86,10 @@ export function AulaCourseSidebar({
                       const active =
                         l.slug === currentLessonSlug &&
                         l.moduleSlug === currentModuleSlug;
-                      const locked = !isPaid && !l.freeAccess;
+                      const locked =
+                        Boolean(l.travaGarantia) || (!isPaid && !l.freeAccess);
+                      const emBreve =
+                        l.emBreve ?? /^\s*em breve/i.test(l.description ?? "");
                       const nextLesson = section.lessons[index + 1];
                       return (
                         <li key={l.id} className="relative">
@@ -120,8 +125,15 @@ export function AulaCourseSidebar({
                                 <span className="-mt-px h-1.5 w-1 rotate-45 border-b border-r border-accent-foreground" />
                               ) : null}
                             </span>
-                            <span className="min-w-0 flex-1">{l.title}</span>
-                            {/^\s*em breve/i.test(l.description ?? "") ? (
+                            <span className="min-w-0 flex-1">
+                              {l.title}
+                              {l.travaGarantia ? (
+                                <span className="mt-0.5 block text-xs font-medium text-muted">
+                                  {l.travaGarantia}
+                                </span>
+                              ) : null}
+                            </span>
+                            {emBreve ? (
                               <span className="mt-0.5 shrink-0 rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
                                 Em breve
                               </span>

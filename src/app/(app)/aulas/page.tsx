@@ -4,6 +4,7 @@ import {
   isRestritoMembership,
 } from "@/lib/membership/capabilities";
 import { listCompletedLessonIds, listPurchasedModuleIds } from "@/lib/aulas";
+import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { EmptyState } from "@/components/empty-state";
 import {
@@ -16,17 +17,23 @@ export default async function AulasPage() {
   const member = await requireActiveMemberOrRedirect({ restritoOk: true });
   const isPaid = isPaidMembership(member.membership);
   const restrito = isRestritoMembership(member.membership);
-  const [modules, completed, purchased] = await Promise.all([
+  const [modules, completed, purchased, garantia] = await Promise.all([
     listPublishedModules(),
     listCompletedLessonIds(member.user.id),
     listPurchasedModuleIds({ email: member.user.email, isPaid }),
+    carregarGarantiaCrm({
+      email: member.user.email,
+      membership: member.membership,
+    }),
   ]);
 
   // F126 — o módulo comprado avulso vem primeiro; sort é estável.
   const temCompra = (mod: AulaModuleCard): boolean =>
     purchased.has(mod.id) || (mod.children ?? []).some(temCompra);
   const catalog = modules
-    .map((mod) => mapModule(mod, completed, false, purchased, restrito))
+    .map((mod) =>
+      mapModule(mod, completed, false, purchased, restrito, garantia.curto),
+    )
     .sort((a, b) => Number(temCompra(b)) - Number(temCompra(a)));
 
   return (
