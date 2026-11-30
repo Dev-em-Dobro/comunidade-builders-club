@@ -2,6 +2,7 @@ import { SafeImage as Image } from "@/components/safe-image";
 import Link from "next/link";
 import { snippetFromBody } from "@/lib/markdown/text";
 import { FASE_1_M01_SLUG } from "@/lib/aulas/access";
+import { MODULO_CRM_SLUG } from "@/lib/aulas/garantia-crm";
 import { ModuleCover } from "@/components/module-cover";
 
 export type AulaLessonCard = {
@@ -13,6 +14,10 @@ export type AulaLessonCard = {
   moduleSlug: string;
   completed: boolean;
   freeAccess: boolean;
+  /** F130 — texto curto quando o PRO ainda está na garantia do CRM. */
+  travaGarantia?: string | null;
+  /** Calculado no servidor. A descrição some quando a aula está travada. */
+  emBreve?: boolean;
 };
 
 export type AulaModuleCard = {
@@ -24,6 +29,8 @@ export type AulaModuleCard = {
   freeAccess: boolean;
   lessons: AulaLessonCard[];
   children?: AulaModuleCard[];
+  /** F130 — aviso da garantia, no card do CRM e nos descendentes. */
+  travaGarantia?: string | null;
 };
 
 type ModuleNode = {
@@ -71,11 +78,16 @@ export function mapModule(
   purchased: ReadonlySet<string> = new Set(),
   /** F128 — conta restrita: só o módulo comprado abre; o gratuito fica com cadeado. */
   restrito = false,
+  /** F130 — “Libera em X dias”, ou null quando o CRM está aberto. */
+  avisoGarantiaCrm: string | null = null,
+  sobCrm = false,
 ): AulaModuleCard {
   const freeAccess =
     inheritedFree ||
     (!restrito && (Boolean(mod.freeAccess) || mod.slug === FASE_1_M01_SLUG)) ||
     purchased.has(mod.id);
+  const noCrm = sobCrm || mod.slug === MODULO_CRM_SLUG;
+  const aviso = noCrm ? avisoGarantiaCrm : null;
   return {
     id: mod.id,
     slug: mod.slug,
@@ -83,18 +95,21 @@ export function mapModule(
     description: mod.description,
     coverImageUrl: mod.coverImageUrl,
     freeAccess,
+    travaGarantia: aviso,
     lessons: mod.lessons.map((l) => ({
       id: l.id,
       slug: l.slug,
       title: l.title,
-      description: l.description,
-      thumbnailUrl: l.thumbnailUrl,
+      description: aviso ? null : l.description,
+      thumbnailUrl: aviso ? null : l.thumbnailUrl,
       moduleSlug: mod.slug,
       completed: completed.has(l.id),
       freeAccess,
+      travaGarantia: aviso,
+      emBreve: /^\s*em breve/i.test(l.description ?? ""),
     })),
     children: (mod.children ?? []).map((child) =>
-      mapModule(child, completed, freeAccess, purchased, restrito),
+      mapModule(child, completed, freeAccess, purchased, restrito, avisoGarantiaCrm, noCrm),
     ),
   };
 }
@@ -221,7 +236,7 @@ function LessonRows({
   return (
     <ul className="divide-y divide-border">
       {lessons.map((l) => {
-        const locked = !isPaid && !l.freeAccess;
+        const locked = Boolean(l.travaGarantia) || (!isPaid && !l.freeAccess);
         return (
           <li key={l.id}>
             <Link
@@ -249,7 +264,7 @@ function LessonRows({
                   {l.title}
                 </p>
                 <p className="text-sm text-muted">
-                  {locked ? "Plano pago" : "Vídeo"}
+                  {l.travaGarantia ?? (locked ? "Plano pago" : "Vídeo")}
                 </p>
               </div>
               {locked ? (
@@ -350,7 +365,7 @@ export function AulasCatalog({
       {modules.map((mod) => {
         const total = contentCount(mod);
         const pct = progressPct(mod);
-        const locked = !isPaid && !treeHasFreeAccess(mod);
+        const locked = Boolean(mod.travaGarantia) || (!isPaid && !treeHasFreeAccess(mod));
         const summary = mod.description
           ? snippetFromBody(mod.description, 140)
           : null;
@@ -376,7 +391,9 @@ export function AulasCatalog({
                 {locked ? (
                   <span className="absolute right-3 top-3 inline-flex items-center justify-center rounded-full bg-background/90 p-2 text-foreground shadow-sm">
                     <LockMark className="h-5 w-5" />
-                    <span className="sr-only">Plano pago</span>
+                    <span className="sr-only">
+                      {mod.travaGarantia ?? "Plano pago"}
+                    </span>
                   </span>
                 ) : null}
               </div>
@@ -390,6 +407,11 @@ export function AulasCatalog({
                   </p>
                 ) : null}
                 <div className="mt-auto pt-4">
+                  {mod.travaGarantia ? (
+                    <p className="mb-3 text-sm font-medium text-foreground">
+                      {mod.travaGarantia}
+                    </p>
+                  ) : null}
                   {total > 0 ? (
                     <>
                       <div className="h-1.5 overflow-hidden rounded-full bg-surface">
