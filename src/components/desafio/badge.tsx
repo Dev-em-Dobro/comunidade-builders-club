@@ -1,3 +1,6 @@
+"use client";
+
+import { useId } from "react";
 import type { ChallengeBadge } from "@/lib/desafio/pontos";
 
 const WEEK_STYLE: Record<number, { fill: string; ring: string; ribbon: string; fg: string; icon: string }> = {
@@ -23,9 +26,11 @@ function Icon({ path, size }: { path: string; size: number }) {
   );
 }
 
-/** Selo do desafio: hexágono semanal (cor da fase) ou medalha redonda. */
+/** Selo do desafio: hexágono semanal (cor da fase) ou medalha redonda.
+ * Clicável: abre um balão (Popover API nativa) com "como ganhar". */
 export function Badge({ badge, size = 56, showLabel = true }: { badge: ChallengeBadge; size?: number; showLabel?: boolean }) {
   const { earned } = badge;
+  const popoverId = `selo-${useId().replace(/:/g, "")}`;
   const aria = `Selo ${badge.week ? `Semana ${badge.week} · ` : ""}${badge.label} ${earned ? "conquistado" : "bloqueado"}`;
   const iconSize = Math.round(size * 0.4);
   let art;
@@ -57,12 +62,35 @@ export function Badge({ badge, size = 56, showLabel = true }: { badge: Challenge
       </span>
     );
   }
+  const title = badge.week ? `Semana ${badge.week} · ${badge.label}` : badge.label;
   return (
-    <figure role="img" aria-label={aria} title={`${badge.label} — ${badge.detail}`}
-      className={`m-0 flex flex-col items-center gap-1.5 text-center ${earned ? "" : "opacity-70"}`}>
-      {art}
-      {showLabel && <figcaption className={`max-w-[96px] text-xs font-semibold leading-tight ${earned ? "" : "text-muted"}`}>{badge.label}</figcaption>}
-    </figure>
+    <>
+      <button type="button" popoverTarget={popoverId} aria-label={`${aria}. Ver como ganhar`}
+        className={`m-0 flex cursor-pointer flex-col items-center gap-1.5 rounded-xl p-1 text-center transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-accent ${earned ? "" : "opacity-70 hover:opacity-100"}`}>
+        {art}
+        {showLabel && <span className={`max-w-[96px] text-xs font-semibold leading-tight ${earned ? "" : "text-muted"}`}>{badge.label}</span>}
+      </button>
+      <div id={popoverId} popover="auto" role="dialog" aria-label={title}
+        className="m-auto w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-5 text-left text-foreground shadow-xl backdrop:bg-black/40">
+        <div className="flex items-start gap-4">
+          <span className="shrink-0">{art}</span>
+          <div className="min-w-0 space-y-1">
+            <p className="font-[family-name:var(--font-outfit)] text-lg font-bold leading-tight">{title}</p>
+            <p className={`text-xs font-semibold ${earned ? "text-accent-hover" : "text-muted"}`}>
+              {earned ? "Conquistado ✓" : "Ainda não conquistado"}{badge.period ? ` · ${badge.period}` : ""}
+            </p>
+          </div>
+        </div>
+        <p className="mt-4 text-sm font-semibold">{earned ? "Como você ganhou" : "Como ganhar"}</p>
+        <ul className="mt-2 space-y-1.5 text-sm text-muted">
+          {badge.howTo.map((step) => (
+            <li key={step} className="flex gap-2"><span aria-hidden="true" className="text-accent">•</span><span>{step}</span></li>
+          ))}
+        </ul>
+        <button type="button" popoverTarget={popoverId} popoverTargetAction="hide"
+          className="mt-5 w-full rounded-lg border border-border px-3 py-2 text-sm font-semibold hover:bg-surface">Fechar</button>
+      </div>
+    </>
   );
 }
 
