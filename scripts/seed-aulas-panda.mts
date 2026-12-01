@@ -972,12 +972,29 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
         sortOrder: 4,
       },
       {
-        // F124 (1.0.5) — aula em texto, sem vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
+        // F124 (1.0.5) — aula com vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
         slug: "whatsapp-via-qr-code",
         title: "WhatsApp via QR code (sem Meta)",
         description: `Nesta aula você conecta o WhatsApp do atendimento só lendo um QR code: sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.
 
-A API oficial da aula anterior continua valendo. Os dois canais podem ficar ligados ao mesmo tempo.
+A API oficial continua valendo e os dois canais podem ficar ligados ao mesmo tempo. Mas a conexão via QR **não é oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.
+
+Os riscos, os comandos e os erros comuns estão na próxima aula, em texto, para você seguir com calma.
+
+## Materiais
+- [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)
+- [Documentação do WAHA](https://waha.devlike.pro)`,
+        // 2026-12-01 — “patch qrcode - builders club.mp4”.
+        pandaVideoExternalId: "cf5d77d7-3478-42e7-bdaf-6c49cb88fc84",
+        sortOrder: 5,
+      },
+      {
+        // F124 (1.0.5) — guia em texto do QR, sem vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
+        slug: "whatsapp-via-qr-code-guia-em-texto",
+        title: "WhatsApp via QR code — guia em texto",
+        description: `Este é o guia em texto da aula anterior: o caminho para conectar o WhatsApp só lendo um QR code, para você seguir no seu ritmo e copiar os comandos. Sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.
+
+A API oficial (aula “WhatsApp e próximos passos”) continua valendo. Os dois canais podem ficar ligados ao mesmo tempo.
 
 ## Antes de usar
 - A conexão é **não oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.
@@ -1008,25 +1025,51 @@ O guia completo é o \`WHATSAPP_QR.md\`, na pasta de guias do ZIP. Para colocar 
 ## Materiais
 - [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)
 - [Documentação do WAHA](https://waha.devlike.pro)`,
-        sortOrder: 5,
-      },
-      {
-        slug: "deploy-no-railway",
-        title: "Deploy no Railway",
-        description: "Em breve — esta aula ainda não foi gravada.",
         sortOrder: 6,
       },
       {
-        slug: "configurar-dominio-https-e-migrar-callbacks-da-meta",
-        title: "Configurar domínio HTTPS e migrar os callbacks da Meta",
-        description: "Em breve — esta aula ainda não foi gravada.",
+        // Gravada e cadastrada em produção em 2026-11-06 — igual ao seed-f124-crm-com-ia.mts.
+        slug: "deploy-no-railway",
+        title: "Deploy no Railway",
+        description: `Nesta aula, colocamos o CRM no ar usando Railway e Claude Code. Você acompanha a criação do projeto, o envio do código ao GitHub, a configuração do banco de dados e do Redis, e a conexão do repositório ao serviço.
+
+Também mostramos como investigar erros de build e de banco, até validar o acesso ao CRM publicado e trocar a senha inicial. Na próxima aula, vamos configurar os dados, as chaves e os agentes no ambiente de produção.
+
+## Links úteis
+- [Railway](https://railway.com/)
+- [Claude Code](https://code.claude.com/docs/en/overview)
+- [GitHub](https://github.com/)
+- [Railway CLI](https://docs.railway.com/cli)
+- [Docker Desktop](https://docs.docker.com/desktop/)`,
+        pandaVideoExternalId: "422f16ef-c630-4345-8ec6-888ddd708c6b",
         sortOrder: 7,
+      },
+      {
+        // Gravada e cadastrada em produção em 2026-11-06. Slug antigo, título novo.
+        slug: "configurar-dominio-https-e-migrar-callbacks-da-meta",
+        title: "Configurações em produção e WhatsApp",
+        description: `Nesta aula, continuo a configuração do CRM publicado no Railway e testo a integração com o WhatsApp pela Meta. Mostro como levar as configurações do ambiente local para a produção, atualizar a chave da API, conferir o webhook e validar o envio e o recebimento de uma mensagem real.
+
+Também explico os próximos passos para usar um número próprio: configurar a cobrança, verificar a empresa, criar um usuário do sistema, gerar um token duradouro e conferir suas permissões. Ao seguir a aula, use o Business, o aplicativo, o número e as credenciais da sua própria empresa.
+
+## Links da aula
+- [Railway](https://railway.com/)
+- [Chaves da API Claude](https://platform.claude.com/settings/keys)
+- [Aplicativos no Meta for Developers](https://developers.facebook.com/apps/)
+- [Graph API Explorer](https://developers.facebook.com/tools/explorer/)
+- [Depurador de tokens da Meta](https://developers.facebook.com/tools/debug/accesstoken/)
+- [WhatsApp Manager](https://business.facebook.com/wa/manage/home/)
+- [Números no WhatsApp Manager](https://business.facebook.com/wa/manage/phone-numbers/)
+- [Usuários do sistema no Meta Business](https://business.facebook.com/settings/system-users)
+- [Configurações de pagamento da Meta](https://business.facebook.com/billing_hub/payment_settings)`,
+        pandaVideoExternalId: "8d4d0746-17fa-4454-879a-9fff355828d1",
+        sortOrder: 8,
       },
       {
         slug: "testes-de-aceitacao-operacao-custos-e-backup",
         title: "Testes de aceitação, operação, custos e backup",
         description: "Em breve — esta aula ainda não foi gravada.",
-        sortOrder: 8,
+        sortOrder: 9,
       },
     ],
   },
