@@ -1,5 +1,7 @@
 // F020 — catálogo estático de entregáveis (Builders Club / Consultoria Freela).
 
+import { MODULO_CRM_SLUG } from "@/lib/aulas/garantia-crm";
+
 /** Kit .zip gerado sob demanda (mesmos arquivos do hub entregaveis-psi). */
 export type KitZip = {
   /** Nome do arquivo baixado (ex.: meu-portfolio.zip). */
@@ -111,7 +113,6 @@ export const ENTREGAVEIS: Entregavel[] = [
     descricao:
       "CRM com IA para usar e revender: instalação, agente, catálogo e WhatsApp, nas aulas do módulo.",
     pasta: "",
-    eliteOnly: true,
     aulaHref: "/aulas/crm-com-ia",
   },
   {
@@ -146,6 +147,16 @@ export function hrefEntregavel(
   item: Pick<Entregavel, "slug" | "aulaHref">,
 ): string {
   return item.aulaHref ?? `/entregaveis/${item.slug}`;
+}
+
+/**
+ * F132 — material que é aula do `crm-com-ia`: segue a carência de 7 dias
+ * do PRO (F130) em vez de `eliteOnly`.
+ */
+export function entregavelNoCrm(item: Pick<Entregavel, "aulaHref">): boolean {
+  const href = item.aulaHref;
+  if (!href) return false;
+  return href === `/aulas/${MODULO_CRM_SLUG}` || href.startsWith(`/aulas/${MODULO_CRM_SLUG}/`);
 }
 
 export function entregavelPorSlug(slug: string): Entregavel | undefined {
