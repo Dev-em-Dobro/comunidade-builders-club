@@ -1,9 +1,10 @@
 import { SafeImage as Image } from "@/components/safe-image";
-import Link from "next/link";
 import { snippetFromBody } from "@/lib/markdown/text";
 import { FASE_1_M01_SLUG } from "@/lib/aulas/access";
 import { MODULO_CRM_SLUG } from "@/lib/aulas/garantia-crm";
 import { ModuleCover } from "@/components/module-cover";
+import { AulaLink } from "@/components/aula-link";
+import { cadeadoAbreUpgrade } from "@/lib/aulas/cadeado-upgrade";
 
 export type AulaLessonCard = {
   id: string;
@@ -239,8 +240,9 @@ function LessonRows({
         const locked = Boolean(l.travaGarantia) || (!isPaid && !l.freeAccess);
         return (
           <li key={l.id}>
-            <Link
+            <AulaLink
               href={`/aulas/${l.moduleSlug}/${l.slug}`}
+              upgrade={cadeadoAbreUpgrade({ isPaid, freeAccess: l.freeAccess })}
               className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-surface/60 sm:gap-4 sm:px-5"
             >
               {/* F092 — 16:9 exato; antes era 20/12 e 24/14, que cortavam
@@ -281,7 +283,7 @@ function LessonRows({
                   Assistir →
                 </span>
               )}
-            </Link>
+            </AulaLink>
           </li>
         );
       })}
@@ -371,8 +373,12 @@ export function AulasCatalog({
           : null;
         return (
           <li key={mod.id}>
-            <Link
+            <AulaLink
               href={`/aulas/${mod.slug}`}
+              upgrade={cadeadoAbreUpgrade({
+                isPaid,
+                freeAccess: treeHasFreeAccess(mod),
+              })}
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-accent/40 hover:shadow-md"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-surface">
@@ -431,7 +437,7 @@ export function AulasCatalog({
                   )}
                 </div>
               </div>
-            </Link>
+            </AulaLink>
           </li>
         );
       })}
