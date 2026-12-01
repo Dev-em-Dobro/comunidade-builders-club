@@ -1,5 +1,7 @@
 # F097 — CMS e CRM só no Elite
 
+> CRM: substituído por [F132](F132-materiais-crm-garantia-pro.md) (PRO libera após 7 dias). CMS segue só Elite.
+
 ## Status
 Implementada — 2026-09-21
 
