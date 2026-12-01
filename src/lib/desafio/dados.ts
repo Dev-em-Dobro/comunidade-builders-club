@@ -2,7 +2,7 @@ import { cache } from "react";
 import { prisma as db } from "@/lib/db";
 
 export const getRequiredLessons = cache(() => db.challengeRequiredLesson.findMany({
-  orderBy: { phase: "asc" },
+  orderBy: { week: "asc" },
   include: { lesson: {
     select: { id: true, title: true, slug: true, module: { select: { slug: true } } },
   } },

@@ -655,7 +655,8 @@ model ChallengeCheckin {
 model ChallengeRequiredLesson {
   lessonId String @id
   lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
-  phase    Int
+  /// F050 — semana do desafio (1–7). A coluna se chama `phase` por legado.
+  week     Int    @map("phase")
 
   @@map("challenge_required_lesson")
 }
