@@ -1,6 +1,6 @@
 import { submitCheckin } from "@/actions/desafio";
 import { ChallengeForm } from "@/components/desafio/forms";
-import { ChallengeHeading, ChallengeNav, Check, Field, YesNo, coldNotice, displayTitle, eyebrow, field, panel } from "@/components/desafio/ui";
+import { ChallengeHeading, ChallengeNav, Check, Field, YesNo, coldNotice, displayTitle, eyebrow, field, panel, plural } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
 import { canCheckIn, checkinWindow } from "@/lib/desafio/calendario";
 import { getParticipantProgress } from "@/lib/desafio/painel";
@@ -120,7 +120,7 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
                       {item.achieved ? "✓ Marco batido" : "Marco não batido"}
                     </span>
                   </div>
-                  <p className="text-xs text-muted">Enviado {when.format(item.checkin!.submittedAt)} · {item.warmCount} quentes · {item.coldCount} frias · {item.returns + item.coldReturns} retornos</p>
+                  <p className="text-xs text-muted">Enviado {when.format(item.checkin!.submittedAt)} · {plural(item.warmCount, "quente", "quentes")} · {plural(item.coldCount, "fria", "frias")} · {plural(item.returns + item.coldReturns, "retorno", "retornos")}</p>
                   <p className="text-sm"><span className="text-muted">Onde travou:</span> {item.checkin!.blocker}</p>
                   {item.checkin!.portfolioUrl && <p className="text-sm"><span className="text-muted">Portfólio:</span> <a href={item.checkin!.portfolioUrl} target="_blank" rel="noopener noreferrer" className="break-all text-accent hover:underline">{item.checkin!.portfolioUrl}</a></p>}
                   {item.checkin!.soldThisWeek && <p className="text-sm font-semibold text-[#166534]">Venda fechada{item.checkin!.soldValue ? `: ${money.format(Number(item.checkin!.soldValue))}` : ""}</p>}

@@ -1,6 +1,6 @@
 import type { WarmContact, WarmContactEvent } from "@prisma/client";
 import { changeWarmContact, createWarmContact, followUpWarmContact } from "@/actions/desafio";
-import { ActionButton, ChallengeForm } from "@/components/desafio/forms";
+import { ActionButton, ChallengeForm, Disclosure } from "@/components/desafio/forms";
 import { ChallengeHeading, ChallengeNav, Field, StatCard, displayTitle, field } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
 import { END, dayInSaoPaulo, weekdayDay } from "@/lib/desafio/calendario";
@@ -50,10 +50,12 @@ export default async function WarmContactsPage({ searchParams }: { searchParams:
       </div>
 
       {!ended && (
-        <details id="novo" className="group rounded-2xl border border-border bg-card" open={contacts.length === 0}>
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 font-semibold sm:px-5">
-            Adicionar contato<span aria-hidden="true" className="text-xl text-accent group-open:rotate-45">+</span>
-          </summary>
+        <Disclosure id="novo" className="group rounded-2xl border border-border bg-card" initiallyOpen={contacts.length === 0}
+          summary={(
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 font-semibold sm:px-5">
+              Adicionar contato<span aria-hidden="true" className="text-xl text-accent group-open:rotate-45">+</span>
+            </summary>
+          )}>
           <div className="border-t border-border px-4 py-4 sm:px-5">
             <ChallengeForm action={createWarmContact} submit="Adicionar contato" resetOnSuccess>
               <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
@@ -68,7 +70,7 @@ export default async function WarmContactsPage({ searchParams }: { searchParams:
               <Field label="Canal ou observação (opcional)"><input name="note" className={field} maxLength={500} placeholder="Ex.: WhatsApp · academia do bairro" /></Field>
             </ChallengeForm>
           </div>
-        </details>
+        </Disclosure>
       )}
 
       {contacts.length === 0
