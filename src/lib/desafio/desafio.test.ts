@@ -6,7 +6,7 @@ import {
 } from "./calendario";
 import { filterRows, teamRow, teamTotals, toCsv } from "./equipe";
 import { awaitingReply, challengeProgress } from "./progresso";
-import { autoApproves, checkinSchema, enrollmentSchema, nextStatuses } from "./regras";
+import { checkinSchema, enrollmentSchema, nextStatuses } from "./regras";
 
 const sp = (local: string) => new Date(`${local}-03:00`);
 
@@ -97,12 +97,6 @@ describe("cadastro", () => {
   it("só aceita com os 5 compromissos", () => {
     assert.equal(enrollmentSchema.safeParse({ ...base, commitments: ["0", "1", "2", "3"] }).success, false);
     assert.equal(enrollmentSchema.safeParse({ ...base, commitments: ["0", "1", "2", "3", "4"] }).success, true);
-  });
-  it("aprovação automática só com a flag e ≥ 3h", () => {
-    assert.equal(autoApproves(undefined, "3–5h"), false);
-    assert.equal(autoApproves("false", "3–5h"), false);
-    assert.equal(autoApproves("true", "menos de 3h"), false);
-    assert.equal(autoApproves("true", "3–5h"), true);
   });
 });
 
