@@ -51,18 +51,6 @@ function classeGradeVitrine(colunas: number): string {
   return "mt-10 grid items-stretch gap-5 sm:grid-cols-2";
 }
 
-/**
- * Preço só desta vitrine. `PRICING_ELITE` continua R$ 1.297 porque
- * Presentes e `/planos-v2` também leem essa constante.
- *
- * A parcela não é calculada na tela nem lida da Hubla: o card mostra o
- * texto fixo de 12x R$ 131,79 sobre R$ 1.297 (acréscimo de 21,93%).
- * A nova parcela conserva essa proporção:
- * 131,79 × 1.497 / 1.297 = 152,112… → R$ 152,11.
- */
-const PRECO_ELITE_A_VISTA_VITRINE = "R$ 1.497";
-const PARCELA_ELITE_VITRINE = "R$ 152,11";
-
 export default function PlanosPage() {
   const pro = ofertaPro();
   const proMensal = ofertaProMensal();
@@ -224,13 +212,13 @@ export default function PlanosPage() {
                   {elite.pricing.installments}x de
                 </span>
                 <span className="text-4xl font-bold tracking-tight">
-                  {PARCELA_ELITE_VITRINE}
+                  {elite.pricing.installmentPrice}
                 </span>
               </p>
               <p className="mt-2 text-sm text-muted">
                 ou{" "}
                 <span className="font-semibold text-foreground">
-                  {PRECO_ELITE_A_VISTA_VITRINE}
+                  {elite.pricing.fullPrice}
                 </span>{" "}
                 à vista
               </p>

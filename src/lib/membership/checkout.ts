@@ -12,10 +12,28 @@ export const PROMESSA_PRIMEIRO_CLIENTE = "Feche o 1º cliente em 90 dias";
 export const HUBLA_OFFER_ID_PRO_OFICIAL = "XaY8QNfZlOO1XBgjzMfY";
 /** PRO Mensal (assinatura) — checkout em `/planos`. */
 export const HUBLA_OFFER_ID_PRO_MENSAL = "drj7n2oUUYP5CBvzu7b7";
+/**
+ * Produto Hubla "Builders Club Elite - Acompanhamento" (dez/2026). O Elite
+ * saiu do produto "Builders Club" (`VL3e0iDO3A32SyjJWr9S`): as ofertas novas
+ * chegam com `product.id` próprio. Na Hubla, o id do produto é igual ao id
+ * da oferta padrão.
+ */
+export const HUBLA_PRODUCT_ID_ELITE_ACOMPANHAMENTO = "G1YLe54MjBBZoBJTAYac";
+/** Elite oferta padrão (R$ 1.497) — checkout público em `/planos`. */
+export const HUBLA_OFFER_ID_ELITE_PADRAO = "G1YLe54MjBBZoBJTAYac";
+/** Elite upsell depois da compra do PRO (R$ 997) — não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_ELITE_UPSELL = "PYbwZwGtjRzQyNi13QQH";
+/** Elite para alunos (R$ 597) — não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_ELITE_ALUNOS = "n9TplXtRsbTfqhGHO7jV";
 /** Checkout público Elite em `/planos`. */
-export const HUBLA_OFFER_ID_ELITE_OFICIAL = "v1SsMcVXNip7Mn5A2pNH";
-/** Elite para alunos (checkout próprio, não aparece em `/planos`). */
-export const HUBLA_OFFER_ID_ELITE_ALUNOS = "SFykfBk80jkM1sAVJKxV";
+export const HUBLA_OFFER_ID_ELITE_OFICIAL = HUBLA_OFFER_ID_ELITE_PADRAO;
+/**
+ * Elite antigo, no produto "Builders Club". Não vende mais, mas continua no
+ * mapa: reembolso e cancelamento de quem comprou precisam reconhecer o plano.
+ */
+export const HUBLA_OFFER_ID_ELITE_ANTIGO = "v1SsMcVXNip7Mn5A2pNH";
+/** Elite para alunos antigo, no produto "Builders Club" (ver acima). */
+export const HUBLA_OFFER_ID_ELITE_ALUNOS_ANTIGO = "SFykfBk80jkM1sAVJKxV";
 /** Elite Europa (€50) — checkout próprio, não aparece em `/planos`. */
 export const HUBLA_OFFER_ID_ELITE_EUROPA_50 = "1mGgy9MVD11CJdnsLEov";
 /** Elite Europa (€60) — checkout próprio, não aparece em `/planos`. */
@@ -36,8 +54,11 @@ export const HUBLA_OFFER_IDS_PRO_OFICIAIS = [
   HUBLA_OFFER_ID_PRO_MENSAL,
 ] as const;
 export const HUBLA_OFFER_IDS_ELITE_OFICIAIS = [
-  HUBLA_OFFER_ID_ELITE_OFICIAL,
+  HUBLA_OFFER_ID_ELITE_PADRAO,
+  HUBLA_OFFER_ID_ELITE_UPSELL,
   HUBLA_OFFER_ID_ELITE_ALUNOS,
+  HUBLA_OFFER_ID_ELITE_ANTIGO,
+  HUBLA_OFFER_ID_ELITE_ALUNOS_ANTIGO,
   HUBLA_OFFER_ID_ELITE_EUROPA_50,
   HUBLA_OFFER_ID_ELITE_EUROPA_60,
 ] as const;
@@ -254,11 +275,17 @@ export const PRICING_PRO_MENSAL: OfferPricing = {
   monthlyPrice: "R$ 87",
 };
 
+/**
+ * Oferta padrão `G1YLe54MjBBZoBJTAYac`. Os R$ 997 valem só no upsell depois
+ * do PRO e não aparecem aqui. A parcela conserva o acréscimo de 21,93% da
+ * tabela anterior (12x R$ 131,79 sobre R$ 1.297):
+ * 131,79 × 1.497 / 1.297 = 152,112… → R$ 152,11.
+ */
 export const PRICING_ELITE: OfferPricing = {
   billing: "installments",
   installments: 12,
-  installmentPrice: "R$ 131,79",
-  fullPrice: "R$ 1.297",
+  installmentPrice: "R$ 152,11",
+  fullPrice: "R$ 1.497",
 };
 
 function envUrl(name: string): string | null {
@@ -274,8 +301,23 @@ export function checkoutUrlProMensal(): string {
   return envUrl("HUBLA_CHECKOUT_URL_PRO_MENSAL") || CHECKOUT_PRO_MENSAL_FALLBACK_URL;
 }
 
+/** Checkouts do Elite que não vendem mais (produto Club, antes de dez/2026). */
+const CHECKOUTS_ELITE_ANTIGOS = [
+  HUBLA_OFFER_ID_ELITE_ANTIGO,
+  HUBLA_OFFER_ID_ELITE_ALUNOS_ANTIGO,
+] as const;
+
+/**
+ * `HUBLA_CHECKOUT_URL_ELITE` existe na Vercel com valor desconhecido. Se ele
+ * ainda aponta para um checkout antigo do Elite, ignora e usa a oferta padrão
+ * do produto Elite próprio — `/planos` não pode vender a oferta antiga.
+ */
 export function checkoutUrlElite(): string {
-  return envUrl("HUBLA_CHECKOUT_URL_ELITE") || CHECKOUT_ELITE_FALLBACK_URL;
+  const override = envUrl("HUBLA_CHECKOUT_URL_ELITE");
+  if (override && !CHECKOUTS_ELITE_ANTIGOS.some((id) => override.includes(id))) {
+    return override;
+  }
+  return CHECKOUT_ELITE_FALLBACK_URL;
 }
 
 /** @deprecated F041 — use checkoutUrlPro / checkoutUrlElite. */

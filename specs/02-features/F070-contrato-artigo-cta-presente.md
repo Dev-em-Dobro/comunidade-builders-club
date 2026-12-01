@@ -94,7 +94,7 @@ julgamento a cada Presente, e a regra não depende de alguém lembrar dela:
 |---|---|---|
 | `link-conversao` | link para `/planos`, `/cadastro` ou `/login` — caminho relativo ou no domínio do Club | o mesmo caminho em **outro** host não casa: um tutorial pode citar o `/login` de outra ferramenta |
 | `checkout` | qualquer URL em `pay.hub.la` ou `pay.tmb.com.br` | são hosts de checkout; não há uso legítimo dentro de um artigo |
-| `preco-do-produto` | os preços de `ofertaPro()` e `ofertaElite()` — hoje `R$ 30,18`, `R$ 297`, `R$ 101,30`, `R$ 997`, `R$ 1.297` | casa o **preço do produto**, não "R$" em geral — o Presente fala de quanto cobrar do cliente o tempo todo |
+| `preco-do-produto` | os preços de `ofertaPro()` e `ofertaElite()` — hoje `R$ 30,18`, `R$ 297`, `R$ 152,11`, `R$ 1.497` | casa o **preço do produto**, não "R$" em geral — o Presente fala de quanto cobrar do cliente o tempo todo |
 | `promessa-do-produto` | `PROMESSA_PRIMEIRO_CLIENTE` e a variante "cliente em 90 dias" | a promessa tem um dono só: `checkout.ts` |
 | `pedido-de-cadastro` | imperativo de 2ª pessoa dirigido à leitora — "crie sua conta", "cadastre-se", "faça seu cadastro", "assine o PRO", "entre no Club", "garanta sua vaga" | casa o pedido, não a menção |
 

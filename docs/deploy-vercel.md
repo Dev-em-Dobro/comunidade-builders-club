@@ -69,9 +69,9 @@ mostram indisponível (não zero).
 | `HUBLA_PRODUCT_ID_PRO`  | Produto PRO **separado** (se existir) | mesmo | opcional |
 | `HUBLA_PRODUCT_ID_ELITE`| Produto Elite **separado** (se existir) | mesmo | opcional |
 | `HUBLA_OFFER_ID_PRO`    | Offer id PRO no produto Club | mesmo | recomendado (PRO e Elite compartilham product.id) |
-| `HUBLA_OFFER_ID_ELITE`  | Offer id Elite no produto Club | mesmo | recomendado |
+| `HUBLA_OFFER_ID_ELITE`  | Offer id(s) Elite extras (os oficiais já estão no código) | mesmo | opcional |
 | `HUBLA_CHECKOUT_URL_PRO` | Override checkout PRO | mesmo | opcional (default `pay.hub.la/XaY8…`) |
-| `HUBLA_CHECKOUT_URL_ELITE` | Override checkout Elite | mesmo | opcional (default `pay.hub.la/v1Ss…`) |
+| `HUBLA_CHECKOUT_URL_ELITE` | Override checkout Elite | mesmo | opcional (default `pay.hub.la/G1YL…`) |
 | `ORION_APP_URL`         | URL do Orion (sidebar Elite) | mesmo | opcional |
 | `ORION_DATABASE_URL`    | Neon Orion **prod** (F057) | Neon Orion **staging** | opcional (HML) |
 | `TMB_WEBHOOK_TOKEN`     | Valor do webhook TMB (Mentoria)        | mesmo ou dedicado de staging                   | obrigatório p/ webhook TMB |
@@ -90,7 +90,7 @@ Na Hubla, configure o webhook apontando para:
 
 Header esperado: `x-hubla-token` = valor de `HUBLA_WEBHOOK_TOKEN`.
 
-Sem nenhum de `HUBLA_PRODUCT_ID` / `HUBLA_PRODUCT_ID_PRO` / `HUBLA_PRODUCT_ID_ELITE` / `HUBLA_OFFER_ID_PRO` / `HUBLA_OFFER_ID_ELITE` o endpoint responde **503**. PRO e Elite são ofertas do mesmo produto Club; o webhook casa `offers[].id` (F053).
+Sem nenhum de `HUBLA_PRODUCT_ID` / `HUBLA_PRODUCT_ID_PRO` / `HUBLA_PRODUCT_ID_ELITE` / `HUBLA_OFFER_ID_PRO` / `HUBLA_OFFER_ID_ELITE` o endpoint responde **503**. O webhook casa `offers[].id` (F053). As ofertas novas do Elite são do produto próprio `G1YLe54MjBBZoBJTAYac`, já fixo no código.
 
 ### TMB Mentoria Freela (F047)
 

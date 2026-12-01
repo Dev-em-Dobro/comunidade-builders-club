@@ -18,7 +18,7 @@ exige compra.
 |------|------|--------|
 | `free` | Login sem compra (ou após cancelamento) | Feed, Boas-vindas, Geral. Sem interagir. |
 | `pro` | Compra PRO (R$ 297) / allowlist / TMB Mentoria / `paid` legado | Comunidade + aulas + materiais + busca + interações |
-| `elite` | Compra Elite (R$ 997) | Tudo do PRO + Orion além do Free (cortesia Pro no Orion) |
+| `elite` | Compra Elite (R$ 1.497; R$ 997 no upsell pós-PRO) | Tudo do PRO + Orion além do Free (cortesia Pro no Orion) |
 | `paid` | Legado F041 | Tratado como **PRO** (não remove acesso de quem já comprou) |
 
 `Membership.status` continua `active` para free, pro e elite. Cancelamento
@@ -72,9 +72,26 @@ processo da oferta PRO à vista** configurado na Hubla / operação (Dobro OS
 `bc-onboarding-aluno`). O app só garante allowlist + membership `pro` +
 entitlement Orion Free; não dispara WA/e-mail no webhook.
 
-## Elite — R$ 997 (boleto R$ 1.297)
+## Elite — R$ 1.497
 
-Cartão/Pix (Hubla): [https://pay.hub.la/v1SsMcVXNip7Mn5A2pNH](https://pay.hub.la/v1SsMcVXNip7Mn5A2pNH)
+> **01/12/2026 — Elite vira produto próprio na Hubla.** Produto
+> **"Builders Club Elite - Acompanhamento"** (`G1YLe54MjBBZoBJTAYac`; o id do
+> produto é igual ao da oferta padrão). Ofertas:
+>
+> | Oferta | Id (= slug de pay.hub.la) | Preço | Onde aparece |
+> |---|---|---|---|
+> | Builders Club Elite (padrão) | `G1YLe54MjBBZoBJTAYac` | R$ 1.497 | checkout público de `/planos` |
+> | Builders Club Elite - Upsell | `PYbwZwGtjRzQyNi13QQH` | R$ 997 | só depois da compra do PRO |
+> | Builders Club Elite - Alunos | `n9TplXtRsbTfqhGHO7jV` | R$ 597 | link próprio para alunos |
+>
+> As ofertas antigas do Elite no produto Club (`v1SsMcVXNip7Mn5A2pNH` e
+> `SFykfBk80jkM1sAVJKxV`) não vendem mais, mas **continuam** no mapa de
+> ofertas: reembolso e cancelamento de quem já comprou precisam reconhecer o
+> plano. O preço do Elite fora do upsell é **R$ 1.497** em toda vitrine
+> (`12x de R$ 152,11`, mesmo acréscimo de 21,93% da tabela anterior).
+
+Cartão/Pix (Hubla): [https://pay.hub.la/G1YLe54MjBBZoBJTAYac](https://pay.hub.la/G1YLe54MjBBZoBJTAYac)
+(até 01/12/2026: `v1SsMcVXNip7Mn5A2pNH`, R$ 997)
 
 Boleto (TMB, R$ 1.297):
 
@@ -101,8 +118,14 @@ abrem o app (`ORION_APP_URL`).
 
 ## Hubla
 
-PRO e Elite são **ofertas do mesmo produto** Hubla (`VL3e0iDO3A32SyjJWr9S`,
-"Builders Club"). O webhook recebe `event.product.id` igual nos dois. O slug
+PRO e as ofertas **antigas** do Elite são ofertas do mesmo produto Hubla
+(`VL3e0iDO3A32SyjJWr9S`, "Builders Club"). Desde 01/12/2026 as ofertas novas
+do Elite são do produto próprio `G1YLe54MjBBZoBJTAYac` ("Builders Club Elite -
+Acompanhamento"), que entra fixo no mapa de produtos como **elite** (o webhook
+o trata como produto do Club e não procura aula avulsa, F126). Nada no
+webhook depende de PRO e Elite estarem no mesmo produto: o plano sai de
+`offers[].id`. Como o id do produto é igual ao da oferta padrão, um evento com
+`product.id = G1YLe54MjBBZoBJTAYac` casa **elite** mesmo sem oferta na compra. O slug
 de checkout (`pay.hub.la/XaY8QNfZlOO1XBgjzMfY`) **não** entra no payload —
 não use como product id.
 
@@ -111,12 +134,12 @@ Envs:
 | Env | Papel |
 |-----|--------|
 | `HUBLA_CHECKOUT_URL_PRO` | Override do checkout PRO |
-| `HUBLA_CHECKOUT_URL_ELITE` | Override do checkout Elite |
+| `HUBLA_CHECKOUT_URL_ELITE` | Override do checkout Elite. Ignorado se apontar para um checkout antigo do Elite (`v1Ss…`, `SFyk…`): `/planos` cai na oferta padrão `G1YLe54MjBBZoBJTAYac` |
 | `HUBLA_PRODUCT_ID` | Produto Club — allowlist de `product.id` (legado sem oferta casa **pro**) |
 | `HUBLA_PRODUCT_ID_PRO` | Produto PRO **separado**, se a Hubla criar um |
 | `HUBLA_PRODUCT_ID_ELITE` | Produto Elite **separado**, se a Hubla criar um |
 | `HUBLA_OFFER_ID_PRO` | Offer id(s) do PRO (vírgula + oficiais: à vista `XaY8QNfZlOO1XBgjzMfY` e mensal `drj7n2oUUYP5CBvzu7b7`). Preço na Hubla pode mudar — o id é que conta. |
-| `HUBLA_OFFER_ID_ELITE` | Offer id(s) do Elite (vírgula + oficiais: público `v1SsMcVXNip7Mn5A2pNH`, alunos `SFykfBk80jkM1sAVJKxV`, Europa €50 `1mGgy9MVD11CJdnsLEov`, Europa €60 `cXqc4mz6YZFE4GKjGFUz`). Sem ela, oferta desconhecida no produto Club segue o mapa de produto (`HUBLA_PRODUCT_ID` → **pro**) |
+| `HUBLA_OFFER_ID_ELITE` | Offer id(s) do Elite (vírgula + oficiais: padrão `G1YLe54MjBBZoBJTAYac`, upsell `PYbwZwGtjRzQyNi13QQH`, alunos `n9TplXtRsbTfqhGHO7jV`, antigos `v1SsMcVXNip7Mn5A2pNH` e `SFykfBk80jkM1sAVJKxV`, Europa €50 `1mGgy9MVD11CJdnsLEov`, Europa €60 `cXqc4mz6YZFE4GKjGFUz`). Sem ela, oferta desconhecida no produto Club segue o mapa de produto (`HUBLA_PRODUCT_ID` → **pro**) |
 
 Webhook aceita o produto Club (e quaisquer IDs do mapa). Sem nenhum product id
 e sem nenhum offer id → 503 (F021).
