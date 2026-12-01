@@ -32,7 +32,6 @@ export default async function TeamChallengePage({ searchParams }: {
   const prizes = prizeWinners(
     dashboard.entries.flatMap(({ enrollment, user, progress }) => progress ? [{
       userId: enrollment.userId, name: user.profile?.displayName || user.name, email: user.email,
-      weeksAchieved: progress.weeks.map((week) => week.achieved), badges: progress.badges,
     }] : []),
     ranking, dayInSaoPaulo(now),
   );

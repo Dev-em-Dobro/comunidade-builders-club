@@ -6,7 +6,7 @@ import { prisma as db } from "@/lib/db";
 import { canDecideEnrollments, requireChallengeMember, requireChallengeParticipant, requireChallengeStaff } from "@/lib/desafio/acesso";
 import { canCheckIn, dayInSaoPaulo, END, LAST_ENROLLMENT_DAY, weekOn, WEEKS } from "@/lib/desafio/calendario";
 import { writeParticipantActivity } from "@/lib/desafio/operacoes";
-import { autoApproves, checkinSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses } from "@/lib/desafio/regras";
+import { checkinSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses } from "@/lib/desafio/regras";
 
 type Result = { message: string; ok?: boolean };
 
@@ -24,15 +24,15 @@ export async function enroll(_: Result, form: FormData): Promise<Result> {
   if (dayInSaoPaulo(now) > LAST_ENROLLMENT_DAY) return { message: "As inscrições terminaram em 14/12." };
   const data = enrollmentSchema.safeParse({ ...Object.fromEntries(form), commitments: form.getAll("commitments") });
   if (!data.success) return { message: "Confira os campos e marque todos os compromissos." };
-  const approved = autoApproves(process.env.CHALLENGE_AUTO_APPROVE, data.data.weeklyHours);
+  // F050 — sem análise: cadastro válido já nasce aprovado.
   const created = await db.challengeEnrollment.createMany({
     data: {
       ...data.data, userId: member.user.id, appliedAt: now,
-      ...(approved ? { status: "aprovado" as const, approvedAt: now, joinedWeek: weekOn(dayInSaoPaulo(now)).number } : {}),
+      status: "aprovado", approvedAt: now, joinedWeek: weekOn(dayInSaoPaulo(now)).number,
     },
     skipDuplicates: true,
   });
-  return result(Boolean(created.count), approved ? "Cadastro aprovado. Bem-vindo ao desafio!" : "Cadastro enviado.", "Já existe um cadastro para esta conta.");
+  return result(Boolean(created.count), "Cadastro aprovado. Bem-vindo ao desafio!", "Já existe um cadastro para esta conta.");
 }
 
 const enrollmentDecision = z.object({

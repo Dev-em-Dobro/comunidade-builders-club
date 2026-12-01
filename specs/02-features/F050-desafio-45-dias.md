@@ -48,13 +48,13 @@ Campos:
 
 Regras:
 - Respostas ficam visíveis para a equipe no painel (`/admin/desafio`).
-- Status do cadastro: `pendente` → `aprovado` | `recusado`; admin pode remover
-  depois (`removido`), com motivo.
-- Modo de aprovação: flag `CHALLENGE_AUTO_APPROVE`. Com `true`, o cadastro nasce
-  `aprovado` quando os 5 compromissos estão marcados e as horas são ≥ 3h/semana;
-  em qualquer outro caso (flag ausente ou `false`, ou `menos de 3h`) nasce `pendente`.
+- Sem análise da equipe: todo cadastro válido (campos obrigatórios + os 5
+  compromissos) nasce `aprovado` e libera o painel do desafio na hora.
+- Admin pode remover depois (`removido`), com motivo.
+- Legado: cadastros `pendente` anteriores a esta regra ainda podem ser aprovados ou
+  recusados (`recusado`, com motivo) na aba "Cadastros pendentes" de `/admin/desafio`;
+  enquanto `pendente`, `/desafio` mostra "Cadastro em análise".
 - `recusado`/`removido` mostram o motivo; o membro não reenvia sozinho.
-- Enquanto `pendente`, `/desafio` mostra "Cadastro em análise".
 
 ## Fases
 
@@ -211,24 +211,17 @@ Selos aparecem no painel do desafio e no perfil do membro.
   quentes, retornos, funil, aulas, check-ins e marcos).
 - Selos aparecem no ranking, no Hoje e na página `/perfil` do próprio membro
   (o Builders não tem perfil público de outros membros).
-- Painel da equipe ganha a aba **Prêmios a entregar**: lista quem conquistou
-  cada prêmio (marco S1, marcos S1–S3, primeiro cliente, constância total e,
-  após 14/1, top 3 do geral). A entrega continua manual (fora de escopo).
+- Painel da equipe ganha a aba **Prêmios a entregar**: após 14/1, lista o 1º,
+  o 2º e o 3º do ranking geral. A entrega continua manual (fora de escopo).
 
 ### Prêmios (proposta — equipe escolhe)
 | Conquista | Prêmio |
-|-----------|--------|
-| Marco S1 | Revisão do portfólio pela equipe |
-| Marcos S1+S2+S3 | Prioridade de hot seat no encontro de terça (análise da abordagem ou da proposta ao vivo) |
-| Primeiro cliente (≥1 fechado dentro do desafio) | **4 encontros de Hot Seat em grupo com os gêmeos** para acompanhar os trabalhos fechados (definido) + destaque em Conquistas (post sugerido, membro confirma) + selo |
-| Constância total | Mentoria individual de 30 min com a equipe + certificado |
-| Top 3 do ranking geral | Prêmio maior (a definir: acesso extra, mentoria estendida, brinde) |
+|----------### Prêmios (definido em 01/12)
+Só troféus: **1º, 2º e 3º lugar do ranking geral** dos 45 dias ganham troféu.
+Não há prêmio por marco semanal, primeiro cliente ou constância — selos e
+pontos continuam, mas não dão prêmio. A aba Hoje mostra só essa regra.
 
-Prêmios premiam **constância**; o ranking só define o prêmio maior.
-
-## Menu e telas (membro)
-Item **Desafio** na lateral (após Aulas).
-- `free`: item com cadeado → modal de upgrade (padrão F041).
+`: item com cadeado → modal de upgrade (padrão F041).
 - `paid` não inscrito: página de apresentação + "Quero participar".
 - Inscrito:
 
@@ -310,15 +303,15 @@ aula concluída ou check-in.
 - Múltiplas turmas simultâneas (o modelo deixa espaço, mas a UI assume uma).
 
 ## Decisões em aberto
-- [ ] Aprovação do cadastro: automática ou manual? **Provisório:** suportadas as
-  duas pela flag `CHALLENGE_AUTO_APPROVE` (padrão manual).
+- [x] Aprovação do cadastro: sem análise — todo cadastro válido nasce aprovado
+  (01/12; flag `CHALLENGE_AUTO_APPROVE` removida).
 - [ ] Frias nas semanas 2 e 3: 30 (calendário atual) ou 40 (resumo do roteiro)?
   **Provisório:** 30.
 - [ ] Confirmar mapeamento das aulas obrigatórias com os módulos de produção.
   `scripts/seed-desafio-aulas.mts` casa por título e lista o que não achou; os
   títulos acima não existem no catálogo de homologação (26/11).
 - [ ] Texto do selo do menu: "AO VIVO", "NOVO" ou nenhum.
-- [ ] Prêmios finais.
+- [x] Prêmios finais: troféu para o top 3 do ranking geral (01/12).
 
 ## Critérios de aceitação
 - [ ] `free` vê Desafio com cadeado; `paid` vê apresentação e o formulário de cadastro
