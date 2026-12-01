@@ -4,7 +4,7 @@ import { activeDays, challengeBadges, scoreChallenge, streaks } from "./pontos";
 import { addDays, checkinWindow, dayDistance, dayInSaoPaulo, END, START, weekOn, WEEKS } from "./calendario";
 
 type Contact = WarmContact & { events: WarmContactEvent[] };
-type Lesson = { lessonId: string; phase: number };
+type Lesson = { lessonId: string; week: number };
 type Completion = { lessonId: string; completedAt: Date | null };
 const COLORS = { green: "Em dia", yellow: "Atenção", red: "Atrasado", upcoming: "Aguardando início" } as const;
 
@@ -34,7 +34,7 @@ export function challengeProgress<T extends Lesson>({
   const completionById = new Map(completions.map((completion) => [completion.lessonId, completion.completedAt]));
   const lessonsWithProgress = lessons.map((lesson) => {
     const completedAt = completionById.get(lesson.lessonId);
-    const end = WEEKS.findLast((week) => week.phase === lesson.phase)?.end ?? END;
+    const end = WEEKS[lesson.week - 1]?.end ?? END;
     return { ...lesson, completedAt, overdue: !completedAt && today > end };
   });
   const weeks = WEEKS.map((week) => {
@@ -42,10 +42,10 @@ export function challengeProgress<T extends Lesson>({
     const warm = events.filter((event) => event.type === "abordado" && event.day >= week.start && event.day <= week.end).length;
     const returns = events.filter((event) => event.type === "retorno" && event.day >= week.start && event.day <= week.end).length;
     const responded = events.filter((event) => event.type === "respondeu" && event.day >= week.start && event.day <= week.end).length;
-    // Aulas exigidas no marco: fase 1 na S1 e fase 2 na S2 (configuradas por seed).
-    const required = week.number <= 2 ? lessons.filter((lesson) => lesson.phase === week.phase).length : 0;
+    // Aulas exigidas no marco: as da própria semana (configuradas por seed).
+    const required = lessons.filter((lesson) => lesson.week === week.number).length;
     const completed = lessonsWithProgress.filter((lesson) =>
-      lesson.phase === week.phase && lesson.completedAt && dayInSaoPaulo(lesson.completedAt) <= week.end,
+      lesson.week === week.number && lesson.completedAt && dayInSaoPaulo(lesson.completedAt) <= week.end,
     ).length;
     const contactsToFollow = contacts.filter((contact) => {
       const history = contact.events.filter((event) => dayInSaoPaulo(event.at) <= week.end);

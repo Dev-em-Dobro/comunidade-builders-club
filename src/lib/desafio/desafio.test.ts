@@ -120,13 +120,23 @@ describe("contatos e progresso", () => {
     assert.equal(awaitingReply(c), false);
   });
 
-  it("marco S1 exige 30 quentes, aulas da fase, portfólio e check-in", () => {
+  it("marco S1 exige 30 quentes, aulas da semana, portfólio e check-in", () => {
     const contacts = Array.from({ length: 30 }, () => contact([["abordado", "2026-12-03T10:00:00"]]));
-    const lessons = [{ lessonId: "l1", phase: 1 }];
+    const lessons = [{ lessonId: "l1", week: 1 }];
     const completions = [{ lessonId: "l1", completedAt: sp("2026-12-05T10:00:00") }];
     const args = { enrollment: enrollment(), contacts, lessons, completions, now: sp("2026-12-09T10:00:00") };
     assert.equal(challengeProgress({ ...args, checkins: [checkin(1, "2026-12-07T10:00:00")] }).weeks[0]!.achieved, false);
     assert.equal(challengeProgress({ ...args, checkins: [checkin(1, "2026-12-07T10:00:00", "https://x.dev")] }).weeks[0]!.achieved, true);
+  });
+
+  it("aulas contam no marco da própria semana", () => {
+    const lessons = [{ lessonId: "s1", week: 1 }, { lessonId: "s3", week: 3 }];
+    const p = challengeProgress({
+      enrollment: enrollment(), contacts: [], checkins: [], lessons,
+      completions: [{ lessonId: "s1", completedAt: sp("2026-12-02T10:00:00") }], now: sp("2026-12-16T10:00:00"),
+    });
+    assert.deepEqual(p.weeks.slice(0, 4).map((w) => [w.required, w.completed]), [[1, 1], [0, 0], [1, 0], [0, 0]]);
+    assert.equal(p.lessons.find((l) => l.lessonId === "s3")!.overdue, false);
   });
 
   it("quem entra na S2 não fica vermelho pela S1", () => {

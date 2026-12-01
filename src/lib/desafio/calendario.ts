@@ -41,10 +41,10 @@ export function weekdayDay(date: string) {
 export const PHASES = ["Rede quente", "Volume", "Manter aquecido", "Fechar"] as const;
 
 export const WEEKS = [
-  { number: 1, phase: 1, warm: 30, cold: 40, milestone: "Publique o portfólio e conclua as aulas da fase 1." },
-  { number: 2, phase: 2, warm: 0, cold: 30, milestone: "Conclua as aulas da fase 2 e retorne a quem respondeu." },
-  { number: 3, phase: 2, warm: 0, cold: 30, milestone: "Defina o próximo passo dos interessados." },
-  { number: 4, phase: 3, warm: 0, cold: 0, milestone: "Envie o check-in e mantenha ativas as conversas abertas." },
+  { number: 1, phase: 1, warm: 30, cold: 40, milestone: "Publique o portfólio e conclua as aulas da semana 1." },
+  { number: 2, phase: 2, warm: 0, cold: 30, milestone: "Conclua as aulas da semana 2 e retorne a quem respondeu." },
+  { number: 3, phase: 2, warm: 0, cold: 30, milestone: "Conclua as aulas da semana 3 e defina o próximo passo dos interessados." },
+  { number: 4, phase: 3, warm: 0, cold: 0, milestone: "Conclua as aulas da semana 4, envie o check-in e mantenha ativas as conversas abertas." },
   { number: 5, phase: 3, warm: 0, cold: 10, milestone: "Faça uma retomada leve e envie o check-in." },
   { number: 6, phase: 4, warm: 0, cold: 30, milestone: "Retome as conversas e avance nas negociações." },
   { number: 7, phase: 4, warm: 0, cold: 0, milestone: "Registre o resultado final do desafio." },

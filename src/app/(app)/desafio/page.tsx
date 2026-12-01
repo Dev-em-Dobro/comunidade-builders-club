@@ -9,7 +9,7 @@ import {
 } from "@/components/desafio/ui";
 import { challengeNow, getEnrollment, requireChallengeMember } from "@/lib/desafio/acesso";
 import {
-  END, LAST_ENROLLMENT_DAY, WEEKS, challengeMoment, checkinWindow, dayDistance, dayInSaoPaulo, longDay,
+  END, LAST_ENROLLMENT_DAY, challengeMoment, checkinWindow, dayDistance, dayInSaoPaulo, longDay,
 } from "@/lib/desafio/calendario";
 import { getParticipantProgress, getRankingSources } from "@/lib/desafio/painel";
 import { buildRanking, positionOf } from "@/lib/desafio/ranking";
@@ -50,12 +50,11 @@ export default async function ChallengePage({ searchParams }: {
   const { current, today, waitingReply } = progress;
   const moment = challengeMoment(today);
   const orionUrl = urlOrionApp();
-  const phaseLessons = progress.lessons.filter((lesson) => lesson.phase === current.phase || lesson.overdue);
-  const pendingLessons = phaseLessons.filter((lesson) => !lesson.completedAt);
+  const weekLessons = progress.lessons.filter((lesson) => lesson.week === current.number || lesson.overdue);
+  const pendingLessons = weekLessons.filter((lesson) => !lesson.completedAt);
   const window = checkinWindow(current);
   const daysLeftInWeek = Math.max(1, dayDistance(today < current.start ? current.start : today, current.end) + 1);
   const warmMissing = Math.max(0, current.warm - current.warmCount);
-  const phaseEnd = WEEKS.findLast((week) => week.phase === current.phase)!.end;
   const weekPoints = progress.score.weekTotals[current.number - 1] ?? 0;
   const weekPosition = positionOf(buildRanking(rankingSources, current.number), member.user.id);
   const shownBadges = progress.badges.filter((badge) => badge.kind !== "semana" || badge.earned || badge.week === current.number);
@@ -146,7 +145,7 @@ export default async function ChallengePage({ searchParams }: {
             <GoalBar label="Retornos feitos" value={current.returns + current.coldReturns} total={current.returns + current.coldReturns + waitingReply.length || 1}
               hint={waitingReply.length ? `${waitingReply.length} ${waitingReply.length === 1 ? "contato respondeu e espera" : "contatos responderam e esperam"} seu retorno` : "Ninguém esperando retorno agora"} />
           )}
-          {current.required > 0 && <GoalBar label={`Aulas da Fase ${current.phase}`} value={current.completed} total={current.required} hint={`Prazo: ${longDay(phaseEnd)}`} />}
+          {current.required > 0 && <GoalBar label={`Aulas da semana ${current.number}`} value={current.completed} total={current.required} hint={`Prazo: ${longDay(current.end)}`} />}
           <GoalBar label={current.number === 7 ? "Resultado final" : "Check-in"} value={current.checkin ? 1 : 0} total={1}
             hint={current.number === 7 ? "Registre até 14/1" : `Abre ${windowLabel.format(window.opens)} · fecha ${windowLabel.format(window.closes)}, 12h`} />
         </section>
@@ -183,13 +182,13 @@ export default async function ChallengePage({ searchParams }: {
 
       <section aria-labelledby="aulas" className="space-y-3">
         <h2 id="aulas" className={`${displayTitle} text-lg`}>Aulas obrigatórias</h2>
-        {phaseLessons.length === 0
-          ? <p className="text-sm text-muted">{current.phase <= 2 ? "As aulas desta fase ainda estão sendo configuradas pela equipe." : "Sem aulas obrigatórias nesta fase."}</p>
+        {weekLessons.length === 0
+          ? <p className="text-sm text-muted">Sem aulas obrigatórias nesta semana.</p>
           : (
             <>
-              <GoalBar label={`${phaseLessons.length - pendingLessons.length} de ${phaseLessons.length} aulas`} value={phaseLessons.length - pendingLessons.length} total={phaseLessons.length} />
+              <GoalBar label={`${weekLessons.length - pendingLessons.length} de ${weekLessons.length} aulas`} value={weekLessons.length - pendingLessons.length} total={weekLessons.length} />
               <ul className="space-y-2 text-sm">
-                {phaseLessons.map(({ lesson, completedAt, overdue }) => (
+                {weekLessons.map(({ lesson, completedAt, overdue }) => (
                   <li key={lesson.id} className="flex items-baseline justify-between gap-3">
                     <span className={completedAt ? "text-muted line-through" : ""}>{lesson.title}</span>
                     {completedAt
@@ -198,7 +197,7 @@ export default async function ChallengePage({ searchParams }: {
                   </li>
                 ))}
               </ul>
-              {current.phase <= 2 && <p className="text-xs text-muted">Prazo da Fase {current.phase}: {longDay(phaseEnd)}</p>}
+              <p className="text-xs text-muted">Prazo da semana {current.number}: {longDay(current.end)}</p>
             </>
           )}
       </section>

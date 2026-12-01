@@ -28,12 +28,12 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
       ? { label: "Frias (Orion)", value: "—", meta: coldNotice(progress.coldStatus)!, ok: false }
       : { label: "Frias (Orion)", value: String(week.coldCount), meta: progress.coldStatus === "nao-encontrado" ? coldNotice(progress.coldStatus)! : week.cold ? `meta ${week.cold}${week.coldCount >= week.cold ? " ✓" : ""}` : "sem meta nesta semana", ok: week.cold > 0 && week.coldCount >= week.cold },
     { label: "Responderam (quentes)", value: String(week.responded), meta: `${week.returns + week.coldReturns} ${week.returns + week.coldReturns === 1 ? "retorno feito" : "retornos feitos"}`, ok: false },
-    ...(week.required ? [{ label: `Aulas da Fase ${week.phase}`, value: `${week.completed}/${week.required}`, meta: week.completed >= week.required ? "concluídas ✓" : "pendentes", ok: week.completed >= week.required }] : []),
+    ...(week.required ? [{ label: `Aulas da semana ${week.number}`, value: `${week.completed}/${week.required}`, meta: week.completed >= week.required ? "concluídas ✓" : "pendentes", ok: week.completed >= week.required }] : []),
   ];
   const milestone = week && [
     ...(week.warm ? [{ label: `No mínimo ${week.warm} abordagens quentes`, done: week.warmCount >= week.warm }] : []),
     ...(week.cold ? [{ label: `${week.cold} abordagens frias${progress.coldStatus === "indisponivel" ? " (Orion indisponível: não cobrado)" : ""}`, done: progress.coldStatus === "indisponivel" || week.coldCount >= week.cold }] : []),
-    ...(week.required ? [{ label: `Aulas da Fase ${week.phase}`, done: week.completed >= week.required }] : []),
+    ...(week.required ? [{ label: `Aulas da semana ${week.number}`, done: week.completed >= week.required }] : []),
     ...(week.number === 2 ? [{ label: "Retorno a todos que responderam", done: week.pendingFollowUps === 0 }] : []),
     ...(week.number === 3 ? [{ label: "Interessados com próximo passo", done: week.pendingFollowUps === 0 }] : []),
     ...(week.number === 1 ? [{ label: "Portfólio publicado (link no check-in)", done: false }] : []),
