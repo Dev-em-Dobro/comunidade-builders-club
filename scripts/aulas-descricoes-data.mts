@@ -608,7 +608,17 @@ Prefere não passar pela Meta? Na próxima aula você conecta o WhatsApp só len
 
   "crm-com-ia/whatsapp-via-qr-code": `Nesta aula você conecta o WhatsApp do atendimento só lendo um QR code: sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.
 
-A API oficial da aula anterior continua valendo. Os dois canais podem ficar ligados ao mesmo tempo.
+A API oficial continua valendo e os dois canais podem ficar ligados ao mesmo tempo. Mas a conexão via QR **não é oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.
+
+Os riscos, os comandos e os erros comuns estão na próxima aula, em texto, para você seguir com calma.
+
+## Materiais
+- [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)
+- [Documentação do WAHA](https://waha.devlike.pro)`,
+
+  "crm-com-ia/whatsapp-via-qr-code-guia-em-texto": `Este é o guia em texto da aula anterior: o caminho para conectar o WhatsApp só lendo um QR code, para você seguir no seu ritmo e copiar os comandos. Sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.
+
+A API oficial (aula “WhatsApp e próximos passos”) continua valendo. Os dois canais podem ficar ligados ao mesmo tempo.
 
 ## Antes de usar
 - A conexão é **não oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.

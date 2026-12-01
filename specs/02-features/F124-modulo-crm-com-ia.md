@@ -32,22 +32,33 @@ Aulas com vídeo (Panda `video_external_id`, library `77c52f03-dc6`):
 | 3 | `agente-de-ia-e-catalogo` | Agente de IA e catálogo | `7ad502b0-…` | `4512a78a-88a6-4df1-a930-094f8941c82e` |
 | 4 | `whatsapp-e-proximos-passos` | WhatsApp e próximos passos | `2cc54d51-…` | `fef3b100-d72d-4242-82e7-949bb9e67aa9` |
 | 5 | `whatsapp-via-qr-code` | WhatsApp via QR code (sem Meta) | `99f87c02-…` | `cf5d77d7-3478-42e7-bdaf-6c49cb88fc84` |
-| 6 | `deploy-no-railway` | Deploy no Railway | — | `422f16ef-c630-4345-8ec6-888ddd708c6b` |
-| 7 | `configurar-dominio-https-e-migrar-callbacks-da-meta` | Configurações em produção e WhatsApp | — | `8d4d0746-17fa-4454-879a-9fff355828d1` |
+| 7 | `deploy-no-railway` | Deploy no Railway | — | `422f16ef-c630-4345-8ec6-888ddd708c6b` |
+| 8 | `configurar-dominio-https-e-migrar-callbacks-da-meta` | Configurações em produção e WhatsApp | — | `8d4d0746-17fa-4454-879a-9fff355828d1` |
 
-As aulas 6 e 7 foram gravadas depois e cadastradas direto em produção em
+As aulas 7 e 8 foram gravadas depois e cadastradas direto em produção em
 2026-11-06 (vídeo, título e descrição). O seed copia esses valores para não
-apagá-los: o slug da aula 7 fica o antigo, só o título mudou.
+apagá-los: o slug da aula 8 fica o antigo, só o título mudou.
 
 A aula 5 (QR) nasceu como aula em texto em 2026-11-24 e ganhou vídeo em
-2026-12-01 (“patch qrcode - builders club.mp4”). O passo a passo continua
-na descrição, abaixo do player.
+2026-12-01 (“patch qrcode - builders club.mp4”). O passo a passo saiu dela
+e virou uma aula própria em texto, logo depois:
+
+Aula em texto (publicada, sem `pandaVideoExternalId`, descrição não começa
+com “Em breve”):
+
+| ordem | slug | título |
+|-------|------|--------|
+| 6 | `whatsapp-via-qr-code-guia-em-texto` | WhatsApp via QR code — guia em texto |
+
+A aula 5 fica com uma descrição curta (o que é, o aviso de conexão não
+oficial e o ZIP) e aponta para a 6. A 6 traz os riscos, o passo a passo
+local, os erros comuns e o ZIP.
 
 Aula Em breve (publicada, sem `pandaVideoExternalId`):
 
 | ordem | slug | título |
 |-------|------|--------|
-| 8 | `testes-de-aceitacao-operacao-custos-e-backup` | Testes de aceitação, operação, custos e backup |
+| 9 | `testes-de-aceitacao-operacao-custos-e-backup` | Testes de aceitação, operação, custos e backup |
 
 Aula sem vídeo cuja descrição começa com “Em breve” mostra **Em breve**
 no player (não “Aula em texto”) e um selo na lista lateral.
@@ -84,7 +95,8 @@ da próxima rodada, senão volta para o que está no script.
 - [ ] Card CRM com IA no catálogo, com capa, sem badge Em breve no card
 - [ ] Cinco aulas com vídeo, na ordem da pasta Panda
 - [ ] ZIP 1.0.5 na descrição da aula 1 (e apontado nas aulas 2 e do QR)
-- [ ] Aula “WhatsApp via QR code” logo depois da aula 4, com vídeo e o passo a passo na descrição
+- [ ] Aula “WhatsApp via QR code” logo depois da aula 4, com vídeo e descrição curta
+- [ ] Aula “WhatsApp via QR code — guia em texto” logo depois, como Aula em texto
 - [ ] Deploy no Railway e Configurações em produção com vídeo, depois do QR
 - [ ] Só “Testes de aceitação…” fica como Em breve, sem player
 - [ ] Rodar o seed em produção não apaga vídeo, título nem descrição atuais

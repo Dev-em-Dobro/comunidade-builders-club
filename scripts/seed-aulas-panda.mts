@@ -972,12 +972,29 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
         sortOrder: 4,
       },
       {
-        // F124 (1.0.5) — aula em texto, sem vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
+        // F124 (1.0.5) — aula com vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
         slug: "whatsapp-via-qr-code",
         title: "WhatsApp via QR code (sem Meta)",
         description: `Nesta aula você conecta o WhatsApp do atendimento só lendo um QR code: sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.
 
-A API oficial da aula anterior continua valendo. Os dois canais podem ficar ligados ao mesmo tempo.
+A API oficial continua valendo e os dois canais podem ficar ligados ao mesmo tempo. Mas a conexão via QR **não é oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.
+
+Os riscos, os comandos e os erros comuns estão na próxima aula, em texto, para você seguir com calma.
+
+## Materiais
+- [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)
+- [Documentação do WAHA](https://waha.devlike.pro)`,
+        // 2026-12-01 — “patch qrcode - builders club.mp4”.
+        pandaVideoExternalId: "cf5d77d7-3478-42e7-bdaf-6c49cb88fc84",
+        sortOrder: 5,
+      },
+      {
+        // F124 (1.0.5) — guia em texto do QR, sem vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
+        slug: "whatsapp-via-qr-code-guia-em-texto",
+        title: "WhatsApp via QR code — guia em texto",
+        description: `Este é o guia em texto da aula anterior: o caminho para conectar o WhatsApp só lendo um QR code, para você seguir no seu ritmo e copiar os comandos. Sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.
+
+A API oficial (aula “WhatsApp e próximos passos”) continua valendo. Os dois canais podem ficar ligados ao mesmo tempo.
 
 ## Antes de usar
 - A conexão é **não oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.
@@ -1008,9 +1025,7 @@ O guia completo é o \`WHATSAPP_QR.md\`, na pasta de guias do ZIP. Para colocar 
 ## Materiais
 - [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)
 - [Documentação do WAHA](https://waha.devlike.pro)`,
-        // 2026-12-01 — “patch qrcode - builders club.mp4”.
-        pandaVideoExternalId: "cf5d77d7-3478-42e7-bdaf-6c49cb88fc84",
-        sortOrder: 5,
+        sortOrder: 6,
       },
       {
         // Gravada e cadastrada em produção em 2026-11-06 — igual ao seed-f124-crm-com-ia.mts.
@@ -1027,7 +1042,7 @@ Também mostramos como investigar erros de build e de banco, até validar o aces
 - [Railway CLI](https://docs.railway.com/cli)
 - [Docker Desktop](https://docs.docker.com/desktop/)`,
         pandaVideoExternalId: "422f16ef-c630-4345-8ec6-888ddd708c6b",
-        sortOrder: 6,
+        sortOrder: 7,
       },
       {
         // Gravada e cadastrada em produção em 2026-11-06. Slug antigo, título novo.
@@ -1048,13 +1063,13 @@ Também explico os próximos passos para usar um número próprio: configurar a 
 - [Usuários do sistema no Meta Business](https://business.facebook.com/settings/system-users)
 - [Configurações de pagamento da Meta](https://business.facebook.com/billing_hub/payment_settings)`,
         pandaVideoExternalId: "8d4d0746-17fa-4454-879a-9fff355828d1",
-        sortOrder: 7,
+        sortOrder: 8,
       },
       {
         slug: "testes-de-aceitacao-operacao-custos-e-backup",
         title: "Testes de aceitação, operação, custos e backup",
         description: "Em breve — esta aula ainda não foi gravada.",
-        sortOrder: 8,
+        sortOrder: 9,
       },
     ],
   },
