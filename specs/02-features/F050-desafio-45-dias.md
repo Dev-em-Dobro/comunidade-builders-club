@@ -209,6 +209,16 @@ Regras de cálculo (fatia C):
 
 Selos aparecem no painel do desafio e no perfil do membro.
 
+Todo selo é **clicável** (Hoje, ranking e perfil): abre um balão com o nome, se
+já foi conquistado e **como ganhar**, em passos concretos:
+- Semana N: as datas da semana e cada meta do marco (quentes, frias, aulas
+  obrigatórias da semana com a quantidade, portfólio na S1, retornos na S2,
+  próximo passo dos interessados na S3, check-in).
+- Sequência 7: uma abordagem ou retorno (quente ou fria) por dia, 7 dias seguidos.
+- Primeiro cliente: um contato quente em "Fechado" ou um lead "Ganho" no Orion
+  dentro do desafio.
+- Constância total: bater o marco de todas as semanas desde a sua entrada.
+
 ### Ranking
 - **Ranking da semana** por pontos ganhos na semana; zera toda terça (quem
   entrou atrasado ainda disputa).
