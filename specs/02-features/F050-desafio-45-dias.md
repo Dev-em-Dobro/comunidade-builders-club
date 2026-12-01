@@ -73,10 +73,10 @@ Regras:
 
 | Semana | Quentes | Frias (Orion) | Outros requisitos |
 |--------|---------|---------------|-------------------|
-| S1 (1–7/12) | **30 (mínimo)** | 40 | Link do portfólio no check-in; aulas da Fase 1 |
-| S2 (8–14/12) | — | 30 | Aulas da Fase 2; todo contato que respondeu com retorno feito |
-| S3 (15–21/12) | — | 30 | Interessados com próximo passo (briefing/proposta/retorno agendado) |
-| S4 (22–28/12) | — | — | Só check-in |
+| S1 (1–7/12) | **30 (mínimo)** | 40 | Link do portfólio no check-in; aulas da semana 1 |
+| S2 (8–14/12) | — | 30 | Aulas da semana 2; todo contato que respondeu com retorno feito |
+| S3 (15–21/12) | — | 30 | Aulas da semana 3; interessados com próximo passo (briefing/proposta/retorno agendado) |
+| S4 (22–28/12) | — | — | Aulas da semana 4; check-in |
 | S5 (29/12–4/1) | — | 10 | Check-in |
 | S6 (5–11/1) | — | 30 | Check-in |
 | Encerramento (12–14/1) | — | — | Registrar resultado final |
@@ -139,14 +139,21 @@ Bancos continuam **separados**. O Orion expõe um endpoint de estatísticas
   dentro da janela do desafio.
 
 ## Aulas obrigatórias
-- Cada aula obrigatória pertence a uma fase (mapeamento configurado por seed
-  no MVP; admin em iteração futura).
-- Mapeamento inicial (a confirmar com os módulos de produção):
-  - Fase 1: *Renda extra com IA e Claude Code*, *Sites que vendem e o agente
-    que atende sozinho*, *Do nicho ao primeiro cliente*
-  - Fase 2: *Mentoria: destravando a prospecção*, *Do "gostei" ao dinheiro na conta*
+- Cada aula obrigatória pertence a uma **semana** (mapeamento configurado por
+  seed no MVP; admin em iteração futura). No banco, a coluna `phase` da tabela
+  `challenge_required_lesson` guarda o número da semana (campo `week` no Prisma,
+  sem migração).
+- Mapeamento (definido em 01/12, por módulo; inclui submódulos):
+  - Semana 1: todas as aulas das trilhas *FASE 1 — Do zero ao primeiro sim* e
+    *FASE 2 — Entregar e ligar a recorrência*
+  - Semana 2: *Fundamentos do Builder Profissional* (com *Fundamentos GPT
+    Maker*), *Claude Code*, *Codex*, *Grok Bots*
+  - Semana 3: *Gravações das Lives Semanais*, *Criando um site premium*
+  - Semana 4: *CRM com IA*
+  - Semanas 5 a 7: sem aulas obrigatórias.
+- As aulas da semana entram no marco daquela semana.
 - Concluída = `LessonProgress.completedAt` preenchido (F011). Aula não concluída
-  até o fim da fase fica **atrasada**.
+  até o fim da sua semana fica **atrasada** e continua listada no Hoje.
 - Painel mostra "Aulas obrigatórias: X de N" com links para as que faltam.
 - Risco: hoje concluir é um clique. Se o player do Panda reportar tempo
   assistido, exigir % mínimo numa iteração futura.
@@ -307,9 +314,7 @@ aula concluída ou check-in.
   (01/12; flag `CHALLENGE_AUTO_APPROVE` removida).
 - [ ] Frias nas semanas 2 e 3: 30 (calendário atual) ou 40 (resumo do roteiro)?
   **Provisório:** 30.
-- [ ] Confirmar mapeamento das aulas obrigatórias com os módulos de produção.
-  `scripts/seed-desafio-aulas.mts` casa por título e lista o que não achou; os
-  títulos acima não existem no catálogo de homologação (26/11).
+- [x] Mapeamento das aulas obrigatórias por semana (01/12, ver "Aulas obrigatórias").
 - [ ] Texto do selo do menu: "AO VIVO", "NOVO" ou nenhum.
 - [x] Prêmios finais: troféu para o top 3 do ranking geral (01/12).
 
@@ -320,7 +325,7 @@ aula concluída ou check-in.
 - [ ] Inscrição fecha após 14/12; quem entra depois não é cobrado pelas semanas anteriores
 - [ ] `/desafio` mostra dia, fase, missão e meta da semana corretos no fuso de SP
 - [ ] Contato quente: criar, mudar status, registrar retorno; `abordado` conta para a meta
-- [ ] Aulas obrigatórias: X de N, atrasadas ao fim da fase
+- [ ] Aulas obrigatórias: X de N, atrasadas ao fim da semana
 - [ ] Check-in: um por semana, números pré-preenchidos, link de portfólio obrigatório na S1
 - [ ] Painel da equipe com farol e filtro de atrasados
 - [ ] (B) Frias do Orion por e-mail, retroativas, com cache; e-mail sem conta Orion sinalizado
