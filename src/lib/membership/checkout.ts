@@ -12,6 +12,8 @@ export const PROMESSA_PRIMEIRO_CLIENTE = "Feche o 1º cliente em 90 dias";
 export const HUBLA_OFFER_ID_PRO_OFICIAL = "XaY8QNfZlOO1XBgjzMfY";
 /** PRO Mensal (assinatura) — checkout em `/planos`. */
 export const HUBLA_OFFER_ID_PRO_MENSAL = "drj7n2oUUYP5CBvzu7b7";
+/** PRO à vista do funil `/v-class` (cópia do oficial; só muda o pós-compra). Não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_PRO_FUNIL_VCLASS = "iuuGi4K9xp2DMDMs7aZZ";
 /** Checkout público Elite em `/planos`. */
 export const HUBLA_OFFER_ID_ELITE_OFICIAL = "v1SsMcVXNip7Mn5A2pNH";
 /** Elite para alunos (checkout próprio, não aparece em `/planos`). */
@@ -34,6 +36,7 @@ export const HUBLA_PRODUCT_ID_BLACK_FRIDAY = "hXQcK8O5fZGvRK4RVMxJ";
 export const HUBLA_OFFER_IDS_PRO_OFICIAIS = [
   HUBLA_OFFER_ID_PRO_OFICIAL,
   HUBLA_OFFER_ID_PRO_MENSAL,
+  HUBLA_OFFER_ID_PRO_FUNIL_VCLASS,
 ] as const;
 export const HUBLA_OFFER_IDS_ELITE_OFICIAIS = [
   HUBLA_OFFER_ID_ELITE_OFICIAL,

@@ -75,6 +75,16 @@ describe("mapaOfertasHubla — fallback oficial", () => {
         }),
         "pro",
       );
+      // F053 — PRO do funil /v-class (cópia do à vista): antes era ignorado
+      assert.equal(
+        planoDoEventoHubla({
+          productId: "VL3e0iDO3A32SyjJWr9S",
+          offerIds: ["iuuGi4K9xp2DMDMs7aZZ"],
+          productMap: new Map([["VL3e0iDO3A32SyjJWr9S", "pro"]]),
+          offerMap,
+        }),
+        "pro",
+      );
       // F120 — Black Infinita → elite (flag vitalicio é no interpretar)
       for (const blackId of [
         "YKPMuMwSBhPBb7UUuDlX",
