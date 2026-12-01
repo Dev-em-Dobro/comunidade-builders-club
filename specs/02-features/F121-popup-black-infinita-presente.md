@@ -1,7 +1,9 @@
 # F121 — Pop-up Black Infinita no Presente (anônimo)
 
 ## Status
-Em implementação — 2026-10-28
+Retirada — 2026-12-01. A pop-up do Presente saiu do ar com o fim da Black; o
+componente, a regra de visibilidade e os testes foram removidos. A
+F120 (acesso Vitalício de quem comprou) continua valendo.
 
 Depende de: [F119](F119-faixa-black-infinita-presente.md) (faixa no Presente),
 [F117](F117-banner-black-infinita.md) (copy e destino),

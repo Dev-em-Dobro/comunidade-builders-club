@@ -18,8 +18,6 @@ import { GIFT_UTM_DEFAULTS, sanitizeUtmValue } from "@/lib/gifts/origem";
 import { PresentePromessa } from "@/app/presentes/presente-promessa";
 import { PresenteImersaoCta } from "@/app/presentes/presente-imersao-cta";
 import { PresenteAulaPopup } from "@/app/presentes/presente-aula-popup";
-import { PresenteBlackInfinitaFaixa } from "@/app/presentes/presente-black-infinita-faixa";
-import { PresenteBlackInfinitaPopup } from "@/app/presentes/presente-black-infinita-popup";
 import { PresentePosCadastroPopup } from "@/components/presente-pos-cadastro-popup";
 import { contarAulasGratuitas } from "@/lib/aulas";
 import { AULA_ABERTURA_HREF } from "@/lib/presentes/popup-aula";
@@ -134,11 +132,6 @@ export async function PresentePublico({
 
   return (
     <div className="relative min-h-dvh">
-      {/*
-       * F119 — faixa da Black só para anônimo. No fluxo do topo, sem
-       * z-index: não tapa o artigo nem briga com a pop-up / cookies.
-       */}
-      {!user ? <PresenteBlackInfinitaFaixa /> : null}
       <div className="relative px-4 py-10">
         <div className="absolute right-4 top-4 z-10">
           <ThemeToggle variant="icon" />
@@ -260,7 +253,6 @@ export async function PresentePublico({
       ) : (
         <PresentePosCadastroPopup />
       )}
-      {!user ? <PresenteBlackInfinitaPopup /> : null}
     </div>
   );
 }

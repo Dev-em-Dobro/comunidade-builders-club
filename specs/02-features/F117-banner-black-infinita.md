@@ -1,5 +1,10 @@
 # F117 — Banner Black em Dobro Infinita no Builders Club
 
+## Status
+Retirada — 2026-12-01. A faixa do topo saiu do ar com o fim da Black; o
+componente, a regra de visibilidade e os testes foram removidos. A
+F120 (acesso Vitalício de quem comprou) continua valendo.
+
 ## Contexto
 
 Campanha Black Friday 2026. A Curseduca recebe uma arte configurada pela operação; no Builders Club a faixa do topo é HTML responsivo. Referência visual: `banner curseduca bf26.png` no Drive da tarefa. A campanha tem fundo escuro, destaque turquesa, marca de infinito e chamada para a live gratuita de 05/11 às 20h.

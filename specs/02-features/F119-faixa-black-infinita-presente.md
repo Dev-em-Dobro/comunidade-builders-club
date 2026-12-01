@@ -1,7 +1,9 @@
 # F119 — Faixa Black em Dobro Infinita no Presente (anônimo)
 
 ## Status
-Em implementação — 2026-10-22
+Retirada — 2026-12-01. A faixa do Presente saiu do ar com o fim da Black; o
+componente, a regra de visibilidade e os testes foram removidos. A
+F120 (acesso Vitalício de quem comprou) continua valendo.
 
 Depende de: [F059](F059-presentes-publicos-atribuicao.md) (página pública do
 Presente), [F117](F117-banner-black-infinita.md) (mesma campanha, outro
