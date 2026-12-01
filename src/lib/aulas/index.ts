@@ -335,7 +335,16 @@ export async function setLessonCompleted(
   userId: string,
   lessonId: string,
   completed: boolean,
-  opts: { isPaid: boolean; purchased?: ReadonlySet<string>; restrito?: boolean },
+  opts: {
+    isPaid: boolean;
+    purchased?: ReadonlySet<string>;
+    restrito?: boolean;
+    /** F130 — recusa concluir enquanto a garantia do CRM estiver valendo. */
+    recusarSe?: (mod: {
+      slug?: string | null;
+      parent?: { slug?: string | null; parent?: { slug?: string | null } | null } | null;
+    }) => boolean;
+  },
 ) {
   const lesson = await prisma.lesson.findFirst({
     where: { id: lessonId, published: true, module: { published: true } },
@@ -350,6 +359,11 @@ export async function setLessonCompleted(
   }
   if (!canWatchLesson(opts.isPaid, lesson.module, opts.purchased, opts.restrito)) {
     throw new ForbiddenError(UPGRADE_REQUIRED);
+  }
+  if (opts.recusarSe?.(lesson.module)) {
+    throw new ForbiddenError(
+      "O CRM com IA libera depois dos 7 dias da compra do PRO.",
+    );
   }
   const completedAt = completed ? new Date() : null;
   return prisma.lessonProgress.upsert({

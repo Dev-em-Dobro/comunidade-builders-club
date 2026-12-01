@@ -15,6 +15,7 @@ import {
   lessonVideoId,
 } from "@/lib/aulas/access";
 import { shouldShowLessonUpgradeCta } from "@/lib/aulas/upgrade-cta";
+import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import {
   ensureLessonDiscussionPost,
   getLessonForMember,
@@ -54,14 +55,20 @@ export default async function LessonPage({ params }: Props) {
   const isPaid = isPaidMembership(member.membership);
   const restrito = isRestritoMembership(member.membership);
 
-  const [lesson, purchased] = await Promise.all([
+  const [lesson, purchased, garantia] = await Promise.all([
     getLessonForMember(moduleSlug, lessonSlug),
     listPurchasedModuleIds({ email: member.user.email, isPaid }),
+    carregarGarantiaCrm({
+      email: member.user.email,
+      membership: member.membership,
+    }),
   ]);
   if (!lesson) notFound();
 
-  const canWatch = canWatchLesson(isPaid, lesson.module, purchased, restrito);
-  if (!canWatch) {
+  const bloqueadoCrm = garantia.bloqueado(lesson.module);
+  const canWatch =
+    canWatchLesson(isPaid, lesson.module, purchased, restrito) && !bloqueadoCrm;
+  if (!canWatch && !bloqueadoCrm) {
     // F128 — conta restrita volta para o módulo dela, não para a aula gratuita.
     redirect(
       restrito
@@ -69,12 +76,14 @@ export default async function LessonPage({ params }: Props) {
         : AULAS_FREE_HREF,
     );
   }
-  const videoId = lessonVideoId({
-    isPaid,
-    moduleSlug,
-    lessonSlug,
-    defaultVideoId: lesson.pandaVideoExternalId,
-  });
+  const videoId = canWatch
+    ? lessonVideoId({
+        isPaid,
+        moduleSlug,
+        lessonSlug,
+        defaultVideoId: lesson.pandaVideoExternalId,
+      })
+    : null;
   const hasVideo = Boolean(lesson.pandaLibraryId && videoId);
   let embed: string | null = null;
   if (canWatch && hasVideo) {
@@ -89,21 +98,27 @@ export default async function LessonPage({ params }: Props) {
   }
 
   const [progress, discussionMeta, modules, completed] = await Promise.all([
-    getLessonProgress(member.user.id, lesson.id),
-    ensureLessonDiscussionPost({
-      id: lesson.id,
-      title: lesson.title,
-      authorFallbackId: member.user.id,
-    }),
+    canWatch
+      ? getLessonProgress(member.user.id, lesson.id)
+      : Promise.resolve(null),
+    canWatch
+      ? ensureLessonDiscussionPost({
+          id: lesson.id,
+          title: lesson.title,
+          authorFallbackId: member.user.id,
+        })
+      : Promise.resolve(null),
     listPublishedModules(),
     listCompletedLessonIds(member.user.id),
   ]);
-  const discussion = await getPost(discussionMeta.id, {
-    viewerId: member.user.id,
-  });
+  const discussion = discussionMeta
+    ? await getPost(discussionMeta.id, {
+        viewerId: member.user.id,
+      })
+    : null;
   const isAdmin = member.membership.role === "admin";
   const catalog = modules.map((mod) =>
-    mapModule(mod, completed, false, purchased, restrito),
+    mapModule(mod, completed, false, purchased, restrito, garantia.curto),
   );
   const root = findRootContaining(catalog, moduleSlug);
   const breadcrumbPath = findModulePath(catalog, moduleSlug);
@@ -178,21 +193,12 @@ export default async function LessonPage({ params }: Props) {
                 </div>
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-card px-6 text-center">
-                  {/* F067 — abre pelo que vem depois, não pela tranca. */}
                   <p className="font-[family-name:var(--font-outfit)] text-lg font-semibold">
-                    Continue a formação
+                    {garantia.curto ?? "CRM com IA"}
                   </p>
                   <p className="mt-2 max-w-sm text-sm text-muted">
-                    Você já tem o Comece por aqui. O PRO abre nicho,
-                    prospecção, abordagem e fechamento — o caminho inteiro até
-                    o primeiro cliente.
+                    {garantia.longo}
                   </p>
-                  <Link
-                    href={hrefPlanos({ motivo: "aulas" })}
-                    className="btn-primary mt-4"
-                  >
-                    Ver planos
-                  </Link>
                 </div>
               )}
             </div>
@@ -254,10 +260,7 @@ export default async function LessonPage({ params }: Props) {
                     </p>
                   )
                 ) : (
-                  <p className="text-sm text-muted">
-                    A descrição desta aula entra no PRO — é o conteúdo,
-                    não um resumo.
-                  </p>
+                  <p className="text-sm text-muted">{garantia.longo}</p>
                 )}
                 {shouldShowLessonUpgradeCta({ isPaid, canWatch }) ? (
                   <LessonUpgradeCta />
@@ -265,6 +268,11 @@ export default async function LessonPage({ params }: Props) {
               </>
             }
             comments={
+              !canWatch ? (
+                <p className="text-sm text-muted">
+                  Os comentários abrem quando a aula liberar.
+                </p>
+              ) : (
               <section>
                 <p className="text-sm text-muted">
                   Tire dúvidas e compartilhe aprendizados desta aula.
@@ -363,6 +371,7 @@ export default async function LessonPage({ params }: Props) {
                   </>
                 ) : null}
               </section>
+              )
             }
           />
         </div>
