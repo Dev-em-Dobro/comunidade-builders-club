@@ -143,7 +143,7 @@ export function challengeBadges({ weeks, longestStreak, firstClient }: {
       detail: `Marco da semana ${index + 1}`, earned: Boolean(weeks[index]?.achieved),
     })),
     { id: "sequencia-7", kind: "sequencia", label: "Sequência 7", detail: "7 dias seguidos prospectando", earned: longestStreak >= STREAK_DAYS },
-    { id: "primeiro-cliente", kind: "cliente", label: "Primeiro cliente", detail: "Libera 4 Hot Seats com os gêmeos", earned: firstClient },
+    { id: "primeiro-cliente", kind: "cliente", label: "Primeiro cliente", detail: "Fechou o primeiro cliente no desafio", earned: firstClient },
     { id: "constancia-total", kind: "constancia", label: "Constância total", detail: "Todos os marcos do desafio", earned: allDone },
   ];
 }

@@ -70,12 +70,13 @@ describe("selos e sequência", () => {
     assert.ok(!earned.includes("sequencia-7"));
   });
 
-  it("prêmios: top 3 só depois de 14/1", () => {
-    const sources = [{ userId: "a", name: "Ana", email: "a@x.dev", weeksAchieved: [true, true, true], badges: [] }];
-    const ranking = [{ position: 1, userId: "a", name: "Ana", points: 10, breakdown: { cold: 0, warm: 0, followUps: 0, funnel: 0, lessons: 0, checkins: 0, milestones: 0 }, badges: [] }];
+  it("prêmios: troféus do top 3 só depois de 14/1", () => {
+    const sources = ["a", "b", "c", "d"].map((id) => ({ userId: id, name: id, email: `${id}@x.dev` }));
+    const breakdown = { cold: 0, warm: 0, followUps: 0, funnel: 0, lessons: 0, checkins: 0, milestones: 0 };
+    const ranking = sources.map((s, i) => ({ position: i + 1, userId: s.userId, name: s.name, points: 40 - i * 10, breakdown, badges: [] }));
     const before = prizeWinners(sources, ranking, "2027-01-10");
-    assert.equal(before.find((p) => p.id === "marcos-s1-s3")!.winners.length, 1);
-    assert.equal(before.find((p) => p.id === "top-3")!.pending, true);
-    assert.equal(prizeWinners(sources, ranking, "2027-01-15").find((p) => p.id === "top-3")!.winners.length, 1);
+    assert.deepEqual(before.map((p) => [p.id, p.pending, p.winners.length]), [["top-1", true, 0], ["top-2", true, 0], ["top-3", true, 0]]);
+    const after = prizeWinners(sources, ranking, "2027-01-15");
+    assert.deepEqual(after.map((p) => p.winners.map((w) => w.userId)), [["a"], ["b"], ["c"]]);
   });
 });

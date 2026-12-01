@@ -65,8 +65,3 @@ export function nextStatuses(current: (typeof CONTACT_STATUSES)[number]) {
   const next = CONTACT_STATUSES[CONTACT_STATUSES.indexOf(current) + 1];
   return [next, "perdido"] as const;
 }
-
-/** Aprovação automática (flag CHALLENGE_AUTO_APPROVE): só com ≥ 3h/semana. */
-export function autoApproves(flag: string | undefined, weeklyHours: (typeof HOURS)[number]) {
-  return flag?.trim().toLowerCase() === "true" && weeklyHours !== "menos de 3h";
-}

@@ -257,9 +257,8 @@ function Presentation({ status, reason, open, staff }: {
           ))}
         </ol>
         <div className="space-y-2 rounded-xl border border-border bg-accent/5 px-4 py-4">
-          <p className="text-[15px] font-semibold">O que você ganha cumprindo as metas</p>
-          <p className="text-sm leading-relaxed"><strong>Fechou pelo menos 1 cliente no desafio?</strong> Você ganha 4 encontros de Hot Seat em grupo com os gêmeos para acompanhar os trabalhos fechados.</p>
-          <p className="text-sm text-muted">Revisão do portfólio · prioridade no hot seat de terça · destaque em Conquistas · mentoria individual para quem bater todos os marcos</p>
+          <p className="text-[15px] font-semibold">Premiação</p>
+          <p className="text-sm leading-relaxed">O <strong>1º, o 2º e o 3º lugar do ranking geral</strong> dos 45 dias ganham troféu.</p>
         </div>
         {staff && <Link className={link} href="/admin/desafio">Painel da equipe →</Link>}
       </section>
