@@ -29,6 +29,11 @@ export type Entregavel = {
   eliteOnly?: boolean;
   /** Se definido, visão geral e breadcrumb da página exibem "Baixar .zip". */
   kitZip?: KitZip;
+  /**
+   * F131 — material que é uma aula da comunidade: "Abrir" leva para este
+   * caminho em `/aulas` em vez de `/entregaveis/[slug]`.
+   */
+  aulaHref?: string;
 };
 
 export const ENTREGAVEIS: Entregavel[] = [
@@ -101,20 +106,13 @@ export const ENTREGAVEIS: Entregavel[] = [
     pasta: "09-PRECIFICACAO",
   },
   {
-    slug: "setup-orion",
-    titulo: "Setup do Orion",
-    descricao:
-      "Guia para destravar a chave Google (Places e PageSpeed) e resolver erros comuns.",
-    pasta: "07-SETUP-ORION",
-    emBreve: true,
-  },
-  {
     slug: "crm",
     titulo: "Modelo de CRM",
-    descricao: "CRM para usar e revender — chegando nas próximas consultorias.",
+    descricao:
+      "CRM com IA para usar e revender: instalação, agente, catálogo e WhatsApp, nas aulas do módulo.",
     pasta: "",
-    emBreve: true,
     eliteOnly: true,
+    aulaHref: "/aulas/crm-com-ia",
   },
   {
     slug: "cms",
@@ -133,13 +131,22 @@ export const ENTREGAVEIS: Entregavel[] = [
   {
     slug: "agentes-whatsapp",
     titulo: "Agentes no WhatsApp",
-    descricao: "Tutorial de agente conectado ao WhatsApp — chegando em breve.",
+    descricao:
+      "Tutorial de agente conectado ao WhatsApp: domínio, HTTPS e callbacks da Meta em produção.",
     pasta: "",
-    emBreve: true,
+    aulaHref:
+      "/aulas/crm-com-ia/configurar-dominio-https-e-migrar-callbacks-da-meta",
   },
 ];
 
 export const ENTREGAVEIS_MENU = ENTREGAVEIS.filter((e) => !e.emBreve);
+
+/** F131 — destino do "Abrir": a aula, se houver, senão a página do material. */
+export function hrefEntregavel(
+  item: Pick<Entregavel, "slug" | "aulaHref">,
+): string {
+  return item.aulaHref ?? `/entregaveis/${item.slug}`;
+}
 
 export function entregavelPorSlug(slug: string): Entregavel | undefined {
   return ENTREGAVEIS.find((e) => e.slug === slug);

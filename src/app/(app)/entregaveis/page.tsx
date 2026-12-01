@@ -5,7 +5,10 @@ import {
   isEliteMembership,
 } from "@/lib/membership/capabilities";
 import { ENTREGAVEIS } from "@/lib/entregaveis";
-import { entregavelExigeElite } from "@/lib/entregaveis/catalogo";
+import {
+  entregavelExigeElite,
+  hrefEntregavel,
+} from "@/lib/entregaveis/catalogo";
 
 function IconeDownload() {
   return (
@@ -84,7 +87,7 @@ export default async function EntregaveisPage() {
                 ) : (
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
-                      href={`/entregaveis/${item.slug}`}
+                      href={hrefEntregavel(item)}
                       className="text-sm font-medium text-accent hover:underline"
                     >
                       Abrir →
