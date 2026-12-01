@@ -68,6 +68,17 @@ describe("selos e sequência", () => {
     assert.ok(earned.includes("semana-2") && !earned.includes("semana-1"));
     assert.ok(earned.includes("primeiro-cliente") && earned.includes("constancia-total"));
     assert.ok(!earned.includes("sequencia-7"));
+    assert.ok(badges.every((b) => b.howTo.length > 0));
+  });
+
+  it("selo da semana explica o marco com as aulas da semana", () => {
+    const w = weeks([1, 2, 3]).map((week) => ({ ...week, required: week.number === 1 ? 24 : 0 }));
+    const s1 = challengeBadges({ weeks: w, longestStreak: 0, firstClient: false }).find((b) => b.id === "semana-1")!;
+    assert.equal(s1.period, "1/12 a 7/12");
+    assert.deepEqual(s1.howTo.slice(0, 4), [
+      "Abordar no mínimo 30 contatos quentes", "Fazer 40 abordagens frias no Orion",
+      "Concluir as 24 aulas obrigatórias da semana 1", "Publicar o portfólio e mandar o link no check-in",
+    ]);
   });
 
   it("prêmios: troféus do top 3 só depois de 14/1", () => {

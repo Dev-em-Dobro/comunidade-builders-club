@@ -2,7 +2,7 @@
  * F050 (fatia C) — pontos, selos e sequência, calculados a partir dos eventos.
  * Funções puras: sem Prisma nem Next; datas AAAA-MM-DD no fuso de SP.
  */
-import { DAYS, END, START, addDays, dayInSaoPaulo, weekOn } from "./calendario";
+import { DAYS, END, START, WEEKS, addDays, dayInSaoPaulo, weekOn } from "./calendario";
 
 export const POINTS = {
   cold: 2, warm: 3, followUp: 1, briefing: 10, proposta: 20, fechado: 100,
@@ -128,10 +128,30 @@ export function streaks(days: Set<string>, today: string) {
 }
 
 export type BadgeKind = "semana" | "sequencia" | "cliente" | "constancia";
-export type ChallengeBadge = { id: string; kind: BadgeKind; label: string; detail: string; week?: number; earned: boolean };
+/** `howTo`: passos concretos para conquistar (mostrados ao clicar no selo). */
+export type ChallengeBadge = {
+  id: string; kind: BadgeKind; label: string; detail: string; week?: number; earned: boolean;
+  period?: string; howTo: string[];
+};
+
+const dm = (date: string) => `${Number(date.slice(8, 10))}/${Number(date.slice(5, 7))}`;
+
+/** Metas do marco da semana N, na ordem em que aparecem no check-in. */
+export function weekBadgeSteps(number: number, required?: number) {
+  const week = WEEKS[number - 1]!;
+  return [
+    ...(week.warm ? [`Abordar no mínimo ${week.warm} contatos quentes`] : []),
+    ...(week.cold ? [`Fazer ${week.cold} abordagens frias no Orion`] : []),
+    ...(required ? [`Concluir as ${required} aulas obrigatórias da semana ${number}`] : []),
+    ...(number === 1 ? ["Publicar o portfólio e mandar o link no check-in"] : []),
+    ...(number === 2 ? ["Dar retorno a todos os contatos que responderam"] : []),
+    ...(number === 3 ? ["Definir o próximo passo dos interessados (briefing, proposta ou retorno agendado)"] : []),
+    "Enviar o check-in da semana (abre na segunda, fecha terça às 12h)",
+  ];
+}
 
 export function challengeBadges({ weeks, longestStreak, firstClient }: {
-  weeks: { number: number; achieved: boolean; eligible: boolean; expired: boolean }[];
+  weeks: { number: number; achieved: boolean; eligible: boolean; expired: boolean; required?: number }[];
   longestStreak: number;
   firstClient: boolean;
 }): ChallengeBadge[] {
@@ -141,9 +161,20 @@ export function challengeBadges({ weeks, longestStreak, firstClient }: {
     ...WEEK_BADGES.map((label, index) => ({
       id: `semana-${index + 1}`, kind: "semana" as const, week: index + 1, label,
       detail: `Marco da semana ${index + 1}`, earned: Boolean(weeks[index]?.achieved),
+      period: `${dm(WEEKS[index]!.start)} a ${dm(WEEKS[index]!.end)}`,
+      howTo: weekBadgeSteps(index + 1, weeks[index]?.required),
     })),
-    { id: "sequencia-7", kind: "sequencia", label: "Sequência 7", detail: "7 dias seguidos prospectando", earned: longestStreak >= STREAK_DAYS },
-    { id: "primeiro-cliente", kind: "cliente", label: "Primeiro cliente", detail: "Fechou o primeiro cliente no desafio", earned: firstClient },
-    { id: "constancia-total", kind: "constancia", label: "Constância total", detail: "Todos os marcos do desafio", earned: allDone },
+    {
+      id: "sequencia-7", kind: "sequencia", label: "Sequência 7", detail: "7 dias seguidos prospectando", earned: longestStreak >= STREAK_DAYS,
+      howTo: [`Registrar pelo menos uma abordagem ou retorno (quente ou fria) por dia, ${STREAK_DAYS} dias seguidos`],
+    },
+    {
+      id: "primeiro-cliente", kind: "cliente", label: "Primeiro cliente", detail: "Fechou o primeiro cliente no desafio", earned: firstClient,
+      howTo: ["Mover um contato quente para \"Fechado\" ou marcar um lead como \"Ganho\" no Orion, dentro do desafio"],
+    },
+    {
+      id: "constancia-total", kind: "constancia", label: "Constância total", detail: "Todos os marcos do desafio", earned: allDone,
+      howTo: ["Bater o marco de todas as semanas, desde a semana em que você entrou"],
+    },
   ];
 }
