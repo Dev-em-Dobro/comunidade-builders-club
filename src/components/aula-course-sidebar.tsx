@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { AulaLink } from "@/components/aula-link";
+import { cadeadoAbreUpgrade } from "@/lib/aulas/cadeado-upgrade";
 import { useEffect, useState } from "react";
 import {
   type AulaModuleCard,
@@ -103,8 +104,12 @@ export function AulaCourseSidebar({
                               aria-hidden
                             />
                           ) : null}
-                          <Link
+                          <AulaLink
                             href={`/aulas/${l.moduleSlug}/${l.slug}`}
+                            upgrade={cadeadoAbreUpgrade({
+                              isPaid,
+                              freeAccess: l.freeAccess,
+                            })}
                             className={`relative flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm leading-snug ${
                               active
                                 ? "font-semibold text-accent"
@@ -141,7 +146,7 @@ export function AulaCourseSidebar({
                             {locked ? (
                               <LockMark className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" />
                             ) : null}
-                          </Link>
+                          </AulaLink>
                         </li>
                       );
                     })}
