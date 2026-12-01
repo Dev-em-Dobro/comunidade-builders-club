@@ -5,19 +5,16 @@ import {
   entregavelExigeElite,
   entregavelPorPasta,
   entregavelPorSlug,
+  entregavelNoCrm,
   hrefEntregavel,
 } from "./catalogo";
 
 describe("entregaveis eliteOnly — F097", () => {
-  it("cms e crm exigem Elite", () => {
+  it("cms exige Elite", () => {
     const cms = entregavelPorSlug("cms");
-    const crm = entregavelPorSlug("crm");
     assert.ok(cms);
-    assert.ok(crm);
     assert.equal(cms.eliteOnly, true);
-    assert.equal(crm.eliteOnly, true);
     assert.equal(entregavelExigeElite(cms), true);
-    assert.equal(entregavelExigeElite(crm), true);
   });
 
   it("demais materiais disponíveis não exigem Elite", () => {
@@ -68,5 +65,24 @@ describe("materiais que levam para aulas — F131", () => {
 
   it("nenhum item fica Em breve", () => {
     assert.equal(ENTREGAVEIS.filter((e) => e.emBreve).length, 0);
+  });
+});
+
+describe("materiais de CRM seguem a carência do PRO — F132", () => {
+  it("crm não é mais Elite-only", () => {
+    const crm = entregavelPorSlug("crm");
+    assert.ok(crm);
+    assert.equal(entregavelExigeElite(crm), false);
+  });
+
+  it("crm e agentes no WhatsApp são materiais de CRM", () => {
+    assert.equal(entregavelNoCrm(entregavelPorSlug("crm")!), true);
+    assert.equal(entregavelNoCrm(entregavelPorSlug("agentes-whatsapp")!), true);
+  });
+
+  it("cms e materiais com pasta não são de CRM", () => {
+    assert.equal(entregavelNoCrm(entregavelPorSlug("cms")!), false);
+    assert.equal(entregavelNoCrm(entregavelPorSlug("arsenal-sites")!), false);
+    assert.equal(entregavelNoCrm({ aulaHref: "/aulas/crm-com-ia-x" }), false);
   });
 });

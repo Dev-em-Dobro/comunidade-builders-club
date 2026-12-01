@@ -7,8 +7,10 @@ import {
 import { ENTREGAVEIS } from "@/lib/entregaveis";
 import {
   entregavelExigeElite,
+  entregavelNoCrm,
   hrefEntregavel,
 } from "@/lib/entregaveis/catalogo";
+import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 
 function IconeDownload() {
   return (
@@ -42,6 +44,11 @@ export default async function EntregaveisPage() {
     hrefPlanos({ motivo: "materiais" }),
   );
   const isElite = isEliteMembership(member.membership);
+  // F132 — PRO nos 7 dias da compra não abre os materiais de CRM.
+  const garantiaCrm = await carregarGarantiaCrm({
+    email: member.user.email,
+    membership: member.membership,
+  });
   const disponiveis = ENTREGAVEIS.filter((e) => !e.emBreve);
   const emBreve = ENTREGAVEIS.filter((e) => e.emBreve);
   const upgradeElite = hrefPlanos({
@@ -63,6 +70,10 @@ export default async function EntregaveisPage() {
         <ul className="space-y-3">
           {disponiveis.map((item) => {
             const lockedElite = entregavelExigeElite(item) && !isElite;
+            const travaCrm =
+              entregavelNoCrm(item) && garantiaCrm.curto
+                ? garantiaCrm.curto
+                : null;
             return (
               <li key={item.slug} className="post-card space-y-3">
                 <div>
@@ -72,7 +83,11 @@ export default async function EntregaveisPage() {
                   </div>
                   <p className="mt-1 text-sm text-muted">{item.descricao}</p>
                 </div>
-                {lockedElite ? (
+                {travaCrm ? (
+                  <p className="text-sm text-muted" title={garantiaCrm.longo ?? undefined}>
+                    {travaCrm}
+                  </p>
+                ) : lockedElite ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm text-muted">
                       Incluso no plano Elite.
