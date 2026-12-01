@@ -19,7 +19,6 @@ import {
 } from "@/lib/spaces/constants";
 import { ClubImersaoBanner } from "@/components/club-imersao-banner";
 import { BastidoresBanner } from "@/components/bastidores-banner";
-import { BlackInfinitaBanner } from "@/components/black-infinita-banner";
 import { PresentePosCadastroPopup } from "@/components/presente-pos-cadastro-popup";
 import { SimularLoginBanner } from "@/components/simular-login-banner";
 import { faixaDoTopo } from "@/lib/eventos/bastidores";
@@ -710,10 +709,7 @@ function ShellInner({
         {simulatingEmail ? (
           <SimularLoginBanner email={simulatingEmail} />
         ) : null}
-        {/* F117 — a campanha ocupa o slot único do topo durante a Black. */}
-        {faixa === "black" ? (
-          <BlackInfinitaBanner isPaid={isPaid} />
-        ) : faixa === "imersao" ? (
+        {faixa === "imersao" ? (
           <ClubImersaoBanner />
         ) : (
           <BastidoresBanner />
