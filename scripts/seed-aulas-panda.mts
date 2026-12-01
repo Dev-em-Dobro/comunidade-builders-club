@@ -1008,6 +1008,8 @@ O guia completo é o \`WHATSAPP_QR.md\`, na pasta de guias do ZIP. Para colocar 
 ## Materiais
 - [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)
 - [Documentação do WAHA](https://waha.devlike.pro)`,
+        // 2026-12-01 — “patch qrcode - builders club.mp4”.
+        pandaVideoExternalId: "cf5d77d7-3478-42e7-bdaf-6c49cb88fc84",
         sortOrder: 5,
       },
       {

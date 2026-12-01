@@ -1,5 +1,5 @@
 /**
- * F124 — módulo CRM com IA (7 aulas gravadas + 1 em texto (QR) + 1 em breve).
+ * F124 — módulo CRM com IA (8 aulas gravadas + 1 em breve).
  *
  * Sobrescreve vídeo, título e descrição de todas as aulas do módulo. Aula
  * gravada ou editada em produção precisa entrar aqui antes de rodar de novo.
@@ -124,6 +124,8 @@ Prefere não passar pela Meta? Na próxima aula você conecta o WhatsApp só len
     slug: "whatsapp-via-qr-code",
     title: "WhatsApp via QR code (sem Meta)",
     sortOrder: 5,
+    // 2026-12-01 — “patch qrcode - builders club.mp4”.
+    videoId: "cf5d77d7-3478-42e7-bdaf-6c49cb88fc84",
     description: whatsappQr,
   },
   {
