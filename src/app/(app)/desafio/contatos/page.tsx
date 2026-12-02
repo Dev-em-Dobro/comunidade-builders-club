@@ -1,5 +1,5 @@
 import type { WarmContact, WarmContactEvent } from "@prisma/client";
-import { changeWarmContact, createWarmContact, followUpWarmContact } from "@/actions/desafio";
+import { changeWarmContact, createWarmContact, followUpWarmContact, undoWarmContact } from "@/actions/desafio";
 import { ActionButton, ChallengeForm, Disclosure } from "@/components/desafio/forms";
 import { ChallengeHeading, ChallengeNav, Field, StatCard, displayTitle, field } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
@@ -7,7 +7,7 @@ import { END, dayInSaoPaulo, weekdayDay } from "@/lib/desafio/calendario";
 import { getContacts } from "@/lib/desafio/dados";
 import { getParticipantProgress } from "@/lib/desafio/painel";
 import { awaitingReply, daysSinceLastEvent } from "@/lib/desafio/progresso";
-import { CONTACT_LABELS, nextStatuses } from "@/lib/desafio/regras";
+import { CONTACT_LABELS, nextStatuses, undoStep } from "@/lib/desafio/regras";
 import { isStaff } from "@/lib/membership/require-member";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +25,20 @@ const EVENT_LABEL: Record<WarmContactEvent["type"], string> = {
 };
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const small = "inline-flex min-h-9 items-center justify-center rounded-lg px-2.5 text-xs font-semibold transition-colors disabled:opacity-60";
+
+function UndoButton({ contact, ended }: { contact: Contact; ended: boolean }) {
+  const step = !ended && undoStep(contact.status, contact.events);
+  if (!step) return null;
+  const lost = contact.status === "abordado" && contact.followUps > 0 ? " Os retornos registrados também saem." : "";
+  return (
+    <ActionButton action={undoWarmContact} fields={{ id: contact.id, current: contact.status }}
+      label={`Voltar ${contact.name} para ${CONTACT_LABELS[step.previous]}`}
+      confirm={`Voltar ${contact.name} para "${CONTACT_LABELS[step.previous]}"? A etapa "${CONTACT_LABELS[contact.status]}" é apagada e os pontos dela saem.${lost}`}
+      className="inline-flex min-h-8 items-center self-start rounded-lg px-1.5 text-xs text-muted transition-colors hover:bg-surface hover:text-foreground disabled:opacity-60">
+      ↩ Voltar etapa
+    </ActionButton>
+  );
+}
 
 export default async function WarmContactsPage({ searchParams }: { searchParams: Promise<{ agora?: string }> }) {
   const { member, enrollment } = await requireChallengeParticipant();
@@ -98,7 +112,12 @@ export default async function WarmContactsPage({ searchParams }: { searchParams:
         <details className="rounded-2xl border border-border bg-card px-4 py-3 sm:px-5">
           <summary className="cursor-pointer text-sm font-semibold">Perdidos ({lost.length})</summary>
           <ul className="mt-2 space-y-1 text-sm text-muted">
-            {lost.map((contact) => <li key={contact.id}>{contact.name}{contact.note ? ` · ${contact.note}` : ""}</li>)}
+            {lost.map((contact) => (
+              <li key={contact.id} className="flex flex-wrap items-center justify-between gap-2">
+                <span>{contact.name}{contact.note ? ` · ${contact.note}` : ""}</span>
+                <UndoButton contact={contact} ended={ended} />
+              </li>
+            ))}
           </ul>
         </details>
       )}
@@ -173,6 +192,7 @@ function ContactCard({ contact, today, ended }: { contact: Contact; today: strin
           )}
         </div>
       )}
+      <UndoButton contact={contact} ended={ended} />
     </article>
   );
 }

@@ -6,7 +6,7 @@ import { prisma as db } from "@/lib/db";
 import { canDecideEnrollments, requireChallengeMember, requireChallengeParticipant, requireChallengeStaff } from "@/lib/desafio/acesso";
 import { canCheckIn, dayInSaoPaulo, END, LAST_ENROLLMENT_DAY, weekOn, WEEKS } from "@/lib/desafio/calendario";
 import { writeParticipantActivity } from "@/lib/desafio/operacoes";
-import { checkinSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses } from "@/lib/desafio/regras";
+import { CONTACT_STATUSES, checkinSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses, undoStep } from "@/lib/desafio/regras";
 
 type Result = { message: string; ok?: boolean };
 
@@ -97,6 +97,42 @@ export async function changeWarmContact(_: Result, form: FormData): Promise<Resu
     return true;
   });
   return result(ok, "Status atualizado.", "O contato mudou. Atualize a página.");
+}
+
+const undoSchema = z.object({ id: z.string().min(1), current: z.enum(CONTACT_STATUSES) });
+
+/** "Voltar etapa": apaga a última mudança de status (correção de clique errado). */
+export async function undoWarmContact(_: Result, form: FormData): Promise<Result> {
+  const { member } = await requireChallengeParticipant();
+  const data = undoSchema.safeParse(Object.fromEntries(form));
+  if (!data.success) return { message: "Contato inválido." };
+  if (dayInSaoPaulo(new Date()) > END) return { message: "O desafio já terminou." };
+  const { id, current } = data.data;
+  const ok = await writeParticipantActivity(member.user.id, async (tx) => {
+    const found = await tx.warmContact.findFirst({
+      where: { id, userId: member.user.id, status: current },
+      select: { events: { orderBy: [{ at: "asc" }, { id: "asc" }], select: { id: true, type: true } } },
+    });
+    const step = found && undoStep(current, found.events);
+    if (!step) return false;
+    const update = await tx.warmContact.updateMany({
+      where: { id, userId: member.user.id, status: current },
+      data: {
+        status: step.previous,
+        ...(current === "fechado" ? { closedValue: null } : {}),
+        // Nunca abordado: sai da meta e perde retornos e retorno agendado.
+        ...(step.previous === "listado" ? { approachedAt: null, followUps: 0, nextFollowUpOn: null } : {}),
+      },
+    });
+    if (!update.count) return false;
+    await tx.warmContactEvent.deleteMany({
+      where: step.previous === "listado"
+        ? { contactId: id, OR: [{ id: step.eventId }, { type: { in: ["retorno", "agendamento"] } }] }
+        : { id: step.eventId, contactId: id },
+    });
+    return true;
+  });
+  return result(ok, "Etapa desfeita.", "O contato mudou. Atualize a página.");
 }
 
 const followUpSchema = z.object({ id: z.string().min(1), nextFollowUpOn: z.string().date().optional() });

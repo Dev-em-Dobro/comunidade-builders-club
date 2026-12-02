@@ -72,3 +72,20 @@ export function nextStatuses(current: (typeof CONTACT_STATUSES)[number]) {
   const next = CONTACT_STATUSES[CONTACT_STATUSES.indexOf(current) + 1];
   return [next, "perdido"] as const;
 }
+
+type StatusEvent = { id: string; type: string };
+const isStatus = (type: string): type is (typeof CONTACT_STATUSES)[number] =>
+  (CONTACT_STATUSES as readonly string[]).includes(type);
+
+/**
+ * "Voltar etapa": a última mudança de status (a ser apagada) e a etapa anterior.
+ * `events` em ordem cronológica. `null` quando não há o que desfazer.
+ */
+export function undoStep(current: (typeof CONTACT_STATUSES)[number], events: StatusEvent[]) {
+  if (current === "listado") return null;
+  const steps = events.filter((event) => isStatus(event.type));
+  const last = steps.at(-1);
+  if (!last || last.type !== current) return null;
+  const previous = steps.at(-2)?.type ?? "listado";
+  return { eventId: last.id, previous: previous as (typeof CONTACT_STATUSES)[number] };
+}
