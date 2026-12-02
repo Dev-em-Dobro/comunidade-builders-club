@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { challengeBadges, scoreChallenge, streaks } from "./pontos";
+import { challengeBadges, explainBreakdown, scoreChallenge, streaks } from "./pontos";
 import { buildRanking, positionOf, type RankingSource } from "./ranking";
 import { prizeWinners } from "./premios";
 
@@ -89,5 +89,19 @@ describe("selos e sequência", () => {
     assert.deepEqual(before.map((p) => [p.id, p.pending, p.winners.length]), [["top-1", true, 0], ["top-2", true, 0], ["top-3", true, 0]]);
     const after = prizeWinners(sources, ranking, "2027-01-15");
     assert.deepEqual(after.map((p) => p.winners.map((w) => w.userId)), [["a"], ["b"], ["c"]]);
+  });
+});
+
+describe("De onde vêm seus pontos", () => {
+  it("traduz pontos em quantidades e explica o funil", () => {
+    const linhas = explainBreakdown({ cold: 4, warm: 24, followUps: 14, funnel: 330, lessons: 32, checkins: 0, milestones: 30 });
+    assert.deepEqual(linhas.map((linha) => [linha.label, linha.points, linha.detail]), [
+      ["Frias", 4, "2 abordagens frias enviadas no Orion × 2"],
+      ["Quentes", 24, "8 contatos quentes abordados × 3"],
+      ["Retornos", 14, "14 retornos × 1"],
+      ["Funil", 330, "briefing ou qualificado 10, proposta 20, fechado ou ganho 100 por contato ou lead"],
+      ["Aulas", 32, "32 aulas obrigatórias concluídas × 1"],
+      ["Marcos", 30, "1 marco da semana batido × 30"],
+    ]);
   });
 });
