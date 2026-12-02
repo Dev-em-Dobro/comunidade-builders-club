@@ -8,6 +8,13 @@ export const COMMITMENTS = [
   "Entendo que, sem cumprir as metas, não vou conseguir o resultado de fechar um cliente em 45 dias.",
 ] as const;
 
+/** F050 — gravação da largada ao vivo (01/12/2026), no topo de /desafio. */
+export const DESAFIO_VIDEO_APRESENTACAO = {
+  title: "Apresentação do Desafio 45 dias",
+  pandaLibraryId: "77c52f03-dc6",
+  videoExternalId: "dbe6dfb2-787a-47de-9280-f67849c2323d",
+} as const;
+
 export const WORK_STAGES = ["nunca fiz freela", "já fiz, mas sem cliente recorrente", "já tenho clientes"] as const;
 export const HOURS = ["menos de 3h", "3–5h", "5–10h", "mais de 10h"] as const;
 export const CONTACT_LABELS = {

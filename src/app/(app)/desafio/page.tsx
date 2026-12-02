@@ -13,7 +13,8 @@ import {
 } from "@/lib/desafio/calendario";
 import { getParticipantProgress, getRankingSources } from "@/lib/desafio/painel";
 import { buildRanking, positionOf } from "@/lib/desafio/ranking";
-import { COMMITMENTS, HOURS, WORK_STAGES } from "@/lib/desafio/regras";
+import { pandaEmbedUrl } from "@/lib/aulas";
+import { COMMITMENTS, DESAFIO_VIDEO_APRESENTACAO, HOURS, WORK_STAGES } from "@/lib/desafio/regras";
 import { urlOrionApp } from "@/lib/membership/checkout";
 import { isStaff } from "@/lib/membership/require-member";
 
@@ -99,6 +100,7 @@ export default async function ChallengePage({ searchParams }: {
         </>}
       />
       <ChallengeNav current="/desafio" contacts={progress.totalContacts} staff={staff} />
+      <PresentationVideo />
       <PhaseStrip currentPhase={moment.stage === "durante" ? current.phase : null} today={today} />
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -238,6 +240,7 @@ function Presentation({ status, reason, open, staff }: {
 }) {
   return (
     <div className="feed-wrap flex flex-wrap items-start gap-10">
+      <div className="w-full"><PresentationVideo /></div>
       <section className="min-w-0 flex-[1_1_360px] space-y-5">
         <p className={brandEyebrow}>Turma única · 1/12 a 14/1</p>
         <h1 className={`${displayTitle} text-[2.25rem] leading-[1.15]`}>Desafio 45 dias até o primeiro freela</h1>
@@ -304,6 +307,25 @@ function Presentation({ status, reason, open, staff }: {
         )}
       </section>
     </div>
+  );
+}
+
+function PresentationVideo() {
+  const { title, pandaLibraryId, videoExternalId } = DESAFIO_VIDEO_APRESENTACAO;
+  return (
+    <section aria-label={title} className="overflow-hidden rounded-2xl border border-border bg-black shadow-sm">
+      <div className="relative aspect-video w-full">
+        <iframe
+          src={pandaEmbedUrl(pandaLibraryId, videoExternalId)}
+          title={title}
+          className="absolute inset-0 h-full w-full"
+          style={{ border: "none" }}
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+          referrerPolicy="origin"
+        />
+      </div>
+    </section>
   );
 }
 
