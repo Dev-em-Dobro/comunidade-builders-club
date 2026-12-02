@@ -240,6 +240,9 @@ pontos continuam, mas não dão prêmio. A aba Hoje mostra só essa regra.
 
 `: item com cadeado → modal de upgrade (padrão F041).
 - `paid` não inscrito: página de apresentação + "Quero participar".
+- **Vídeo de apresentação** (gravação da largada ao vivo de 01/12, Panda Video)
+  fica no topo de `/desafio`, tanto na apresentação quanto na aba Hoje do
+  inscrito. ID em `DESAFIO_VIDEO_APRESENTACAO` (`src/lib/desafio/regras.ts`).
 - Inscrito:
 
 | Rota | Conteúdo |
