@@ -233,7 +233,16 @@ já foi conquistado e **como ganhar**, em passos concretos:
 - **Ranking geral** dos 45 dias.
 - Só inscritos aprovados aparecem. Empate: quem tem mais abordagens no período,
   depois ordem alfabética. Cada linha mostra a origem dos pontos (frias,
-  quentes, retornos, funil, aulas, check-ins e marcos).
+  quentes, retornos, funil, aulas, check-ins e marcos) sempre com a unidade
+  **"pts"** (ex.: "Frias 4 pts"), para não ser lida como quantidade.
+- Um aviso acima da lista explica que esses números são pontos, não
+  quantidades.
+- Bloco **"De onde vêm seus pontos"** (do período da aba), só para o próprio
+  membro: cada origem com a conta que gerou os pontos, por exemplo
+  "2 abordagens frias × 2 = 4 pts" e "8 contatos abordados × 3 = 24 pts".
+  O funil mostra só os pontos e explica os valores (briefing/qualificado 10,
+  proposta 20, fechado/ganho 100 por contato ou lead, cumulativos; o funil do
+  Orion conta leads com envio no desafio e entra só no geral).
 - Selos aparecem no ranking, no Hoje e na página `/perfil` do próprio membro
   (o Builders não tem perfil público de outros membros).
 - Painel da equipe ganha a aba **Prêmios a entregar**: após 14/1, lista o 1º,
@@ -355,3 +364,4 @@ aula concluída ou check-in.
 - [ ] Painel da equipe com farol e filtro de atrasados
 - [ ] (B) Frias do Orion por e-mail, retroativas, com cache; e-mail sem conta Orion sinalizado
 - [ ] (C) Pontos conforme tabela, limite de 40 quentes pontuadas por semana, selos e rankings (semanal zera na terça)
+- [ ] (C) Ranking mostra a origem dos pontos com "pts", aviso de que são pontos e o bloco "De onde vêm seus pontos" com a conta de cada origem

@@ -178,3 +178,28 @@ export function challengeBadges({ weeks, longestStreak, firstClient }: {
     },
   ];
 }
+
+export const ORIGIN_LABELS: Record<keyof Breakdown, string> = {
+  cold: "Frias", warm: "Quentes", followUps: "Retornos", funnel: "Funil",
+  lessons: "Aulas", checkins: "Check-ins", milestones: "Marcos",
+};
+const ORIGIN_ORDER = Object.keys(ORIGIN_LABELS) as (keyof Breakdown)[];
+
+const count = (n: number, one: string, many: string) => `${n.toLocaleString("pt-BR")} ${n === 1 ? one : many}`;
+const times = (points: number, each: number, one: string, many: string) =>
+  `${count(Math.round(points / each), one, many)} × ${each}`;
+
+/** "De onde vêm seus pontos": a conta de cada origem com pontos > 0. */
+export function explainBreakdown(breakdown: Breakdown) {
+  const detail: Record<keyof Breakdown, (points: number) => string> = {
+    cold: (p) => times(p, POINTS.cold, "abordagem fria enviada no Orion", "abordagens frias enviadas no Orion"),
+    warm: (p) => times(p, POINTS.warm, "contato quente abordado", "contatos quentes abordados"),
+    followUps: (p) => times(p, POINTS.followUp, "retorno", "retornos"),
+    funnel: () => `briefing ou qualificado ${POINTS.briefing}, proposta ${POINTS.proposta}, fechado ou ganho ${POINTS.fechado} por contato ou lead`,
+    lessons: (p) => times(p, POINTS.lesson, "aula obrigatória concluída", "aulas obrigatórias concluídas"),
+    checkins: (p) => times(p, POINTS.checkin, "check-in enviado", "check-ins enviados"),
+    milestones: (p) => times(p, POINTS.milestone, "marco da semana batido", "marcos da semana batidos"),
+  };
+  return ORIGIN_ORDER.filter((key) => breakdown[key] > 0)
+    .map((key) => ({ key, label: ORIGIN_LABELS[key], points: breakdown[key], detail: detail[key](breakdown[key]) }));
+}
