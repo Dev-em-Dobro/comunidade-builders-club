@@ -103,6 +103,12 @@ Pessoas próximas e negócios locais. Cadastro simples:
   de status
 - botão **"Registrei um retorno"** (incrementa retornos, grava data)
 - valor do fechamento (opcional) ao marcar `fechado`
+- botão **"Voltar etapa"** (com confirmação) em qualquer contato fora de `listado`,
+  inclusive `fechado` e `perdido`: corrige um clique errado. O contato volta para
+  a etapa anterior registrada e a mudança desfeita é **apagada** (não conta como
+  histórico, ponto nem selo). Ao voltar de `abordado` para `listado`, o contato
+  deixa de contar como abordagem e perde os retornos e o retorno agendado; ao
+  voltar de `fechado`, o valor do fechamento é apagado. Só até o fim do desafio.
 
 Só o dono vê os próprios contatos; admin/instructor veem no painel da equipe.
 
@@ -187,7 +193,9 @@ Aula vale 1 ponto, para que assistir vídeo nunca valha mais que prospectar
 
 Regras de cálculo (fatia C):
 - Briefing, proposta e fechado pontuam **uma vez por contato**, no primeiro dia
-  em que o contato chega ao estágio (voltar e avançar de novo não repete).
+  em que o contato chega ao estágio. "Voltar etapa" apaga a mudança desfeita
+  (correção de engano): os pontos dela saem e, se o contato avançar de novo, o
+  novo avanço é o que conta.
   Chegar em proposta implica ter passado por briefing (o status avança um passo
   por vez); no frio, o funil do Orion já é cumulativo (`ganho` conta em
   qualificado e proposta).
@@ -338,6 +346,7 @@ aula concluída ou check-in.
 - [ ] Inscrição fecha após 14/12; quem entra depois não é cobrado pelas semanas anteriores
 - [ ] `/desafio` mostra dia, fase, missão e meta da semana corretos no fuso de SP
 - [ ] Contato quente: criar, mudar status, registrar retorno; `abordado` conta para a meta
+- [ ] Contato quente: "Voltar etapa" desfaz a última mudança (inclusive `fechado`/`perdido`) e tira os pontos e o selo dela
 - [ ] Aulas obrigatórias: X de N, atrasadas ao fim da semana
 - [ ] Check-in: um por semana, números pré-preenchidos, link de portfólio obrigatório na S1
 - [ ] Painel da equipe com farol e filtro de atrasados

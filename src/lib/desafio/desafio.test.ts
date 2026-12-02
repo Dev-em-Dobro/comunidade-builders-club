@@ -6,7 +6,7 @@ import {
 } from "./calendario";
 import { filterRows, teamRow, teamTotals, toCsv } from "./equipe";
 import { awaitingReply, challengeProgress } from "./progresso";
-import { checkinSchema, enrollmentSchema, nextStatuses } from "./regras";
+import { checkinSchema, enrollmentSchema, nextStatuses, undoStep } from "./regras";
 
 const sp = (local: string) => new Date(`${local}-03:00`);
 
@@ -113,6 +113,19 @@ describe("contatos e progresso", () => {
   it("status só avança um passo ou vai para perdido", () => {
     assert.deepEqual(nextStatuses("listado"), ["abordado", "perdido"]);
     assert.deepEqual(nextStatuses("fechado"), []);
+  });
+
+  it("voltar etapa desfaz a última mudança, inclusive fechado e perdido", () => {
+    const ev = (id: string, type: string) => ({ id, type });
+    const caminho = [ev("1", "listado"), ev("2", "abordado"), ev("3", "respondeu"), ev("r", "retorno"),
+      ev("4", "briefing"), ev("5", "proposta"), ev("6", "fechado")];
+    assert.deepEqual(undoStep("fechado", caminho), { eventId: "6", previous: "proposta" });
+    assert.deepEqual(undoStep("respondeu", caminho.slice(0, 4)), { eventId: "3", previous: "abordado" });
+    assert.deepEqual(undoStep("perdido", [ev("1", "listado"), ev("2", "abordado"), ev("3", "perdido")]), { eventId: "3", previous: "abordado" });
+    assert.deepEqual(undoStep("abordado", [ev("2", "abordado")]), { eventId: "2", previous: "listado" });
+    assert.equal(undoStep("listado", [ev("1", "listado")]), null);
+    // Página desatualizada: o status mostrado não é o último registrado.
+    assert.equal(undoStep("proposta", caminho), null);
   });
 
   it("retorno depois da resposta tira o alerta", () => {
