@@ -2,6 +2,7 @@ import Link from "next/link";
 import { enroll } from "@/actions/desafio";
 import { Badge } from "@/components/desafio/badge";
 import { EnrollmentForm } from "@/components/desafio/forms";
+import { DesafioVideoApresentacao } from "@/components/desafio/video-apresentacao";
 import {
   ChallengeHeading, ChallengeNav, Check, Farol, Field, GoalBar, PhaseStrip, StatCard, YesNo,
   brandEyebrow, coldNotice, displayTitle, eyebrow, field, link, panel,
@@ -312,21 +313,7 @@ function Presentation({ status, reason, open, staff }: {
 
 function PresentationVideo() {
   const { title, pandaLibraryId, videoExternalId } = DESAFIO_VIDEO_APRESENTACAO;
-  return (
-    <section aria-label={title} className="overflow-hidden rounded-2xl border border-border bg-black shadow-sm">
-      <div className="relative aspect-video w-full">
-        <iframe
-          src={pandaEmbedUrl(pandaLibraryId, videoExternalId)}
-          title={title}
-          className="absolute inset-0 h-full w-full"
-          style={{ border: "none" }}
-          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="origin"
-        />
-      </div>
-    </section>
-  );
+  return <DesafioVideoApresentacao embedUrl={pandaEmbedUrl(pandaLibraryId, videoExternalId)} title={title} />;
 }
 
 function StatusCard({ title, body }: { title: string; body: string }) {

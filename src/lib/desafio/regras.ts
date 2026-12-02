@@ -10,7 +10,7 @@ export const COMMITMENTS = [
 
 /** F050 — gravação da largada ao vivo (01/12/2026), no topo de /desafio. */
 export const DESAFIO_VIDEO_APRESENTACAO = {
-  title: "Apresentação do Desafio 45 dias",
+  title: "Aula do desafio Meu primeiro freela em 45 dias",
   pandaLibraryId: "77c52f03-dc6",
   videoExternalId: "dbe6dfb2-787a-47de-9280-f67849c2323d",
 } as const;
