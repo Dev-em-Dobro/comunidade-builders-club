@@ -215,8 +215,8 @@ export default async function ChallengePage({ searchParams }: {
         </div>
         <p className="text-[13px] text-muted">
           {progress.streak.longest >= 7
-            ? `Sequência atual: ${progress.streak.current} ${progress.streak.current === 1 ? "dia" : "dias"} seguidos prospectando.`
-            : `Sequência atual: ${progress.streak.current} ${progress.streak.current === 1 ? "dia" : "dias"} seguidos prospectando. Mais ${7 - progress.streak.current} e você ganha o selo Sequência 7.`}
+            ? `Sequência atual: ${progress.streak.current} ${progress.streak.current === 1 ? "dia seguido" : "dias seguidos"} prospectando.`
+            : `Sequência atual: ${progress.streak.current} ${progress.streak.current === 1 ? "dia seguido" : "dias seguidos"} prospectando. Mais ${7 - progress.streak.current} e você ganha o selo Sequência 7.`}
         </p>
       </section>
 

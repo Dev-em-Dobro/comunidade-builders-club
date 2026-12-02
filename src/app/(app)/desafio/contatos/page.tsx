@@ -33,7 +33,7 @@ function UndoButton({ contact, ended }: { contact: Contact; ended: boolean }) {
   return (
     <ActionButton action={undoWarmContact} fields={{ id: contact.id, current: contact.status }}
       label={`Voltar ${contact.name} para ${CONTACT_LABELS[step.previous]}`}
-      confirm={`Voltar ${contact.name} para "${CONTACT_LABELS[step.previous]}"? A etapa "${CONTACT_LABELS[contact.status]}" é apagada e os pontos dela saem.${lost}`}
+      confirm={`Voltar ${contact.name} para "${CONTACT_LABELS[step.previous]}"? A etapa "${CONTACT_LABELS[contact.status]}" é apagada${contact.status === "perdido" ? "" : " e os pontos dela saem"}.${lost}`}
       className="inline-flex min-h-8 items-center self-start rounded-lg px-1.5 text-xs text-muted transition-colors hover:bg-surface hover:text-foreground disabled:opacity-60">
       ↩ Voltar etapa
     </ActionButton>
