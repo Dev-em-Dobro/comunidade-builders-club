@@ -11,6 +11,8 @@ import { isStaff } from "@/lib/membership/require-member";
 export const dynamic = "force-dynamic";
 
 const ORIGIN = Object.keys(ORIGIN_LABELS) as (keyof Breakdown)[];
+const unit = (points: number) => (points === 1 ? "pt" : "pts");
+const pts = (points: number) => `${points.toLocaleString("pt-BR")} ${unit(points)}`;
 const TABLE: [string, string][] = [
   ["Abordagem fria enviada (Orion)", `${POINTS.cold}`],
   ["Abordagem quente (contato → abordado)", `${POINTS.warm} (máx. ${WARM_SCORED_PER_WEEK} por semana)`],
@@ -77,11 +79,11 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">{row.name}{me && <span className="font-normal text-muted"> (você)</span>}</span>
                     <span className="block text-xs text-muted">
-                      {ORIGIN.filter((key) => row.breakdown[key] > 0).map((key) => `${ORIGIN_LABELS[key]} ${row.breakdown[key].toLocaleString("pt-BR")} pts`).join(" · ") || "sem pontos ainda"}
+                      {ORIGIN.filter((key) => row.breakdown[key] > 0).map((key) => `${ORIGIN_LABELS[key]} ${pts(row.breakdown[key])}`).join(" · ") || "sem pontos ainda"}
                     </span>
                   </span>
                   {earned.length > 0 && <span className="text-xs text-muted" title={earned.map((badge) => badge.label).join(", ")}>{earned.length} {earned.length === 1 ? "selo" : "selos"}</span>}
-                  <span className={`${displayTitle} shrink-0 text-xl`}>{row.points}<span className="ml-1 font-sans text-xs font-normal text-muted">pts</span></span>
+                  <span className={`${displayTitle} shrink-0 text-xl`}>{row.points}<span className="ml-1 font-sans text-xs font-normal text-muted">{unit(row.points)}</span></span>
                 </li>
               );
             })}
@@ -98,7 +100,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
                 {mine.map((line) => (
                   <tr key={line.key}>
                     <td className="py-2 pr-3"><span className="font-semibold">{line.label}</span><span className="block text-xs text-muted">{line.detail}</span></td>
-                    <td className="whitespace-nowrap py-2 text-right font-semibold">{line.points.toLocaleString("pt-BR")} pts</td>
+                    <td className="whitespace-nowrap py-2 text-right font-semibold">{pts(line.points)}</td>
                   </tr>
                 ))}
               </tbody>
