@@ -15,7 +15,7 @@ export const WHATSAPP_SUPORTE = (
 ).replace(/\D/g, "");
 
 /**
- * F134 — botão da página de acesso cancelado. Link fixo, pedido pelo produto,
+ * F135 — botão da página de acesso cancelado. Link fixo, pedido pelo produto,
  * independente de `NEXT_PUBLIC_WHATSAPP_SUPORTE`.
  */
 export const WHATSAPP_SUPORTE_ACESSO_CANCELADO_URL =
