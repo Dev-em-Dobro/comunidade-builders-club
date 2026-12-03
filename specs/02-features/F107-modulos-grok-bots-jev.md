@@ -1,7 +1,7 @@
 # F107 — Módulos: Grok Bots + JEV aplicado ao mundo real
 
 ## Status
-Em implementação
+Em implementação — catálogo: JEV escondido pela [F139](F139-esconder-modulo-jev.md)
 
 ## Objetivo
 Dois módulos raiz no catálogo `/aulas` (pago, `freeAccess` false):
