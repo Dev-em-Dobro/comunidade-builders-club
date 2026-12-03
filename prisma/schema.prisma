@@ -48,6 +48,7 @@ model User {
   liveReminderSends      LiveReminderSend[]
   bastidoresCtaClicks    BastidoresCtaClick[]
   upgradeFunnelEvents    UpgradeFunnelEvent[]
+  pesquisaPerfil         PesquisaPerfil?
 
   @@unique([email])
   @@map("user")
@@ -757,4 +758,39 @@ model UpgradeFunnelEvent {
   @@index([step, createdAt])
   @@index([motivo, createdAt])
   @@map("upgrade_funnel_event")
+}
+
+/// F142 — pesquisa de perfil (menu Aulas). Uma linha por pessoa, criada na
+/// primeira exibição. Renda só aqui: nenhuma tela da comunidade lê isto.
+model PesquisaPerfil {
+  id                     String    @id @default(cuid())
+  userId                 String    @unique @map("user_id")
+  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  primeiroAcessoEm       DateTime  @map("primeiro_acesso_em")
+  primeiraExibicaoEm     DateTime  @map("primeira_exibicao_em")
+  ultimaExibicaoEm       DateTime  @map("ultima_exibicao_em")
+  adiamentos             Int       @default(0)
+  vendeuCliente          String?   @map("vendeu_cliente")
+  trabalho               String?
+  acompanha              String?
+  tempoDia               String?   @map("tempo_dia")
+  crenca                 Int?
+  rendaPessoal           String?   @map("renda_pessoal")
+  rendaCasa              String?   @map("renda_casa")
+  respondidoEm           DateTime? @map("respondido_em")
+  /// `novo` | `membro_antigo`
+  origem                 String?
+  /// `plano:pro` | `plano:elite` | `vitalicio` | `modulo:<slug>` no momento da resposta.
+  produtos               String[]  @default([])
+  /// `pendente` | `enviado` | `erro` (só faz sentido com `respondido_em`).
+  envioStatus            String    @default("pendente") @map("envio_status")
+  envioTentativas        Int       @default(0) @map("envio_tentativas")
+  envioUltimaTentativaEm DateTime? @map("envio_ultima_tentativa_em")
+  envioEnviadoEm         DateTime? @map("envio_enviado_em")
+  envioErro              String?   @map("envio_erro")
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
+
+  @@index([respondidoEm, envioStatus])
+  @@map("pesquisa_perfil")
 }

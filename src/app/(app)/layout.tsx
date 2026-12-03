@@ -14,6 +14,8 @@ import { GarantiaCienteModal } from "@/components/garantia-ciente-modal";
 import { TermosEliteModal } from "@/components/termos-elite-modal";
 import { ContratoConteudosModal } from "@/components/contrato-conteudos-modal";
 import { getImpersonationState } from "@/lib/auth/impersonation";
+import { estadoPesquisa } from "@/lib/pesquisa-perfil/repositorio";
+import { PesquisaPerfilModal } from "@/components/pesquisa-perfil-modal";
 
 export default async function AppSegmentLayout({
   children,
@@ -60,6 +62,17 @@ export default async function AppSegmentLayout({
   const precisaCienteGarantia =
     isElite && !(await temAceiteGarantiaVigente(member.user.id));
 
+  // F142 — pesquisa de perfil. Não disputa tela com o ciente da garantia nem
+  // aparece na simulação de login.
+  const pesquisa =
+    precisaCienteGarantia || simulacao.active
+      ? null
+      : await estadoPesquisa({
+          userId: member.user.id,
+          email: member.user.email,
+          membership: member.membership,
+        });
+
   return (
     <AppShell
       userId={member.user.id}
@@ -74,6 +87,9 @@ export default async function AppSegmentLayout({
       simulatingEmail={simulacao.active ? simulacao.email : null}
     >
       {precisaCienteGarantia ? <GarantiaCienteModal /> : null}
+      {pesquisa ? (
+        <PesquisaPerfilModal modo={pesquisa.modo} produto={pesquisa.produto} />
+      ) : null}
       {children}
     </AppShell>
   );
