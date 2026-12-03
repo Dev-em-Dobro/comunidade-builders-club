@@ -14,6 +14,8 @@ export const HUBLA_OFFER_ID_PRO_OFICIAL = "XaY8QNfZlOO1XBgjzMfY";
 export const HUBLA_OFFER_ID_PRO_MENSAL = "drj7n2oUUYP5CBvzu7b7";
 /** PRO à vista do funil `/v-class` (cópia do oficial; só muda o pós-compra). Não aparece em `/planos`. */
 export const HUBLA_OFFER_ID_PRO_FUNIL_VCLASS = "iuuGi4K9xp2DMDMs7aZZ";
+/** PRO à vista da página de upsell do CRM com IA (cópia do oficial; pós-compra sem o Elite). Não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_PRO_UPSELL_CRM = "MTV8GdOgQrUxNe4F9sC1";
 /** Elite do upsell de 1 clique do funil (R$ 997). Não aparece em `/planos`. */
 export const HUBLA_OFFER_ID_ELITE_OFICIAL = "v1SsMcVXNip7Mn5A2pNH";
 /** Checkout público Elite em `/planos` (R$ 1.497). */
@@ -39,6 +41,7 @@ export const HUBLA_OFFER_IDS_PRO_OFICIAIS = [
   HUBLA_OFFER_ID_PRO_OFICIAL,
   HUBLA_OFFER_ID_PRO_MENSAL,
   HUBLA_OFFER_ID_PRO_FUNIL_VCLASS,
+  HUBLA_OFFER_ID_PRO_UPSELL_CRM,
 ] as const;
 export const HUBLA_OFFER_IDS_ELITE_OFICIAIS = [
   HUBLA_OFFER_ID_ELITE_OFICIAL,

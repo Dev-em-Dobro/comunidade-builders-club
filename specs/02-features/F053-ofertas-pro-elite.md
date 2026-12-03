@@ -48,6 +48,7 @@ Checkouts Hubla (mesmo `tier=pro`, mesmos benefícios):
 | PRO à vista | [pay.hub.la/XaY8QNfZlOO1XBgjzMfY](https://pay.hub.la/XaY8QNfZlOO1XBgjzMfY) | R$ 297 (parcelado na vitrine) |
 | **PRO Mensal** | [pay.hub.la/drj7n2oUUYP5CBvzu7b7](https://pay.hub.la/drj7n2oUUYP5CBvzu7b7) | **R$ 87 / mês** (assinatura; vitrine espelha o card PRO com copy de recorrência) |
 | PRO à vista — funil `/v-class` | [pay.hub.la/iuuGi4K9xp2DMDMs7aZZ](https://pay.hub.la/iuuGi4K9xp2DMDMs7aZZ) | R$ 297 (cópia do PRO à vista; muda só o destino pós-compra, que leva à página de upsell do funil). Não aparece em `/planos`. |
+| PRO à vista — upsell do CRM com IA | [pay.hub.la/MTV8GdOgQrUxNe4F9sC1](https://pay.hub.la/MTV8GdOgQrUxNe4F9sC1) | R$ 297 (cópia do PRO à vista para a página de upsell do CRM, `crmquevende.devemdobro.com/upsell`; o pós-compra não leva ao Elite). Não aparece em `/planos`. |
 
 Libera no Club (qualquer uma das ofertas PRO):
 
