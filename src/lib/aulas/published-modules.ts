@@ -15,7 +15,7 @@ const publishedLessons = {
 };
 
 /**
- * F139 — módulos raiz escondidos do catálogo sem despublicar no banco.
+ * F140 — módulos raiz escondidos do catálogo sem despublicar no banco.
  * Para reativar, tire o slug desta lista.
  */
 export const MODULOS_OCULTOS: readonly string[] = ["jev-aplicado-ao-mundo-real"];
@@ -49,7 +49,7 @@ export async function queryPublishedModules() {
 
 const listPublishedModulesCached = unstable_cache(
   queryPublishedModules,
-  ["published-modules", "free-access-v1", "f139-ocultos"],
+  ["published-modules", "free-access-v1", "f140-ocultos"],
   { revalidate: 120, tags: ["aulas"] },
 );
 
