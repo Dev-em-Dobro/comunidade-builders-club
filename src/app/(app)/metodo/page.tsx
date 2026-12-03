@@ -22,8 +22,9 @@ export default async function MetodoPage() {
     await markWelcomeSeen(member.user.id);
   }
   const isElite = isEliteMembership(member.membership);
+  // O convite do grupo só sai do servidor para Elite: a prop vai no payload
+  // RSC/HTML, então esconder no cliente não basta.
+  const whatsappUrl = isElite ? whatsappEliteUrl() : null;
 
-  return (
-    <MetodoView isElite={isElite} whatsappUrl={whatsappEliteUrl()} />
-  );
+  return <MetodoView isElite={isElite} whatsappUrl={whatsappUrl} />;
 }

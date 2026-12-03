@@ -20,6 +20,7 @@ import {
  * F114 — a vitrine filtra por `PLANOS_VISIVEIS_NA_VITRINE`.
  * F134 — hoje PRO anual + Elite (mensal segue fora).
  * F133 — X no topo e "Agora não" sob a compra devolvem o usuário de onde veio.
+ * F138 — `?destaque=elite` esconde o card PRO (upgrade de quem já é PRO).
  */
 export const metadata: Metadata = {
   title: `Planos — ${NOME_PRODUTO}`,
@@ -65,13 +66,23 @@ function classeGradeVitrine(colunas: number): string {
 const PRECO_ELITE_A_VISTA_VITRINE = "R$ 1.497";
 const PARCELA_ELITE_VITRINE = "R$ 152,11";
 
-export default function PlanosPage() {
+export default async function PlanosPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ destaque?: string }>;
+}) {
+  const { destaque } = await searchParams;
   const pro = ofertaPro();
   const proMensal = ofertaProMensal();
   const elite = ofertaElite();
-  const mostraPro = vitrineMostra("pro");
-  const mostraProMensal = vitrineMostra("proMensal");
   const mostraElite = vitrineMostra("elite");
+  /**
+   * F138 — `?destaque=elite` vem dos pontos de upgrade de quem já é PRO:
+   * a vitrine mostra só o Elite (o card PRO seria comprar o que já tem).
+   */
+  const soElite = destaque === "elite" && mostraElite;
+  const mostraPro = !soElite && vitrineMostra("pro");
+  const mostraProMensal = !soElite && vitrineMostra("proMensal");
   const mostraColunaPro = mostraPro || mostraProMensal;
   const colunas = Number(mostraColunaPro) + Number(mostraElite);
 

@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import {
+  COPY_EVOLUA_ELITE,
   hrefPlanos,
   isMotivoSoElite,
   UPGRADE_REASON_COPY,
@@ -151,7 +152,7 @@ export function UpgradeProvider({
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
               {usarCopyMotivo
                 ? copy.body
-                : "Você já tem o PRO. O Elite soma lives semanais, grupo de WhatsApp, Modelo de CMS e acompanhamento próximo."}
+                : COPY_EVOLUA_ELITE}
             </p>
 
             <div className="mt-6 flex items-center justify-between gap-3">

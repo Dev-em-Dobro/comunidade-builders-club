@@ -135,6 +135,10 @@ export type UpgradeReason =
   | "whatsapp-elite"
   /** F128 — conta restrita ao módulo comprado: todo cadeado usa este motivo. */
   | "restrito"
+  /** F138 — PRO clicou em "Fazer upgrade para o Elite" no menu. Nunca abre modal. */
+  | "upgrade-elite-menu"
+  /** F138 — PRO clicou no banner do Elite em Aulas. Nunca abre modal. */
+  | "upgrade-elite-aulas"
   | "geral";
 
 const UPGRADE_REASONS: readonly UpgradeReason[] = [
@@ -152,6 +156,8 @@ const UPGRADE_REASONS: readonly UpgradeReason[] = [
   "aula-descricao",
   "whatsapp-elite",
   "restrito",
+  "upgrade-elite-menu",
+  "upgrade-elite-aulas",
   "geral",
 ];
 
@@ -161,6 +167,10 @@ export function parseUpgradeReason(value: string | undefined): UpgradeReason | u
     ? (value as UpgradeReason)
     : undefined;
 }
+
+/** F138 — o que o Elite soma para quem já é PRO. */
+export const COPY_EVOLUA_ELITE =
+  "Você já tem o PRO. O Elite soma garantia de 90 dias, lives toda semana, grupo de WhatsApp, Orion PRO por 90 dias, revisão da sua primeira proposta, resposta em 24h e o Modelo de CMS.";
 
 export const UPGRADE_REASON_COPY: Record<
   UpgradeReason,
@@ -245,6 +255,15 @@ export const UPGRADE_REASON_COPY: Record<
     title: "Isso entra no PRO",
     body: "Seu acesso hoje é ao módulo que você comprou. O PRO abre a formação completa, os materiais de apoio, o Orion e a comunidade. O Elite soma lives semanais, grupo de WhatsApp e acompanhamento próximo.",
   },
+  /** F138 — origens de link direto para `/planos`; a copy só cobre o tipo. */
+  "upgrade-elite-menu": {
+    title: "Evolua para o Elite",
+    body: COPY_EVOLUA_ELITE,
+  },
+  "upgrade-elite-aulas": {
+    title: "Evolua para o Elite",
+    body: COPY_EVOLUA_ELITE,
+  },
   geral: {
     title: PROMESSA_PRIMEIRO_CLIENTE,
     body: "Dois planos, o mesmo objetivo. Formação completa, skills, templates e a comunidade que já está fechando cliente.",
@@ -259,10 +278,22 @@ export const UPGRADE_REASON_COPY: Record<
 const MOTIVOS_SO_ELITE: ReadonlySet<UpgradeReason> = new Set<UpgradeReason>([
   "materiais-elite",
   "whatsapp-elite",
+  "upgrade-elite-menu",
+  "upgrade-elite-aulas",
 ]);
 
 export function isMotivoSoElite(reason: UpgradeReason): boolean {
   return MOTIVOS_SO_ELITE.has(reason);
+}
+
+/**
+ * F138 — quem vê os pontos de upgrade para o Elite: pago (PRO) que ainda não
+ * é Elite. Admin e instrutor contam como Elite, então não veem.
+ */
+export function ofereceUpgradeElite(
+  m: Pick<Membership, "tier" | "role" | "status">,
+): boolean {
+  return isPaidMembership(m) && !isEliteMembership(m);
 }
 
 export function hrefPlanos(opts?: {

@@ -11,7 +11,7 @@ import {
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UpgradeProvider, useUpgrade } from "@/components/upgrade-modal";
 import { UserMenu } from "@/components/user-menu";
-import { isFreeSpaceSlug } from "@/lib/membership/capabilities";
+import { hrefPlanos, isFreeSpaceSlug } from "@/lib/membership/capabilities";
 import { METODO_HREF } from "@/lib/metodo/copy";
 import {
   isFreePublishSpace,
@@ -390,6 +390,39 @@ function BuscaButton({
   );
 }
 
+/**
+ * F138 — ponto fixo de upgrade para quem é PRO. Leva direto para `/planos`
+ * com o Elite em destaque (sem modal: o clique já é a intenção).
+ */
+const HREF_UPGRADE_ELITE_MENU = hrefPlanos({
+  motivo: "upgrade-elite-menu",
+  destaque: "elite",
+});
+
+function UpgradeEliteLink({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <Link
+      href={HREF_UPGRADE_ELITE_MENU}
+      className="mb-1.5 flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-3 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent/15"
+      onClick={onNavigate}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4 shrink-0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        <path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" />
+      </svg>
+      <span className="flex-1">Fazer upgrade para o Elite</span>
+    </Link>
+  );
+}
+
 function SidebarFooter({
   unread,
   isAdmin,
@@ -420,6 +453,8 @@ function SidebarFooter({
 
   return (
     <div className="relative z-[100] mt-auto flex flex-col gap-0.5 border-t border-border pt-3">
+      {/* F138 — admin/instrutor contam como Elite, então não veem. */}
+      {isPaid && !isElite ? <UpgradeEliteLink onNavigate={onNavigate} /> : null}
       {isPaid ? (
         <a
           href={orionUrl}

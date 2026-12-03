@@ -2,11 +2,13 @@ import { requireActiveMemberOrRedirect } from "@/lib/membership/require-member";
 import {
   isPaidMembership,
   isRestritoMembership,
+  ofereceUpgradeElite,
 } from "@/lib/membership/capabilities";
 import { listCompletedLessonIds, listPurchasedModuleIds } from "@/lib/aulas";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { EmptyState } from "@/components/empty-state";
+import { UpgradeEliteBanner } from "@/components/upgrade-elite-banner";
 import {
   AulasCatalog,
   mapModule,
@@ -52,6 +54,9 @@ export default async function AulasPage() {
             ? "A aula que você comprou está liberada logo no início. PRO e Elite abrem o resto da formação — nicho, prospecção, abordagem e fechamento."
             : "O Comece por aqui está liberado no gratuito. PRO e Elite abrem o resto da formação — nicho, prospecção, abordagem e fechamento."}
       </p>
+
+      {/* F138 — PRO vê o convite para o Elite; Elite e free não. */}
+      {ofereceUpgradeElite(member.membership) ? <UpgradeEliteBanner /> : null}
 
       {catalog.length === 0 ? (
         <div className="mt-8">
