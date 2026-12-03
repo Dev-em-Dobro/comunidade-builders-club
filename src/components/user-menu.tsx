@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { LogoutButton } from "@/components/logout-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PlanBadge } from "@/components/plan-badge";
+import { hrefPlanos } from "@/lib/membership/capabilities";
 import {
   ICON_CHEVRON_MENU,
   ICON_CONFIG,
@@ -126,15 +127,20 @@ export function UserMenu({
 
           <div className="my-1 border-t border-border" />
 
+          {/* F138 — para PRO, "Planos" vira o upgrade com o Elite em destaque. */}
           {!isElite ? (
             <Link
-              href="/planos"
+              href={
+                isPaid
+                  ? hrefPlanos({ motivo: "upgrade-elite-menu", destaque: "elite" })
+                  : "/planos"
+              }
               role="menuitem"
               className={itemClass("/planos")}
               onClick={navegar}
             >
               {ICON_PLANOS}
-              Planos
+              {isPaid ? "Upgrade para o Elite" : "Planos"}
             </Link>
           ) : null}
           <Link
