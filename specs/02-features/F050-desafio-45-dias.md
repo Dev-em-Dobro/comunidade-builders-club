@@ -4,7 +4,7 @@
 Em implementação — 2026-11-26 (fatia A em Preview; decisões provisórias marcadas em "Decisões em aberto")
 
 ## Objetivo
-Levar qualquer membro pago — veterano ou recém-chegado — a fechar o **primeiro
+Levar qualquer membro Elite — veterano ou recém-chegado — a fechar o **primeiro
 cliente em 45 dias**, forçando a rotina de **prospecção**. O desafio mede o que
 a pessoa controla (abordagens, retornos, aulas, check-ins); resposta e venda são
 acompanhadas e celebradas, mas **não** definem se ela está "em dia".
@@ -21,7 +21,7 @@ Princípios:
 | Item | Valor |
 |------|-------|
 | Edição | Turma única — 1/12/2026 (ter) a 14/1/2027 (qui) |
-| Quem participa | **Somente membros pagantes**: `Membership.tier = paid` (F041), qualquer origem (Hubla, TMB, allowlist manual/DevQuest), mais `admin`/`instructor`. Gate só pelo tier, sem filtrar por origem |
+| Quem participa | **Somente membros Elite** (F139, a partir de 3/12/2026): `Membership.tier = elite` ativo, qualquer origem, mais `admin`/`instructor`. Free, conta restrita e PRO veem o item do menu com cadeado e o pop-up de upgrade para o Elite. Gate só pelo tier, sem filtrar por origem |
 | Inscrição | **Formulário de cadastro** no menu Desafio (ver "Cadastro"). Telas do desafio só liberam após cadastro aprovado. Aberto até 14/12 (fim da semana 2) |
 | Semana do desafio | **terça → segunda** (S1 = 1–7/12). Check-in na segunda, encontro ao vivo na terça |
 | Fuso | `America/Sao_Paulo` para dias, semanas e contagens |
