@@ -16,13 +16,46 @@ import {
 import { deveAbrir, type ModoExibicao } from "@/lib/pesquisa-perfil/regras";
 
 /**
- * F142 — pesquisa de perfil. Uma tela, 7 perguntas à vista, um clique por
- * pergunta. Nada fica bloqueado: "Responder depois" fecha e segue.
+ * F142 — pesquisa de perfil, passo a passo: capa + uma pergunta por etapa.
+ * Nada fica bloqueado: "Responder depois" fecha em qualquer etapa e nada do
+ * que foi marcado é gravado (não existe resposta pela metade).
  *
  * Mora no layout, que persiste entre navegações: abre no máximo uma vez por
  * montagem. Quem decide se abre hoje é o servidor (`modo`); aqui só checa a
  * rota quando ainda nunca apareceu (`modo = "aulas"`).
  */
+
+const TOTAL = PERGUNTAS.length;
+
+/** Linha inteira clicável; marcada = borda e fundo na cor da comunidade. */
+function classeOpcao(marcada: boolean): string {
+  return [
+    "group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[15px] font-medium transition-colors",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    marcada
+      ? "border-accent bg-accent/10 text-foreground dark:bg-accent/15"
+      : "border-border bg-card hover:border-accent/50 dark:border-white/15 dark:bg-surface dark:hover:border-accent/60",
+  ].join(" ");
+}
+
+function Marcador({ marcada }: { marcada: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={[
+        "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
+        marcada
+          ? "border-accent bg-accent"
+          : "border-border group-hover:border-accent/60 dark:border-white/30",
+      ].join(" ")}
+    >
+      {marcada ? (
+        <span className="h-2 w-2 rounded-full bg-accent-foreground" />
+      ) : null}
+    </span>
+  );
+}
+
 export function PesquisaPerfilModal({
   modo,
   produto,
@@ -33,12 +66,15 @@ export function PesquisaPerfilModal({
   const pathname = usePathname();
   const [aberta, setAberta] = useState(false);
   const [enviada, setEnviada] = useState(false);
+  /** -1 = capa; 0..6 = pergunta. */
+  const [etapa, setEtapa] = useState(-1);
   const [respostas, setRespostas] = useState<
     Partial<Record<CodigoPergunta, string>>
   >({});
   const [erro, setErro] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const jaAbriu = useRef(false);
+  const tituloRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (jaAbriu.current) return;
@@ -48,24 +84,44 @@ export function PesquisaPerfilModal({
     void registrarExibicaoPesquisaAction();
   }, [modo, pathname]);
 
-  const respondidas = PERGUNTAS.filter((p) => respostas[p.codigo]).length;
-  const completa = respondidas === PERGUNTAS.length;
+  // Leitor de tela e teclado acompanham a troca de etapa.
+  useEffect(() => {
+    if (aberta) tituloRef.current?.focus();
+  }, [aberta, etapa, enviada]);
 
-  function responderDepois() {
+  const responderDepoisRef = useRef<() => void>(() => {});
+  responderDepoisRef.current = () => {
     setAberta(false);
     void adiarPesquisaAction();
-  }
+  };
 
   useEffect(() => {
     if (!aberta || enviada) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") responderDepois();
+      if (e.key === "Escape") responderDepoisRef.current();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [aberta, enviada]);
 
-  function enviar() {
+  if (!aberta) return null;
+
+  const pergunta = etapa >= 0 ? PERGUNTAS[etapa] : null;
+  const respondida = pergunta ? Boolean(respostas[pergunta.codigo]) : false;
+  const ultima = etapa === TOTAL - 1;
+  const completa = PERGUNTAS.every((p) => respostas[p.codigo]);
+
+  function marcar(codigo: CodigoPergunta, valor: string) {
+    setErro(null);
+    setRespostas((r) => ({ ...r, [codigo]: valor }));
+  }
+
+  function continuar() {
+    if (!respondida) return;
+    if (!ultima) {
+      setEtapa((e) => e + 1);
+      return;
+    }
     if (!completa) return;
     setErro(null);
     start(async () => {
@@ -78,8 +134,6 @@ export function PesquisaPerfilModal({
     });
   }
 
-  if (!aberta) return null;
-
   return (
     <div
       className="fixed inset-0 z-[90] flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4"
@@ -87,12 +141,14 @@ export function PesquisaPerfilModal({
       aria-modal="true"
       aria-labelledby="pesquisa-perfil-titulo"
     >
-      <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-2xl border border-border bg-card shadow-xl sm:rounded-2xl">
+      <div className="flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-border bg-card shadow-xl dark:border-white/10 sm:rounded-2xl">
         {enviada ? (
-          <div className="p-6 text-center">
+          <div className="p-6 text-center sm:p-8">
             <h2
               id="pesquisa-perfil-titulo"
-              className="font-[family-name:var(--font-outfit)] text-xl font-bold tracking-tight"
+              ref={tituloRef}
+              tabIndex={-1}
+              className="font-[family-name:var(--font-outfit)] text-xl font-bold tracking-tight outline-none"
             >
               Valeu por responder!
             </h2>
@@ -101,96 +157,162 @@ export function PesquisaPerfilModal({
             </p>
             <button
               type="button"
-              className="btn-primary mt-5 w-full sm:w-auto"
+              className="btn-primary mt-6 w-full sm:w-auto"
               onClick={() => setAberta(false)}
             >
               Continuar
             </button>
           </div>
+        ) : !pergunta ? (
+          <div className="p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              Pesquisa rápida
+            </p>
+            <h2
+              id="pesquisa-perfil-titulo"
+              ref={tituloRef}
+              tabIndex={-1}
+              className="mt-3 font-[family-name:var(--font-outfit)] text-2xl font-bold leading-tight tracking-tight outline-none"
+            >
+              {TEXTO_TOPO}
+            </h2>
+            <p className="mt-3 text-sm text-muted">
+              Um clique por pergunta. Leva menos de um minuto.
+            </p>
+            <div className="mt-8 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => responderDepoisRef.current()}
+              >
+                Responder depois
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setEtapa(0)}
+              >
+                Começar →
+              </button>
+            </div>
+          </div>
         ) : (
           <>
-            <div className="border-b border-border px-5 pb-4 pt-5 sm:px-6">
+            <div className="h-1 w-full shrink-0 bg-surface dark:bg-white/10">
+              <div
+                className="h-full bg-accent transition-[width] duration-300"
+                style={{ width: `${((etapa + 1) / TOTAL) * 100}%` }}
+              />
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-5 pb-5 pt-5 sm:px-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                Pergunta {etapa + 1} de {TOTAL}
+              </p>
               <h2
                 id="pesquisa-perfil-titulo"
-                className="font-[family-name:var(--font-outfit)] text-lg font-bold tracking-tight sm:text-xl"
+                ref={tituloRef}
+                tabIndex={-1}
+                className="mt-2 text-lg font-bold leading-snug outline-none sm:text-xl"
               >
-                {TEXTO_TOPO}
+                {textoPergunta(pergunta.texto, produto)}
               </h2>
+
+              {pergunta.codigo === "crenca" ? (
+                <div
+                  role="radiogroup"
+                  aria-labelledby="pesquisa-perfil-titulo"
+                  className="mt-5 grid grid-cols-5 gap-2"
+                >
+                  {pergunta.opcoes.map((o) => {
+                    const marcada = respostas[pergunta.codigo] === o.valor;
+                    return (
+                      <button
+                        key={o.valor}
+                        type="button"
+                        role="radio"
+                        aria-checked={marcada}
+                        onClick={() => marcar(pergunta.codigo, o.valor)}
+                        className={[
+                          "rounded-xl border py-3 text-center text-base font-semibold transition-colors",
+                          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                          marcada
+                            ? "border-accent bg-accent text-accent-foreground"
+                            : "border-border bg-card hover:border-accent/50 dark:border-white/15 dark:bg-surface dark:hover:border-accent/60",
+                        ].join(" ")}
+                      >
+                        {o.texto}
+                      </button>
+                    );
+                  })}
+                  <div className="col-span-5 mt-1 flex justify-between text-xs text-muted">
+                    <span>Nada</span>
+                    <span>Muito</span>
+                  </div>
+                </div>
+              ) : (
+                <div
+                  role="radiogroup"
+                  aria-labelledby="pesquisa-perfil-titulo"
+                  className="mt-5 space-y-2.5"
+                >
+                  {pergunta.opcoes.map((o) => {
+                    const marcada = respostas[pergunta.codigo] === o.valor;
+                    return (
+                      <button
+                        key={o.valor}
+                        type="button"
+                        role="radio"
+                        aria-checked={marcada}
+                        onClick={() => marcar(pergunta.codigo, o.valor)}
+                        className={classeOpcao(marcada)}
+                      >
+                        <span>{o.texto}</span>
+                        <Marcador marcada={marcada} />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
-            <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
-              {PERGUNTAS.map((p, i) => {
-                const crenca = p.codigo === "crenca";
-                return (
-                  <fieldset key={p.codigo}>
-                    <legend className="text-[15px] font-semibold leading-snug">
-                      {i + 1}. {textoPergunta(p.texto, produto)}
-                    </legend>
-                    <div
-                      className={
-                        crenca
-                          ? "mt-3 grid grid-cols-5 gap-2 sm:grid-cols-10"
-                          : "mt-3 flex flex-wrap gap-2"
-                      }
-                    >
-                      {p.opcoes.map((o) => {
-                        const marcada = respostas[p.codigo] === o.valor;
-                        return (
-                          <button
-                            key={o.valor}
-                            type="button"
-                            aria-pressed={marcada}
-                            onClick={() =>
-                              setRespostas((r) => ({ ...r, [p.codigo]: o.valor }))
-                            }
-                            className={[
-                              "rounded-xl border px-3 py-2 text-sm font-medium transition-colors",
-                              crenca ? "text-center" : "text-left",
-                              marcada
-                                ? "border-accent bg-accent text-accent-foreground"
-                                : "border-border bg-card hover:bg-surface",
-                            ].join(" ")}
-                          >
-                            {o.texto}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </fieldset>
-                );
-              })}
-            </div>
-
-            <div className="border-t border-border px-5 py-4 sm:px-6">
+            <div className="border-t border-border px-5 py-4 dark:border-white/10 sm:px-6">
               {erro ? (
-                <p className="mb-3 text-sm text-red-500" role="alert">
+                <p className="mb-3 text-sm text-red-600 dark:text-red-400" role="alert">
                   {erro}
                 </p>
               ) : null}
-              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   className="btn-ghost"
-                  onClick={responderDepois}
+                  onClick={() => setEtapa((e) => e - 1)}
+                  disabled={pending}
+                >
+                  ← Voltar
+                </button>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={continuar}
+                  disabled={!respondida || pending || (ultima && !completa)}
+                >
+                  {ultima
+                    ? pending
+                      ? "Enviando…"
+                      : "Enviar respostas"
+                    : "Continuar →"}
+                </button>
+              </div>
+              <div className="mt-2 text-center">
+                <button
+                  type="button"
+                  className="text-xs text-muted underline-offset-2 hover:text-foreground hover:underline"
+                  onClick={() => responderDepoisRef.current()}
                   disabled={pending}
                 >
                   Responder depois
                 </button>
-                <div className="flex flex-col items-stretch gap-1 sm:items-end">
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={enviar}
-                    disabled={!completa || pending}
-                  >
-                    {pending ? "Enviando…" : "Enviar respostas"}
-                  </button>
-                  {!completa ? (
-                    <span className="text-center text-xs text-muted sm:text-right">
-                      {respondidas} de {PERGUNTAS.length} respondidas
-                    </span>
-                  ) : null}
-                </div>
               </div>
             </div>
           </>
