@@ -75,6 +75,16 @@ describe("mapaOfertasHubla — fallback oficial", () => {
         }),
         "pro",
       );
+      // F053 — Elite público de /planos (R$ 1.497): antes caía em pro
+      assert.equal(
+        planoDoEventoHubla({
+          productId: "VL3e0iDO3A32SyjJWr9S",
+          offerIds: ["KzZcctWwE1XeNKfb2rWe"],
+          productMap: new Map([["VL3e0iDO3A32SyjJWr9S", "pro"]]),
+          offerMap,
+        }),
+        "elite",
+      );
       // F053 — PRO do funil /v-class (cópia do à vista): antes era ignorado
       assert.equal(
         planoDoEventoHubla({

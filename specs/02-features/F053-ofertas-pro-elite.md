@@ -75,7 +75,9 @@ entitlement Orion Free; não dispara WA/e-mail no webhook.
 
 ## Elite — R$ 997 (boleto R$ 1.297)
 
-Cartão/Pix (Hubla): [https://pay.hub.la/v1SsMcVXNip7Mn5A2pNH](https://pay.hub.la/v1SsMcVXNip7Mn5A2pNH)
+Cartão/Pix (Hubla), checkout de `/planos`: [https://pay.hub.la/KzZcctWwE1XeNKfb2rWe](https://pay.hub.la/KzZcctWwE1XeNKfb2rWe) — R$ 1.497.
+
+Upsell de 1 clique do funil Builders Club: [https://pay.hub.la/v1SsMcVXNip7Mn5A2pNH](https://pay.hub.la/v1SsMcVXNip7Mn5A2pNH) — R$ 997, só no upsell; não aparece em `/planos` (2026-12-03: antes era o checkout de `/planos`).
 
 Boleto (TMB, R$ 1.297):
 
@@ -117,7 +119,7 @@ Envs:
 | `HUBLA_PRODUCT_ID_PRO` | Produto PRO **separado**, se a Hubla criar um |
 | `HUBLA_PRODUCT_ID_ELITE` | Produto Elite **separado**, se a Hubla criar um |
 | `HUBLA_OFFER_ID_PRO` | Offer id(s) do PRO (vírgula + oficiais: à vista `XaY8QNfZlOO1XBgjzMfY` e mensal `drj7n2oUUYP5CBvzu7b7`). Preço na Hubla pode mudar — o id é que conta. |
-| `HUBLA_OFFER_ID_ELITE` | Offer id(s) do Elite (vírgula + oficiais: público `v1SsMcVXNip7Mn5A2pNH`, alunos `SFykfBk80jkM1sAVJKxV`, Europa €50 `1mGgy9MVD11CJdnsLEov`, Europa €60 `cXqc4mz6YZFE4GKjGFUz`). Sem ela, oferta desconhecida no produto Club segue o mapa de produto (`HUBLA_PRODUCT_ID` → **pro**) |
+| `HUBLA_OFFER_ID_ELITE` | Offer id(s) do Elite (vírgula + oficiais: público `KzZcctWwE1XeNKfb2rWe`, upsell do funil `v1SsMcVXNip7Mn5A2pNH`, alunos `SFykfBk80jkM1sAVJKxV`, Europa €50 `1mGgy9MVD11CJdnsLEov`, Europa €60 `cXqc4mz6YZFE4GKjGFUz`). Sem ela, oferta desconhecida no produto Club segue o mapa de produto (`HUBLA_PRODUCT_ID` → **pro**) |
 
 Webhook aceita o produto Club (e quaisquer IDs do mapa). Sem nenhum product id
 e sem nenhum offer id → 503 (F021).
