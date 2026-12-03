@@ -224,7 +224,7 @@ function DesafioLink({ locked, subtitle, onNavigate }: { locked: boolean; subtit
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-[15px] font-semibold">Desafio 45 dias</span>
-        <span className={`truncate text-xs ${active ? "text-white/85" : "text-muted"}`}>{locked ? "PRO e Elite" : subtitle}</span>
+        <span className={`truncate text-xs ${active ? "text-white/85" : "text-muted"}`}>{locked ? "Só no Elite" : subtitle}</span>
       </span>
       {locked && <LockIcon />}
     </>
@@ -660,7 +660,7 @@ function ShellInner({
           <div className="my-3 border-t border-border" />
           <FeedLink />
           <AulasLink />
-          <DesafioLink locked={!isPaid} subtitle={desafioSubtitle} />
+          <DesafioLink locked={!isElite} subtitle={desafioSubtitle} />
           <div className="my-3 border-t border-border" />
           <SpaceNav spaces={spaces} isPaid={isPaid} />
           <div className="my-3 border-t border-border" />
@@ -710,7 +710,7 @@ function ShellInner({
               <div className="my-3 border-t border-border" />
               <FeedLink onNavigate={() => setDrawerOpen(false)} />
               <AulasLink onNavigate={() => setDrawerOpen(false)} />
-              <DesafioLink locked={!isPaid} subtitle={desafioSubtitle} onNavigate={() => setDrawerOpen(false)} />
+              <DesafioLink locked={!isElite} subtitle={desafioSubtitle} onNavigate={() => setDrawerOpen(false)} />
               <div className="my-3 border-t border-border" />
               <SpaceNav
                 spaces={spaces}

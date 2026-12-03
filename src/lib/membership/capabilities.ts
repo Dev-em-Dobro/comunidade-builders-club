@@ -220,9 +220,10 @@ export const UPGRADE_REASON_COPY: Record<
     title: "Orion entra no PRO",
     body: "O motor de prospecção para achar e priorizar cliente local. O PRO libera no teto Free; o Elite roda com limites de Pro por 90 dias.",
   },
+  /** F139 — só Elite: o cadeado aparece para free, restrito e PRO. */
   desafio: {
-    title: "Desafio 45 dias",
-    body: "Participe da turma e acompanhe sua prospecção até o primeiro cliente. Disponível no PRO e no Elite.",
+    title: "O Desafio 45 dias entra no Elite",
+    body: "Participe da turma e acompanhe sua prospecção até o primeiro cliente, com meta semanal, check-in e ranking. Exclusivo do plano Elite.",
   },
   /**
    * F069 — continuidade da faixa de Boas-vindas: quem clicou lá cai numa
@@ -278,6 +279,7 @@ export const UPGRADE_REASON_COPY: Record<
 const MOTIVOS_SO_ELITE: ReadonlySet<UpgradeReason> = new Set<UpgradeReason>([
   "materiais-elite",
   "whatsapp-elite",
+  "desafio",
   "upgrade-elite-menu",
   "upgrade-elite-aulas",
 ]);
