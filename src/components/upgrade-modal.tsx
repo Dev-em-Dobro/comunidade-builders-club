@@ -116,8 +116,12 @@ export function UpgradeProvider({
 
   const copy = UPGRADE_REASON_COPY[reason];
   const eliteOnly = isPaid && !isElite;
-  /** F105 — WhatsApp Elite usa a copy do motivo mesmo para quem já é PRO. */
-  const usarCopyMotivo = !eliteOnly || reason === "whatsapp-elite";
+  /**
+   * F105 / F139 — WhatsApp Elite e Desafio usam a copy do motivo mesmo para
+   * quem já é PRO.
+   */
+  const usarCopyMotivo =
+    !eliteOnly || reason === "whatsapp-elite" || reason === "desafio";
   const planosHref = hrefPlanos({
     motivo: reason,
     destaque: eliteOnly || isMotivoSoElite(reason) ? "elite" : undefined,
