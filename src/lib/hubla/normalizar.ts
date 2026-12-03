@@ -68,13 +68,18 @@ export function emailDoEvento(event: HublaWebhookEventLike): string | null {
   return emailsDoEvento(event)[0] ?? null;
 }
 
-/** Todos os e-mails do payload, já normalizados e sem duplicata. */
+/**
+ * Todos os e-mails do payload, já normalizados e sem duplicata.
+ * F137 — o e-mail digitado no checkout (pagador) vem primeiro: é o que a
+ * pessoa usa para entrar no Club. `user.email` é a conta Hubla, que pode ser
+ * outra quando a Hubla junta a compra numa conta antiga.
+ */
 export function emailsDoEvento(event: HublaWebhookEventLike): string[] {
   const candidatos = [
-    event.user?.email,
     event.subscription?.payer?.email,
-    event.invoice?.user?.email,
     event.invoice?.payer?.email,
+    event.user?.email,
+    event.invoice?.user?.email,
   ];
   const vistos = new Set<string>();
   const emails: string[] = [];

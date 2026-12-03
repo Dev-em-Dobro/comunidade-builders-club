@@ -95,7 +95,14 @@ export type AcaoAllowlist =
       subscriptionId?: string;
       cobranca: CobrancaHubla;
     }
-  | { acao: "revogar"; email: string; productId: string; cobranca: CobrancaHubla }
+  | {
+      acao: "revogar";
+      email: string;
+      /** F137 — todos os e-mails do evento (checkout primeiro). */
+      emails: string[];
+      productId: string;
+      cobranca: CobrancaHubla;
+    }
   | { acao: "ignorar"; motivo: string };
 
 export const EVENTOS_CONCEDER = new Set([

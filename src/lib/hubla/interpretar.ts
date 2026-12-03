@@ -93,7 +93,7 @@ export function interpretarEventoHubla(
   }
 
   if (EVENTOS_REVOGAR.has(tipo)) {
-    return { acao: "revogar", email, productId, cobranca };
+    return { acao: "revogar", email, emails, productId, cobranca };
   }
 
   return { acao: "ignorar", motivo: `tipo não tratado: ${tipo}` };
