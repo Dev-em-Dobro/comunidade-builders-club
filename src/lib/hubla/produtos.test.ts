@@ -95,6 +95,16 @@ describe("mapaOfertasHubla — fallback oficial", () => {
         }),
         "pro",
       );
+      // F053 — PRO da página de upsell do CRM (sem o Elite depois): antes era ignorado
+      assert.equal(
+        planoDoEventoHubla({
+          productId: "VL3e0iDO3A32SyjJWr9S",
+          offerIds: ["MTV8GdOgQrUxNe4F9sC1"],
+          productMap: new Map([["VL3e0iDO3A32SyjJWr9S", "pro"]]),
+          offerMap,
+        }),
+        "pro",
+      );
       // F120 — Black Infinita → elite (flag vitalicio é no interpretar)
       for (const blackId of [
         "YKPMuMwSBhPBb7UUuDlX",
