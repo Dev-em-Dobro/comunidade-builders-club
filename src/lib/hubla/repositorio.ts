@@ -411,7 +411,7 @@ export async function aplicarAcaoAllowlist(
     // de quem já tem conta; se rodasse antes, o Free já chegaria aqui como PRO e a
     // conversão Free→Pago (convertedToPaidAt) nunca seria marcada.
     const resultado = await concederPago(
-      acao.emails.length > 0 ? acao.emails : [acao.email],
+      emailsDaAcao(acao),
       acao.plan,
       acao.cobranca,
       recebidoEm,
@@ -427,37 +427,52 @@ export async function aplicarAcaoAllowlist(
       `plan=${acao.plan}`,
       acao.vitalicio ? "vitalicio=1" : null,
     ].filter(Boolean);
-    await addAllowedEmail({
-      email: acao.email,
-      source: "hubla",
-      note: noteParts.join("; "),
-      tier: acao.plan,
-      paidAt,
-      eliteStartedAt: acao.plan === "elite" ? acao.cobranca.pagoEm ?? undefined : undefined,
-      vitalicio: acao.vitalicio === true,
-    });
+    // F137 — todos os e-mails do evento: checkout e conta Hubla podem diferir.
+    for (const email of emailsDaAcao(acao)) {
+      await addAllowedEmail({
+        email,
+        source: "hubla",
+        note: noteParts.join("; "),
+        tier: acao.plan,
+        paidAt,
+        eliteStartedAt: acao.plan === "elite" ? acao.cobranca.pagoEm ?? undefined : undefined,
+        vitalicio: acao.vitalicio === true,
+      });
+    }
     return resultado;
   }
 
+  // F137 — revoga em todos os e-mails do evento; o 1º (checkout) define o vínculo.
+  let membershipId: string | null = null;
+  for (const email of emailsDaAcao(acao)) {
+    const id = await revogarEmail(email);
+    membershipId ??= id;
+  }
+  return { membershipId, conversao: false };
+}
+
+function emailsDaAcao(acao: { email: string; emails?: string[] }): string[] {
+  const lista = acao.emails && acao.emails.length > 0 ? acao.emails : [acao.email];
+  return [...new Set(lista)];
+}
+
+async function revogarEmail(email: string): Promise<string | null> {
   // F120 — não remove allowlist nem desce vitalício.
-  const userRevogar = await findUserByEmail(acao.email);
+  const userRevogar = await findUserByEmail(email);
   if (userRevogar) {
     const m = await prisma.membership.findUnique({
       where: { userId: userRevogar.id },
       select: { vitalicio: true, id: true },
     });
-    if (m?.vitalicio) {
-      return { membershipId: m.id, conversao: false };
-    }
+    if (m?.vitalicio) return m.id;
   }
 
   try {
-    await removeAllowedEmail(acao.email);
+    await removeAllowedEmail(email);
   } catch {
     // já ausente — ok
   }
-  const membershipId = await downgradeParaFree(acao.email);
-  return { membershipId, conversao: false };
+  return downgradeParaFree(email);
 }
 
 /**

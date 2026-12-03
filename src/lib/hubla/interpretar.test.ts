@@ -259,16 +259,54 @@ describe("interpretarEventoHubla — F014 / F059", () => {
     });
   }
 
-  it("reúne e-mails do user, pagador da assinatura e da fatura", () => {
+  it("F137 — reúne e-mails com o do checkout (pagador) primeiro", () => {
     const emails = emailsDoEvento({
       user: { email: "User@Example.com" },
       subscription: { payer: { email: "pagador@hubla.com" } },
       invoice: { payer: { email: "  FATURA@hubla.com  " } },
     });
     assert.deepEqual(emails, [
-      "user@example.com",
       "pagador@hubla.com",
       "fatura@hubla.com",
+      "user@example.com",
     ]);
+  });
+
+  it("F137 — conta Hubla ≠ e-mail do checkout: conceder e revogar levam os dois", () => {
+    const base = {
+      user: { id: "u1", email: "conta-antiga@example.com" },
+      product: { id: "VL3e0iDO3A32SyjJWr9S", name: "Builders Club" },
+      products: [
+        {
+          id: "VL3e0iDO3A32SyjJWr9S",
+          offers: [{ id: "XaY8QNfZlOO1XBgjzMfY", name: "Builders Club Pro" }],
+        },
+      ],
+      subscription: {
+        id: "s1",
+        status: "active",
+        payer: { email: "checkout@example.com" },
+      },
+    };
+    const conceder = interpretarEventoHubla(
+      { type: "customer.member_added", event: base },
+      { productPlanMap: mapaProdutosHubla(), offerPlanMap: mapaOfertasHubla() },
+    );
+    assert.equal(conceder.acao, "conceder");
+    if (conceder.acao !== "conceder") return;
+    assert.equal(conceder.plan, "pro");
+    assert.equal(conceder.email, "checkout@example.com");
+    assert.deepEqual(conceder.emails, ["checkout@example.com", "conta-antiga@example.com"]);
+
+    const revogar = interpretarEventoHubla(
+      {
+        type: "customer.member_removed",
+        event: { ...base, subscription: { ...base.subscription, status: "inactive" } },
+      },
+      { productPlanMap: mapaProdutosHubla(), offerPlanMap: mapaOfertasHubla() },
+    );
+    assert.equal(revogar.acao, "revogar");
+    if (revogar.acao !== "revogar") return;
+    assert.deepEqual(revogar.emails, ["checkout@example.com", "conta-antiga@example.com"]);
   });
 });
