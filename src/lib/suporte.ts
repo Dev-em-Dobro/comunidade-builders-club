@@ -14,6 +14,13 @@ export const WHATSAPP_SUPORTE = (
   process.env.NEXT_PUBLIC_WHATSAPP_SUPORTE ?? ""
 ).replace(/\D/g, "");
 
+/**
+ * F135 — botão da página de acesso cancelado. Link fixo, pedido pelo produto,
+ * independente de `NEXT_PUBLIC_WHATSAPP_SUPORTE`.
+ */
+export const WHATSAPP_SUPORTE_ACESSO_CANCELADO_URL =
+  "https://wa.me/5551926340759?text=Ol%C3%A1%2C%20preciso%20de%20suporte";
+
 /** E-mail de suporte — mesmo endereço do contato legal. */
 export const EMAIL_SUPORTE = "suportedevquest@gmail.com";
 

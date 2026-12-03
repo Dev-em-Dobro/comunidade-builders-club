@@ -1,7 +1,7 @@
 # F114 — Vitrine `/planos` só Elite
 
 ## Status
-Implementada — 2026-10-21
+Implementada — 2026-10-21 · PRO anual reativado na [F134](F134-vitrine-planos-volta-pro.md)
 
 Depende de: [F053](F053-ofertas-pro-elite.md) (ofertas, checkouts Hubla, webhook).
 

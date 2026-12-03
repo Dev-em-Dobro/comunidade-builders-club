@@ -19,15 +19,15 @@ describe("ofertaElite", () => {
   });
 });
 
-describe("vitrine de /planos (F114)", () => {
-  it("mostra só o Elite — PRO e mensal continuam no checkout, fora da página", () => {
-    assert.deepEqual(PLANOS_VISIVEIS_NA_VITRINE, ["elite"]);
+describe("vitrine de /planos (F114, F134)", () => {
+  it("mostra PRO anual e Elite — mensal continua no checkout, fora da página", () => {
+    assert.deepEqual(PLANOS_VISIVEIS_NA_VITRINE, ["pro", "elite"]);
     assert.equal(vitrineMostra("elite"), true);
-    assert.equal(vitrineMostra("pro"), false);
+    assert.equal(vitrineMostra("pro"), true);
     assert.equal(vitrineMostra("proMensal"), false);
   });
 
-  it("não apaga as ofertas PRO/mensal — só esconde na vitrine", () => {
+  it("não apaga a oferta mensal — só esconde na vitrine", () => {
     assert.match(ofertaPro().checkoutUrl, /pay\.hub\.la\//);
     assert.match(ofertaProMensal().checkoutUrl, /pay\.hub\.la\//);
     assert.equal(ofertaPro().id, "pro");
