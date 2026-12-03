@@ -58,13 +58,22 @@ dia), mas não conta como adiamento.
 
 ## Tela
 
-- Uma tela só, com as 7 perguntas à vista (rolagem, sem passo a passo).
-- Um clique por pergunta (botões de opção), sem texto livre.
-- Topo: **"7 perguntas rápidas para a gente conhecer quem está chegando e
-  melhorar o curso."** Sem promessa de personalização.
-- **Enviar** só fica ativo com as 7 respondidas; o servidor também recusa
-  envio incompleto. Não existe resposta pela metade: ou envia tudo, ou
-  "Responder depois".
+Revisão de 2026-12-03 (pedido do Roberto após testar em HML): passo a passo.
+
+- **Capa:** "7 perguntas rápidas para a gente conhecer quem está chegando e
+  melhorar o curso." com o botão **Começar**. Sem promessa de personalização.
+- **Uma pergunta por etapa**, na ordem da tabela, com "Pergunta N de 7" e
+  barra de progresso. **Voltar** e **Continuar**; Continuar só ativa com a
+  pergunta respondida. Na 7ª, o botão é **Enviar respostas**.
+- Um clique por pergunta, sem texto livre. Cada opção é uma linha inteira
+  clicável com o marcador à direita; a marcada ganha borda e fundo em
+  destaque na cor da comunidade. No modo escuro as linhas têm borda e fundo
+  com mais contraste. A crença (1–10) fica numa grade de dez botões com o
+  mesmo destaque.
+- **"Responder depois"** fica disponível na capa e em todas as etapas.
+- Só envia com as 7 respondidas (o servidor também recusa incompleto). Não
+  existe resposta pela metade: sair no meio = "Responder depois", e nada do
+  que foi marcado é gravado.
 
 ### Perguntas e códigos
 
@@ -158,7 +167,8 @@ Content-Type: application/json
 
 - [ ] Comprador novo entra em Aulas pela primeira vez: a pesquisa abre antes das aulas
 - [ ] Antes de entrar em Aulas, a pesquisa não abre em outras páginas
-- [ ] Enviar fica desativado até as 7 respostas; o servidor recusa incompleto
+- [ ] Capa, depois uma pergunta por etapa; Continuar só com a pergunta respondida
+- [ ] Enviar só na 7ª, com as 7 respondidas; o servidor recusa incompleto
 - [ ] "Responder depois" fecha, mostra as aulas e soma um adiamento
 - [ ] No mesmo dia (Brasília) a pesquisa não reabre
 - [ ] No dia seguinte, abre na primeira página da comunidade
