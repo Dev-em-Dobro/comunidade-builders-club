@@ -17,6 +17,7 @@ import {
 } from "@/lib/membership/checkout";
 import { temAceiteGarantiaVigente } from "@/lib/membership/aceite-garantia";
 import { PlanCards } from "@/components/plan-cards";
+import { comUtmCheckout } from "@/lib/membership/checkout-utm";
 
 /** Layout anterior de `/planos` — mantido para comparação/rollback. */
 export const metadata: Metadata = {
@@ -60,7 +61,34 @@ export default async function PlanosV1Page({ searchParams }: Props) {
       ? UPGRADE_REASON_COPY.orion
       : UPGRADE_REASON_COPY.geral;
 
-  const offers = ofertasBuildersClub();
+  // F141 — UTMs no checkout Hubla (o boleto TMB fica como está).
+  const ofertas = ofertasBuildersClub();
+  const offers = {
+    pro: {
+      ...ofertas.pro,
+      checkoutUrl: comUtmCheckout(ofertas.pro.checkoutUrl, {
+        pagina: "planos-v2",
+        plano: "pro_anual",
+        motivo,
+      }),
+    },
+    proMensal: {
+      ...ofertas.proMensal,
+      checkoutUrl: comUtmCheckout(ofertas.proMensal.checkoutUrl, {
+        pagina: "planos-v2",
+        plano: "pro_mensal",
+        motivo,
+      }),
+    },
+    elite: {
+      ...ofertas.elite,
+      checkoutUrl: comUtmCheckout(ofertas.elite.checkoutUrl, {
+        pagina: "planos-v2",
+        plano: "elite",
+        motivo,
+      }),
+    },
+  };
   const currentPlan = isElite ? "elite" : isPaid ? "pro" : "none";
   const garantiaJaAceita = user
     ? await temAceiteGarantiaVigente(user.id)
@@ -74,9 +102,7 @@ export default async function PlanosV1Page({ searchParams }: Props) {
         <p className="font-[family-name:var(--font-outfit)] text-sm font-semibold uppercase tracking-[0.12em] text-accent">
           {NOME_PRODUTO}
         </p>
-        <h1 className="page-title mt-2">
-          {anonima ? "Planos" : "Ver planos"}
-        </h1>
+        <h1 className="page-title mt-2">{anonima ? "Planos" : "Ver planos"}</h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">
           {isElite
             ? "Você já está no Elite. Orion, reunião semanal e o restante do Club já entram no seu plano."
