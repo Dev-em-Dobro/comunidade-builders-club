@@ -26,6 +26,10 @@ export default async function AguardandoPage() {
   if (membership?.status === "active") {
     redirect("/");
   }
+  // F134 — revogado tem página própria, com o botão de suporte.
+  if (membership?.status === "revoked") {
+    redirect("/acesso-cancelado");
+  }
 
   return (
     <div className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4">
@@ -38,9 +42,8 @@ export default async function AguardandoPage() {
         </p>
         <h1 className="mt-4 text-lg font-semibold">Aguardando ativação</h1>
         <p className="mt-2 text-sm text-muted">
-          {membership?.status === "revoked"
-            ? "Seu acesso foi revogado. Fale com um administrador."
-            : "Sua conta foi criada. Um administrador precisa ativar seu membership para liberar o feed."}
+          Sua conta foi criada. Um administrador precisa ativar seu membership
+          para liberar o feed.
         </p>
         <p className="mt-4 text-xs text-muted">Logado como {user.email}</p>
         <div className="mt-6 flex gap-2">

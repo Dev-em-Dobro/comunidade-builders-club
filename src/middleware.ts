@@ -26,7 +26,8 @@ function isProtectedPath(pathname: string): boolean {
     pathname.startsWith("/nova") ||
     pathname.startsWith("/entregaveis") ||
     pathname.startsWith("/admin") ||
-    pathname.startsWith("/aguardando")
+    pathname.startsWith("/aguardando") ||
+    pathname.startsWith("/acesso-cancelado")
   );
 }
 

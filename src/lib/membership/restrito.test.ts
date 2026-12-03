@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { canWatchLesson } from "@/lib/aulas/access";
 import { nasceRestrita } from "./bootstrap";
 import { isRestritoMembership } from "./capabilities";
-import { entradaPorModulos } from "./restrito";
+import { entradaPorCompras, entradaPorModulos } from "./restrito";
 
 const base = { status: "active", role: "member" } as const;
 
@@ -79,8 +79,38 @@ describe("entradaPorModulos — F128", () => {
     assert.equal(entradaPorModulos(["crm-com-ia", "site"]), "/aulas");
   });
 
-  it("nenhum (reembolsou): cai em planos", () => {
+  it("nenhum publicado: cai em planos", () => {
     assert.equal(entradaPorModulos([]), "/planos");
+  });
+});
+
+describe("entradaPorCompras — F134", () => {
+  it("sem nenhuma compra (reembolsou): acesso cancelado", () => {
+    assert.equal(entradaPorCompras([]), "/acesso-cancelado");
+  });
+
+  it("compra publicada: cai direto no módulo", () => {
+    assert.equal(
+      entradaPorCompras([{ slug: "crm-com-ia", published: true }]),
+      "/aulas/crm-com-ia",
+    );
+  });
+
+  it("só compra de módulo despublicado: segue em planos", () => {
+    assert.equal(
+      entradaPorCompras([{ slug: "crm-com-ia", published: false }]),
+      "/planos",
+    );
+  });
+
+  it("ignora despublicado ao contar módulos", () => {
+    assert.equal(
+      entradaPorCompras([
+        { slug: "velho", published: false },
+        { slug: "crm-com-ia", published: true },
+      ]),
+      "/aulas/crm-com-ia",
+    );
   });
 });
 
