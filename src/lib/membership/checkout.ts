@@ -83,11 +83,12 @@ export type OfferBilling = "installments" | "monthly";
  *
  * Chaves batem com `ofertasBuildersClub()`, não com `ClubOffer.id` (PRO à
  * vista e PRO Mensal compartilham `id: "pro"`). Checkout Hubla, webhook e
- * permissão **não** leem isto: só a vitrine. Para reabrir Mensal/PRO,
- * inclua `"pro"` e `"proMensal"`.
+ * permissão **não** leem isto: só a vitrine. F134 — PRO anual voltou;
+ * para reabrir o Mensal, inclua `"proMensal"`.
  */
 export type ChaveOfertaVitrine = "pro" | "proMensal" | "elite";
 export const PLANOS_VISIVEIS_NA_VITRINE: readonly ChaveOfertaVitrine[] = [
+  "pro",
   "elite",
 ];
 

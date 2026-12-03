@@ -17,7 +17,8 @@ import {
 /**
  * F063 — `/planos` é rota pública.
  * UI atual = layout v2 (PRO mensal/anual + Elite). Anterior em `/planos-v2`.
- * F114 — a vitrine filtra por `PLANOS_VISIVEIS_NA_VITRINE` (hoje só Elite).
+ * F114 — a vitrine filtra por `PLANOS_VISIVEIS_NA_VITRINE`.
+ * F134 — hoje PRO anual + Elite (mensal segue fora).
  * F133 — X no topo e "Agora não" sob a compra devolvem o usuário de onde veio.
  */
 export const metadata: Metadata = {
@@ -173,9 +174,7 @@ export default function PlanosPage() {
               >
                 Entrar no PRO anual
               </TrackedCheckoutLink>
-              {!mostraElite ? (
-                <BotaoRecusar className="mt-2" />
-              ) : null}
+              <BotaoRecusar className="mt-2" />
               </>
               ) : null}
             </div>
