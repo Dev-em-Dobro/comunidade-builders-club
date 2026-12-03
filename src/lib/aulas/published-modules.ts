@@ -14,10 +14,20 @@ const publishedLessons = {
   },
 };
 
+/**
+ * F140 — módulos raiz escondidos do catálogo sem despublicar no banco.
+ * Para reativar, tire o slug desta lista.
+ */
+export const MODULOS_OCULTOS: readonly string[] = ["jev-aplicado-ao-mundo-real"];
+
 /** Catálogo publicado com todos os escalares (inclui `freeAccess`). */
 export async function queryPublishedModules() {
   return prisma.module.findMany({
-    where: { published: true, parentId: null },
+    where: {
+      published: true,
+      parentId: null,
+      slug: { notIn: [...MODULOS_OCULTOS] },
+    },
     include: {
       lessons: publishedLessons,
       children: {
@@ -39,7 +49,7 @@ export async function queryPublishedModules() {
 
 const listPublishedModulesCached = unstable_cache(
   queryPublishedModules,
-  ["published-modules", "free-access-v1"],
+  ["published-modules", "free-access-v1", "f140-ocultos"],
   { revalidate: 120, tags: ["aulas"] },
 );
 
