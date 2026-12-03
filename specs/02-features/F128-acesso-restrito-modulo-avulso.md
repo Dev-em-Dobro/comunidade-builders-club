@@ -85,8 +85,9 @@ O bloqueio vale na página, não só no menu.
 
 - A barra lateral mostra só **Aulas** aberta. Os outros itens aparecem com
   cadeado e abrem o convite de upgrade.
-- O convite fala em subir para o **Elite** (a página de planos mostra só o
-  Elite, F114).
+- O convite fala do plano mínimo de cada item: quase tudo é **PRO**
+  ([F136](F136-popup-plano-minimo-sem-tema.md)); antes dizia Elite porque a
+  vitrine só mostrava o Elite (F114).
 - Faixas do topo (Black, Imersão, Bastidores) e o banner de Boas-vindas
   continuam aparecendo: são venda.
 

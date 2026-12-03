@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 /**
  * F133 — fechar páginas avulsas (`/planos`, `/garantia`, termos...).
@@ -44,7 +43,7 @@ function XIcon() {
   );
 }
 
-/** X no canto superior direito, ao lado do toggle de tema. */
+/** X no canto superior direito. */
 export function BotaoFechar() {
   const voltar = useVoltar();
   return (
@@ -80,7 +79,7 @@ export function BotaoRecusar({
   );
 }
 
-/** Canto superior direito das páginas avulsas: tema + fechar. */
+/** Canto superior direito das páginas avulsas: só o fechar (F136 tirou o tema). */
 export function AcoesTopoPagina({
   className = "absolute right-4 top-4 z-10",
 }: {
@@ -88,7 +87,6 @@ export function AcoesTopoPagina({
 }) {
   return (
     <div className={`flex items-center gap-1 ${className}`}>
-      <ThemeToggle variant="icon" />
       <BotaoFechar />
     </div>
   );

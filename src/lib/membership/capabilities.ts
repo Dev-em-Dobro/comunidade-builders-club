@@ -238,18 +238,32 @@ export const UPGRADE_REASON_COPY: Record<
     body: "O grupo é exclusivo do plano Elite. No Elite você entra no grupo com acompanhamento mais próximo. Se quiser, veja o Elite na página de planos.",
   },
   /**
-   * F128 — quem comprou só um módulo. O convite é para o Elite: a página de
-   * planos mostra só ele (F114).
+   * F128 / F136 — quem comprou só um módulo. Tudo que o menu tranca para
+   * essa conta já abre no PRO; o Elite aparece como o passo além.
    */
   restrito: {
-    title: "Isso entra no Elite",
-    body: "Seu acesso hoje é ao módulo que você comprou. O Elite abre a formação completa, os materiais de apoio, a comunidade e o grupo de WhatsApp.",
+    title: "Isso entra no PRO",
+    body: "Seu acesso hoje é ao módulo que você comprou. O PRO abre a formação completa, os materiais de apoio, o Orion e a comunidade. O Elite soma lives semanais, grupo de WhatsApp e acompanhamento próximo.",
   },
   geral: {
     title: PROMESSA_PRIMEIRO_CLIENTE,
     body: "Dois planos, o mesmo objetivo. Formação completa, skills, templates e a comunidade que já está fechando cliente.",
   },
 };
+
+/**
+ * F136 — motivos cujo plano mínimo é o Elite. Todo o resto abre no PRO.
+ * Para a conta restrita, esses mantêm a copy própria; os demais viram
+ * `restrito` (que fala em PRO).
+ */
+const MOTIVOS_SO_ELITE: ReadonlySet<UpgradeReason> = new Set<UpgradeReason>([
+  "materiais-elite",
+  "whatsapp-elite",
+]);
+
+export function isMotivoSoElite(reason: UpgradeReason): boolean {
+  return MOTIVOS_SO_ELITE.has(reason);
+}
 
 export function hrefPlanos(opts?: {
   motivo?: UpgradeReason;

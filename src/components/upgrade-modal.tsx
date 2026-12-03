@@ -11,6 +11,7 @@ import {
 } from "react";
 import {
   hrefPlanos,
+  isMotivoSoElite,
   UPGRADE_REASON_COPY,
   type UpgradeReason,
 } from "@/lib/membership/capabilities";
@@ -58,8 +59,9 @@ export function UpgradeProvider({
 
   const openUpgrade = useCallback(
     (r: UpgradeReason = "geral") => {
-      // F128 — para a conta restrita, todo cadeado convida para o Elite.
-      setReason(isRestrito ? "restrito" : r);
+      // F128 / F136 — conta restrita: o cadeado fala do plano mínimo. Quase
+      // tudo abre no PRO (copy `restrito`); motivo só-Elite mantém a própria.
+      setReason(isRestrito && !isMotivoSoElite(r) ? "restrito" : r);
       setOpen(true);
     },
     [isRestrito],
@@ -117,7 +119,7 @@ export function UpgradeProvider({
   const usarCopyMotivo = !eliteOnly || reason === "whatsapp-elite";
   const planosHref = hrefPlanos({
     motivo: reason,
-    destaque: eliteOnly || isRestrito ? "elite" : undefined,
+    destaque: eliteOnly || isMotivoSoElite(reason) ? "elite" : undefined,
   });
 
   return (
@@ -149,7 +151,7 @@ export function UpgradeProvider({
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
               {usarCopyMotivo
                 ? copy.body
-                : "Você já tem o PRO. O Elite libera Orion, reunião semanal em grupo e material extra."}
+                : "Você já tem o PRO. O Elite soma lives semanais, grupo de WhatsApp, Modelo de CMS e acompanhamento próximo."}
             </p>
 
             <div className="mt-6 flex items-center justify-between gap-3">
