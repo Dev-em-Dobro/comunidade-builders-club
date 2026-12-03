@@ -26,7 +26,8 @@
     "mailpit": "docker compose up -d mailpit",
     "perf:lighthouse": "npx tsx scripts/perf-lighthouse.mts",
     "postinstall": "prisma generate",
-    "funil": "npx tsx scripts/funil-presentes.mts"
+    "funil": "npx tsx scripts/funil-presentes.mts",
+    "pesquisa:reenviar": "npx tsx scripts/reenviar-pesquisa-perfil.mts"
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",
