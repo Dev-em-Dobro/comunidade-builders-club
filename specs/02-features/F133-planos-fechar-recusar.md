@@ -17,8 +17,8 @@ link "Lista da garantia" dentro de `/planos`) e as outras páginas legais.
 
 ## Decisão
 
-1. **Botão de fechar (X)** sempre no canto superior direito, ao lado do
-   toggle de tema (`aria-label="Fechar"`), via componente compartilhado
+1. **Botão de fechar (X)** sempre no canto superior direito (o toggle de
+   tema ao lado saiu na [F136](F136-popup-plano-minimo-sem-tema.md)) (`aria-label="Fechar"`), via componente compartilhado
    `AcoesTopoPagina` em `src/components/botao-fechar.tsx`. Usado em
    `/planos`, `/planos-v2` e em `PaginaLegal` (`/garantia`, `/termos`,
    `/privacidade`, `/email/respostas`).
