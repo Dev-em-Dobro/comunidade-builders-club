@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/theme-toggle";
 import {
   ofertaElite,
   ofertaPro,
@@ -9,6 +8,7 @@ import {
   vitrineMostra,
 } from "@/lib/membership/checkout";
 import { NOME_PRODUTO } from "@/lib/produto";
+import { AcoesTopoPagina, BotaoRecusar } from "@/components/botao-fechar";
 import {
   PlanosViewTracker,
   TrackedCheckoutLink,
@@ -18,6 +18,7 @@ import {
  * F063 — `/planos` é rota pública.
  * UI atual = layout v2 (PRO mensal/anual + Elite). Anterior em `/planos-v2`.
  * F114 — a vitrine filtra por `PLANOS_VISIVEIS_NA_VITRINE` (hoje só Elite).
+ * F133 — X no topo e "Agora não" sob a compra devolvem o usuário de onde veio.
  */
 export const metadata: Metadata = {
   title: `Planos — ${NOME_PRODUTO}`,
@@ -76,9 +77,7 @@ export default function PlanosPage() {
   return (
     <main className="relative min-h-dvh px-4 py-10 md:py-16">
       <PlanosViewTracker />
-      <div className="absolute right-4 top-4">
-        <ThemeToggle variant="icon" />
-      </div>
+      <AcoesTopoPagina />
 
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-2xl text-center">
@@ -174,6 +173,9 @@ export default function PlanosPage() {
               >
                 Entrar no PRO anual
               </TrackedCheckoutLink>
+              {!mostraElite ? (
+                <BotaoRecusar className="mt-2" />
+              ) : null}
               </>
               ) : null}
             </div>
@@ -241,6 +243,7 @@ export default function PlanosPage() {
               >
                 Escolher o Elite
               </TrackedCheckoutLink>
+              <BotaoRecusar className="mt-2" />
               <p className="mt-4 text-sm text-muted">
                 Veja as condições da garantia de 90 dias na{" "}
                 <Link
