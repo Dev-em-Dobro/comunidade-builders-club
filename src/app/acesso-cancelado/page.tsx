@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * F134 — quem teve o acesso cancelado (revogado ou restrita que reembolsou o
+ * F135 — quem teve o acesso cancelado (revogado ou restrita que reembolsou o
  * módulo) cai aqui em vez de `/planos`. Quem não está nesse caso volta ao início.
  */
 export default async function AcessoCanceladoPage() {

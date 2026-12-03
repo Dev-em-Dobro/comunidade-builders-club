@@ -26,7 +26,7 @@ export default async function AguardandoPage() {
   if (membership?.status === "active") {
     redirect("/");
   }
-  // F134 — revogado tem página própria, com o botão de suporte.
+  // F135 — revogado tem página própria, com o botão de suporte.
   if (membership?.status === "revoked") {
     redirect("/acesso-cancelado");
   }

@@ -84,7 +84,7 @@ describe("entradaPorModulos — F128", () => {
   });
 });
 
-describe("entradaPorCompras — F134", () => {
+describe("entradaPorCompras — F135", () => {
   it("sem nenhuma compra (reembolsou): acesso cancelado", () => {
     assert.equal(entradaPorCompras([]), "/acesso-cancelado");
   });
