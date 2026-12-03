@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NOME_PRODUTO } from "@/lib/produto";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { AcoesTopoPagina } from "@/components/botao-fechar";
 import { getOptionalUser } from "@/lib/auth/require-user";
 import { prisma } from "@/lib/db";
 import {
@@ -68,9 +68,7 @@ export default async function PlanosV1Page({ searchParams }: Props) {
 
   return (
     <div className="relative min-h-dvh px-4 py-10">
-      <div className="absolute right-4 top-4 z-10">
-        <ThemeToggle variant="icon" />
-      </div>
+      <AcoesTopoPagina />
 
       <div className="feed-wrap-wide">
         <p className="font-[family-name:var(--font-outfit)] text-sm font-semibold uppercase tracking-[0.12em] text-accent">
