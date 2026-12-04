@@ -13,12 +13,12 @@ upgrade), ainda aberto.
 Módulo raiz novo em `/aulas` com a base técnica para quem constrói com IA
 sem saber programar: como a IA funciona, as partes de um sistema, deploy,
 domínio, API, JSON, ambiente de teste e o método de desenhar antes de pedir.
-As aulas de instalação (VS Code, Claude Code, plugins) ficam no módulo
-“Preparar o ambiente”, que é outro módulo e não entra aqui.
+As aulas de instalação ficam no módulo seguinte,
+[F146 — Prepare seu ambiente](F146-modulo-prepare-seu-ambiente.md).
 
 - **Primeiro** do catálogo, para todos os planos.
 - **Destaque visual**: card na linha inteira, borda na cor de destaque,
-  selo “Comece pela base” e a linha “Módulo essencial · PRO e Elite”.
+  selo “Passo 1 · Comece pela base” e a linha “Módulo essencial · PRO e Elite”.
 - **Só PRO e Elite** (`freeAccess` false). Free e conta restrita veem o
   card com cadeado e capa cinza, como os outros módulos pagos. O clique
   abre a pop-up de upgrade quando o PR #227 estiver no ar; até lá, segue o
@@ -31,7 +31,7 @@ As aulas de instalação (VS Code, Claude Code, plugins) ficam no módulo
 | Campo | Valor |
 |-------|-------|
 | Módulo | `fundamentos-para-construir-com-ia` — Fundamentos para construir com IA |
-| `sortOrder` | -1 (abaixo de todos) |
+| `sortOrder` | -2 (abaixo de todos; [F146](F146-modulo-prepare-seu-ambiente.md) fica com -1) |
 | Capa | nenhuma por ora (gradiente com o título) |
 | `freeAccess` | `false` |
 
@@ -61,12 +61,12 @@ mostra **Em breve** e a lista lateral mostra o selo).
 ## Ordem no catálogo
 
 `ordenarCatalogo` (`src/lib/aulas/fundamentos.ts`): Fundamentos primeiro,
-depois o módulo comprado avulso (F126), depois a ordem do banco. Vale também
-para quem comprou o CRM: o CRM fica em segundo.
+Prepare seu ambiente (F146) em segundo, depois o módulo comprado avulso (F126), depois a ordem do banco. Vale também
+para quem comprou o CRM: o CRM fica logo depois dos dois.
 
 ## Seed
 
-`scripts/seed-f145-modulo-fundamentos.mts`. HML por padrão; produção com
+`scripts/seed-modulos-entrada.mts` (mesmo script da F146). HML por padrão; produção com
 `--target=prod --confirm`.
 
 Quando um vídeo subir no Panda: preencher `video` (o `video_external_id`,
@@ -78,8 +78,8 @@ sobrescrita.
 ## Critérios
 
 - [ ] Card Fundamentos é o primeiro em `/aulas`, em todos os planos
-- [ ] Card ocupa a linha inteira, com borda de destaque, selo “Comece pela base” e “PRO e Elite”
+- [ ] Card ocupa a linha inteira, com borda de destaque, selo “Passo 1 · Comece pela base” e “PRO e Elite”
 - [ ] PRO e Elite abrem as 9 aulas, todas como Em breve
 - [ ] Free vê o card com cadeado e não abre as aulas (pop-up do PRO com o #227)
-- [ ] Quem comprou o CRM avulso vê Fundamentos em primeiro e o CRM em segundo
+- [ ] Quem comprou o CRM avulso vê Fundamentos em primeiro e o CRM logo depois de Prepare seu ambiente
 - [ ] Rodar o seed de novo não apaga vídeo cadastrado pelo admin

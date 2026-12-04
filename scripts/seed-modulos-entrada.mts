@@ -1,10 +1,11 @@
 /**
- * F145 — módulo "Fundamentos para construir com IA" (PRO e Elite), primeiro
- * do catálogo. Aulas sem vídeo nascem como **Em breve**; quando o vídeo subir
- * no Panda, preencha `video` na aula e rode de novo.
+ * F145 / F146 — módulos de entrada (PRO e Elite), primeiros do catálogo:
+ * "Fundamentos para construir com IA" e "Prepare seu ambiente". Aulas sem
+ * vídeo nascem como **Em breve**; quando o vídeo subir no Panda, preencha
+ * `video` na aula e rode de novo.
  *
- *   npx tsx scripts/seed-f145-modulo-fundamentos.mts --target=hml
- *   npx tsx scripts/seed-f145-modulo-fundamentos.mts --target=prod --confirm
+ *   npx tsx scripts/seed-modulos-entrada.mts --target=hml
+ *   npx tsx scripts/seed-modulos-entrada.mts --target=prod --confirm
  *
  * Idempotente por slug. Aula que já tem vídeo no banco (cadastrado pelo
  * admin) e está sem `video` aqui mantém vídeo, título e descrição do banco.
@@ -21,17 +22,6 @@ config({ path: resolve(root, ".env.local"), override: true });
 const PANDA_LIBRARY = "77c52f03-dc6";
 const EM_BREVE = "Em breve — esta aula ainda não foi gravada.";
 
-/** Mesmo valor de `MODULO_FUNDAMENTOS_SLUG` (src/lib/aulas/fundamentos.ts). */
-const MODULE_SLUG = "fundamentos-para-construir-com-ia";
-const MODULE = {
-  title: "Fundamentos para construir com IA",
-  description:
-    "A base para parar de pedir no escuro: como a IA funciona, as partes de um sistema e onde cada uma mora, deploy, domínio, API, JSON e como mexer sem quebrar. Fecha com o método de desenhar antes de pedir para o Claude Code.",
-  coverImageUrl: null as string | null,
-  /** Abaixo de todos os outros (0+): primeiro também no admin. */
-  sortOrder: -1,
-};
-
 type Aula = {
   slug: string;
   title: string;
@@ -40,7 +30,18 @@ type Aula = {
   video?: string;
 };
 
-const AULAS: Aula[] = [
+type Modulo = {
+  /** Mesmo valor das constantes em src/lib/aulas/fundamentos.ts. */
+  slug: string;
+  title: string;
+  description: string;
+  coverImageUrl: string | null;
+  /** Negativo: antes de todos os outros (0+), também no admin. */
+  sortOrder: number;
+  aulas: Aula[];
+};
+
+const FUNDAMENTOS: Aula[] = [
   {
     slug: "como-a-ia-funciona-llm-prompt-e-contexto",
     title: "Como a IA funciona: LLM, prompt e contexto",
@@ -97,6 +98,49 @@ const AULAS: Aula[] = [
   },
 ];
 
+/** F146 — ordem pedida pelo Roberto: Claude, plugins, VS Code. */
+const AMBIENTE: Aula[] = [
+  {
+    slug: "claude-no-computador-e-no-celular",
+    title: "Claude no computador e no celular: plano, app e primeiro pedido",
+    resumo:
+      "Qual plano assinar, como instalar o app do Claude no computador e no celular, o que é a aba Code e o seu primeiro pedido. E a boa notícia: daqui pra frente o próprio Claude instala as ferramentas para você.",
+  },
+  {
+    slug: "turbine-o-claude-com-plugins",
+    title: "Turbine o Claude com plugins",
+    resumo:
+      "O que é um plugin, como encontrar, instalar, desativar e remover, e os cuidados de segurança com marketplaces de terceiros.",
+  },
+  {
+    slug: "vs-code-a-janela-do-seu-projeto",
+    title: "VS Code: a janela para acompanhar seu projeto",
+    resumo:
+      "Instale o VS Code pedindo para o Claude e conheça as três áreas da tela, onde você vê os arquivos e acompanha o que a IA está fazendo.",
+  },
+];
+
+const MODULOS: Modulo[] = [
+  {
+    slug: "fundamentos-para-construir-com-ia",
+    title: "Fundamentos para construir com IA",
+    description:
+      "A base para parar de pedir no escuro: como a IA funciona, as partes de um sistema e onde cada uma mora, deploy, domínio, API, JSON e como mexer sem quebrar. Fecha com o método de desenhar antes de pedir para o Claude Code.",
+    coverImageUrl: null,
+    sortOrder: -2,
+    aulas: FUNDAMENTOS,
+  },
+  {
+    slug: "prepare-seu-ambiente",
+    title: "Prepare seu ambiente: Claude, plugins e VS Code",
+    description:
+      "Deixe a sua bancada pronta para construir: Claude no computador e no celular, plugins que turbinam o Claude e o VS Code para acompanhar o projeto. Sem sofrimento com instalação: o próprio Claude instala as ferramentas para você.",
+    coverImageUrl: null,
+    sortOrder: -1,
+    aulas: AMBIENTE,
+  },
+];
+
 type Target = "local" | "hml" | "prod";
 const target = (process.argv.find((arg) => arg.startsWith("--target="))?.slice(9) ??
   "hml") as Target;
@@ -131,22 +175,24 @@ function camposAula(aula: Aula) {
   };
 }
 
-try {
-  const linhas = await prisma.$transaction(async (db) => {
+async function seedModulo(m: Modulo): Promise<string[]> {
+  return prisma.$transaction(async (db) => {
+    const dados = {
+      title: m.title,
+      description: m.description,
+      coverImageUrl: m.coverImageUrl,
+      sortOrder: m.sortOrder,
+      published: true,
+      freeAccess: false,
+    };
     const module = await db.module.upsert({
-      where: { slug: MODULE_SLUG },
-      create: {
-        slug: MODULE_SLUG,
-        ...MODULE,
-        published: true,
-        freeAccess: false,
-        parentId: null,
-      },
-      update: { ...MODULE, published: true, freeAccess: false },
+      where: { slug: m.slug },
+      create: { slug: m.slug, ...dados, parentId: null },
+      update: dados,
     });
 
     const out: string[] = [];
-    for (const [sortOrder, aula] of AULAS.entries()) {
+    for (const [sortOrder, aula] of m.aulas.entries()) {
       const atual = await db.lesson.findUnique({
         where: { moduleId_slug: { moduleId: module.id, slug: aula.slug } },
         select: { pandaVideoExternalId: true },
@@ -175,7 +221,12 @@ try {
     }
     return [`${module.slug} order=${module.sortOrder} freeAccess=false`, ...out];
   });
-  console.log(`[${target}] ${linhas.join("\n")}`);
+}
+
+try {
+  for (const m of MODULOS) {
+    console.log(`[${target}] ${(await seedModulo(m)).join("\n")}`);
+  }
 } finally {
   await prisma.$disconnect();
 }
