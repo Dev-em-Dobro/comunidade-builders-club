@@ -3,6 +3,7 @@
 ## Status
 Em implementação — 2026-12-04
 Atualizada — 2026-12-04: versão da aula para PRO/Elite que não compraram.
+Corrigida — 2026-12-04: PRO/Elite que **também** compraram o CRM veem a versão PRO.
 
 Depende de: [F124](F124-modulo-crm-com-ia.md) (módulo CRM com IA),
 [F126](F126-aula-avulsa-hubla.md) (compra avulsa via Hubla),
@@ -24,7 +25,7 @@ Aula com `somente_compradores = true` só aparece para quem tem compra em
 `module_purchase` (pelo e-mail) do módulo da aula ou de um ancestral:
 
 - vale para qualquer plano: PRO e Elite sem a compra **não** veem;
-- comprador que subiu de plano continua vendo;
+- comprador que subiu de plano continua vendo, na versão PRO (abaixo);
 - admin vê sempre (para conferir);
 - reembolso tira a compra e a aula some.
 
@@ -33,9 +34,11 @@ Aula com `somente_compradores = true` só aparece para quem tem compra em
 Nova coluna `lesson.panda_video_nao_compradores` (texto, opcional): outro
 vídeo Panda, mesma library.
 
-- Comprador: vídeo padrão (`panda_video_external_id`) + botão de planos.
-- Quem não comprou e pode assistir o módulo (PRO, Elite, admin): vídeo
-  `panda_video_nao_compradores`, **sem** botão. Admin sem compra cai aqui.
+- Comprador que **não** é assinante (free/restrito): vídeo padrão
+  (`panda_video_external_id`) + botão de planos.
+- Assinante (PRO, Elite, staff), **com ou sem** compra do CRM: vídeo
+  `panda_video_nao_compradores`, **sem** botão. O vídeo padrão vende o PRO,
+  então não serve para quem já assina (ex.: comprou o CRM e fez o upsell).
 - Sem `panda_video_nao_compradores`, a aula volta a ser só de compradores:
 
 Para quem não pode ver, a aula **não existe**: some do catálogo, da página
@@ -71,6 +74,7 @@ Seed: `scripts/seed-f124-crm-com-ia.mts` (a aula entra na lista do módulo).
 - [ ] Comprador do CRM (restrito ou não) vê “Boas-vindas ao CRM com IA” como primeira aula do módulo
 - [ ] Botão “Ver os planos do Builders” abaixo do vídeo leva a `/planos`
 - [ ] PRO/Elite sem compra veem a aula com o vídeo da versão PRO, sem o botão
+- [ ] PRO/Elite que comprou o CRM vê a versão PRO, sem o botão
 - [ ] Sem vídeo da versão PRO, PRO/Elite sem compra não veem a aula (404 no endereço)
 - [ ] Admin vê a aula
 - [ ] Demais aulas do módulo mantêm vídeo, título e descrição
