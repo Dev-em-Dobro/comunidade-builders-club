@@ -11,6 +11,7 @@ const publishedLessons = {
     description: true,
     thumbnailUrl: true,
     sortOrder: true,
+    somenteCompradores: true,
   },
 };
 

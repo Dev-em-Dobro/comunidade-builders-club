@@ -67,3 +67,46 @@ export function canWatchLesson(
     moduleIsPurchased(mod, purchased)
   );
 }
+
+/** F143 — nó mínimo do catálogo para filtrar aulas só de compradores. */
+type NoCatalogo = {
+  id: string;
+  lessons: Array<{ somenteCompradores?: boolean | null }>;
+  children?: NoCatalogo[];
+};
+
+/**
+ * F143 — tira do catálogo as aulas marcadas `somenteCompradores` quando o
+ * membro não comprou o módulo (nem um ancestral). Vale também para PRO e
+ * Elite: o plano não substitui a compra. `verTudo` é o admin.
+ */
+export function filtrarAulasSoCompradores<T extends NoCatalogo>(
+  mods: T[],
+  comprados: ReadonlySet<string>,
+  verTudo = false,
+  herdado = false,
+): T[] {
+  if (verTudo) return mods;
+  return mods.map((mod) => {
+    const comprou = herdado || comprados.has(mod.id);
+    return {
+      ...mod,
+      lessons: comprou
+        ? mod.lessons
+        : mod.lessons.filter((l) => !l.somenteCompradores),
+      children: mod.children
+        ? filtrarAulasSoCompradores(mod.children, comprados, false, comprou)
+        : mod.children,
+    };
+  });
+}
+
+/** F143 — a aula pode ser vista por quem comprou (ou admin)? */
+export function podeVerAulaSoCompradores(
+  lesson: { somenteCompradores?: boolean | null },
+  mod: ModuleAccessNode,
+  comprados: ReadonlySet<string>,
+  verTudo = false,
+): boolean {
+  return !lesson.somenteCompradores || verTudo || moduleIsPurchased(mod, comprados);
+}
