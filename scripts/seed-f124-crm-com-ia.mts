@@ -6,11 +6,16 @@
  *
  *   npx tsx scripts/seed-f124-crm-com-ia.mts --target=hml
  *   npx tsx scripts/seed-f124-crm-com-ia.mts --target=prod --confirm
+ *
+ * F144 — a aula de boas-vindas (só de quem comprou o CRM avulso) entra na
+ * ordem 0 quando há vídeo: `AULA_BOAS_VINDAS_CRM.videoId` em
+ * `src/lib/aulas/aula-comprador.ts`, ou `--video-boas-vindas=<external id>`.
  */
 import { config } from "dotenv";
 import { PrismaClient } from "@prisma/client";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { AULA_BOAS_VINDAS_CRM } from "../src/lib/aulas/aula-comprador.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 config({ path: resolve(root, ".env"), override: true });
@@ -75,7 +80,7 @@ const lessons: Array<{
   {
     slug: "visao-geral-do-crm",
     title: "Visão geral do CRM",
-    sortOrder: 0,
+    sortOrder: 1,
     videoId: "ae0cabc2-254e-48ed-98cc-3daf0cfc6f13",
     description: `Nesta aula você vê o CRM com IA do ponto de vista do aluno: uma instalação independente por negócio, com WhatsApp Cloud API, WhatsApp via QR code, Instagram Direct e agente de atendimento.
 
@@ -87,7 +92,7 @@ A ideia é começar o caminho — o ZIP traz o template 1.0.5, os guias e os pro
   {
     slug: "arquivos-e-instalacao",
     title: "Arquivos e instalação",
-    sortOrder: 1,
+    sortOrder: 2,
     videoId: "d7b922aa-0484-45af-b0cc-41e1b9dfa6da",
     description: `Aqui você baixa o pacote, extrai o template, confere Node.js 22 LTS e Docker Desktop, e sobe a instalação local com o setup.
 
@@ -101,7 +106,7 @@ O ZIP da aula 1 tem o template e o guia de instalação assistida (prompts para 
   {
     slug: "primeiro-acesso-e-configuracao",
     title: "Primeiro acesso e configuração",
-    sortOrder: 2,
+    sortOrder: 3,
     videoId: "df983cd6-689f-4d6a-9406-bc2b77c6060a",
     description: `Depois do setup, você entra no painel, cria o administrador e faz a configuração inicial da instância.
 
@@ -110,7 +115,7 @@ Se travar no primeiro acesso, volte ao README e à instalação assistida que es
   {
     slug: "agente-de-ia-e-catalogo",
     title: "Agente de IA e catálogo",
-    sortOrder: 3,
+    sortOrder: 4,
     videoId: "4512a78a-88a6-4df1-a930-094f8941c82e",
     description: `Nesta aula você configura o primeiro agente de IA, o catálogo e as regras de transferência para humano.
 
@@ -119,7 +124,7 @@ Você precisa de uma chave de API da Anthropic ou da OpenAI — assinatura de ch
   {
     slug: "whatsapp-e-proximos-passos",
     title: "WhatsApp e próximos passos",
-    sortOrder: 4,
+    sortOrder: 5,
     videoId: "fef3b100-d72d-4242-82e7-949bb9e67aa9",
     description: `Aqui você conecta WhatsApp Cloud API (e Instagram Direct, se for usar) com os ativos da sua própria conta Meta.
 
@@ -134,7 +139,7 @@ Prefere não passar pela Meta? Na próxima aula você conecta o WhatsApp só len
   {
     slug: "whatsapp-via-qr-code",
     title: "WhatsApp via QR code (sem Meta)",
-    sortOrder: 5,
+    sortOrder: 6,
     // 2026-12-01 — “patch qrcode - builders club.mp4”.
     videoId: "cf5d77d7-3478-42e7-bdaf-6c49cb88fc84",
     description: whatsappQr,
@@ -143,14 +148,14 @@ Prefere não passar pela Meta? Na próxima aula você conecta o WhatsApp só len
     // 2026-12-01 — passo a passo do QR como aula própria, sem vídeo.
     slug: "whatsapp-via-qr-code-guia-em-texto",
     title: "WhatsApp via QR code — guia em texto",
-    sortOrder: 6,
+    sortOrder: 7,
     description: whatsappQrTexto,
   },
   {
     // Gravada e cadastrada em produção em 2026-11-06 — copiada de lá.
     slug: "deploy-no-railway",
     title: "Deploy no Railway",
-    sortOrder: 7,
+    sortOrder: 8,
     videoId: "422f16ef-c630-4345-8ec6-888ddd708c6b",
     description: `Nesta aula, colocamos o CRM no ar usando Railway e Claude Code. Você acompanha a criação do projeto, o envio do código ao GitHub, a configuração do banco de dados e do Redis, e a conexão do repositório ao serviço.
 
@@ -168,7 +173,7 @@ Também mostramos como investigar erros de build e de banco, até validar o aces
     // O slug ficou o antigo; só o título mudou.
     slug: "configurar-dominio-https-e-migrar-callbacks-da-meta",
     title: "Configurações em produção e WhatsApp",
-    sortOrder: 8,
+    sortOrder: 9,
     videoId: "8d4d0746-17fa-4454-879a-9fff355828d1",
     description: `Nesta aula, continuo a configuração do CRM publicado no Railway e testo a integração com o WhatsApp pela Meta. Mostro como levar as configurações do ambiente local para a produção, atualizar a chave da API, conferir o webhook e validar o envio e o recebimento de uma mensagem real.
 
@@ -188,10 +193,31 @@ Também explico os próximos passos para usar um número próprio: configurar a 
   {
     slug: "testes-de-aceitacao-operacao-custos-e-backup",
     title: "Testes de aceitação, operação, custos e backup",
-    sortOrder: 9,
+    sortOrder: 10,
     description: emBreve,
   },
 ];
+
+/** F144 — boas-vindas do comprador avulso, antes da Visão geral. */
+const videoBoasVindas =
+  process.argv
+    .find((arg) => arg.startsWith("--video-boas-vindas="))
+    ?.slice("--video-boas-vindas=".length)
+    .trim() || AULA_BOAS_VINDAS_CRM.videoId;
+if (videoBoasVindas && !/^[a-zA-Z0-9_-]+$/.test(videoBoasVindas)) {
+  throw new Error("ID do vídeo de boas-vindas inválido");
+}
+if (videoBoasVindas) {
+  lessons.unshift({
+    slug: AULA_BOAS_VINDAS_CRM.slug,
+    title: AULA_BOAS_VINDAS_CRM.title,
+    sortOrder: 0,
+    videoId: videoBoasVindas,
+    description: AULA_BOAS_VINDAS_CRM.description,
+  });
+} else {
+  console.warn("[F144] sem vídeo de boas-vindas: a aula não foi criada nem alterada.");
+}
 
 type Target = "local" | "hml" | "prod";
 const target = (process.argv.find((arg) => arg.startsWith("--target="))?.slice(9) ??

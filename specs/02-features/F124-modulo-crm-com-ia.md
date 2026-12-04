@@ -4,6 +4,7 @@
 Em implementação — 2026-10-29
 Atualizada — 2026-11-24: template 1.0.5 e aula de WhatsApp via QR code.
 Atualizada — 2026-11-27: aulas de deploy e de produção gravadas entram no seed.
+Atualizada — 2026-12-04: aula de boas-vindas na ordem 0, só para o comprador avulso ([F144](F144-aula-boas-vindas-comprador-crm.md)); as demais descem uma posição.
 
 ## Objetivo
 

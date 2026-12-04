@@ -1,5 +1,10 @@
 import { notFound, redirect } from "next/navigation";
-import { requireActiveMemberOrRedirect } from "@/lib/membership/require-member";
+import {
+  isStaff,
+  requireActiveMemberOrRedirect,
+} from "@/lib/membership/require-member";
+import { ocultarAulasSoComprador } from "@/lib/aulas/aula-comprador";
+
 import {
   isPaidMembership,
   isRestritoMembership,
@@ -38,7 +43,10 @@ export default async function AulasModulePage({ params }: Props) {
   ]);
 
   // F126 — compra avulsa vira `freeAccess` no card; o gate abaixo já lê isso.
-  const catalog = modules.map((mod) =>
+  const catalog = ocultarAulasSoComprador(modules, {
+    staff: isStaff(member.membership.role),
+    purchased,
+  }).map((mod) =>
     mapModule(mod, completed, false, purchased, restrito, garantia.curto),
   );
   const mod = findModuleBySlug(catalog, moduleSlug);

@@ -931,13 +931,14 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
     sortOrder: 17,
     forceLessonSort: true,
     lessons: [
+      // F144 — ordem 0 é a boas-vindas do comprador avulso (seed-f124-crm-com-ia.mts).
       {
         slug: "visao-geral-do-crm",
         title: "Visão geral do CRM",
         description:
           "Nesta aula você vê o CRM com IA do ponto de vista do aluno: uma instalação independente por negócio, com WhatsApp Cloud API, WhatsApp via QR code, Instagram Direct e agente de atendimento.\n\nA ideia é começar o caminho — o ZIP traz o template 1.0.5, os guias e os prompts de instalação assistida.\n\n## Materiais\n- [Baixar template e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)",
         pandaVideoExternalId: "ae0cabc2-254e-48ed-98cc-3daf0cfc6f13",
-        sortOrder: 0,
+        sortOrder: 1,
       },
       {
         slug: "arquivos-e-instalacao",
@@ -945,7 +946,7 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
         description:
           "Aqui você baixa o pacote, extrai o template, confere Node.js 22 LTS e Docker Desktop, e sobe a instalação local com o setup.\n\nO ZIP da aula 1 tem o template e o guia de instalação assistida (prompts para o agente). Sem Docker aberto e sem Node 22, o setup não anda.\n\n## Materiais\n- [Baixar template e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip) — o mesmo pacote da aula 1\n- [Node.js 22 LTS](https://nodejs.org/)\n- [Docker Desktop](https://www.docker.com/products/docker-desktop/)",
         pandaVideoExternalId: "d7b922aa-0484-45af-b0cc-41e1b9dfa6da",
-        sortOrder: 1,
+        sortOrder: 2,
       },
       {
         slug: "primeiro-acesso-e-configuracao",
@@ -953,7 +954,7 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
         description:
           "Depois do setup, você entra no painel, cria o administrador e faz a configuração inicial da instância.\n\nSe travar no primeiro acesso, volte ao README e à instalação assistida que estão no ZIP da aula 1.",
         pandaVideoExternalId: "df983cd6-689f-4d6a-9406-bc2b77c6060a",
-        sortOrder: 2,
+        sortOrder: 3,
       },
       {
         slug: "agente-de-ia-e-catalogo",
@@ -961,7 +962,7 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
         description:
           "Nesta aula você configura o primeiro agente de IA, o catálogo e as regras de transferência para humano.\n\nVocê precisa de uma chave de API da Anthropic ou da OpenAI — assinatura de chat não substitui crédito de API. O guia de agentes está no ZIP da aula 1.",
         pandaVideoExternalId: "4512a78a-88a6-4df1-a930-094f8941c82e",
-        sortOrder: 3,
+        sortOrder: 4,
       },
       {
         slug: "whatsapp-e-proximos-passos",
@@ -969,7 +970,7 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
         description:
           "Aqui você conecta WhatsApp Cloud API (e Instagram Direct, se for usar) com os ativos da sua própria conta Meta.\n\nO guia META.md está no ZIP da aula 1. A Meta não alcança localhost: para webhook no desenvolvimento use um túnel HTTPS; na produção entra o domínio da aula de deploy.\n\nPrefere não passar pela Meta? Na próxima aula você conecta o WhatsApp só lendo um QR code.\n\n## Links\n- [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api)\n- [Meta for Developers](https://developers.facebook.com/)",
         pandaVideoExternalId: "fef3b100-d72d-4242-82e7-949bb9e67aa9",
-        sortOrder: 4,
+        sortOrder: 5,
       },
       {
         // F124 (1.0.5) — aula com vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
@@ -986,7 +987,7 @@ Os riscos, os comandos e os erros comuns estão na próxima aula, em texto, para
 - [Documentação do WAHA](https://waha.devlike.pro)`,
         // 2026-12-01 — “patch qrcode - builders club.mp4”.
         pandaVideoExternalId: "cf5d77d7-3478-42e7-bdaf-6c49cb88fc84",
-        sortOrder: 5,
+        sortOrder: 6,
       },
       {
         // F124 (1.0.5) — guia em texto do QR, sem vídeo. Texto igual ao seed-f124-crm-com-ia.mts.
@@ -1025,7 +1026,7 @@ O guia completo é o \`WHATSAPP_QR.md\`, na pasta de guias do ZIP. Para colocar 
 ## Materiais
 - [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)
 - [Documentação do WAHA](https://waha.devlike.pro)`,
-        sortOrder: 6,
+        sortOrder: 7,
       },
       {
         // Gravada e cadastrada em produção em 2026-11-06 — igual ao seed-f124-crm-com-ia.mts.
@@ -1042,7 +1043,7 @@ Também mostramos como investigar erros de build e de banco, até validar o aces
 - [Railway CLI](https://docs.railway.com/cli)
 - [Docker Desktop](https://docs.docker.com/desktop/)`,
         pandaVideoExternalId: "422f16ef-c630-4345-8ec6-888ddd708c6b",
-        sortOrder: 7,
+        sortOrder: 8,
       },
       {
         // Gravada e cadastrada em produção em 2026-11-06. Slug antigo, título novo.
@@ -1063,13 +1064,13 @@ Também explico os próximos passos para usar um número próprio: configurar a 
 - [Usuários do sistema no Meta Business](https://business.facebook.com/settings/system-users)
 - [Configurações de pagamento da Meta](https://business.facebook.com/billing_hub/payment_settings)`,
         pandaVideoExternalId: "8d4d0746-17fa-4454-879a-9fff355828d1",
-        sortOrder: 8,
+        sortOrder: 9,
       },
       {
         slug: "testes-de-aceitacao-operacao-custos-e-backup",
         title: "Testes de aceitação, operação, custos e backup",
         description: "Em breve — esta aula ainda não foi gravada.",
-        sortOrder: 9,
+        sortOrder: 10,
       },
     ],
   },
