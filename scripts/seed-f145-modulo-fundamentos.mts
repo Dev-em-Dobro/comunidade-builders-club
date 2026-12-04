@@ -26,7 +26,7 @@ const MODULE_SLUG = "fundamentos-para-construir-com-ia";
 const MODULE = {
   title: "Fundamentos para construir com IA",
   description:
-    "A base para parar de pedir no escuro: como a IA funciona, as partes de um sistema e onde cada uma mora, deploy, domínio, API, JSON e como mexer sem quebrar. Fecha com o método de desenhar antes de pedir e o ambiente pronto: VS Code, Claude Code e plugins.",
+    "A base para parar de pedir no escuro: como a IA funciona, as partes de um sistema e onde cada uma mora, deploy, domínio, API, JSON e como mexer sem quebrar. Fecha com o método de desenhar antes de pedir para o Claude Code.",
   coverImageUrl: null as string | null,
   /** Abaixo de todos os outros (0+): primeiro também no admin. */
   sortOrder: -1,
@@ -94,24 +94,6 @@ const AULAS: Aula[] = [
     title: "Desenhe antes de pedir: spec e skill",
     resumo:
       "As quatro decisões antes de abrir o Claude Code (telas, dados, regras e integrações), a spec como fonte da verdade e a skill que faz a IA ler o desenho toda vez.",
-  },
-  {
-    slug: "prepare-sua-bancada-instale-o-vs-code",
-    title: "Prepare sua bancada: instale o VS Code",
-    resumo:
-      "Instale o VS Code no Mac ou no Windows e conheça as três áreas da tela, onde você acompanha o que o Claude Code está fazendo no seu projeto.",
-  },
-  {
-    slug: "instale-o-claude-code-e-escolha-o-plano",
-    title: "Instale o Claude Code e escolha o plano",
-    resumo:
-      "Qual plano do Claude assinar, como instalar o Claude Code, fazer o login e mandar o seu primeiro pedido direto na pasta do projeto.",
-  },
-  {
-    slug: "turbine-o-claude-code-com-plugins",
-    title: "Turbine o Claude Code com plugins",
-    resumo:
-      "O que é um plugin, como encontrar, instalar, desativar e remover pelo comando /plugin, e os cuidados de segurança com marketplaces de terceiros.",
   },
 ];
 

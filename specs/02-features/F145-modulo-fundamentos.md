@@ -13,7 +13,8 @@ upgrade), ainda aberto.
 Módulo raiz novo em `/aulas` com a base técnica para quem constrói com IA
 sem saber programar: como a IA funciona, as partes de um sistema, deploy,
 domínio, API, JSON, ambiente de teste e o método de desenhar antes de pedir.
-Fecha com o ambiente pronto (VS Code, Claude Code e plugins).
+As aulas de instalação (VS Code, Claude Code, plugins) ficam no módulo
+“Preparar o ambiente”, que é outro módulo e não entra aqui.
 
 - **Primeiro** do catálogo, para todos os planos.
 - **Destaque visual**: card na linha inteira, borda na cor de destaque,
@@ -38,7 +39,7 @@ Não confundir com o módulo antigo `fundamentos-do-builder-profissional`
 (freelancer: preço, contrato, CNPJ), que continua igual.
 
 Pautas no Drive do Roberto: pasta “Builders Club - Módulo Fundamentos
-(pautas)” (aulas 1 a 9) e pasta “Preparar o ambiente” (aulas 2.4 a 2.6).
+(pautas)”, aulas 1 a 9.
 Os títulos abaixo foram reescritos para ficarem mais claros.
 
 | ordem | slug | título | pauta |
@@ -52,9 +53,6 @@ Os títulos abaixo foram reescritos para ficarem mais claros.
 | 6 | `lendo-json-sem-medo` | Lendo JSON sem medo | Aula 7 |
 | 7 | `mexer-sem-quebrar-teste-commit-e-rollback` | Mexer sem quebrar: ambiente de teste, commit e rollback | Aula 8 |
 | 8 | `desenhe-antes-de-pedir-spec-e-skill` | Desenhe antes de pedir: spec e skill | Aula 9 |
-| 9 | `prepare-sua-bancada-instale-o-vs-code` | Prepare sua bancada: instale o VS Code | Aula 2.4 |
-| 10 | `instale-o-claude-code-e-escolha-o-plano` | Instale o Claude Code e escolha o plano | Aula 2.5 |
-| 11 | `turbine-o-claude-code-com-plugins` | Turbine o Claude Code com plugins | Aula 2.6 |
 
 Descrição de cada aula: um resumo de uma ou duas frases. Sem vídeo, a
 descrição começa com “Em breve — esta aula ainda não foi gravada.” (o player
@@ -81,7 +79,7 @@ sobrescrita.
 
 - [ ] Card Fundamentos é o primeiro em `/aulas`, em todos os planos
 - [ ] Card ocupa a linha inteira, com borda de destaque, selo “Comece pela base” e “PRO e Elite”
-- [ ] PRO e Elite abrem as 12 aulas, todas como Em breve
+- [ ] PRO e Elite abrem as 9 aulas, todas como Em breve
 - [ ] Free vê o card com cadeado e não abre as aulas (pop-up do PRO com o #227)
 - [ ] Quem comprou o CRM avulso vê Fundamentos em primeiro e o CRM em segundo
 - [ ] Rodar o seed de novo não apaga vídeo cadastrado pelo admin
