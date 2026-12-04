@@ -4,7 +4,14 @@ import { ForbiddenError } from "@/lib/auth/errors";
 import { UPGRADE_REQUIRED } from "@/lib/membership/errors";
 import { canWatchLesson, FASE_1_M01_SLUG } from "./access";
 
-export { canWatchLesson, moduleAllowsFree, FASE_1_M01_SLUG, AULAS_FREE_HREF } from "./access";
+export {
+  canWatchLesson,
+  moduleAllowsFree,
+  FASE_1_M01_SLUG,
+  AULAS_FREE_HREF,
+  filtrarAulasSoCompradores,
+  podeVerAulaSoCompradores,
+} from "./access";
 export type { ModuleAccessNode } from "./access";
 export { listPublishedModules } from "./published-modules";
 
@@ -16,6 +23,18 @@ export async function listPurchasedModuleIds(opts: {
   if (opts.isPaid) return new Set();
   const rows = await prisma.modulePurchase.findMany({
     where: { email: opts.email.trim().toLowerCase() },
+    select: { moduleId: true },
+  });
+  return new Set(rows.map((r) => r.moduleId));
+}
+
+/**
+ * F143 — ids dos módulos comprados avulso, mesmo para PRO/Elite. Serve só
+ * para aula `somenteCompradores`, que o plano não libera.
+ */
+export async function listBoughtModuleIds(email: string): Promise<Set<string>> {
+  const rows = await prisma.modulePurchase.findMany({
+    where: { email: email.trim().toLowerCase() },
     select: { moduleId: true },
   });
   return new Set(rows.map((r) => r.moduleId));

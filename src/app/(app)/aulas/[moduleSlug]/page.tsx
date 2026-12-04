@@ -6,7 +6,12 @@ import {
 } from "@/lib/membership/capabilities";
 import { entradaContaRestrita } from "@/lib/membership/restrito";
 import { AULAS_FREE_HREF } from "@/lib/aulas/access";
-import { listCompletedLessonIds, listPurchasedModuleIds } from "@/lib/aulas";
+import {
+  filtrarAulasSoCompradores,
+  listBoughtModuleIds,
+  listCompletedLessonIds,
+  listPurchasedModuleIds,
+} from "@/lib/aulas";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { EmptyState } from "@/components/empty-state";
@@ -27,7 +32,7 @@ export default async function AulasModulePage({ params }: Props) {
   const member = await requireActiveMemberOrRedirect({ restritoOk: true });
   const isPaid = isPaidMembership(member.membership);
   const restrito = isRestritoMembership(member.membership);
-  const [modules, completed, purchased, garantia] = await Promise.all([
+  const [todos, completed, purchased, garantia, comprados] = await Promise.all([
     listPublishedModules(),
     listCompletedLessonIds(member.user.id),
     listPurchasedModuleIds({ email: member.user.email, isPaid }),
@@ -35,7 +40,14 @@ export default async function AulasModulePage({ params }: Props) {
       email: member.user.email,
       membership: member.membership,
     }),
+    listBoughtModuleIds(member.user.email),
   ]);
+  // F143 — aula só de compradores some para quem não comprou o módulo.
+  const modules = filtrarAulasSoCompradores(
+    todos,
+    comprados,
+    member.membership.role === "admin",
+  );
 
   // F126 — compra avulsa vira `freeAccess` no card; o gate abaixo já lê isso.
   const catalog = modules.map((mod) =>

@@ -544,6 +544,9 @@ model Lesson {
   thumbnailUrl         String?
   sortOrder            Int              @default(0)
   published            Boolean          @default(false)
+  /// F143 — só quem comprou o módulo avulso (ou um ancestral) vê esta aula.
+  /// PRO/Elite sem compra não veem. Admin vê tudo.
+  somenteCompradores   Boolean          @default(false) @map("somente_compradores")
   createdAt            DateTime         @default(now())
   updatedAt            DateTime         @updatedAt
   progress             LessonProgress[]
