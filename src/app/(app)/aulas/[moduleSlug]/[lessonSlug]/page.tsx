@@ -87,8 +87,13 @@ export default async function LessonPage({ params }: Props) {
         : AULAS_FREE_HREF,
     );
   }
-  // F143 — aula de comprador: quem não comprou (PRO/Elite) vê a outra versão.
-  const versao = versaoAulaSoCompradores(lesson, lesson.module, comprados);
+  // F143 — aula de comprador: PRO/Elite (comprou ou não) vê a outra versão.
+  const versao = versaoAulaSoCompradores(
+    lesson,
+    lesson.module,
+    comprados,
+    isPaid,
+  );
   const videoId = canWatch
     ? lessonVideoId({
         isPaid,

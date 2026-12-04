@@ -240,6 +240,13 @@ describe("versão para quem não comprou — F143", () => {
     });
   });
 
+  it("PRO/Elite que comprou o módulo também vê a versão de assinante", () => {
+    assert.deepEqual(
+      versaoAulaSoCompradores(aula, mod, new Set(["crm"]), true),
+      { versao: "assinante", videoId: "assinante" },
+    );
+  });
+
   it("PRO/Elite sem compra vê a versão de assinante", () => {
     assert.deepEqual(versaoAulaSoCompradores(aula, mod, new Set()), {
       versao: "assinante",
