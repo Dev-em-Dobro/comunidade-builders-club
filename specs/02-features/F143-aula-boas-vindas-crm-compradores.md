@@ -2,6 +2,7 @@
 
 ## Status
 Em implementação — 2026-12-04
+Atualizada — 2026-12-04: versão da aula para PRO/Elite que não compraram.
 
 Depende de: [F124](F124-modulo-crm-com-ia.md) (módulo CRM com IA),
 [F126](F126-aula-avulsa-hubla.md) (compra avulsa via Hubla),
@@ -11,8 +12,9 @@ Depende de: [F124](F124-modulo-crm-com-ia.md) (módulo CRM com IA),
 
 Quem comprou o **CRM que vende com IA** (módulo `crm-com-ia` avulso, via
 Hubla) ganha uma aula de boas-vindas no topo do módulo. Embaixo do vídeo,
-um botão leva aos planos do Builders Club. Quem não comprou, inclusive PRO
-e Elite, não vê essa aula.
+um botão leva aos planos do Builders Club. Quem é PRO ou Elite e não
+comprou vê a mesma aula com outro vídeo (sem as partes de venda do PRO) e
+sem o botão.
 
 ## Regra
 
@@ -26,11 +28,21 @@ Aula com `somente_compradores = true` só aparece para quem tem compra em
 - admin vê sempre (para conferir);
 - reembolso tira a compra e a aula some.
 
+### Versão para quem não comprou
+
+Nova coluna `lesson.panda_video_nao_compradores` (texto, opcional): outro
+vídeo Panda, mesma library.
+
+- Comprador: vídeo padrão (`panda_video_external_id`) + botão de planos.
+- Quem não comprou e pode assistir o módulo (PRO, Elite, admin): vídeo
+  `panda_video_nao_compradores`, **sem** botão. Admin sem compra cai aqui.
+- Sem `panda_video_nao_compradores`, a aula volta a ser só de compradores:
+
 Para quem não pode ver, a aula **não existe**: some do catálogo, da página
 do módulo, da lista lateral e da navegação anterior/próxima; abrir o
 endereço dá 404.
 
-Aula `somente_compradores` mostra, logo abaixo do player, o bloco
+Na versão de comprador, logo abaixo do player, a aula mostra o bloco
 “Conheça o Builders Club” com o botão **Ver os planos do Builders**
 (`/planos`, aberta também para conta restrita).
 
@@ -44,6 +56,7 @@ Aula `somente_compradores` mostra, logo abaixo do player, o bloco
 | `sortOrder` | 0 (as demais aulas do módulo descem uma posição) |
 | Panda (library `77c52f03-dc6`) | dashboard `5194b6a9-…`, external `83a0d1e0-9022-486f-b1bf-32347d70e48b` |
 | Arquivo | `aula1_crm_boas_vindas_final.mp4` (pasta Panda do CRM) |
+| Versão PRO/Elite | dashboard `70f9b132-…`, external `14f650c8-4c20-4924-8f9e-9e52677da783` (`aula1_crm_boas_vindas_pro_final.mp4`) |
 
 Seed: `scripts/seed-f124-crm-com-ia.mts` (a aula entra na lista do módulo).
 
@@ -57,7 +70,7 @@ Seed: `scripts/seed-f124-crm-com-ia.mts` (a aula entra na lista do módulo).
 
 - [ ] Comprador do CRM (restrito ou não) vê “Boas-vindas ao CRM com IA” como primeira aula do módulo
 - [ ] Botão “Ver os planos do Builders” abaixo do vídeo leva a `/planos`
-- [ ] PRO/Elite sem compra não veem a aula na lista nem no catálogo
-- [ ] PRO/Elite sem compra abrindo `/aulas/crm-com-ia/boas-vindas` recebe 404
+- [ ] PRO/Elite sem compra veem a aula com o vídeo da versão PRO, sem o botão
+- [ ] Sem vídeo da versão PRO, PRO/Elite sem compra não veem a aula (404 no endereço)
 - [ ] Admin vê a aula
 - [ ] Demais aulas do módulo mantêm vídeo, título e descrição

@@ -7,6 +7,7 @@ import {
   filtrarAulasSoCompradores,
   lessonVideoId,
   podeVerAulaSoCompradores,
+  versaoAulaSoCompradores,
   moduleAllowsFree,
   moduleIsPurchased,
 } from "./access";
@@ -220,6 +221,42 @@ describe("aula só de compradores — F143", () => {
     assert.equal(
       podeVerAulaSoCompradores({ somenteCompradores: true }, mod, new Set(["crm"])),
       true,
+    );
+  });
+});
+
+describe("versão para quem não comprou — F143", () => {
+  const mod = { id: "crm", freeAccess: false };
+  const aula = {
+    somenteCompradores: true,
+    pandaVideoExternalId: "comprador",
+    pandaVideoNaoCompradores: "assinante",
+  };
+
+  it("comprador vê o vídeo padrão (com botão)", () => {
+    assert.deepEqual(versaoAulaSoCompradores(aula, mod, new Set(["crm"])), {
+      versao: "comprador",
+      videoId: "comprador",
+    });
+  });
+
+  it("PRO/Elite sem compra vê a versão de assinante", () => {
+    assert.deepEqual(versaoAulaSoCompradores(aula, mod, new Set()), {
+      versao: "assinante",
+      videoId: "assinante",
+    });
+  });
+
+  it("com versão de assinante, a aula não some do catálogo", () => {
+    const cat = [{ id: "crm", lessons: [aula] }];
+    assert.equal(filtrarAulasSoCompradores(cat, new Set())[0]!.lessons.length, 1);
+    assert.equal(podeVerAulaSoCompradores(aula, mod, new Set()), true);
+  });
+
+  it("aula comum não muda", () => {
+    assert.equal(
+      versaoAulaSoCompradores({ pandaVideoExternalId: "x" }, mod, new Set()).versao,
+      "comum",
     );
   });
 });

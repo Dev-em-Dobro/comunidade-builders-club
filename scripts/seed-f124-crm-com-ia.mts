@@ -73,6 +73,8 @@ const lessons: Array<{
   sortOrder: number;
   /** F143 — só quem comprou o módulo avulso vê. */
   somenteCompradores?: boolean;
+  /** F143 — vídeo para quem não comprou (PRO/Elite), sem botão de planos. */
+  videoNaoCompradores?: string;
 }> = [
   {
     // F143 — 2026-12-04, “aula1_crm_boas_vindas_final.mp4”. Só compradores do CRM.
@@ -81,6 +83,8 @@ const lessons: Array<{
     sortOrder: 0,
     videoId: "83a0d1e0-9022-486f-b1bf-32347d70e48b",
     somenteCompradores: true,
+    // “aula1_crm_boas_vindas_pro_final.mp4” — versão sem as partes do PRO.
+    videoNaoCompradores: "14f650c8-4c20-4924-8f9e-9e52677da783",
     description: `Boas-vindas ao CRM com IA! Comece por este vídeo: ele mostra o caminho do módulo, da instalação ao CRM atendendo no ar.
 
 Depois siga as aulas na ordem. Na próxima você conhece o CRM por dentro e baixa o pacote com o template e os guias.`,
@@ -275,6 +279,7 @@ try {
           sortOrder: lesson.sortOrder,
           published: true,
           somenteCompradores: lesson.somenteCompradores ?? false,
+          pandaVideoNaoCompradores: lesson.videoNaoCompradores ?? null,
         },
         update: {
           title: lesson.title,
@@ -287,6 +292,7 @@ try {
           sortOrder: lesson.sortOrder,
           published: true,
           somenteCompradores: lesson.somenteCompradores ?? false,
+          pandaVideoNaoCompradores: lesson.videoNaoCompradores ?? null,
         },
       });
       saved.push(row);

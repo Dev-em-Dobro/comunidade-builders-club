@@ -547,6 +547,10 @@ model Lesson {
   /// F143 — só quem comprou o módulo avulso (ou um ancestral) vê esta aula.
   /// PRO/Elite sem compra não veem. Admin vê tudo.
   somenteCompradores   Boolean          @default(false) @map("somente_compradores")
+  /// F143 — versão da aula `somenteCompradores` para quem não comprou (PRO,
+  /// Elite): outro vídeo Panda, mesma library, sem botão de planos. Null =
+  /// quem não comprou não vê a aula.
+  pandaVideoNaoCompradores String?      @map("panda_video_nao_compradores")
   createdAt            DateTime         @default(now())
   updatedAt            DateTime         @updatedAt
   progress             LessonProgress[]
