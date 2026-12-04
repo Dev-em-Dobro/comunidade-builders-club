@@ -38,6 +38,8 @@ import { AulaBreadcrumb } from "@/components/aula-breadcrumb";
 import { AulaCourseSidebar } from "@/components/aula-course-sidebar";
 import { AulaDetailsTabs } from "@/components/aula-details-tabs";
 import { LessonUpgradeCta } from "@/components/lesson-upgrade-cta";
+import { AulaLink } from "@/components/aula-link";
+import { cadeadoAbreUpgrade } from "@/lib/aulas/cadeado-upgrade";
 import {
   findModulePath,
   findRootContaining,
@@ -205,12 +207,13 @@ export default async function LessonPage({ params }: Props) {
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             {prev ? (
-              <Link
+              <AulaLink
                 href={`/aulas/${prev.moduleSlug}/${prev.slug}`}
+                upgrade={cadeadoAbreUpgrade({ isPaid, freeAccess: prev.freeAccess })}
                 className="text-sm font-medium text-muted hover:text-accent"
               >
                 ← Aula anterior
-              </Link>
+              </AulaLink>
             ) : (
               <span />
             )}
@@ -224,12 +227,13 @@ export default async function LessonPage({ params }: Props) {
                 />
               ) : null}
               {next ? (
-                <Link
+                <AulaLink
                   href={`/aulas/${next.moduleSlug}/${next.slug}`}
+                  upgrade={cadeadoAbreUpgrade({ isPaid, freeAccess: next.freeAccess })}
                   className="text-sm font-medium text-muted hover:text-accent"
                 >
                   Próxima aula →
-                </Link>
+                </AulaLink>
               ) : null}
             </div>
           </div>
