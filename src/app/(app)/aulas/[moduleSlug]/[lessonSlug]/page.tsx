@@ -13,12 +13,16 @@ import {
   AULAS_FREE_HREF,
   canWatchLesson,
   lessonVideoId,
+  versaoAulaSoCompradores,
 } from "@/lib/aulas/access";
 import { shouldShowLessonUpgradeCta } from "@/lib/aulas/upgrade-cta";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import {
   ensureLessonDiscussionPost,
+  filtrarAulasSoCompradores,
   getLessonForMember,
+  listBoughtModuleIds,
+  podeVerAulaSoCompradores,
   getLessonProgress,
   listCompletedLessonIds,
   listPurchasedModuleIds,
@@ -38,6 +42,7 @@ import { AulaBreadcrumb } from "@/components/aula-breadcrumb";
 import { AulaCourseSidebar } from "@/components/aula-course-sidebar";
 import { AulaDetailsTabs } from "@/components/aula-details-tabs";
 import { LessonUpgradeCta } from "@/components/lesson-upgrade-cta";
+import { AulaPlanosBuildersCta } from "@/components/aula-planos-builders-cta";
 import {
   findModulePath,
   findRootContaining,
@@ -55,15 +60,21 @@ export default async function LessonPage({ params }: Props) {
   const isPaid = isPaidMembership(member.membership);
   const restrito = isRestritoMembership(member.membership);
 
-  const [lesson, purchased, garantia] = await Promise.all([
+  const isAdmin = member.membership.role === "admin";
+  const [lesson, purchased, garantia, comprados] = await Promise.all([
     getLessonForMember(moduleSlug, lessonSlug),
     listPurchasedModuleIds({ email: member.user.email, isPaid }),
     carregarGarantiaCrm({
       email: member.user.email,
       membership: member.membership,
     }),
+    listBoughtModuleIds(member.user.email),
   ]);
   if (!lesson) notFound();
+  // F143 — aula só de compradores: para os outros, ela não existe.
+  if (!podeVerAulaSoCompradores(lesson, lesson.module, comprados, isAdmin)) {
+    notFound();
+  }
 
   const bloqueadoCrm = garantia.bloqueado(lesson.module);
   const canWatch =
@@ -76,12 +87,14 @@ export default async function LessonPage({ params }: Props) {
         : AULAS_FREE_HREF,
     );
   }
+  // F143 — aula de comprador: quem não comprou (PRO/Elite) vê a outra versão.
+  const versao = versaoAulaSoCompradores(lesson, lesson.module, comprados);
   const videoId = canWatch
     ? lessonVideoId({
         isPaid,
         moduleSlug,
         lessonSlug,
-        defaultVideoId: lesson.pandaVideoExternalId,
+        defaultVideoId: versao.videoId,
       })
     : null;
   const hasVideo = Boolean(lesson.pandaLibraryId && videoId);
@@ -116,8 +129,7 @@ export default async function LessonPage({ params }: Props) {
         viewerId: member.user.id,
       })
     : null;
-  const isAdmin = member.membership.role === "admin";
-  const catalog = modules.map((mod) =>
+  const catalog = filtrarAulasSoCompradores(modules, comprados, isAdmin).map((mod) =>
     mapModule(mod, completed, false, purchased, restrito, garantia.curto),
   );
   const root = findRootContaining(catalog, moduleSlug);
@@ -233,6 +245,7 @@ export default async function LessonPage({ params }: Props) {
               ) : null}
             </div>
           </div>
+          {versao.versao === "comprador" ? <AulaPlanosBuildersCta /> : null}
         </div>
 
       <div className="order-2 mt-4 lg:order-3 lg:col-span-2">

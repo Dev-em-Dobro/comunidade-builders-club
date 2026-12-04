@@ -4,7 +4,10 @@ import {
   AULA_ABERTURA_FREE_VIDEO_ID,
   AULAS_FREE_HREF,
   canWatchLesson,
+  filtrarAulasSoCompradores,
   lessonVideoId,
+  podeVerAulaSoCompradores,
+  versaoAulaSoCompradores,
   moduleAllowsFree,
   moduleIsPurchased,
 } from "./access";
@@ -165,6 +168,95 @@ describe("lessonVideoId", () => {
         lessonSlug: "outra-aula",
       }),
       "video-sem-cta",
+    );
+  });
+});
+
+describe("aula só de compradores — F143", () => {
+  const catalogo = [
+    {
+      id: "crm",
+      lessons: [
+        { slug: "boas-vindas", somenteCompradores: true },
+        { slug: "visao-geral", somenteCompradores: false },
+      ],
+      children: [
+        { id: "sub", lessons: [{ slug: "extra", somenteCompradores: true }] },
+      ],
+    },
+  ];
+  const slugs = (mods: typeof catalogo) =>
+    mods.flatMap((m) => [
+      ...m.lessons.map((l) => l.slug),
+      ...(m.children ?? []).flatMap((c) => c.lessons.map((l) => l.slug)),
+    ]);
+
+  it("some para quem não comprou, mesmo PRO/Elite", () => {
+    assert.deepEqual(slugs(filtrarAulasSoCompradores(catalogo, new Set())), [
+      "visao-geral",
+    ]);
+  });
+
+  it("aparece para quem comprou o módulo, com os descendentes", () => {
+    assert.deepEqual(
+      slugs(filtrarAulasSoCompradores(catalogo, new Set(["crm"]))),
+      ["boas-vindas", "visao-geral", "extra"],
+    );
+  });
+
+  it("admin vê tudo", () => {
+    assert.equal(
+      slugs(filtrarAulasSoCompradores(catalogo, new Set(), true)).length,
+      3,
+    );
+  });
+
+  it("aula comum não depende de compra", () => {
+    const mod = { id: "crm", freeAccess: false };
+    assert.equal(podeVerAulaSoCompradores({}, mod, new Set()), true);
+    assert.equal(
+      podeVerAulaSoCompradores({ somenteCompradores: true }, mod, new Set()),
+      false,
+    );
+    assert.equal(
+      podeVerAulaSoCompradores({ somenteCompradores: true }, mod, new Set(["crm"])),
+      true,
+    );
+  });
+});
+
+describe("versão para quem não comprou — F143", () => {
+  const mod = { id: "crm", freeAccess: false };
+  const aula = {
+    somenteCompradores: true,
+    pandaVideoExternalId: "comprador",
+    pandaVideoNaoCompradores: "assinante",
+  };
+
+  it("comprador vê o vídeo padrão (com botão)", () => {
+    assert.deepEqual(versaoAulaSoCompradores(aula, mod, new Set(["crm"])), {
+      versao: "comprador",
+      videoId: "comprador",
+    });
+  });
+
+  it("PRO/Elite sem compra vê a versão de assinante", () => {
+    assert.deepEqual(versaoAulaSoCompradores(aula, mod, new Set()), {
+      versao: "assinante",
+      videoId: "assinante",
+    });
+  });
+
+  it("com versão de assinante, a aula não some do catálogo", () => {
+    const cat = [{ id: "crm", lessons: [aula] }];
+    assert.equal(filtrarAulasSoCompradores(cat, new Set())[0]!.lessons.length, 1);
+    assert.equal(podeVerAulaSoCompradores(aula, mod, new Set()), true);
+  });
+
+  it("aula comum não muda", () => {
+    assert.equal(
+      versaoAulaSoCompradores({ pandaVideoExternalId: "x" }, mod, new Set()).versao,
+      "comum",
     );
   });
 });

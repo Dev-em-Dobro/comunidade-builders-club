@@ -7,6 +7,7 @@ import {
   PROMESSA_PRIMEIRO_CLIENTE,
   vitrineMostra,
 } from "@/lib/membership/checkout";
+import { comUtmCheckout } from "@/lib/membership/checkout-utm";
 import { NOME_PRODUTO } from "@/lib/produto";
 import { AcoesTopoPagina, BotaoRecusar } from "@/components/botao-fechar";
 import {
@@ -21,6 +22,7 @@ import {
  * F134 — hoje PRO anual + Elite (mensal segue fora).
  * F133 — X no topo e "Agora não" sob a compra devolvem o usuário de onde veio.
  * F138 — `?destaque=elite` esconde o card PRO (upgrade de quem já é PRO).
+ * F141 — links de checkout levam UTMs (`?motivo=` vira `utm_campaign`).
  */
 export const metadata: Metadata = {
   title: `Planos — ${NOME_PRODUTO}`,
@@ -69,9 +71,11 @@ const PARCELA_ELITE_VITRINE = "R$ 152,11";
 export default async function PlanosPage({
   searchParams,
 }: {
-  searchParams: Promise<{ destaque?: string }>;
+  searchParams: Promise<{ destaque?: string; motivo?: string }>;
 }) {
-  const { destaque } = await searchParams;
+  const { destaque, motivo } = await searchParams;
+  const checkout = (url: string, plano: "pro_anual" | "pro_mensal" | "elite") =>
+    comUtmCheckout(url, { pagina: "planos", plano, motivo });
   const pro = ofertaPro();
   const proMensal = ofertaProMensal();
   const elite = ofertaElite();
@@ -146,7 +150,7 @@ export default async function PlanosPage({
                   Pagamento recorrente mensal sem comprometer o limite do cartão
                 </p>
                 <TrackedCheckoutLink
-                  href={proMensal.checkoutUrl}
+                  href={checkout(proMensal.checkoutUrl, "pro_mensal")}
                   plan="pro_mensal"
                   className="btn-primary mt-3 w-full active:scale-[0.98]"
                 >
@@ -179,7 +183,7 @@ export default async function PlanosPage({
                 à vista
               </p>
               <TrackedCheckoutLink
-                href={pro.checkoutUrl}
+                href={checkout(pro.checkoutUrl, "pro_anual")}
                 plan="pro_anual"
                 className="btn-outline mt-4 w-full active:scale-[0.98]"
               >
@@ -247,7 +251,7 @@ export default async function PlanosPage({
                 à vista
               </p>
               <TrackedCheckoutLink
-                href={elite.checkoutUrl}
+                href={checkout(elite.checkoutUrl, "elite")}
                 plan="elite"
                 className="btn-primary mt-4 w-full active:scale-[0.98]"
               >

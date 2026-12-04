@@ -22,6 +22,19 @@ export const HUBLA_OFFER_ID_ELITE_OFICIAL = "v1SsMcVXNip7Mn5A2pNH";
 export const HUBLA_OFFER_ID_ELITE_PUBLICO = "KzZcctWwE1XeNKfb2rWe";
 /** Elite para alunos (checkout próprio, não aparece em `/planos`). */
 export const HUBLA_OFFER_ID_ELITE_ALUNOS = "SFykfBk80jkM1sAVJKxV";
+/**
+ * Produto Hubla "Builders Club Elite - Acompanhamento" (dez/2026). As ofertas
+ * dele chegam com `product.id` próprio. Na Hubla, o id do produto é igual ao
+ * id da oferta padrão. Só reconhecimento no webhook: o checkout de `/planos`
+ * continua sendo `HUBLA_OFFER_ID_ELITE_PUBLICO`.
+ */
+export const HUBLA_PRODUCT_ID_ELITE_ACOMPANHAMENTO = "G1YLe54MjBBZoBJTAYac";
+/** Elite oferta padrão do produto próprio (R$ 1.497). Não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_ELITE_PADRAO = "G1YLe54MjBBZoBJTAYac";
+/** Elite upsell do produto próprio (R$ 997). Não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_ELITE_UPSELL = "PYbwZwGtjRzQyNi13QQH";
+/** Elite para alunos do produto próprio (R$ 597). Não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_ELITE_ALUNOS_NOVO = "n9TplXtRsbTfqhGHO7jV";
 /** Elite Europa (€50) — checkout próprio, não aparece em `/planos`. */
 export const HUBLA_OFFER_ID_ELITE_EUROPA_50 = "1mGgy9MVD11CJdnsLEov";
 /** Elite Europa (€60) — checkout próprio, não aparece em `/planos`. */
@@ -47,6 +60,9 @@ export const HUBLA_OFFER_IDS_ELITE_OFICIAIS = [
   HUBLA_OFFER_ID_ELITE_OFICIAL,
   HUBLA_OFFER_ID_ELITE_PUBLICO,
   HUBLA_OFFER_ID_ELITE_ALUNOS,
+  HUBLA_OFFER_ID_ELITE_PADRAO,
+  HUBLA_OFFER_ID_ELITE_UPSELL,
+  HUBLA_OFFER_ID_ELITE_ALUNOS_NOVO,
   HUBLA_OFFER_ID_ELITE_EUROPA_50,
   HUBLA_OFFER_ID_ELITE_EUROPA_60,
 ] as const;

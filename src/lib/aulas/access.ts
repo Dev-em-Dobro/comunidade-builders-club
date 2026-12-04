@@ -67,3 +67,82 @@ export function canWatchLesson(
     moduleIsPurchased(mod, purchased)
   );
 }
+
+/** F143 — campos da aula que decidem a versão para quem não comprou. */
+export type AulaSoCompradores = {
+  somenteCompradores?: boolean | null;
+  pandaVideoNaoCompradores?: string | null;
+};
+
+/** F143 — nó mínimo do catálogo para filtrar aulas só de compradores. */
+type NoCatalogo = {
+  id: string;
+  lessons: AulaSoCompradores[];
+  children?: NoCatalogo[];
+};
+
+/** F143 — some para quem não comprou quando não há versão para ele. */
+function escondeDeQuemNaoComprou(l: AulaSoCompradores): boolean {
+  return Boolean(l.somenteCompradores) && !l.pandaVideoNaoCompradores;
+}
+
+/**
+ * F143 — tira do catálogo as aulas `somenteCompradores` sem versão para quem
+ * não comprou, quando o membro não comprou o módulo (nem um ancestral). Vale
+ * também para PRO e Elite: o plano não substitui a compra. `verTudo` é o admin.
+ */
+export function filtrarAulasSoCompradores<T extends NoCatalogo>(
+  mods: T[],
+  comprados: ReadonlySet<string>,
+  verTudo = false,
+  herdado = false,
+): T[] {
+  if (verTudo) return mods;
+  return mods.map((mod) => {
+    const comprou = herdado || comprados.has(mod.id);
+    return {
+      ...mod,
+      lessons: comprou
+        ? mod.lessons
+        : mod.lessons.filter((l) => !escondeDeQuemNaoComprou(l)),
+      children: mod.children
+        ? filtrarAulasSoCompradores(mod.children, comprados, false, comprou)
+        : mod.children,
+    };
+  });
+}
+
+/** F143 — a aula pode ser vista (em alguma versão) por este membro? */
+export function podeVerAulaSoCompradores(
+  lesson: AulaSoCompradores,
+  mod: ModuleAccessNode,
+  comprados: ReadonlySet<string>,
+  verTudo = false,
+): boolean {
+  return (
+    !escondeDeQuemNaoComprou(lesson) ||
+    verTudo ||
+    moduleIsPurchased(mod, comprados)
+  );
+}
+
+/**
+ * F143 — versão da aula para este membro. `comprador`: vídeo padrão + botão
+ * de planos. `assinante`: vídeo `pandaVideoNaoCompradores`, sem botão (quem
+ * não comprou e chegou aqui é PRO/Elite ou admin). Aula comum: `comum`.
+ */
+export function versaoAulaSoCompradores(
+  lesson: AulaSoCompradores & { pandaVideoExternalId?: string | null },
+  mod: ModuleAccessNode,
+  comprados: ReadonlySet<string>,
+): { versao: "comum" | "comprador" | "assinante"; videoId: string | null } {
+  const padrao = lesson.pandaVideoExternalId ?? null;
+  if (!lesson.somenteCompradores) return { versao: "comum", videoId: padrao };
+  if (moduleIsPurchased(mod, comprados)) {
+    return { versao: "comprador", videoId: padrao };
+  }
+  return {
+    versao: "assinante",
+    videoId: lesson.pandaVideoNaoCompradores ?? padrao,
+  };
+}
