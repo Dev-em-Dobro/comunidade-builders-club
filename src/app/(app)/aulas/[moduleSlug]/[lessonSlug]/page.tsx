@@ -13,6 +13,7 @@ import {
   AULAS_FREE_HREF,
   canWatchLesson,
   lessonVideoId,
+  versaoAulaSoCompradores,
 } from "@/lib/aulas/access";
 import { shouldShowLessonUpgradeCta } from "@/lib/aulas/upgrade-cta";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
@@ -86,12 +87,14 @@ export default async function LessonPage({ params }: Props) {
         : AULAS_FREE_HREF,
     );
   }
+  // F143 — aula de comprador: quem não comprou (PRO/Elite) vê a outra versão.
+  const versao = versaoAulaSoCompradores(lesson, lesson.module, comprados);
   const videoId = canWatch
     ? lessonVideoId({
         isPaid,
         moduleSlug,
         lessonSlug,
-        defaultVideoId: lesson.pandaVideoExternalId,
+        defaultVideoId: versao.videoId,
       })
     : null;
   const hasVideo = Boolean(lesson.pandaLibraryId && videoId);
@@ -242,7 +245,7 @@ export default async function LessonPage({ params }: Props) {
               ) : null}
             </div>
           </div>
-          {lesson.somenteCompradores ? <AulaPlanosBuildersCta /> : null}
+          {versao.versao === "comprador" ? <AulaPlanosBuildersCta /> : null}
         </div>
 
       <div className="order-2 mt-4 lg:order-3 lg:col-span-2">

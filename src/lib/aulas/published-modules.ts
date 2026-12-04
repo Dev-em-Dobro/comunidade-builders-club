@@ -12,6 +12,7 @@ const publishedLessons = {
     thumbnailUrl: true,
     sortOrder: true,
     somenteCompradores: true,
+    pandaVideoNaoCompradores: true,
   },
 };
 
@@ -50,7 +51,7 @@ export async function queryPublishedModules() {
 
 const listPublishedModulesCached = unstable_cache(
   queryPublishedModules,
-  ["published-modules", "free-access-v1", "f140-ocultos"],
+  ["published-modules", "free-access-v1", "f140-ocultos", "f143-compradores"],
   { revalidate: 120, tags: ["aulas"] },
 );
 
