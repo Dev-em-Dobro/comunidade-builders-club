@@ -2,7 +2,17 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { VideoPlayTracker } from "@/components/video-play-tracker";
 import { moduloMedido } from "@/lib/video/escopo";
-import { requireActiveMemberOrRedirect } from "@/lib/membership/require-member";
+import {
+  isStaff,
+  requireActiveMemberOrRedirect,
+} from "@/lib/membership/require-member";
+import {
+  aulaMostraBotaoPlanos,
+  aulaSoComprador,
+  ocultarAulasSoComprador,
+  podeVerAulaSoComprador,
+} from "@/lib/aulas/aula-comprador";
+
 import {
   hrefPlanos,
   isPaidMembership,
@@ -64,6 +74,16 @@ export default async function LessonPage({ params }: Props) {
     }),
   ]);
   if (!lesson) notFound();
+  // F144 — aula só do comprador: para quem não comprou, ela não existe.
+  if (
+    aulaSoComprador(moduleSlug, lessonSlug) &&
+    !podeVerAulaSoComprador(lesson.module, {
+      staff: isStaff(member.membership.role),
+      purchased,
+    })
+  ) {
+    notFound();
+  }
 
   const bloqueadoCrm = garantia.bloqueado(lesson.module);
   const canWatch =
@@ -117,7 +137,10 @@ export default async function LessonPage({ params }: Props) {
       })
     : null;
   const isAdmin = member.membership.role === "admin";
-  const catalog = modules.map((mod) =>
+  const catalog = ocultarAulasSoComprador(modules, {
+    staff: isStaff(member.membership.role),
+    purchased,
+  }).map((mod) =>
     mapModule(mod, completed, false, purchased, restrito, garantia.curto),
   );
   const root = findRootContaining(catalog, moduleSlug);
@@ -233,6 +256,21 @@ export default async function LessonPage({ params }: Props) {
               ) : null}
             </div>
           </div>
+          {canWatch && aulaMostraBotaoPlanos(moduleSlug, lessonSlug) ? (
+            // F144 — o vídeo termina pedindo para clicar "no botão aqui embaixo".
+            <div className="mt-4 flex flex-col items-start gap-3 rounded-2xl border border-border bg-surface/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-muted">
+                Quer achar cliente, vender e fechar contrato do seu CRM? Veja o
+                que o PRO e o Elite liberam.
+              </p>
+              <Link
+                href={hrefPlanos()}
+                className="btn-primary inline-flex shrink-0 text-sm"
+              >
+                Ver os planos do Builders Club
+              </Link>
+            </div>
+          ) : null}
         </div>
 
       <div className="order-2 mt-4 lg:order-3 lg:col-span-2">
