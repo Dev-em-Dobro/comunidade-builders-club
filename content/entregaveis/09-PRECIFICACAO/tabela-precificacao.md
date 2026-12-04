@@ -10,7 +10,7 @@ Faixas de referência pra você parar de "chutar" preço. **Não são regra fixa
 
 | Tipo de projeto | O que inclui | Faixa de referência |
 |---|---|---|
-| **Landing page / 1 página** | Página única: apresentação + serviços + botão de WhatsApp | R$ 300 a R$ 800 |
+| **Landing page / 1 página** | Página única: apresentação + serviços + botão de WhatsApp | R$ 500 a R$ 1.500 |
 | **Site institucional completo** | Várias seções, galeria, SEO, responsivo, formulário | R$ 800 a R$ 2.500 |
 | **Site + painel administrativo** | Site + área admin (cadastros, agenda, relatórios) | R$ 2.500 a R$ 6.000 |
 | **Sistema / e-commerce robusto** | Login, banco, pagamento, portal do cliente, dashboards | R$ 5.000 + |

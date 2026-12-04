@@ -128,17 +128,20 @@ export function podeVerAulaSoCompradores(
 
 /**
  * F143 — versão da aula para este membro. `comprador`: vídeo padrão + botão
- * de planos. `assinante`: vídeo `pandaVideoNaoCompradores`, sem botão (quem
- * não comprou e chegou aqui é PRO/Elite ou admin). Aula comum: `comum`.
+ * de planos, só para quem comprou e **não** é assinante. `assinante`: vídeo
+ * `pandaVideoNaoCompradores`, sem botão — PRO, Elite e staff, tenham ou não
+ * comprado o módulo (o vídeo padrão vende o PRO). Aula comum: `comum`.
  */
 export function versaoAulaSoCompradores(
   lesson: AulaSoCompradores & { pandaVideoExternalId?: string | null },
   mod: ModuleAccessNode,
   comprados: ReadonlySet<string>,
+  /** `isPaidMembership`: PRO, Elite, staff. */
+  assinante = false,
 ): { versao: "comum" | "comprador" | "assinante"; videoId: string | null } {
   const padrao = lesson.pandaVideoExternalId ?? null;
   if (!lesson.somenteCompradores) return { versao: "comum", videoId: padrao };
-  if (moduleIsPurchased(mod, comprados)) {
+  if (!assinante && moduleIsPurchased(mod, comprados)) {
     return { versao: "comprador", videoId: padrao };
   }
   return {
