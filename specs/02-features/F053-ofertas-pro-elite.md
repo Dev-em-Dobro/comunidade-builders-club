@@ -122,6 +122,20 @@ Envs:
 | `HUBLA_OFFER_ID_PRO` | Offer id(s) do PRO (vírgula + oficiais: à vista `XaY8QNfZlOO1XBgjzMfY` e mensal `drj7n2oUUYP5CBvzu7b7`). Preço na Hubla pode mudar — o id é que conta. |
 | `HUBLA_OFFER_ID_ELITE` | Offer id(s) do Elite (vírgula + oficiais: público `KzZcctWwE1XeNKfb2rWe`, upsell do funil `v1SsMcVXNip7Mn5A2pNH`, alunos `SFykfBk80jkM1sAVJKxV`, Europa €50 `1mGgy9MVD11CJdnsLEov`, Europa €60 `cXqc4mz6YZFE4GKjGFUz`). Sem ela, oferta desconhecida no produto Club segue o mapa de produto (`HUBLA_PRODUCT_ID` → **pro**) |
 
+### Produto Elite próprio (dez/2026)
+
+A Hubla tem também o produto **"Builders Club Elite - Acompanhamento"**
+(`G1YLe54MjBBZoBJTAYac`, mesmo id da oferta padrão). As ofertas dele chegam
+com `product.id` próprio e concedem **elite** sem env:
+
+- padrão R$ 1.497 `G1YLe54MjBBZoBJTAYac`
+- upsell R$ 997 `PYbwZwGtjRzQyNi13QQH`
+- alunos R$ 597 `n9TplXtRsbTfqhGHO7jV`
+
+O produto entra no mapa de produtos (F126: não é aula avulsa). É só
+reconhecimento: o checkout de `/planos` continua `KzZcctWwE1XeNKfb2rWe` e as
+ofertas acima não aparecem na vitrine.
+
 Webhook aceita o produto Club (e quaisquer IDs do mapa). Sem nenhum product id
 e sem nenhum offer id → 503 (F021).
 

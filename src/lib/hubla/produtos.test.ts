@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { offerIdsDoEvento } from "./normalizar";
-import { mapaOfertasHubla, planoDoEventoHubla } from "./produtos";
+import { mapaOfertasHubla, mapaProdutosHubla, planoDoEventoHubla } from "./produtos";
 
 const CLUB = "prod-club";
 const OFFER_PRO = "offer-pro";
@@ -128,6 +128,75 @@ describe("mapaOfertasHubla — fallback oficial", () => {
       if (prevElite !== undefined) process.env.HUBLA_OFFER_ID_ELITE = prevElite;
       if (prevPro !== undefined) process.env.HUBLA_OFFER_ID_PRO = prevPro;
     }
+  });
+});
+
+describe("Elite em produto próprio na Hubla (dez/2026)", () => {
+  const PRODUTO_CLUB = "VL3e0iDO3A32SyjJWr9S";
+  const PRODUTO_ELITE = "G1YLe54MjBBZoBJTAYac";
+
+  function semEnv(fn: () => void) {
+    const nomes = [
+      "HUBLA_OFFER_ID_ELITE",
+      "HUBLA_OFFER_ID_PRO",
+      "HUBLA_OFFER_ID_VITALICIO",
+      "HUBLA_PRODUCT_ID",
+      "HUBLA_PRODUCT_ID_PRO",
+      "HUBLA_PRODUCT_ID_ELITE",
+    ] as const;
+    const antes = nomes.map((n) => [n, process.env[n]] as const);
+    for (const n of nomes) delete process.env[n];
+    try {
+      fn();
+    } finally {
+      for (const [n, v] of antes) {
+        if (v !== undefined) process.env[n] = v;
+      }
+    }
+  }
+
+  function plano(productId: string, offerIds: string[]) {
+    return planoDoEventoHubla({
+      productId,
+      offerIds,
+      productMap: mapaProdutosHubla(),
+      offerMap: mapaOfertasHubla(),
+    });
+  }
+
+  it("upsell PYbwZwGtjRzQyNi13QQH → elite", () => {
+    semEnv(() => {
+      assert.equal(plano(PRODUTO_ELITE, ["PYbwZwGtjRzQyNi13QQH"]), "elite");
+    });
+  });
+
+  it("G1YLe54MjBBZoBJTAYac como produto e como oferta → elite", () => {
+    semEnv(() => {
+      assert.equal(plano(PRODUTO_ELITE, ["G1YLe54MjBBZoBJTAYac"]), "elite");
+      assert.equal(plano(PRODUTO_ELITE, []), "elite");
+      assert.equal(plano("outro-produto", ["G1YLe54MjBBZoBJTAYac"]), "elite");
+      assert.equal(mapaProdutosHubla().get(PRODUTO_ELITE), "elite");
+    });
+  });
+
+  it("alunos n9TplXtRsbTfqhGHO7jV → elite", () => {
+    semEnv(() => {
+      assert.equal(plano(PRODUTO_ELITE, ["n9TplXtRsbTfqhGHO7jV"]), "elite");
+    });
+  });
+
+  it("ofertas antigas continuam: v1Ss… elite, SFyk… elite, XaY8… pro", () => {
+    semEnv(() => {
+      assert.equal(plano(PRODUTO_CLUB, ["v1SsMcVXNip7Mn5A2pNH"]), "elite");
+      assert.equal(plano(PRODUTO_CLUB, ["SFykfBk80jkM1sAVJKxV"]), "elite");
+      assert.equal(plano(PRODUTO_CLUB, ["XaY8QNfZlOO1XBgjzMfY"]), "pro");
+    });
+  });
+
+  it("oferta fora da lista no produto Club continua ignorada", () => {
+    semEnv(() => {
+      assert.equal(plano(PRODUTO_CLUB, ["oferta-desconhecida"]), null);
+    });
   });
 });
 

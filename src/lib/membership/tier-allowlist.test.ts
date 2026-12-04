@@ -49,6 +49,21 @@ describe("tierPagoDaNotaAllowlist — F053 hotfix", () => {
     );
   });
 
+  it("Hubla ofertas novas do Elite (produto próprio) sem env", () => {
+    delete process.env.HUBLA_OFFER_ID_ELITE;
+    delete process.env.HUBLA_OFFER_ID_PRO;
+    for (const oferta of [
+      "G1YLe54MjBBZoBJTAYac",
+      "PYbwZwGtjRzQyNi13QQH",
+      "n9TplXtRsbTfqhGHO7jV",
+    ]) {
+      assert.equal(
+        tierPagoDaNotaAllowlist(`product:G1YLe54MjBBZoBJTAYac offer:${oferta}`),
+        "elite",
+      );
+    }
+  });
+
   it("Hubla offer Elite-alunos oficial sem env", () => {
     delete process.env.HUBLA_OFFER_ID_ELITE;
     assert.equal(

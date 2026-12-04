@@ -1,10 +1,13 @@
 // F053 — mapa Hubla product/offer id → plano (pro | elite).
-// PRO e Elite são ofertas do mesmo produto Club; o discriminador é offers[].id.
+// O discriminador é offers[].id. As ofertas antigas do Elite são do mesmo
+// produto Club que o PRO; as novas (dez/2026) são do produto próprio
+// "Builders Club Elite - Acompanhamento" (`HUBLA_PRODUCT_ID_ELITE_ACOMPANHAMENTO`).
 
 import {
   HUBLA_OFFER_IDS_ELITE_OFICIAIS,
   HUBLA_OFFER_IDS_PRO_OFICIAIS,
   HUBLA_OFFER_IDS_VITALICIO_OFICIAIS,
+  HUBLA_PRODUCT_ID_ELITE_ACOMPANHAMENTO,
   isOfertaVitaliciaHubla,
 } from "@/lib/membership/checkout";
 
@@ -37,6 +40,11 @@ export function mapaProdutosHubla(): Map<string, PlanoPagoHubla> {
   // Mesmo product.id que o Club: PRO/Elite discriminam por oferta, não daqui.
   if (elite && elite !== legado && elite !== pro) map.set(elite, "elite");
 
+  // Produto Elite próprio na Hubla. Entra aqui para o webhook tratar o evento
+  // como produto do Club (F126: não procurar aula avulsa). O plano continua
+  // vindo da oferta: este id também é a oferta padrão do Elite.
+  map.set(HUBLA_PRODUCT_ID_ELITE_ACOMPANHAMENTO, "elite");
+
   // F120 — Hubla BF: event.product.id às vezes é o offer slug (não o catalog).
   // Só os offer ids Black; o catalog hXQc… sozinho NÃO concede (exige oferta).
   for (const id of HUBLA_OFFER_IDS_VITALICIO_OFICIAIS) {
@@ -50,7 +58,8 @@ export function mapaProdutosHubla(): Map<string, PlanoPagoHubla> {
 }
 
 /**
- * Ofertas no mesmo produto Club. Elite sobrescreve se o id coincidir.
+ * Ofertas PRO e Elite (antigas no produto Club, novas no produto Elite
+ * próprio). Elite sobrescreve se o id coincidir.
  * Sempre inclui os slugs oficiais de `/planos` — o webhook já manda
  * `offers[].id` igual ao path de pay.hub.la/…; sem isso, falta de env
  * na Vercel concede PRO para quem comprou Elite.
