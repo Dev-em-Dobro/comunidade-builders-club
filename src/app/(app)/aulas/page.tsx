@@ -12,6 +12,7 @@ import {
 } from "@/lib/aulas";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
+import { ordenarCatalogo } from "@/lib/aulas/fundamentos";
 import { EmptyState } from "@/components/empty-state";
 import { UpgradeEliteBanner } from "@/components/upgrade-elite-banner";
 import {
@@ -41,14 +42,15 @@ export default async function AulasPage() {
     member.membership.role === "admin",
   );
 
-  // F126 — o módulo comprado avulso vem primeiro; sort é estável.
+  // F145 — Fundamentos em primeiro; F126 — depois o módulo comprado avulso.
   const temCompra = (mod: AulaModuleCard): boolean =>
     purchased.has(mod.id) || (mod.children ?? []).some(temCompra);
-  const catalog = modules
-    .map((mod) =>
+  const catalog = ordenarCatalogo(
+    modules.map((mod) =>
       mapModule(mod, completed, false, purchased, restrito, garantia.curto),
-    )
-    .sort((a, b) => Number(temCompra(b)) - Number(temCompra(a)));
+    ),
+    temCompra,
+  );
 
   return (
     <div className="feed-wrap-wide">
