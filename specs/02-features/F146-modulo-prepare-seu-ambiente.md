@@ -14,9 +14,9 @@ VS Code). A mensagem central é que o próprio Claude (ou o Codex) instala as
 ferramentas: basta mandar o link oficial e pedir.
 
 - **Segundo** do catálogo, logo depois de Fundamentos, para todos os planos.
-- **Destaque médio**: card na linha inteira, borda na cor de destaque mais
-  leve que a do Fundamentos e sem o anel, selo “Passo 2 · Monte seu
-  ambiente” e a linha “Módulo essencial · PRO e Elite”.
+- **Destaque**: ao lado de Fundamentos no topo, com o mesmo tratamento
+  (meia linha no desktop, borda e anel de destaque, sem selo nem texto
+  extra), capa `/12-prepare-ambiente.png`.
 - **Só PRO e Elite** (`freeAccess` false), igual a Fundamentos.
 - Vídeos ainda não existem: aulas publicadas como **Em breve**.
 
@@ -26,7 +26,7 @@ ferramentas: basta mandar o link oficial e pedir.
 |-------|-------|
 | Módulo | `prepare-seu-ambiente` — Prepare seu ambiente: Claude, plugins e VS Code |
 | `sortOrder` | -1 (Fundamentos é -2) |
-| Capa | nenhuma por ora (gradiente com o título) |
+| Capa | `/12-prepare-ambiente.png` (gerada no estilo das outras capas) |
 | `freeAccess` | `false` |
 
 Pautas no Drive do Roberto: pasta “Preparar o ambiente”. Ordem pedida pelo
@@ -47,6 +47,6 @@ vídeo do admin).
 ## Critérios
 
 - [ ] Card Prepare seu ambiente é o segundo em `/aulas`, logo depois de Fundamentos
-- [ ] Card na linha inteira, destaque mais leve que o de Fundamentos, selo “Passo 2 · Monte seu ambiente”
+- [ ] Card ao lado de Fundamentos, com capa e borda de destaque, sem selo
 - [ ] PRO e Elite abrem as 3 aulas na ordem Claude, plugins, VS Code, todas como Em breve
 - [ ] Free vê o card com cadeado e não abre as aulas

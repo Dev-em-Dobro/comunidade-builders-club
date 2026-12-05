@@ -17,8 +17,10 @@ As aulas de instalação ficam no módulo seguinte,
 [F146 — Prepare seu ambiente](F146-modulo-prepare-seu-ambiente.md).
 
 - **Primeiro** do catálogo, para todos os planos.
-- **Destaque visual**: card na linha inteira, borda na cor de destaque,
-  selo “Passo 1 · Comece pela base” e a linha “Módulo essencial · PRO e Elite”.
+- **Destaque visual**: lado a lado com Prepare seu ambiente no topo (meia
+  linha cada no desktop), card maior que os outros, borda e anel na cor de
+  destaque, capa `/11-fundamentos-ia.png`. Sem selo nem texto extra (pedido
+  do Roberto em 2026-12-05).
 - **Só PRO e Elite** (`freeAccess` false). Free e conta restrita veem o
   card com cadeado e capa cinza, como os outros módulos pagos. O clique
   abre a pop-up de upgrade quando o PR #227 estiver no ar; até lá, segue o
@@ -32,7 +34,7 @@ As aulas de instalação ficam no módulo seguinte,
 |-------|-------|
 | Módulo | `fundamentos-para-construir-com-ia` — Fundamentos para construir com IA |
 | `sortOrder` | -2 (abaixo de todos; [F146](F146-modulo-prepare-seu-ambiente.md) fica com -1) |
-| Capa | nenhuma por ora (gradiente com o título) |
+| Capa | `/11-fundamentos-ia.png` (gerada no estilo das outras capas) |
 | `freeAccess` | `false` |
 
 Não confundir com o módulo antigo `fundamentos-do-builder-profissional`
@@ -78,7 +80,7 @@ sobrescrita.
 ## Critérios
 
 - [ ] Card Fundamentos é o primeiro em `/aulas`, em todos os planos
-- [ ] Card ocupa a linha inteira, com borda de destaque, selo “Passo 1 · Comece pela base” e “PRO e Elite”
+- [ ] Card lado a lado com Prepare seu ambiente, com capa e borda de destaque, sem selo
 - [ ] PRO e Elite abrem as 9 aulas, todas como Em breve
 - [ ] Free vê o card com cadeado e não abre as aulas (pop-up do PRO com o #227)
 - [ ] Quem comprou o CRM avulso vê Fundamentos em primeiro e o CRM logo depois de Prepare seu ambiente

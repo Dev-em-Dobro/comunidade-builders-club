@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  destaqueDoModulo,
   ehModuloDestaque,
   MODULO_AMBIENTE_SLUG,
   MODULO_FUNDAMENTOS_SLUG,
@@ -48,13 +47,11 @@ describe("módulos de entrada — F145 / F146", () => {
     assert.deepEqual(mods, copia);
   });
 
-  it("só os dois ganham destaque, Fundamentos mais forte", () => {
+  it("só os dois ganham destaque", () => {
     assert.equal(ehModuloDestaque(MODULO_FUNDAMENTOS_SLUG), true);
     assert.equal(ehModuloDestaque(MODULO_AMBIENTE_SLUG), true);
     assert.equal(ehModuloDestaque("fundamentos-do-builder-profissional"), false);
-    assert.equal(destaqueDoModulo(MODULO_FUNDAMENTOS_SLUG)?.nivel, "forte");
-    assert.equal(destaqueDoModulo(MODULO_AMBIENTE_SLUG)?.nivel, "medio");
-    assert.equal(destaqueDoModulo("claude-code"), null);
+    assert.equal(ehModuloDestaque("claude-code"), false);
   });
 
   it("nenhum dos dois abre para o Free (freeAccess false)", () => {

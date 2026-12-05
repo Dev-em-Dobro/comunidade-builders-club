@@ -126,7 +126,7 @@ const MODULOS: Modulo[] = [
     title: "Fundamentos para construir com IA",
     description:
       "A base para parar de pedir no escuro: como a IA funciona, as partes de um sistema e onde cada uma mora, deploy, domínio, API, JSON e como mexer sem quebrar. Fecha com o método de desenhar antes de pedir para o Claude Code.",
-    coverImageUrl: null,
+    coverImageUrl: "/11-fundamentos-ia.png",
     sortOrder: -2,
     aulas: FUNDAMENTOS,
   },
@@ -135,7 +135,7 @@ const MODULOS: Modulo[] = [
     title: "Prepare seu ambiente: Claude, plugins e VS Code",
     description:
       "Deixe a sua bancada pronta para construir: Claude no computador e no celular, plugins que turbinam o Claude e o VS Code para acompanhar o projeto. Sem sofrimento com instalação: o próprio Claude instala as ferramentas para você.",
-    coverImageUrl: null,
+    coverImageUrl: "/12-prepare-ambiente.png",
     sortOrder: -1,
     aulas: AMBIENTE,
   },

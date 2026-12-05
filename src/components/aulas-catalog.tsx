@@ -3,7 +3,7 @@ import Link from "next/link";
 import { snippetFromBody } from "@/lib/markdown/text";
 import { FASE_1_M01_SLUG } from "@/lib/aulas/access";
 import { MODULO_CRM_SLUG } from "@/lib/aulas/garantia-crm";
-import { destaqueDoModulo } from "@/lib/aulas/fundamentos";
+import { ehModuloDestaque } from "@/lib/aulas/fundamentos";
 import { ModuleCover } from "@/components/module-cover";
 
 export type AulaLessonCard = {
@@ -362,39 +362,28 @@ export function AulasCatalog({
   if (modules.length === 0) return null;
 
   return (
-    <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-6">
       {modules.map((mod) => {
         const total = contentCount(mod);
         const pct = progressPct(mod);
         const locked = Boolean(mod.travaGarantia) || (!isPaid && !treeHasFreeAccess(mod));
-        // F145 / F146 — módulos de entrada: linha inteira, borda de destaque,
-        // capa ao lado. Fundamentos (forte) com anel; Ambiente (médio) sem.
-        const destaque = destaqueDoModulo(mod.slug);
+        // F145 / F146 — módulos de entrada: lado a lado no topo (meia linha
+        // cada no xl, grade de 6), maiores e com borda de destaque.
+        const destaque = ehModuloDestaque(mod.slug);
         const summary = mod.description
-          ? snippetFromBody(mod.description, destaque ? 260 : 140)
+          ? snippetFromBody(mod.description, destaque ? 200 : 140)
           : null;
         return (
-          <li
-            key={mod.id}
-            className={destaque ? "sm:col-span-2 xl:col-span-3" : undefined}
-          >
+          <li key={mod.id} className={destaque ? "xl:col-span-3" : "xl:col-span-2"}>
             <Link
               href={`/aulas/${mod.slug}`}
               className={
-                destaque?.nivel === "forte"
-                  ? "group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-accent bg-card shadow-md ring-4 ring-accent/15 transition-shadow hover:shadow-lg md:flex-row"
-                  : destaque
-                    ? "group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-accent/50 bg-card shadow-sm transition-shadow hover:border-accent hover:shadow-md md:flex-row"
-                    : "group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-accent/40 hover:shadow-md"
+                destaque
+                  ? "group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-accent bg-card shadow-md ring-4 ring-accent/15 transition-shadow hover:shadow-lg"
+                  : "group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-accent/40 hover:shadow-md"
               }
             >
-              <div
-                className={
-                  destaque
-                    ? "relative aspect-video w-full shrink-0 overflow-hidden bg-surface md:w-1/2 xl:w-5/12"
-                    : "relative aspect-video w-full overflow-hidden bg-surface"
-                }
-              >
+              <div className="relative aspect-video w-full overflow-hidden bg-surface">
                 <ModuleCover src={coverOf(mod)} title={mod.title} locked={locked} />
                 {/*
                  * F072 — só o cadeado, maior. "Pago" nomeava a tranca; a
@@ -402,11 +391,7 @@ export function AulasCatalog({
                  * não a ausência de um. O sr-only mantém o sentido para
                  * quem não vê a imagem.
                  */}
-                {destaque ? (
-                  <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent-foreground shadow-sm">
-                    {destaque.selo}
-                  </span>
-                ) : total === 0 ? (
+                {total === 0 ? (
                   <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent-foreground shadow-sm">
                     Em breve
                   </span>
@@ -427,11 +412,6 @@ export function AulasCatalog({
                     : "flex flex-1 flex-col p-4 sm:p-5"
                 }
               >
-                {destaque ? (
-                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
-                    Módulo essencial · PRO e Elite
-                  </p>
-                ) : null}
                 <h2
                   className={
                     destaque
@@ -445,7 +425,7 @@ export function AulasCatalog({
                   <p
                     className={
                       destaque
-                        ? "mt-2 line-clamp-4 text-sm text-muted md:text-[15px]"
+                        ? "mt-2 line-clamp-3 text-sm text-muted md:text-[15px]"
                         : "mt-1.5 line-clamp-2 text-sm text-muted"
                     }
                   >

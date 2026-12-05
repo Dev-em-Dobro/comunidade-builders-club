@@ -5,28 +5,12 @@
 export const MODULO_FUNDAMENTOS_SLUG = "fundamentos-para-construir-com-ia";
 export const MODULO_AMBIENTE_SLUG = "prepare-seu-ambiente";
 
-export type Destaque = {
-  /** Selo sobre a capa. */
-  selo: string;
-  /** `forte`: borda cheia + anel. `medio`: borda mais leve, sem anel. */
-  nivel: "forte" | "medio";
-};
-
-const DESTAQUES: Readonly<Record<string, Destaque>> = {
-  [MODULO_FUNDAMENTOS_SLUG]: { selo: "Passo 1 · Comece pela base", nivel: "forte" },
-  [MODULO_AMBIENTE_SLUG]: { selo: "Passo 2 · Monte seu ambiente", nivel: "medio" },
-};
-
 /** Ordem fixa no topo do catálogo. */
 const ORDEM_TOPO = [MODULO_FUNDAMENTOS_SLUG, MODULO_AMBIENTE_SLUG];
 
-export function destaqueDoModulo(slug: string): Destaque | null {
-  return DESTAQUES[slug] ?? null;
-}
-
-/** O card de destaque ocupa a linha inteira, acima da grade. */
+/** Os dois cards de destaque ficam lado a lado, acima da grade. */
 export function ehModuloDestaque(slug: string): boolean {
-  return slug in DESTAQUES;
+  return ORDEM_TOPO.includes(slug);
 }
 
 /**
