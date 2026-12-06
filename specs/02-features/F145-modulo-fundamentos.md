@@ -62,9 +62,8 @@ mostra **Em breve** e a lista lateral mostra o selo).
 
 ## Vídeos
 
-Aulas 1 a 8 subidas em 2026-12-06 na pasta Panda “Builders - Fundamentos”
+As 9 aulas subidas em 2026-12-06 na pasta Panda “Builders - Fundamentos”
 (library `77c52f03-dc6`); o `video_external_id` de cada uma está no seed.
-A aula 9 continua Em breve até a edição final.
 
 ## Ordem no catálogo
 
@@ -87,7 +86,7 @@ sobrescrita.
 
 - [ ] Card Fundamentos é o primeiro em `/aulas`, em todos os planos
 - [ ] Card lado a lado com Prepare seu ambiente, com capa e borda de destaque, sem selo
-- [ ] PRO e Elite abrem as 9 aulas, todas como Em breve
+- [ ] PRO e Elite abrem as 9 aulas, com vídeo
 - [ ] Free vê o card com cadeado e não abre as aulas (pop-up do PRO com o #227)
 - [ ] Quem comprou o CRM avulso vê Fundamentos em primeiro e o CRM logo depois de Prepare seu ambiente
 - [ ] Rodar o seed de novo não apaga vídeo cadastrado pelo admin

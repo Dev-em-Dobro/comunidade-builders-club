@@ -100,6 +100,7 @@ const FUNDAMENTOS: Aula[] = [
   },
   {
     slug: "desenhe-antes-de-pedir-spec-e-skill",
+    video: "6f9cc3d7-af03-4fc1-b3df-02e8ab984c84",
     title: "Desenhe antes de pedir: spec e skill",
     resumo:
       "As quatro decisões antes de abrir o Claude Code (telas, dados, regras e integrações), a spec como fonte da verdade e a skill que faz a IA ler o desenho toda vez.",
