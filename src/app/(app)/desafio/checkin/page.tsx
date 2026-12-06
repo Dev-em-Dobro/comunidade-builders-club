@@ -2,7 +2,7 @@ import { submitCheckin } from "@/actions/desafio";
 import { ChallengeForm } from "@/components/desafio/forms";
 import { ChallengeHeading, ChallengeNav, Check, Field, YesNo, coldNotice, displayTitle, eyebrow, field, panel, plural } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
-import { canCheckIn, checkinWindow } from "@/lib/desafio/calendario";
+import { canCheckIn, checkinWindow, weekDeadlines } from "@/lib/desafio/calendario";
 import { getParticipantProgress } from "@/lib/desafio/painel";
 import { isStaff } from "@/lib/membership/require-member";
 
@@ -21,6 +21,7 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
   const week = progress.weeks.find((item) => !item.checkin && canCheckIn(item, joinedWeek, now));
   const history = progress.weeks.filter((item) => item.checkin);
   const final = week?.number === 7;
+  const deadlines = week && weekDeadlines(week);
 
   const numbers = week && [
     { label: "Quentes abordados", value: String(week.warmCount), meta: week.warm ? `mínimo ${week.warm}${week.warmCount >= week.warm ? " ✓" : ""}` : "sem meta nesta semana", ok: week.warm > 0 && week.warmCount >= week.warm },
@@ -44,9 +45,15 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
     <div className="feed-wrap space-y-6">
       <ChallengeHeading
         title={week ? (final ? "Resultado final" : `Check-in da semana ${week.number}`) : "Check-in"}
-        details={week ? `Aberto até ${when.format(checkinWindow(week).closes)}${final ? "" : " (antes do encontro)"}` : undefined}
+        details={deadlines ? `${deadlines.checkinText}${final ? "" : " (antes do encontro)"}, horário de Brasília` : undefined}
       />
       <ChallengeNav current="/desafio/checkin" contacts={progress.totalContacts} staff={isStaff(member.membership.role)} />
+
+      {deadlines && (
+        <p role="note" className="rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
+          <strong>{deadlines.weekText}.</strong> {deadlines.checkinText} (horário de Brasília).
+        </p>
+      )}
 
       {week && numbers && milestone ? (
         <div className="flex flex-wrap items-start gap-6">
@@ -100,7 +107,7 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
           <h2 className={`${displayTitle} text-lg`}>Nenhum check-in aberto agora</h2>
           <p className="text-sm text-muted">
             {progress.nextCheckin
-              ? `O próximo abre ${when.format(checkinWindow(progress.nextCheckin).opens).replace(" 00:00", "")} e fica aberto até terça, 12h.`
+              ? `O próximo abre ${when.format(checkinWindow(progress.nextCheckin).opens).replace(" 00:00", "")}. ${weekDeadlines(progress.nextCheckin).text}.`
               : "Você já enviou todos os check-ins disponíveis."}
           </p>
         </section>

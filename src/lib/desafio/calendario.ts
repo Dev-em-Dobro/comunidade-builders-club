@@ -165,3 +165,32 @@ export function canCheckIn(week: ChallengeWeek, joinedWeek: number, now: Date) {
   const { opens, closes } = checkinWindow(week);
   return week.number >= joinedWeek && now >= opens && now < closes;
 }
+
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** Última semana da fase (a seguinte é de outra fase, ou é o encerramento). */
+export function endsPhase(week: ChallengeWeek) {
+  const next = WEEKS[week.number];
+  return !next || next.phase !== week.phase;
+}
+
+/**
+ * Prazos da semana em horário de Brasília, calculados do calendário:
+ * a semana fecha às 23h59 do último dia; o check-in fica aberto até terça 12h
+ * (no encerramento, até 23h59 do último dia).
+ */
+export function weekDeadlines(week: ChallengeWeek) {
+  const final = week.number === 7;
+  const weekCloses = `${lower(longDay(week.end))}, às 23h59`;
+  const checkinCloses = final ? weekCloses : `${lower(longDay(addDays(week.end, 1)))}, às 12h`;
+  const subject = final ? "O desafio encerra" : `A semana ${week.number} fecha`;
+  const phase = endsPhase(week) ? ` — fim da fase ${week.phase} (${week.phaseName})` : "";
+  return {
+    weekCloses,
+    checkinCloses,
+    weekText: `${subject} ${weekCloses}${phase}`,
+    checkinText: `${final ? "Resultado final" : "Check-in"} aberto até ${checkinCloses}`,
+    /** Frase completa: "A semana 1 fecha ... · Check-in aberto até ... (horário de Brasília)". */
+    text: `${subject} ${weekCloses}${phase} · ${final ? "Resultado final" : "Check-in"} aberto até ${checkinCloses} (horário de Brasília)`,
+  };
+}
