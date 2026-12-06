@@ -60,6 +60,12 @@ Descrição de cada aula: um resumo de uma ou duas frases. Sem vídeo, a
 descrição começa com “Em breve — esta aula ainda não foi gravada.” (o player
 mostra **Em breve** e a lista lateral mostra o selo).
 
+## Vídeos
+
+Aulas 1 a 8 subidas em 2026-12-06 na pasta Panda “Builders - Fundamentos”
+(library `77c52f03-dc6`); o `video_external_id` de cada uma está no seed.
+A aula 9 continua Em breve até a edição final.
+
 ## Ordem no catálogo
 
 `ordenarCatalogo` (`src/lib/aulas/fundamentos.ts`): Fundamentos primeiro,

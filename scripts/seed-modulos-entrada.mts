@@ -44,48 +44,56 @@ type Modulo = {
 const FUNDAMENTOS: Aula[] = [
   {
     slug: "como-a-ia-funciona-llm-prompt-e-contexto",
+    video: "8b79802d-ace8-424e-ba61-5b2d9d24ef22",
     title: "Como a IA funciona: LLM, prompt e contexto",
     resumo:
       "O que é uma LLM, por que ela sabe muito do mundo e nada do seu projeto, o que é alucinação e por que o contexto que você entrega pesa mais que a frase perfeita do prompt.",
   },
   {
     slug: "as-3-partes-de-todo-sistema",
+    video: "0bf8e731-08b3-47da-b24c-94a45462674b",
     title: "As 3 partes de todo sistema: front-end, back-end e banco",
     resumo:
       "Front-end, back-end e banco de dados explicados com um restaurante e um app de barbearia, e como saber onde está o problema para pedir a correção no lugar certo.",
   },
   {
     slug: "o-mapa-do-sistema-onde-mora-cada-parte",
+    video: "150d25a6-3c96-4698-94a5-c3e9d844be1f",
     title: "O mapa do sistema: onde mora cada parte",
     resumo:
       "Seu computador, GitHub, Supabase, VPS e domínio: o que cada um faz, onde ficam o código e os dados, e por que o site não cai quando você desliga o notebook.",
   },
   {
     slug: "colocando-no-ar-vps-e-deploy",
+    video: "48cc06fc-461f-4fe0-a8ad-705aef4624da",
     title: "Colocando no ar: VPS e deploy",
     resumo:
       "O que é uma VPS, o passo a passo do deploy, variáveis de ambiente, o famoso “na minha máquina funciona” e como usar os logs com o Claude Code quando der erro.",
   },
   {
     slug: "seu-endereco-na-internet-dominio-e-dns",
+    video: "e7479756-2b70-4da4-bca0-56ace0d01ae5",
     title: "Seu endereço na internet: domínio e DNS",
     resumo:
       "IP, domínio e DNS, como comprar e apontar o domínio para a VPS (registros A e CNAME), subdomínios, propagação, HTTPS e o cuidado com o e-mail do cliente.",
   },
   {
     slug: "como-os-sistemas-conversam-api-e-webhook",
+    video: "f6411179-d3aa-4f0d-b031-5f6909c37831",
     title: "Como os sistemas conversam: API e webhook",
     resumo:
       "API é pedir e receber resposta; webhook é o outro sistema tocar a campainha. Chave de API, exemplos com pagamento e WhatsApp, e por que o sistema precisa estar no ar.",
   },
   {
     slug: "lendo-json-sem-medo",
+    video: "121e8784-9a8a-4a5d-a343-ad002ee13e9d",
     title: "Lendo JSON sem medo",
     resumo:
       "Chave e valor, texto, número, listas e objetos dentro de objetos. Você lê um webhook de pagamento de verdade e aprende a achar o erro com a ajuda do Claude.",
   },
   {
     slug: "mexer-sem-quebrar-teste-commit-e-rollback",
+    video: "cc2f42b6-326a-4edc-b038-937b2249ea93",
     title: "Mexer sem quebrar: ambiente de teste, commit e rollback",
     resumo:
       "Local, teste e produção, cada um com seu banco. Commit como save de videogame, branch como rascunho, rollback para voltar atrás e por que dado só volta com backup.",
