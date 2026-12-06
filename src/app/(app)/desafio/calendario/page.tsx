@@ -1,6 +1,6 @@
 import { ChallengeHeading, ChallengeNav, displayTitle } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
-import { DAYS, weekdayDay } from "@/lib/desafio/calendario";
+import { DAYS, weekDeadlines, weekdayDay } from "@/lib/desafio/calendario";
 import { getParticipantProgress } from "@/lib/desafio/painel";
 import { isStaff } from "@/lib/membership/require-member";
 
@@ -56,6 +56,7 @@ export default async function ChallengeCalendarPage({ searchParams }: { searchPa
               </h2>
               <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${style}`}>{prefix}: {GOALS[week.number]}</span>
             </div>
+            <p className="text-xs text-muted">{weekDeadlines(week).text}.</p>
             <div className="overflow-x-auto pb-1">
               <ol className="grid min-w-[860px] grid-cols-7 gap-2">
                 {DAYS.filter((day) => day.week.number === week.number).map((day) => {
