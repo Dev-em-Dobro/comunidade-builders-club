@@ -3,6 +3,7 @@ import Link from "next/link";
 import { snippetFromBody } from "@/lib/markdown/text";
 import { FASE_1_M01_SLUG } from "@/lib/aulas/access";
 import { MODULO_CRM_SLUG } from "@/lib/aulas/garantia-crm";
+import { ehModuloDestaque } from "@/lib/aulas/fundamentos";
 import { ModuleCover } from "@/components/module-cover";
 
 export type AulaLessonCard = {
@@ -361,19 +362,26 @@ export function AulasCatalog({
   if (modules.length === 0) return null;
 
   return (
-    <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-6">
       {modules.map((mod) => {
         const total = contentCount(mod);
         const pct = progressPct(mod);
         const locked = Boolean(mod.travaGarantia) || (!isPaid && !treeHasFreeAccess(mod));
+        // F145 / F146 — módulos de entrada: lado a lado no topo (meia linha
+        // cada no xl, grade de 6), maiores e com borda de destaque.
+        const destaque = ehModuloDestaque(mod.slug);
         const summary = mod.description
-          ? snippetFromBody(mod.description, 140)
+          ? snippetFromBody(mod.description, destaque ? 200 : 140)
           : null;
         return (
-          <li key={mod.id}>
+          <li key={mod.id} className={destaque ? "xl:col-span-3" : "xl:col-span-2"}>
             <Link
               href={`/aulas/${mod.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-accent/40 hover:shadow-md"
+              className={
+                destaque
+                  ? "group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-accent bg-card shadow-md ring-4 ring-accent/15 transition-shadow hover:shadow-lg"
+                  : "group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-accent/40 hover:shadow-md"
+              }
             >
               <div className="relative aspect-video w-full overflow-hidden bg-surface">
                 <ModuleCover src={coverOf(mod)} title={mod.title} locked={locked} />
@@ -397,12 +405,30 @@ export function AulasCatalog({
                   </span>
                 ) : null}
               </div>
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <h2 className="font-[family-name:var(--font-outfit)] text-lg font-semibold leading-snug">
+              <div
+                className={
+                  destaque
+                    ? "flex flex-1 flex-col p-5 sm:p-6"
+                    : "flex flex-1 flex-col p-4 sm:p-5"
+                }
+              >
+                <h2
+                  className={
+                    destaque
+                      ? "font-[family-name:var(--font-outfit)] text-xl font-semibold leading-snug md:text-2xl"
+                      : "font-[family-name:var(--font-outfit)] text-lg font-semibold leading-snug"
+                  }
+                >
                   {mod.title}
                 </h2>
                 {summary ? (
-                  <p className="mt-1.5 line-clamp-2 text-sm text-muted">
+                  <p
+                    className={
+                      destaque
+                        ? "mt-2 line-clamp-3 text-sm text-muted md:text-[15px]"
+                        : "mt-1.5 line-clamp-2 text-sm text-muted"
+                    }
+                  >
                     {summary}
                   </p>
                 ) : null}
