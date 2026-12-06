@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { ChallengeCheckin, ChallengeEnrollment, WarmContact, WarmContactEvent } from "@prisma/client";
 import {
-  DAYS, WEEKS, canCheckIn, challengeMoment, dayInSaoPaulo, longDay, navSubtitle, simulatedNow, weekOn,
+  DAYS, WEEKS, canCheckIn, weekDeadlines, challengeMoment, dayInSaoPaulo, longDay, navSubtitle, simulatedNow, weekOn,
 } from "./calendario";
 import { filterRows, teamRow, teamTotals, toCsv } from "./equipe";
 import { awaitingReply, challengeProgress } from "./progresso";
@@ -78,6 +78,15 @@ describe("calendário (America/Sao_Paulo)", () => {
     assert.equal(canCheckIn(s1, 1, sp("2026-12-08T11:59:00")), true);
     assert.equal(canCheckIn(s1, 1, sp("2026-12-08T12:00:00")), false);
     assert.equal(canCheckIn(s1, 2, sp("2026-12-07T10:00:00")), false);
+  });
+
+  it("prazos da semana em horário de Brasília, vindos do calendário", () => {
+    assert.equal(weekDeadlines(WEEKS[0]!).text,
+      "A semana 1 fecha segunda, 7 de dezembro, às 23h59 — fim da fase 1 (Rede quente) · Check-in aberto até terça, 8 de dezembro, às 12h (horário de Brasília)");
+    assert.equal(weekDeadlines(WEEKS[1]!).weekText, "A semana 2 fecha segunda, 14 de dezembro, às 23h59");
+    assert.equal(weekDeadlines(WEEKS[2]!).weekText, "A semana 3 fecha segunda, 21 de dezembro, às 23h59 — fim da fase 2 (Volume)");
+    assert.equal(weekDeadlines(WEEKS[6]!).text,
+      "O desafio encerra quinta, 14 de janeiro, às 23h59 — fim da fase 4 (Fechar) · Resultado final aberto até quinta, 14 de janeiro, às 23h59 (horário de Brasília)");
   });
 
   it("data simulada só quando permitido", () => {

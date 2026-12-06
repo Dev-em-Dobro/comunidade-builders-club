@@ -10,7 +10,7 @@ import {
 } from "@/components/desafio/ui";
 import { challengeNow, getEnrollment, requireChallengeMember } from "@/lib/desafio/acesso";
 import {
-  END, LAST_ENROLLMENT_DAY, challengeMoment, checkinWindow, dayDistance, dayInSaoPaulo, longDay,
+  END, LAST_ENROLLMENT_DAY, challengeMoment, checkinWindow, dayDistance, dayInSaoPaulo, longDay, weekDeadlines,
 } from "@/lib/desafio/calendario";
 import { getParticipantProgress, getRankingSources } from "@/lib/desafio/painel";
 import { buildRanking, positionOf } from "@/lib/desafio/ranking";
@@ -55,6 +55,7 @@ export default async function ChallengePage({ searchParams }: {
   const weekLessons = progress.lessons.filter((lesson) => lesson.week === current.number || lesson.overdue);
   const pendingLessons = weekLessons.filter((lesson) => !lesson.completedAt);
   const window = checkinWindow(current);
+  const deadlines = weekDeadlines(current);
   const daysLeftInWeek = Math.max(1, dayDistance(today < current.start ? current.start : today, current.end) + 1);
   const warmMissing = Math.max(0, current.warm - current.warmCount);
   const weekPoints = progress.score.weekTotals[current.number - 1] ?? 0;
@@ -81,7 +82,7 @@ export default async function ChallengePage({ searchParams }: {
       ? { label: `Meta de ${current.cold} frias da semana batida`, done: true, href: undefined }
       : { label: coldKnown ? `Mais ${coldMissing} abordagens frias no Orion nesta semana (meta ${current.cold})` : `Abordagens frias no Orion (meta da semana: ${current.cold})`, done: false, href: orionUrl }] : []),
     ...(now >= window.opens && now < window.closes && current.number >= (enrollment.joinedWeek ?? 1)
-      ? [{ label: current.checkin ? "Check-in da semana enviado" : "Enviar o check-in (até terça, 12h)", done: Boolean(current.checkin), href: "/desafio/checkin" }] : []),
+      ? [{ label: current.checkin ? "Check-in da semana enviado" : `Enviar o check-in (até ${deadlines.checkinCloses})`, done: Boolean(current.checkin), href: "/desafio/checkin" }] : []),
   ];
 
   const funnelLabels = { abordado: "Abordados", respondeu: "Responderam", briefing: "Briefing", proposta: "Proposta", fechado: "Fechados" };
@@ -150,7 +151,7 @@ export default async function ChallengePage({ searchParams }: {
           )}
           {current.required > 0 && <GoalBar label={`Aulas da semana ${current.number}`} value={current.completed} total={current.required} hint={`Prazo: ${longDay(current.end)}`} />}
           <GoalBar label={current.number === 7 ? "Resultado final" : "Check-in"} value={current.checkin ? 1 : 0} total={1}
-            hint={current.number === 7 ? "Registre até 14/1" : `Abre ${windowLabel.format(window.opens)} · fecha ${windowLabel.format(window.closes)}, 12h`} />
+            hint={`${deadlines.weekText}. ${current.number === 7 ? deadlines.checkinText : `Check-in abre ${windowLabel.format(window.opens)} e fica aberto até ${deadlines.checkinCloses}`} (horário de Brasília).`} />
         </section>
       </div>
 

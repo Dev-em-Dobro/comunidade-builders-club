@@ -174,6 +174,17 @@ Formulário curto, um por semana:
 
 Check-in pode ser enviado de segunda até terça 12h (antes do encontro).
 
+**Prazos visíveis em todo check-in.** Em `/desafio/checkin` (check-in aberto e
+"próximo check-in"), no item e na barra de check-in do Hoje e em cada semana do
+calendário aparece, em horário de Brasília:
+- quando a semana fecha: último dia da semana às 23h59 — se for a última semana
+  da fase, diz que é o fim da fase (ex.: "A semana 1 fecha segunda, 7 de
+  dezembro, às 23h59 — fim da fase 1 (Rede quente)");
+- até quando o check-in fica aberto: terça seguinte às 12h (encerramento: até
+  14/1 às 23h59).
+As datas são calculadas a partir do calendário (`calendario.ts`), nunca fixas no
+texto.
+
 ## Pontuação
 
 | Ação | Pontos |
