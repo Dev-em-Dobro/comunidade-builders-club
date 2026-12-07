@@ -111,18 +111,21 @@ const FUNDAMENTOS: Aula[] = [
 const AMBIENTE: Aula[] = [
   {
     slug: "claude-no-computador-e-no-celular",
+    video: "1ed6cd0f-6cff-497e-896b-8aca548cb267",
     title: "Claude no computador e no celular: plano, app e primeiro pedido",
     resumo:
       "Qual plano assinar, como instalar o app do Claude no computador e no celular, o que é a aba Code e o seu primeiro pedido. E a boa notícia: daqui pra frente o próprio Claude instala as ferramentas para você.",
   },
   {
     slug: "turbine-o-claude-com-plugins",
+    video: "1e4bf80f-9a60-4d6d-bec3-76ee8ffda757",
     title: "Turbine o Claude com plugins",
     resumo:
       "O que é um plugin, como encontrar, instalar, desativar e remover, e os cuidados de segurança com marketplaces de terceiros.",
   },
   {
     slug: "vs-code-a-janela-do-seu-projeto",
+    video: "66407a6e-8d16-452a-909f-7f11c83ea6aa",
     title: "VS Code: a janela para acompanhar seu projeto",
     resumo:
       "Instale o VS Code pedindo para o Claude e conheça as três áreas da tela, onde você vê os arquivos e acompanha o que a IA está fazendo.",
