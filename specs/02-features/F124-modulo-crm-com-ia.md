@@ -57,14 +57,25 @@ A aula 5 fica com uma descrição curta (o que é, o aviso de conexão não
 oficial e o ZIP) e aponta para a 6. A 6 traz os riscos, o passo a passo
 local, os erros comuns e o ZIP.
 
-Aula Em breve (publicada, sem `pandaVideoExternalId`):
+A última aula nasceu como Em breve e, em 2026-12-07, virou **aula em texto
+com um guia em PDF** (decisão do Roberto: não será gravada em vídeo):
 
 | ordem | slug | título |
 |-------|------|--------|
 | 9 | `testes-de-aceitacao-operacao-custos-e-backup` | Testes de aceitação, operação, custos e backup |
 
-Aula sem vídeo cuja descrição começa com “Em breve” mostra **Em breve**
-no player (não “Aula em texto”) e um selo na lista lateral.
+- O PDF fica em `/materiais/crm-com-ia-testes-operacao-custos-backup.pdf`
+  (12 páginas: testes de aceitação, operação, custos, backup, uso do Claude
+  como revisor, verificação diária agendada e entrega ao cliente).
+- A descrição deixa claro que o PDF foi feito para o aluno **anexar no
+  Claude** e pedir que ele conduza as revisões, traz pedidos prontos, o
+  resumo do conteúdo e o link de download em “Materiais”.
+- Sem `pandaVideoExternalId` e sem começar com “Em breve”: aparece como
+  **Aula em texto**.
+
+Regra geral que continua valendo: aula sem vídeo cuja descrição começa com
+“Em breve” mostra **Em breve** no player (não “Aula em texto”) e um selo na
+lista lateral. Hoje nenhuma aula do módulo está nesse estado.
 
 ## Template 1.0.5 e WhatsApp via QR
 
@@ -101,7 +112,8 @@ da próxima rodada, senão volta para o que está no script.
 - [ ] Aula “WhatsApp via QR code” logo depois da aula 4, com vídeo e descrição curta
 - [ ] Aula “WhatsApp via QR code — guia em texto” logo depois, como Aula em texto
 - [ ] Deploy no Railway e Configurações em produção com vídeo, depois do QR
-- [ ] Só “Testes de aceitação…” fica como Em breve, sem player
+- [ ] “Testes de aceitação…” aparece como Aula em texto, sem selo Em breve, com o PDF para baixar em Materiais
+- [ ] A descrição dessa aula diz que o PDF foi feito para anexar no Claude
 - [ ] Rodar o seed em produção não apaga vídeo, título nem descrição atuais
 - [ ] `freeAccess` permanece `false`
 - [ ] Embed usa `video_external_id`, não o UUID do dashboard

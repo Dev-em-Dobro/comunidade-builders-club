@@ -147,11 +147,52 @@ export default async function LessonPage({ params }: Props) {
   const next =
     index >= 0 && index < playlist.length - 1 ? playlist[index + 1] : null;
 
+  // F147 — aula em texto: sem a caixa do player, o texto sobe para o lugar dela.
+  const aulaEmTexto =
+    canWatch && !embed && !/^\s*em breve/i.test(lesson.description ?? "");
+
+  const rodape = (
+    <>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            {prev ? (
+              <Link
+                href={`/aulas/${prev.moduleSlug}/${prev.slug}`}
+                className="text-sm font-medium text-muted hover:text-accent"
+              >
+                ← Aula anterior
+              </Link>
+            ) : (
+              <span />
+            )}
+            <div className="ml-auto flex items-center gap-2">
+              {canWatch ? (
+                <MarkLessonCompleteButton
+                  lessonId={lesson.id}
+                  moduleSlug={moduleSlug}
+                  lessonSlug={lessonSlug}
+                  initiallyCompleted={Boolean(progress?.completedAt)}
+                />
+              ) : null}
+              {next ? (
+                <Link
+                  href={`/aulas/${next.moduleSlug}/${next.slug}`}
+                  className="text-sm font-medium text-muted hover:text-accent"
+                >
+                  Próxima aula →
+                </Link>
+              ) : null}
+            </div>
+          </div>
+          {versao.versao === "comprador" ? <AulaPlanosBuildersCta /> : null}
+    </>
+  );
+
   return (
     <div className="mx-auto w-full max-w-7xl">
       <AulaBreadcrumb path={breadcrumbPath} />
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        {aulaEmTexto ? null : (
         <div className="order-1">
           <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-sm">
             <div className="relative aspect-video w-full">
@@ -220,40 +261,17 @@ export default async function LessonPage({ params }: Props) {
               )}
             </div>
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            {prev ? (
-              <Link
-                href={`/aulas/${prev.moduleSlug}/${prev.slug}`}
-                className="text-sm font-medium text-muted hover:text-accent"
-              >
-                ← Aula anterior
-              </Link>
-            ) : (
-              <span />
-            )}
-            <div className="ml-auto flex items-center gap-2">
-              {canWatch ? (
-                <MarkLessonCompleteButton
-                  lessonId={lesson.id}
-                  moduleSlug={moduleSlug}
-                  lessonSlug={lessonSlug}
-                  initiallyCompleted={Boolean(progress?.completedAt)}
-                />
-              ) : null}
-              {next ? (
-                <Link
-                  href={`/aulas/${next.moduleSlug}/${next.slug}`}
-                  className="text-sm font-medium text-muted hover:text-accent"
-                >
-                  Próxima aula →
-                </Link>
-              ) : null}
-            </div>
-          </div>
-          {versao.versao === "comprador" ? <AulaPlanosBuildersCta /> : null}
+          {rodape}
         </div>
+        )}
 
-      <div className="order-2 mt-4 lg:order-3 lg:col-span-2">
+      <div
+        className={
+          aulaEmTexto
+            ? "order-1 min-w-0"
+            : "order-2 mt-4 lg:order-3 lg:col-span-2"
+        }
+      >
         <div className="min-w-0">
           <p className="text-xs font-medium uppercase tracking-wide text-muted">
             {lesson.module.title}
@@ -393,10 +411,17 @@ export default async function LessonPage({ params }: Props) {
             }
           />
         </div>
+        {aulaEmTexto ? <div className="mt-6">{rodape}</div> : null}
       </div>
 
         {root ? (
-          <div className="order-3 min-h-0 lg:order-2 lg:h-0 lg:min-h-full">
+          <div
+            className={
+              aulaEmTexto
+                ? "order-3 min-h-0 lg:order-2 lg:self-start"
+                : "order-3 min-h-0 lg:order-2 lg:h-0 lg:min-h-full"
+            }
+          >
             <AulaCourseSidebar
               root={root}
               currentModuleSlug={moduleSlug}
