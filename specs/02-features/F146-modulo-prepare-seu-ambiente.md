@@ -18,7 +18,7 @@ ferramentas: basta mandar o link oficial e pedir.
   (meia linha no desktop, borda e anel de destaque, sem selo nem texto
   extra), capa `/12-prepare-ambiente.png`.
 - **Só PRO e Elite** (`freeAccess` false), igual a Fundamentos.
-- Vídeos ainda não existem: aulas publicadas como **Em breve**.
+- Vídeos das aulas 2.4, 2.5 e 2.6 subidos em 2026-12-07 na pasta `Builders - Prepare seu ambiente` do Panda, IDs no seed (antes publicadas como **Em breve**).
 
 ## Conteúdo
 
