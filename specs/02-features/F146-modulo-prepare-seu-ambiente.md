@@ -35,11 +35,13 @@ Roberto em 2026-12-04: Claude, plugins, VS Code. Títulos reescritos.
 | ordem | slug | título | pauta |
 |-------|------|--------|-------|
 | 0 | `claude-no-computador-e-no-celular` | Claude no computador e no celular: plano, app e primeiro pedido | Aula 2.4 |
-| 1 | `turbine-o-claude-com-plugins` | Turbine o Claude com plugins | Aula 2.5 |
-| 2 | `vs-code-a-janela-do-seu-projeto` | VS Code: a janela para acompanhar seu projeto | Aula 2.6 |
-| 3 | `claude-2-0-as-11-novidades-do-app` | Claude 2.0: as 11 novidades do app no computador | Vídeo do YouTube “Claude 2.0” (2026-12-06) |
+| 1 | `claude-2-0-as-11-novidades-do-app` | Claude 2.0: as 11 novidades do app no computador | Vídeo do YouTube “Claude 2.0” (2026-12-06) |
+| 2 | `turbine-o-claude-com-plugins` | Turbine o Claude com plugins | Aula 2.5 |
+| 3 | `vs-code-a-janela-do-seu-projeto` | VS Code: a janela para acompanhar seu projeto | Aula 2.6 |
 
-### Aula 4 — Claude 2.0 (adaptada do YouTube)
+Em 2026-12-07 o Roberto pediu a aula Claude 2.0 em segundo, logo depois da aula de instalação do Claude.
+
+### Aula 2 — Claude 2.0 (adaptada do YouTube)
 
 Pedido do Roberto em 2026-12-06: reaproveitar o vídeo do YouTube “Claude 2.0:
 11 novidades” como aula, logo depois da aula do VS Code. O vídeo editado sai
@@ -58,6 +60,6 @@ vídeo do admin).
 
 - [ ] Card Prepare seu ambiente é o segundo em `/aulas`, logo depois de Fundamentos
 - [ ] Card ao lado de Fundamentos, com capa e borda de destaque, sem selo
-- [ ] PRO e Elite abrem as 4 aulas na ordem Claude, plugins, VS Code, Claude 2.0 (as 3 primeiras como Em breve até o vídeo subir)
+- [ ] PRO e Elite abrem as 4 aulas na ordem Claude, Claude 2.0, plugins, VS Code, todas com vídeo
 - [ ] A aula Claude 2.0 toca o vídeo do Panda, sem link na descrição, presente do PDF nem pedido de like/inscrição
 - [ ] Free vê o card com cadeado e não abre as aulas
