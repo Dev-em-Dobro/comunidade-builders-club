@@ -19,7 +19,8 @@ tempo, um plano maior do GPT Maker cabe todos os clientes.
 
 1. Quinta aula no `fundamentos-gpt-maker`, **sem vídeo** (mesmo padrão
    da Lista de templates): o player mostra que o conteúdo está na
-   descrição.
+   descrição. (Substituído pela F147: aula em texto não mostra mais a
+   caixa do player, só o texto.)
 2. Slug `como-cobrar-por-agentes`, sortOrder 4 (depois da Agenda).
 3. Texto no seed + `aulas-descricoes-data.mts`. Link interno
    `/entregaveis/precificacao` — não o domínio de produção.
