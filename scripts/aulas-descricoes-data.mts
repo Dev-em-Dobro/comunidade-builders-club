@@ -676,7 +676,27 @@ Também explico os próximos passos para usar um número próprio: configurar a 
 - [Usuários do sistema no Meta Business](https://business.facebook.com/settings/system-users)
 - [Configurações de pagamento da Meta](https://business.facebook.com/billing_hub/payment_settings)`,
 
-  "crm-com-ia/testes-de-aceitacao-operacao-custos-e-backup": `Em breve — esta aula ainda não foi gravada.`,
+  "crm-com-ia/testes-de-aceitacao-operacao-custos-e-backup": `Esta aula é um guia em PDF, não um vídeo. Ele fecha o curso com o que falta para entregar o CRM a um cliente: testar antes de entregar, acompanhar no dia a dia, saber quanto custa e ter backup.
+
+## Este PDF foi feito para você jogar no Claude
+Baixe o arquivo, anexe na conversa com o Claude (no Claude Code, dentro da pasta do seu CRM, ou no claude.ai) e peça para ele conduzir as revisões com você. Ele lê o guia inteiro e passa etapa por etapa, olhando o seu projeto. Você também pode ler sozinho: os links de cada painel estão no próprio PDF.
+
+Pedidos prontos para copiar, depois de anexar o PDF:
+- "Leia este guia e conduza comigo os testes de aceitação, um cenário por vez."
+- "Com base neste guia, revise a operação e os custos do meu CRM e diga o que falta."
+- "Siga a parte de backup deste guia e me ajude a fazer e testar um backup do banco."
+- "Monte a verificação diária automática descrita no guia."
+
+## O que tem no guia
+- **Testes de aceitação:** 7 cenários para rodar antes de entregar, com espaço para registrar o resultado.
+- **Operação:** a rotina de 5 minutos por dia, logs do Railway, saldo da IA e status do WhatsApp.
+- **Custos:** Railway, API de IA e Meta, e quem paga cada conta.
+- **Backup:** o que guardar, backup nativo do Railway (só nos planos Pro e Enterprise) e o caminho com pg_dump no plano Hobby.
+- **Verificação diária automática:** como conectar o Claude ao Railway e agendar uma tarefa que confere o CRM todo dia e avisa se algo estiver fora do normal.
+- **Entrega ao cliente:** checklist final.
+
+## Materiais
+- [Baixar o guia em PDF (testes, operação, custos e backup)](/materiais/crm-com-ia-testes-operacao-custos-backup.pdf)`,
 
   "claude-code/claude-code-na-pratica-aula-3": `Nesta aula a gente sai do plano e constrói, com Claude Code, um gerador de orçamentos e propostas por link: briefing, faixas de preço, aprovação do valor e página pública para o cliente pagar.
 
