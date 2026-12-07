@@ -107,7 +107,7 @@ const FUNDAMENTOS: Aula[] = [
   },
 ];
 
-/** F146 — ordem pedida pelo Roberto: Claude, plugins, VS Code, Claude 2.0. */
+/** F146 — ordem pedida pelo Roberto: Claude, Claude 2.0, plugins, VS Code. */
 const AMBIENTE: Aula[] = [
   {
     slug: "claude-no-computador-e-no-celular",
@@ -115,6 +115,14 @@ const AMBIENTE: Aula[] = [
     title: "Claude no computador e no celular: plano, app e primeiro pedido",
     resumo:
       "Qual plano assinar, como instalar o app do Claude no computador e no celular, o que é a aba Code e o seu primeiro pedido. E a boa notícia: daqui pra frente o próprio Claude instala as ferramentas para você.",
+  },
+  {
+    // F146 — vídeo "Claude 2.0" do YouTube, editado sem os trechos de canal.
+    slug: "claude-2-0-as-11-novidades-do-app",
+    video: "e1d71702-4250-4ef7-8c5a-59394f71ab7d",
+    title: "Claude 2.0: as 11 novidades do app no computador",
+    resumo:
+      "A aba Code, o painel da sessão com Remote Control, grupos e conversas fixadas na barra lateral, sessões aninhadas com uma conversa master, Projects na nuvem, chats paralelos com /btw, tela dividida, artefatos (inclusive com o Claude dentro deles), comandos com barra, mods e atalhos.",
   },
   {
     slug: "turbine-o-claude-com-plugins",
@@ -129,14 +137,6 @@ const AMBIENTE: Aula[] = [
     title: "VS Code: a janela para acompanhar seu projeto",
     resumo:
       "Instale o VS Code pedindo para o Claude e conheça as três áreas da tela, onde você vê os arquivos e acompanha o que a IA está fazendo.",
-  },
-  {
-    // F146 — vídeo "Claude 2.0" do YouTube, editado sem os trechos de canal.
-    slug: "claude-2-0-as-11-novidades-do-app",
-    video: "e1d71702-4250-4ef7-8c5a-59394f71ab7d",
-    title: "Claude 2.0: as 11 novidades do app no computador",
-    resumo:
-      "A aba Code, o painel da sessão com Remote Control, grupos e conversas fixadas na barra lateral, sessões aninhadas com uma conversa master, Projects na nuvem, chats paralelos com /btw, tela dividida, artefatos (inclusive com o Claude dentro deles), comandos com barra, mods e atalhos.",
   },
 ];
 
