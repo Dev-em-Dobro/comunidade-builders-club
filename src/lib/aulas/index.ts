@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { ForbiddenError } from "@/lib/auth/errors";
 import { UPGRADE_REQUIRED } from "@/lib/membership/errors";
 import { canWatchLesson, FASE_1_M01_SLUG } from "./access";
+import { aulaDoPresente } from "@/lib/presentes/aula-do-presente";
 
 export {
   canWatchLesson,
@@ -15,17 +16,32 @@ export {
 export type { ModuleAccessNode } from "./access";
 export { listPublishedModules } from "./published-modules";
 
-/** F126 — ids dos módulos comprados avulso. Pago não precisa: já vê tudo. */
+/**
+ * F126 — ids dos módulos comprados avulso. Pago não precisa: já vê tudo.
+ * F150 — mais o módulo que o presente de origem do cadastro libera.
+ */
 export async function listPurchasedModuleIds(opts: {
   email: string;
   isPaid: boolean;
+  originGiftSlug?: string | null;
 }): Promise<Set<string>> {
   if (opts.isPaid) return new Set();
-  const rows = await prisma.modulePurchase.findMany({
-    where: { email: opts.email.trim().toLowerCase() },
-    select: { moduleId: true },
-  });
-  return new Set(rows.map((r) => r.moduleId));
+  const aula = aulaDoPresente(opts.originGiftSlug);
+  const [rows, modPresente] = await Promise.all([
+    prisma.modulePurchase.findMany({
+      where: { email: opts.email.trim().toLowerCase() },
+      select: { moduleId: true },
+    }),
+    aula
+      ? prisma.module.findUnique({
+          where: { slug: aula.moduleSlug },
+          select: { id: true },
+        })
+      : null,
+  ]);
+  const ids = new Set(rows.map((r) => r.moduleId));
+  if (modPresente) ids.add(modPresente.id);
+  return ids;
 }
 
 /**
