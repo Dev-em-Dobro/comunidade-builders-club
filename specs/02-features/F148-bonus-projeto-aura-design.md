@@ -24,7 +24,7 @@ compra o PRO e já encontra o bônus no catálogo.
 |-------|-------|
 | Módulo | `projeto-aura-design` — Bônus: Projeto Aura Design |
 | `sortOrder` | 15 (depois de Codex, 14) |
-| Capa | pendente: o Roberto vai mandar a ideia. Até lá o card usa a thumbnail do vídeo no Panda |
+| Capa | `/14-aura-design.png` (1600x900, a partir da ideia do Roberto: laptop com a landing page, título em Outfit e subtítulo em DM Sans, as fontes do site) |
 | `freeAccess` | `false` |
 | Aula | `projeto-aura-design` — Projeto Aura Design |
 | Panda library | `77c52f03-dc6` |
@@ -33,9 +33,8 @@ compra o PRO e já encontra o bônus no catálogo.
 ## Seed
 
 `scripts/seed-f148-aura-design.mts`. HML por padrão; produção com
-`--target=prod --confirm`. Quando a capa chegar: arquivo em
-`public/14-aura-design.png`, preencher `cover` no seed e rodar de novo
-depois do deploy (a capa precisa estar no `main` antes do seed de produção).
+`--target=prod --confirm`. A capa precisa estar no deploy (`main`) antes
+do seed de produção.
 
 ## Critérios
 
@@ -44,4 +43,4 @@ depois do deploy (a capa precisa estar no `main` antes do seed de produção).
 - [ ] Elite abre a aula
 - [ ] Free e comprador de módulo avulso veem o card com cadeado e não abrem
 - [ ] Aula toca o vídeo do Panda
-- [ ] Capa definitiva no card (quando o Roberto mandar)
+- [ ] Card com a capa `/14-aura-design.png`

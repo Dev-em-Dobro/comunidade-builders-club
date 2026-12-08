@@ -20,8 +20,8 @@ const libraryId = "77c52f03-dc6";
 const moduleSlug = "projeto-aura-design";
 const lessonSlug = "projeto-aura-design";
 const sortOrder = 15; // logo depois de Codex (14)
-/** Capa pendente (Roberto vai mandar). Null = card usa a thumbnail do Panda. */
-const cover: string | null = null;
+/** Capa 1600x900 a partir da ideia do Roberto (2026-12-08). */
+const cover: string | null = "/14-aura-design.png";
 
 const moduleTitle = "Bônus: Projeto Aura Design";
 const moduleDescription = "Bônus para PRO e Elite: o projeto Aura Design, do zero ao resultado.";
