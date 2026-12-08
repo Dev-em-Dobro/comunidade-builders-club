@@ -170,7 +170,7 @@ export function parseUpgradeReason(value: string | undefined): UpgradeReason | u
 
 /** F138 — o que o Elite soma para quem já é PRO. */
 export const COPY_EVOLUA_ELITE =
-  "Você já tem o PRO. O Elite soma garantia de 90 dias, lives toda semana, grupo de WhatsApp, Orion PRO por 90 dias, revisão da sua primeira proposta, resposta em 24h e o Modelo de CMS.";
+  "Você já tem o PRO. O Elite soma garantia de 90 dias, lives toda semana, grupo de WhatsApp, revisão da sua primeira proposta, resposta em 24h e o Modelo de CMS.";
 
 export const UPGRADE_REASON_COPY: Record<
   UpgradeReason,
@@ -218,7 +218,7 @@ export const UPGRADE_REASON_COPY: Record<
   },
   orion: {
     title: "Orion entra no PRO",
-    body: "O motor de prospecção para achar e priorizar cliente local. O PRO libera no teto Free; o Elite roda com limites de Pro por 90 dias.",
+    body: "O motor de prospecção para achar e priorizar cliente local. PRO e Elite rodam com limites de Pro por 90 dias e depois seguem no plano Free.",
   },
   /** F139 — só Elite: o cadeado aparece para free, restrito e PRO. */
   desafio: {

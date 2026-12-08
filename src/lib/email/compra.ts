@@ -30,7 +30,7 @@ export function conteudoCompraEmail(compra: CompraEmail): ConteudoCompraEmail {
       subject: `Seu acesso PRO — ${NOME_PRODUTO}`,
       titulo: "Seu acesso PRO",
       liberado:
-        "Seu plano PRO já está ativo: a formação completa, os materiais de apoio, todos os espaços da comunidade, a busca e o Orion.",
+        "Seu plano PRO já está ativo: a formação completa, os materiais de apoio, todos os espaços da comunidade, a busca e o Orion no plano Pro por 90 dias.",
     };
   }
   return {
