@@ -146,7 +146,7 @@ export function weekBadgeSteps(number: number, required?: number) {
     ...(number === 1 ? ["Publicar o portfólio e mandar o link no check-in"] : []),
     ...(number === 2 ? ["Dar retorno a todos os contatos que responderam"] : []),
     ...(number === 3 ? ["Definir o próximo passo dos interessados (briefing, proposta ou retorno agendado)"] : []),
-    "Enviar o check-in da semana (abre na segunda, fecha terça às 12h)",
+    "Enviar o check-in da semana (abre na segunda, fecha terça às 19h)",
   ];
 }
 

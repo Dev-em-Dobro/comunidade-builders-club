@@ -71,18 +71,18 @@ describe("calendário (America/Sao_Paulo)", () => {
     assert.deepEqual(WEEKS.map((w) => [w.warm, w.cold]), [[30, 40], [0, 30], [0, 30], [0, 0], [0, 10], [0, 30], [0, 0]]);
   });
 
-  it("check-in: segunda até terça 12h, só a partir da semana de entrada", () => {
+  it("check-in: segunda até terça 19h, só a partir da semana de entrada", () => {
     const s1 = WEEKS[0]!;
     assert.equal(canCheckIn(s1, 1, sp("2026-12-06T23:59:00")), false);
     assert.equal(canCheckIn(s1, 1, sp("2026-12-07T00:00:00")), true);
-    assert.equal(canCheckIn(s1, 1, sp("2026-12-08T11:59:00")), true);
-    assert.equal(canCheckIn(s1, 1, sp("2026-12-08T12:00:00")), false);
+    assert.equal(canCheckIn(s1, 1, sp("2026-12-08T18:59:00")), true);
+    assert.equal(canCheckIn(s1, 1, sp("2026-12-08T19:00:00")), false);
     assert.equal(canCheckIn(s1, 2, sp("2026-12-07T10:00:00")), false);
   });
 
   it("prazos da semana em horário de Brasília, vindos do calendário", () => {
     assert.equal(weekDeadlines(WEEKS[0]!).text,
-      "A semana 1 fecha segunda, 7 de dezembro, às 23h59 — fim da fase 1 (Rede quente) · Check-in aberto até terça, 8 de dezembro, às 12h (horário de Brasília)");
+      "A semana 1 fecha segunda, 7 de dezembro, às 23h59 — fim da fase 1 (Rede quente) · Check-in aberto até terça, 8 de dezembro, às 19h (horário de Brasília)");
     assert.equal(weekDeadlines(WEEKS[1]!).weekText, "A semana 2 fecha segunda, 14 de dezembro, às 23h59");
     assert.equal(weekDeadlines(WEEKS[2]!).weekText, "A semana 3 fecha segunda, 21 de dezembro, às 23h59 — fim da fase 2 (Volume)");
     assert.equal(weekDeadlines(WEEKS[6]!).text,
