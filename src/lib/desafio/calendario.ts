@@ -157,7 +157,7 @@ export function checkinWindow(week: ChallengeWeek) {
     opens: new Date(`${week.number === 7 ? week.start : week.end}T00:00:00-03:00`),
     closes: new Date(week.number === 7
       ? `${addDays(END, 1)}T00:00:00-03:00`
-      : `${addDays(week.end, 1)}T12:00:00-03:00`),
+      : `${addDays(week.end, 1)}T19:00:00-03:00`),
   };
 }
 
@@ -176,13 +176,13 @@ export function endsPhase(week: ChallengeWeek) {
 
 /**
  * Prazos da semana em horário de Brasília, calculados do calendário:
- * a semana fecha às 23h59 do último dia; o check-in fica aberto até terça 12h
+ * a semana fecha às 23h59 do último dia; o check-in fica aberto até terça 19h
  * (no encerramento, até 23h59 do último dia).
  */
 export function weekDeadlines(week: ChallengeWeek) {
   const final = week.number === 7;
   const weekCloses = `${lower(longDay(week.end))}, às 23h59`;
-  const checkinCloses = final ? weekCloses : `${lower(longDay(addDays(week.end, 1)))}, às 12h`;
+  const checkinCloses = final ? weekCloses : `${lower(longDay(addDays(week.end, 1)))}, às 19h`;
   const subject = final ? "O desafio encerra" : `A semana ${week.number} fecha`;
   const phase = endsPhase(week) ? ` — fim da fase ${week.phase} (${week.phaseName})` : "";
   return {
