@@ -14,6 +14,7 @@ import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { ordenarCatalogo } from "@/lib/aulas/fundamentos";
 import { EmptyState } from "@/components/empty-state";
+import { BuscaAulasBarra } from "@/components/busca-aulas-barra";
 import { UpgradeEliteBanner } from "@/components/upgrade-elite-banner";
 import {
   AulasCatalog,
@@ -68,6 +69,9 @@ export default async function AulasPage() {
             ? "A aula que você comprou está liberada logo no início. PRO e Elite abrem o resto da formação — nicho, prospecção, abordagem e fechamento."
             : "O Comece por aqui está liberado no gratuito. PRO e Elite abrem o resto da formação — nicho, prospecção, abordagem e fechamento."}
       </p>
+
+      {/* F152 — abre a paleta de busca (Ctrl/⌘+K). */}
+      <BuscaAulasBarra />
 
       {/* F138 — PRO vê o convite para o Elite; Elite e free não. */}
       {ofereceUpgradeElite(member.membership) ? <UpgradeEliteBanner /> : null}
