@@ -31,7 +31,10 @@ não usar a thumb do vídeo — aparece o apresentador).
 
 ```
 Gravações das Lives Semanais          ← raiz, pago
-└── RaaS — Como cobrar pelo resultado do cliente
+├── Estratégias de prospecção para vender mais   ← cadastrada no admin
+├── Skills — como usar para vender mais          ← cadastrada no admin
+├── RaaS — Como cobrar pelo resultado do cliente
+└── Do código à produção                         ← live 2026-12-08
 ```
 
 Próximas lives entram como novas aulas neste módulo (seed + publish),
@@ -50,6 +53,23 @@ não como módulos raiz.
 | Dashboard (não usar no embed) | `e7856075-8636-40f4-87c5-459a3e2f6506` |
 
 Descrição no seed e em `aulas-descricoes-data.mts`.
+
+## Aula 2
+
+| Campo | Valor |
+|-------|--------|
+| Módulo | `gravacoes-das-lives-semanais` |
+| Slug | `do-codigo-a-producao` |
+| Título | Do código à produção |
+| Gravação | live de 2026-12-08 |
+| Corte | sem o fechamento da semana 1 do Desafio 45 dias (0:00–28:37 da gravação original); a aula começa na abertura dos slides "Do código à produção" (47:28) |
+| Panda `video_external_id` | `9fdbb3b7-51c5-466d-8f01-cb322884424a` |
+| Dashboard (não usar no embed) | `33c5fcce-1f77-46c8-948a-59cd81e8af43` |
+| Pasta Panda | `d5fa2de0-ae46-4967-be9c-41466511e796` |
+| `sortOrder` | 3 (última; 0 e 1 são lives cadastradas pelo admin, 2 é a RaaS) |
+
+O trecho do Desafio é conteúdo da turma (F050), não do arquivo de
+lives: fica fora da gravação publicada.
 
 ## Seed
 
