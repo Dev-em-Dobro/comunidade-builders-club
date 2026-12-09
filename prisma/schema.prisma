@@ -801,3 +801,35 @@ model PesquisaPerfil {
   @@index([respondidoEm, envioStatus])
   @@map("pesquisa_perfil")
 }
+
+/// F152 — índice da busca inteligente: uma linha por aula, módulo ou material.
+/// A pesquisa só lê esta tabela (zero IA). A ficha é escrita pela IA na
+/// indexação, quando a fonte muda (`ficha_hash` ≠ `source_hash` = pendente).
+model SearchDocument {
+  id                 String    @id @default(cuid())
+  /// `aula:<modulo>/<aula>` | `modulo:<slug>` | `material:<slug>`
+  key                String    @unique
+  /// `aula` | `modulo` | `material`
+  kind               String
+  /// id da aula/módulo; slug do material.
+  refId              String    @map("ref_id")
+  title              String
+  context            String?
+  href               String
+  /// F143 — cadeia de módulos (próprio → raiz) e aula só de compradores.
+  moduleIds          String[]  @default([]) @map("module_ids")
+  somenteCompradores Boolean   @default(false) @map("somente_compradores")
+  sourceHash         String    @map("source_hash")
+  /// `{ resumo, temas, termos, problemas }` (src/lib/busca/ficha.ts).
+  ficha              Json?
+  fichaHash          String?   @map("ficha_hash")
+  /// `ia` | `semente`
+  fichaOrigem        String?   @map("ficha_origem")
+  fichaAt            DateTime? @map("ficha_at")
+  aiModel            String?   @map("ai_model")
+  /// Termos normalizados por campo, prontos para o ranking.
+  terms              Json
+  indexedAt          DateTime  @default(now()) @map("indexed_at")
+
+  @@map("search_document")
+}
