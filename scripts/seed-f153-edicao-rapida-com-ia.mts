@@ -149,7 +149,11 @@ No fim, peça: “Olha o que eu corrigi nessa edição e atualiza a skill de edi
 - **Legenda:** mostra a fala inteira, diferente do texto de destaque. Muita gente assiste sem som.
 
 ## O pedido
-Mande o bruto, o link do vídeo de referência e a pasta da sua marca, e peça para usar a skill de edição. Se tiver imagens ou vídeos seus, entregue para ele encaixar. Gostou do resultado? Peça para adicionar na skill e os próximos verticais já saem assim.`,
+Mande o bruto, o link do vídeo de referência e a pasta da sua marca, e peça para usar a skill de edição. Se tiver imagens ou vídeos seus, entregue para ele encaixar. Gostou do resultado? Peça para adicionar na skill e os próximos verticais já saem assim.
+
+## O resultado
+O criativo da aula, editado inteiro com o Fable, com as cores e fontes da marca Dev em Dobro:
+- [Assistir ao vídeo vertical completo](/materiais/edicao-rapida-exemplo-video-vertical.mp4)`,
   },
   {
     slug: "fechamento-seus-proximos-passos",
