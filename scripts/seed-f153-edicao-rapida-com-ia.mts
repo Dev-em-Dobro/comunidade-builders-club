@@ -243,6 +243,17 @@ try {
         `  ${sortOrder + 1}. ${aula.title}${aula.somenteCompradores ? " (só compradores)" : ""}`,
       );
     }
+    // Aulas "Em breve" criadas antes pelo admin, com outros slugs: some do
+    // catálogo sem apagar (dá para voltar no admin).
+    const extras = await db.lesson.updateMany({
+      where: {
+        moduleId: module.id,
+        slug: { notIn: AULAS.map((a) => a.slug) },
+        published: true,
+      },
+      data: { published: false },
+    });
+    if (extras.count) out.push(`  ${extras.count} aula(s) antiga(s) despublicada(s)`);
     return out;
   });
   console.log(`[${target}] ${linhas.join("\n")}`);

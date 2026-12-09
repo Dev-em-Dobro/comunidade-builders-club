@@ -69,6 +69,10 @@ do vídeo”. Ela usa a regra da F143: `somenteCompradores` true, sem
 `--target=prod --confirm`. Idempotente por slug; sobrescreve vídeo, título e
 descrição das aulas (aula editada no admin precisa entrar no seed antes).
 
+O HML já tinha o módulo com aulas **Em breve** criadas pelo admin, com
+outros slugs. O seed **despublica** (não apaga) toda aula do módulo cujo slug
+não está na lista acima, para não aparecerem aulas repetidas.
+
 ## Critérios
 
 - [ ] Card Edição Rápida com IA no catálogo, com capa, depois do CRM com IA
