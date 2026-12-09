@@ -198,4 +198,14 @@ describe("painel da equipe", () => {
     assert.match(csv, /'=HYPERLINK\(1\)/);
     assert.equal(csv.trim().split("\r\n").length, 3);
   });
+
+  it("F151 — marca inscrito admin para esconder 'Ver como aluno'", () => {
+    const row = (role?: string) => teamRow({
+      enrollment: enrollment(), user: { ...user, membership: role ? { role } : null }, progress: null,
+    });
+    assert.equal(row("admin").isAdmin, true);
+    assert.equal(row("member").isAdmin, false);
+    assert.equal(row().isAdmin, false);
+    assert.equal(teamRow({ enrollment: enrollment(), user, progress: null }).isAdmin, false);
+  });
 });

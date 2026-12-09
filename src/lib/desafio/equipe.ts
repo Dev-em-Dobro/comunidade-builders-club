@@ -9,7 +9,11 @@ export type TeamEntry = {
     hasPortfolio: boolean; hasWarmContacts: boolean; motivation: string; appliedAt: Date; approvedAt: Date | null;
     joinedWeek: number | null; removedReason: string | null;
   };
-  user: { name: string; email: string; profile: { displayName: string | null } | null };
+  user: {
+    name: string; email: string; profile: { displayName: string | null } | null;
+    /** F151 — só para esconder "Ver como aluno" de inscrito admin. */
+    membership?: { role: string } | null;
+  };
   progress: Progress | null;
 };
 
@@ -36,6 +40,8 @@ export function teamRow(entry: TeamEntry) {
     userId: enrollment.userId,
     name: user.profile?.displayName || user.name,
     email: user.email,
+    /** F151 — F123 não deixa simular o login de outro admin. */
+    isAdmin: user.membership?.role === "admin",
     whatsapp: enrollment.whatsapp,
     status: enrollment.status,
     joinedWeek: enrollment.joinedWeek,
