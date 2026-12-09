@@ -713,4 +713,16 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
 - Uma definição clara de RaaS na prática do builder
 - Como estruturar a oferta em cima do resultado, não da hora
 - Argumentos para a conversa de preço com o cliente local`,
+
+  "gravacoes-das-lives-semanais/do-codigo-a-producao": `Nesta live a gente leva um projeto do seu PC até o cliente usar, do jeito que uma empresa trabalha: local, GitHub, preview e só então produção.
+
+Você vê criar o projeto, entender Git (repositório, commit, branch), subir o código no GitHub, colocar no ar na Vercel em três cliques e guardar senha e chave fora do repositório. Depois, o fluxo de branches que protege o site do cliente: feature → feature/preview (HML) → main, sempre por Pull Request, com um caso real da comunidade passando por esse caminho.
+
+## O que você leva
+- O caminho completo: Local → GitHub → Preview → Produção
+- Variáveis de ambiente no PC, na Vercel e por ambiente
+- O que conferir no HML antes de liberar, e o que fazer quando a produção quebra
+
+## Tarefa
+Suba o seu projeto no GitHub, conecte na Vercel e crie a branch \`feature/preview\`.`,
 };
