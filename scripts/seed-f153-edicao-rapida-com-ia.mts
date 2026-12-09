@@ -149,7 +149,11 @@ No fim, peça: “Olha o que eu corrigi nessa edição e atualiza a skill de edi
 - **Legenda:** mostra a fala inteira, diferente do texto de destaque. Muita gente assiste sem som.
 
 ## O pedido
-Mande o bruto, o link do vídeo de referência e a pasta da sua marca, e peça para usar a skill de edição. Se tiver imagens ou vídeos seus, entregue para ele encaixar. Gostou do resultado? Peça para adicionar na skill e os próximos verticais já saem assim.`,
+Mande o bruto, o link do vídeo de referência e a pasta da sua marca, e peça para usar a skill de edição. Se tiver imagens ou vídeos seus, entregue para ele encaixar. Gostou do resultado? Peça para adicionar na skill e os próximos verticais já saem assim.
+
+## O resultado
+O criativo da aula, editado inteiro com o Fable, com as cores e fontes da marca Dev em Dobro:
+- [Assistir ao vídeo vertical completo](/materiais/edicao-rapida-exemplo-video-vertical.mp4)`,
   },
   {
     slug: "fechamento-seus-proximos-passos",
@@ -239,6 +243,17 @@ try {
         `  ${sortOrder + 1}. ${aula.title}${aula.somenteCompradores ? " (só compradores)" : ""}`,
       );
     }
+    // Aulas "Em breve" criadas antes pelo admin, com outros slugs: some do
+    // catálogo sem apagar (dá para voltar no admin).
+    const extras = await db.lesson.updateMany({
+      where: {
+        moduleId: module.id,
+        slug: { notIn: AULAS.map((a) => a.slug) },
+        published: true,
+      },
+      data: { published: false },
+    });
+    if (extras.count) out.push(`  ${extras.count} aula(s) antiga(s) despublicada(s)`);
     return out;
   });
   console.log(`[${target}] ${linhas.join("\n")}`);

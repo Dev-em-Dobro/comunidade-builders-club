@@ -48,7 +48,10 @@ e a antiga aula 9 virou a 8.
 | 7 | `fechamento-seus-proximos-passos` | Fechamento: seus próximos passos | `e4dd2ada-2e6a-4f3b-8a22-690b33df69ec` |
 
 Descrições escritas a partir das transcrições das gravações. A aula 3 traz o
-link da skill (Drive) e o download do app; a aula 4, o prompt-motion.com.
+link da skill (Drive) e o download do app; a aula 4, o prompt-motion.com;
+a aula 7, o vídeo vertical completo editado com o Fable
+(`/materiais/edicao-rapida-exemplo-video-vertical.mp4`, 44 s, 1080x1920),
+que o Roberto promete na gravação.
 
 ### Aula de fechamento só para compradores
 
@@ -66,6 +69,10 @@ do vídeo”. Ela usa a regra da F143: `somenteCompradores` true, sem
 `--target=prod --confirm`. Idempotente por slug; sobrescreve vídeo, título e
 descrição das aulas (aula editada no admin precisa entrar no seed antes).
 
+O HML já tinha o módulo com aulas **Em breve** criadas pelo admin, com
+outros slugs. O seed **despublica** (não apaga) toda aula do módulo cujo slug
+não está na lista acima, para não aparecerem aulas repetidas.
+
 ## Critérios
 
 - [ ] Card Edição Rápida com IA no catálogo, com capa, depois do CRM com IA
@@ -74,5 +81,6 @@ descrição das aulas (aula editada no admin precisa entrar no seed antes).
 - [ ] Comprador sem plano vê só este módulo e as 8 aulas
 - [ ] Na aula 8, o comprador vê o botão dos planos; PRO/Elite sem compra não veem a aula
 - [ ] Aula 3 com o link da skill de edição
+- [ ] Aula 7 com o link do vídeo vertical completo, que abre e toca
 - [ ] Compra do produto na Hubla libera o módulo; reembolso tira
 - [ ] Embed usa `video_external_id`, não o UUID do dashboard
