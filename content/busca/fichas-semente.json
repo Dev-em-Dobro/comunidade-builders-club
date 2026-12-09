@@ -1,0 +1,3338 @@
+{
+  "descricao": "F152 — fichas de busca do catálogo de 2026-12-08, geradas com IA (Claude) na entrega da feature. Povoam o índice sem chave de API; ficha com hash diferente da fonte atual é refeita pela IA na sincronização.",
+  "geradoEm": "2026-12-08",
+  "itens": {
+    "aula:criando-um-site-premium/criando-um-site-premium": {
+      "hash": "e5bf69e35ca4f50f0a01d6fe27d3e3fa871bdddcaffd2948cf9e4911b183a9b4",
+      "ficha": {
+        "resumo": "Projeto guiado de um site premium de relógio com animação no scroll e vídeo 3D, com os prompts prontos para copiar.",
+        "temas": [
+          "sites",
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "site premium",
+          "animação no scroll",
+          "scroll animation",
+          "vídeo 3D",
+          "landing page",
+          "mockup",
+          "prompt",
+          "site de luxo",
+          "efeito parallax"
+        ],
+        "problemas": [
+          "quero fazer um site que impressione o cliente",
+          "meu site parece amador",
+          "como cobrar mais caro por um site",
+          "quero um site com animação bonita",
+          "como fazer site com vídeo que mexe quando rola a página",
+          "quero sair do site simples de template"
+        ]
+      }
+    },
+    "modulo:criando-um-site-premium": {
+      "hash": "f091acac911b008e22448f760e8b164c61710df7b0cad314819079a952996573",
+      "ficha": {
+        "resumo": "Módulo com o projeto guiado de um site premium com animação no scroll e vídeo 3D.",
+        "temas": [
+          "sites"
+        ],
+        "termos": [
+          "site premium",
+          "animação no scroll",
+          "vídeo 3D",
+          "landing page",
+          "site de alto padrão"
+        ],
+        "problemas": [
+          "quero fazer sites mais caros",
+          "meu site parece amador",
+          "quero um site que impressione",
+          "como vender site premium"
+        ]
+      }
+    },
+    "aula:ia-aplicada-introducao/aula-1-introducao": {
+      "hash": "8736bc68a82d39340125e09be3938eff480003510e6046fc0e913f1687aacd96",
+      "ficha": {
+        "resumo": "Abertura da formação IA Aplicada: o que você vai construir com IA e por quê.",
+        "temas": [
+          "llm-fundamentos",
+          "comece-por-aqui"
+        ],
+        "termos": [
+          "IA aplicada",
+          "formação",
+          "inteligência artificial",
+          "introdução",
+          "produto com IA"
+        ],
+        "problemas": [
+          "por onde começo a aprender IA",
+          "o que dá pra construir com IA",
+          "quero entender a formação de IA",
+          "estou perdido com tanta IA"
+        ]
+      }
+    },
+    "aula:ia-aplicada-introducao/aula-2-formacao-e-surgimento-da-ia": {
+      "hash": "b58a09cac2388fad6b0cb80800d2ad5f7fb523911eede6cc3fb5098f15beee48",
+      "ficha": {
+        "resumo": "Como a IA evoluiu até os modelos de hoje e o recorte usado na formação.",
+        "temas": [
+          "llm-fundamentos"
+        ],
+        "termos": [
+          "história da IA",
+          "inteligência artificial",
+          "machine learning",
+          "IA generativa",
+          "ChatGPT",
+          "evolução da IA"
+        ],
+        "problemas": [
+          "como surgiu a inteligência artificial",
+          "quero entender de onde veio o ChatGPT",
+          "o que mudou com a IA generativa",
+          "IA vai acabar com programador"
+        ]
+      }
+    },
+    "aula:ia-aplicada-introducao/aula-3-ia-pra-quem-nao-quer-ser-programador": {
+      "hash": "6a966352357b07c02cb33ba48868bca81fea5619c7fa6cd22bb537f813a7d301",
+      "ficha": {
+        "resumo": "Como usar IA no dia a dia e ganhar dinheiro com ela mesmo sem viver só de código.",
+        "temas": [
+          "llm-fundamentos",
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "IA sem programar",
+          "no-code",
+          "low-code",
+          "IA no dia a dia",
+          "produtividade com IA"
+        ],
+        "problemas": [
+          "não sei programar dá pra usar IA",
+          "quero usar IA sem ser dev",
+          "como a IA ajuda quem não é programador",
+          "não quero ser só programador"
+        ]
+      }
+    },
+    "modulo:ia-aplicada-introducao": {
+      "hash": "8374642e108f38c264f0a5dac5c0f9d5c88703318941d454a6c811c152403c4a",
+      "ficha": {
+        "resumo": "Contexto da formação IA Aplicada e como a IA chegou até aqui.",
+        "temas": [
+          "llm-fundamentos"
+        ],
+        "termos": [
+          "IA aplicada",
+          "história da IA",
+          "IA generativa",
+          "introdução"
+        ],
+        "problemas": [
+          "quero começar a estudar IA",
+          "como a IA chegou até aqui",
+          "IA pra quem não programa"
+        ]
+      }
+    },
+    "aula:ia-aplicada-fundamentos-llms/aula-4-como-as-llms-pensam": {
+      "hash": "1ff3738ea4672b71f70de0d34e2d855792514e6f9715a4be10299cb5180c7e32",
+      "ficha": {
+        "resumo": "Intuição prática de como um modelo de linguagem gera respostas.",
+        "temas": [
+          "llm-fundamentos"
+        ],
+        "termos": [
+          "LLM",
+          "modelo de linguagem",
+          "tokens",
+          "previsão de próxima palavra",
+          "GPT",
+          "Claude",
+          "alucinação"
+        ],
+        "problemas": [
+          "como o ChatGPT pensa",
+          "por que a IA inventa coisa",
+          "quero entender como a IA responde",
+          "a IA erra e não sei por quê"
+        ]
+      }
+    },
+    "aula:ia-aplicada-fundamentos-llms/aula-6-configuracoes": {
+      "hash": "c496b0c4216c5a4a5e79ff242e2533960648b8016d73317ef94409e9980289a8",
+      "ficha": {
+        "resumo": "Os parâmetros que mudam o comportamento do modelo, como temperatura e limite de tokens.",
+        "temas": [
+          "llm-fundamentos"
+        ],
+        "termos": [
+          "temperatura",
+          "top_p",
+          "max tokens",
+          "parâmetros do modelo",
+          "configurações da API",
+          "system prompt"
+        ],
+        "problemas": [
+          "a IA responde cada hora de um jeito",
+          "como deixar a resposta da IA mais previsível",
+          "o que é temperatura no ChatGPT",
+          "resposta da IA corta no meio"
+        ]
+      }
+    },
+    "modulo:ia-aplicada-fundamentos-llms": {
+      "hash": "915442880e9ee68bbc25bccc49c85c7672c747c6ede63769470fda0fafeaa080",
+      "ficha": {
+        "resumo": "Como os modelos de linguagem funcionam e quais configurações importam.",
+        "temas": [
+          "llm-fundamentos"
+        ],
+        "termos": [
+          "LLM",
+          "modelo de linguagem",
+          "temperatura",
+          "tokens",
+          "configurações"
+        ],
+        "problemas": [
+          "quero entender como a IA funciona",
+          "por que a IA inventa coisa",
+          "como configurar o modelo"
+        ]
+      }
+    },
+    "aula:ia-aplicada-engenharia-prompt/aula-8-prompts": {
+      "hash": "e1b12869acb178a8e17d60ef03e42bf7315124e736cb7463743807959bf1b081",
+      "ficha": {
+        "resumo": "Estrutura de um bom prompt e os padrões que se repetem no dia a dia.",
+        "temas": [
+          "engenharia-prompt"
+        ],
+        "termos": [
+          "prompt",
+          "engenharia de prompt",
+          "instruções",
+          "contexto",
+          "papel",
+          "formato de saída",
+          "prompt engineering"
+        ],
+        "problemas": [
+          "a IA não entende o que eu peço",
+          "a resposta do ChatGPT vem ruim",
+          "como pedir as coisas para a IA",
+          "como escrever um prompt bom"
+        ]
+      }
+    },
+    "aula:ia-aplicada-engenharia-prompt/aula-10-few-shot": {
+      "hash": "f2b83b7715b9c28349c72819fdc5c17718ecad5fded19b2d8c16d19b7b71e6f4",
+      "ficha": {
+        "resumo": "Ensinar o modelo com exemplos (few-shot) e iterar o prompt na prática.",
+        "temas": [
+          "engenharia-prompt"
+        ],
+        "termos": [
+          "few-shot",
+          "exemplos no prompt",
+          "iteração de prompt",
+          "prompt engineering",
+          "zero-shot"
+        ],
+        "problemas": [
+          "a IA não segue o formato que eu quero",
+          "como ensinar a IA com exemplos",
+          "a IA responde fora do padrão",
+          "quero respostas sempre iguais"
+        ]
+      }
+    },
+    "modulo:ia-aplicada-engenharia-prompt": {
+      "hash": "399d595053ae1da0df99f95b11ffc7c7d4645c2e2e3f9f478f70bbb178c7b812",
+      "ficha": {
+        "resumo": "Escrever prompts que funcionam: estrutura, few-shot e prática.",
+        "temas": [
+          "engenharia-prompt"
+        ],
+        "termos": [
+          "prompt",
+          "engenharia de prompt",
+          "few-shot",
+          "instruções"
+        ],
+        "problemas": [
+          "a IA não entende o que eu peço",
+          "como melhorar meus prompts",
+          "resposta ruim da IA"
+        ]
+      }
+    },
+    "aula:ia-aplicada-rag/aula-13-o-que-e-rag": {
+      "hash": "63d2d19927d633a45d0e0cac52c8968b8ca1ff756f0cd6972a1b22aef0ea51a0",
+      "ficha": {
+        "resumo": "O que é RAG e por que o modelo precisa da sua base de dados para responder certo.",
+        "temas": [
+          "rag",
+          "agentes-ia"
+        ],
+        "termos": [
+          "RAG",
+          "retrieval-augmented generation",
+          "base de conhecimento",
+          "contexto",
+          "busca semântica",
+          "chatbot com documentos"
+        ],
+        "problemas": [
+          "quero que a IA responda com os dados da minha empresa",
+          "a IA não sabe nada do meu negócio",
+          "como treinar a IA com meus documentos",
+          "quero um chatbot que conhece meus produtos",
+          "como criar um funcionário virtual que sabe tudo da empresa"
+        ]
+      }
+    },
+    "aula:ia-aplicada-rag/aula-14-embeddings": {
+      "hash": "1322fe7531039adf04bc068934cd34c4ea5e063e6c5559d8b68a664eaf5d962c",
+      "ficha": {
+        "resumo": "Como transformar texto em vetores (embeddings) e buscar os trechos relevantes.",
+        "temas": [
+          "rag"
+        ],
+        "termos": [
+          "embeddings",
+          "vetores",
+          "busca vetorial",
+          "similaridade",
+          "pgvector",
+          "busca semântica"
+        ],
+        "problemas": [
+          "o que é embedding",
+          "como a IA acha o trecho certo do documento",
+          "como fazer busca por significado",
+          "quero buscar em PDF com IA"
+        ]
+      }
+    },
+    "modulo:ia-aplicada-rag": {
+      "hash": "59bd13c4a261a744bfa8d786906f9161e6ec52bdc22ac1aa4009bc3e03cb1f1e",
+      "ficha": {
+        "resumo": "Fazer o modelo responder com a sua base: RAG e embeddings.",
+        "temas": [
+          "rag",
+          "agentes-ia"
+        ],
+        "termos": [
+          "RAG",
+          "embeddings",
+          "vetores",
+          "base de conhecimento",
+          "chatbot"
+        ],
+        "problemas": [
+          "quero uma IA que responde com meus dados",
+          "como treinar a IA com documentos da empresa",
+          "quero criar um funcionário virtual"
+        ]
+      }
+    },
+    "aula:fundamentos-gpt-maker/criar-conta-e-falar-com-o-suporte": {
+      "hash": "fc30cf76a26fa6199b406bc753ff1d86ece77c451e86908be568ce1659a37b7c",
+      "ficha": {
+        "resumo": "Abrir a conta no GPT Maker, entender o painel e saber quando acionar o suporte.",
+        "temas": [
+          "agentes-ia"
+        ],
+        "termos": [
+          "GPT Maker",
+          "conta",
+          "painel",
+          "suporte",
+          "plataforma de agentes",
+          "chatbot"
+        ],
+        "problemas": [
+          "como começo no GPT Maker",
+          "não sei mexer no painel do GPT Maker",
+          "onde peço ajuda do GPT Maker",
+          "quero criar um robô de atendimento"
+        ]
+      }
+    },
+    "aula:fundamentos-gpt-maker/criacao-de-agente": {
+      "hash": "ded74abe081bc00a4be07fed982d7f970109227763cce2137dab842c0eee55f0",
+      "ficha": {
+        "resumo": "Montar o primeiro agente no GPT Maker: nome, objetivo, instruções e respostas certas.",
+        "temas": [
+          "agentes-ia",
+          "atendimento-whatsapp"
+        ],
+        "termos": [
+          "GPT Maker",
+          "agente de IA",
+          "chatbot",
+          "instruções do agente",
+          "assistente virtual",
+          "atendente virtual"
+        ],
+        "problemas": [
+          "quero criar um funcionário virtual",
+          "como criar um robô que atende cliente",
+          "quero um assistente que responde sozinho",
+          "como faço um chatbot sem programar"
+        ]
+      }
+    },
+    "aula:fundamentos-gpt-maker/conectando-o-agente-ao-whatsapp": {
+      "hash": "fa3cdc6a5d09399db5bc52e2008e5b04e55133be1ece3e406e0bafb2ad07ea6b",
+      "ficha": {
+        "resumo": "Ligar o agente ao WhatsApp para atender conversa real, do vínculo à primeira mensagem.",
+        "temas": [
+          "atendimento-whatsapp",
+          "agentes-ia",
+          "automacao-comercial"
+        ],
+        "termos": [
+          "WhatsApp",
+          "GPT Maker",
+          "bot de WhatsApp",
+          "atendimento automático",
+          "resposta automática",
+          "chatbot"
+        ],
+        "problemas": [
+          "quero responder cliente no WhatsApp automaticamente",
+          "meu cliente não responde e eu demoro a responder",
+          "como colocar IA no WhatsApp",
+          "quero atender 24 horas no WhatsApp",
+          "como vender enquanto estou fora"
+        ]
+      }
+    },
+    "aula:fundamentos-gpt-maker/integracao-google-agenda-no-gpt-maker": {
+      "hash": "1453f567d7b55ae1d266d529e516757b14e2b5abee2f3caadf07bd10b3751382",
+      "ficha": {
+        "resumo": "Conectar a Google Agenda para o agente marcar e consultar horários sozinho.",
+        "temas": [
+          "agentes-ia",
+          "automacao-comercial"
+        ],
+        "termos": [
+          "Google Agenda",
+          "Google Calendar",
+          "agendamento automático",
+          "GPT Maker",
+          "integração",
+          "marcar horário"
+        ],
+        "problemas": [
+          "quero que o robô marque horário sozinho",
+          "perco tempo agendando cliente",
+          "como integrar agenda com o WhatsApp",
+          "quero agendar enquanto durmo"
+        ]
+      }
+    },
+    "aula:fundamentos-gpt-maker/como-cobrar-por-agentes": {
+      "hash": "ea5baf1a3b1d35fedb9e3a4a75a1680d584c3afb9da6a7bac20d38f54a455b11",
+      "ficha": {
+        "resumo": "Quanto e como cobrar por agentes: recorrência mensal de referência e como escalar vários clientes no mesmo plano.",
+        "temas": [
+          "receita-recorrente",
+          "precificacao",
+          "agentes-ia"
+        ],
+        "termos": [
+          "recorrência",
+          "mensalidade",
+          "preço de agente",
+          "R$ 150 por mês",
+          "acompanhamento",
+          "manutenção mensal",
+          "plano GPT Maker"
+        ],
+        "problemas": [
+          "quanto cobrar por um chatbot",
+          "como ganhar dinheiro todo mês com agentes",
+          "quero renda recorrente",
+          "como cobrar mensalidade do cliente",
+          "como ganhar dinheiro dormindo com IA"
+        ]
+      }
+    },
+    "modulo:fundamentos-gpt-maker": {
+      "hash": "185bb53a4cf5da34ad7a4a360cc7b4632305ef738b7e5e826d23f7ea276f62f8",
+      "ficha": {
+        "resumo": "Do zero ao agente no ar no GPT Maker: criar, ligar no WhatsApp, integrar a agenda e cobrar recorrência.",
+        "temas": [
+          "agentes-ia",
+          "atendimento-whatsapp",
+          "receita-recorrente"
+        ],
+        "termos": [
+          "GPT Maker",
+          "agente de IA",
+          "WhatsApp",
+          "Google Agenda",
+          "recorrência",
+          "chatbot"
+        ],
+        "problemas": [
+          "quero criar um funcionário virtual",
+          "como colocar IA no WhatsApp",
+          "quero vender agentes de IA",
+          "como ganhar dinheiro todo mês"
+        ]
+      }
+    },
+    "aula:gravacoes-das-lives-semanais/estrategias-de-prospeccao-para-vender-mais": {
+      "hash": "b16718221332a5244d86bec2466d97d99e6113d3116dcdbea743b3f01f4b2163",
+      "ficha": {
+        "resumo": "Live com outras formas de prospecção para aumentar as chances de fechar negócio.",
+        "temas": [
+          "prospeccao",
+          "vendas"
+        ],
+        "termos": [
+          "prospecção",
+          "estratégias de prospecção",
+          "gerar leads",
+          "abordagem",
+          "fechar negócios",
+          "vender mais"
+        ],
+        "problemas": [
+          "como conseguir mais clientes",
+          "não consigo fechar negócio",
+          "onde acho cliente",
+          "como conseguir meu primeiro cliente",
+          "quero vender mais"
+        ]
+      }
+    },
+    "aula:gravacoes-das-lives-semanais/skills-como-usar-para-vender-mais": {
+      "hash": "178a568b151faa2fab96bb6c85060a7c4f7d9a799780204bd18f6a079ff6627f",
+      "ficha": {
+        "resumo": "Live sobre Skills do Claude: quais usar na operação e como isso vira argumento de venda.",
+        "temas": [
+          "ferramentas-ia",
+          "vendas"
+        ],
+        "termos": [
+          "Skills",
+          "Claude",
+          "padrão de entrega",
+          "produtividade",
+          "argumento de venda",
+          "método"
+        ],
+        "problemas": [
+          "como entregar mais rápido",
+          "quero usar IA para vender mais",
+          "o que são Skills do Claude",
+          "como mostrar meu método para o cliente"
+        ]
+      }
+    },
+    "aula:gravacoes-das-lives-semanais/raas-como-cobrar-pelo-resultado-do-cliente": {
+      "hash": "bc15dc877581b8ef5764c2f13b598fcc5d5ee52d3340534330a2f2f61881699e",
+      "ficha": {
+        "resumo": "RaaS: cobrar pelo resultado do cliente e transformar a entrega em mensalidade que ele quer continuar pagando.",
+        "temas": [
+          "receita-recorrente",
+          "precificacao",
+          "vendas"
+        ],
+        "termos": [
+          "RaaS",
+          "result as a service",
+          "cobrar por resultado",
+          "mensalidade",
+          "recorrência",
+          "pacote",
+          "valor percebido"
+        ],
+        "problemas": [
+          "como ganhar dinheiro todo mês",
+          "quero renda recorrente",
+          "como cobrar mais sem parecer caro",
+          "como ganhar dinheiro dormindo",
+          "quero que o cliente pague mensalidade"
+        ]
+      }
+    },
+    "modulo:gravacoes-das-lives-semanais": {
+      "hash": "c7ee9bff51dbdcada720423e7144797f4518b725ec84aae8a41eaeb7fadf1ab8",
+      "ficha": {
+        "resumo": "Gravações das lives semanais: prospecção, Skills e RaaS.",
+        "temas": [
+          "prospeccao",
+          "receita-recorrente"
+        ],
+        "termos": [
+          "lives",
+          "gravações",
+          "prospecção",
+          "Skills",
+          "RaaS"
+        ],
+        "problemas": [
+          "perdi a live",
+          "quero ver a gravação da live",
+          "como vender mais"
+        ]
+      }
+    },
+    "modulo:fase-1-do-zero-ao-primeiro-sim": {
+      "hash": "0e4437604a843b081b73bdb1372410b6deb968d043534e753eb2d5c5cc3213a3",
+      "ficha": {
+        "resumo": "Jornada até o primeiro cliente fechado: nicho, abordagem, amostra e o lado empresa.",
+        "temas": [
+          "prospeccao",
+          "freelancing",
+          "vendas"
+        ],
+        "termos": [
+          "primeiro cliente",
+          "jornada",
+          "nicho",
+          "abordagem",
+          "amostra",
+          "fechamento"
+        ],
+        "problemas": [
+          "como conseguir meu primeiro cliente",
+          "nunca vendi nada",
+          "quero começar do zero",
+          "como fechar o primeiro cliente"
+        ]
+      }
+    },
+    "aula:fase-1-m01-comece-por-aqui/desafio-quick-win-lovable": {
+      "hash": "14e389d4cb22523953747ee7ea1267573fdc685a08deccb083919e4f242ff803",
+      "ficha": {
+        "resumo": "Desafio de 7 dias: montar uma landing no Lovable para alguém da sua rede quente e publicar no Desafio Projetos.",
+        "temas": [
+          "sites",
+          "comece-por-aqui",
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "Lovable",
+          "landing page",
+          "quick win",
+          "desafio 7 dias",
+          "primeiro projeto",
+          "rede quente"
+        ],
+        "problemas": [
+          "quero fazer meu primeiro projeto",
+          "não sei por onde começar",
+          "como fazer um site rápido com IA",
+          "quero algo para mostrar"
+        ]
+      }
+    },
+    "aula:fase-1-m01-comece-por-aqui/aula-introducao-builders-club": {
+      "hash": "17b8bbf06e7eee6fd4c26a9ce9b49b43e0dd88b7422d9c9c22cf43f0489af41b",
+      "ficha": {
+        "resumo": "O que é o Builders Club, para quem é e como você entra na jornada.",
+        "temas": [
+          "comece-por-aqui"
+        ],
+        "termos": [
+          "Builders Club",
+          "introdução",
+          "comunidade",
+          "jornada",
+          "boas-vindas"
+        ],
+        "problemas": [
+          "o que é o Builders Club",
+          "por onde começar",
+          "acabei de entrar",
+          "como funciona a comunidade"
+        ]
+      }
+    },
+    "aula:fase-1-m01-comece-por-aqui/tutorial-intro-comunidade": {
+      "hash": "342bac1e006cbfcaf5bd2452f49b44cf513ffcbdedcd621fb756013c2635ea6f",
+      "ficha": {
+        "resumo": "Tour da plataforma: Feed, Spaces, Aulas e como circular na comunidade.",
+        "temas": [
+          "comece-por-aqui"
+        ],
+        "termos": [
+          "tutorial",
+          "plataforma",
+          "feed",
+          "spaces",
+          "aulas",
+          "como usar a comunidade"
+        ],
+        "problemas": [
+          "como uso a plataforma",
+          "estou perdido na comunidade",
+          "onde ficam as aulas",
+          "como postar na comunidade"
+        ]
+      }
+    },
+    "aula:fase-1-m01-comece-por-aqui/bem-vindo-e-mapa-da-jornada": {
+      "hash": "8114054a91e4ce5f60538bea85f70911e75c82f1e8c50326fe5629f1e3bbcbd0",
+      "ficha": {
+        "resumo": "Boas-vindas, mapa das fases da formação, regras e a primeira ação.",
+        "temas": [
+          "comece-por-aqui"
+        ],
+        "termos": [
+          "mapa da jornada",
+          "fases",
+          "formação",
+          "boas-vindas",
+          "primeira ação"
+        ],
+        "problemas": [
+          "qual o caminho da formação",
+          "por onde começar",
+          "qual o primeiro passo",
+          "estou perdido"
+        ]
+      }
+    },
+    "aula:fase-1-m01-comece-por-aqui/o-que-voce-vai-construir": {
+      "hash": "0f54ce9212ed05082f4522e906c23b3904e2d7a1cd3060b76c860c9fa5de8d03",
+      "ficha": {
+        "resumo": "Nivelamento: o que a formação é, o que não é e o objetivo de construir e vender soluções com IA.",
+        "temas": [
+          "comece-por-aqui",
+          "freelancing"
+        ],
+        "termos": [
+          "construir com IA",
+          "vender com IA",
+          "nivelamento",
+          "soluções",
+          "objetivo da formação"
+        ],
+        "problemas": [
+          "o que vou aprender aqui",
+          "dá pra ganhar dinheiro com IA",
+          "o que eu vou vender",
+          "como funciona a formação"
+        ]
+      }
+    },
+    "modulo:fase-1-m01-comece-por-aqui": {
+      "hash": "5ace1d3f697d5c35307c6cfb1ab4e90c5345195abae4b49bf54509ae8585a9f5",
+      "ficha": {
+        "resumo": "Comece por aqui: quick win no Lovable, tutorial da comunidade, mapa da formação e o que você vai construir.",
+        "temas": [
+          "comece-por-aqui"
+        ],
+        "termos": [
+          "comece por aqui",
+          "onboarding",
+          "tutorial",
+          "mapa da formação",
+          "quick win"
+        ],
+        "problemas": [
+          "por onde começar",
+          "acabei de entrar",
+          "estou perdido",
+          "qual o primeiro passo"
+        ]
+      }
+    },
+    "aula:fase-1-m02-nicho-e-oferta/voce-nao-e-freela": {
+      "hash": "84f7e6e3fc5bed184d4cc035185de5c6778645c11b0045878e1df3e46c074fb5",
+      "ficha": {
+        "resumo": "Sair da lógica de freela por hora/projeto e operar como empresa: oferta, processo e relacionamento.",
+        "temas": [
+          "postura-empresa",
+          "freelancing",
+          "nicho-oferta"
+        ],
+        "termos": [
+          "mentalidade de empresa",
+          "freelancer",
+          "processo",
+          "oferta",
+          "relacionamento com cliente",
+          "profissionalizar"
+        ],
+        "problemas": [
+          "me sinto só um freela",
+          "quero ganhar mais do que cobrando por hora",
+          "como deixar de ser freela",
+          "cliente me trata como amador"
+        ]
+      }
+    },
+    "aula:fase-1-m02-nicho-e-oferta/sua-escada-de-ofertas": {
+      "hash": "b0970511404c82eb356824a42cd46c8e4603ae3b8966dce09da2b22c284f2f2a",
+      "ficha": {
+        "resumo": "Escada de ofertas: da landing page ao agente, ao sistema e à recorrência.",
+        "temas": [
+          "nicho-oferta",
+          "receita-recorrente",
+          "vendas"
+        ],
+        "termos": [
+          "escada de ofertas",
+          "upsell",
+          "landing page",
+          "agente",
+          "sistema",
+          "recorrência",
+          "lead quente",
+          "amostra"
+        ],
+        "problemas": [
+          "o que vender depois do site",
+          "como aumentar o ticket",
+          "como fazer o cliente pagar todo mês",
+          "o que oferecer para o cliente"
+        ]
+      }
+    },
+    "aula:fase-1-m02-nicho-e-oferta/o-mercado-pede-isso": {
+      "hash": "feaf4767a73754c56369616b3dc43dd27c2ee1dbe6376669fbca94b89b4f5f82",
+      "ficha": {
+        "resumo": "O que o mercado local está comprando agora e como isso guia a sua oferta.",
+        "temas": [
+          "nicho-oferta"
+        ],
+        "termos": [
+          "mercado",
+          "demanda",
+          "nicho",
+          "oferta",
+          "pequenos negócios",
+          "tendência"
+        ],
+        "problemas": [
+          "o que vender",
+          "o que as empresas estão comprando",
+          "qual serviço tem procura",
+          "qual nicho escolher"
+        ]
+      }
+    },
+    "modulo:fase-1-m02-nicho-e-oferta": {
+      "hash": "685490181d6413ab8e7c963c6a33a3c60a232307468a348c9b04f9ae053f6e77",
+      "ficha": {
+        "resumo": "Pensar como empresa, escolher nicho, ler o mercado e montar a escada de ofertas.",
+        "temas": [
+          "nicho-oferta",
+          "postura-empresa"
+        ],
+        "termos": [
+          "nicho",
+          "oferta",
+          "escada de ofertas",
+          "mercado"
+        ],
+        "problemas": [
+          "qual nicho escolher",
+          "o que vender",
+          "como montar minha oferta"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/como-a-ia-funciona-llm-prompt-e-contexto": {
+      "hash": "b0d105a4b13d45c1231695f1686bf39d6f2e1d9ef89ff58733694656b21f3ae5",
+      "ficha": {
+        "resumo": "O que é uma LLM, por que ela alucina e por que o contexto que você entrega pesa mais que o prompt perfeito.",
+        "temas": [
+          "llm-fundamentos",
+          "engenharia-prompt"
+        ],
+        "termos": [
+          "LLM",
+          "prompt",
+          "contexto",
+          "alucinação",
+          "modelo de linguagem",
+          "janela de contexto"
+        ],
+        "problemas": [
+          "a IA inventa coisa",
+          "a IA não sabe nada do meu projeto",
+          "como pedir certo para a IA",
+          "por que a IA erra"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/as-3-partes-de-todo-sistema": {
+      "hash": "95edb6ef369a46d6179a1b2cbf3ae07583d50da8278ec3b3196c81cfa180fe69",
+      "ficha": {
+        "resumo": "Front-end, back-end e banco de dados explicados com exemplos, para saber onde está o problema e pedir a correção no lugar certo.",
+        "temas": [
+          "codigo-organizado"
+        ],
+        "termos": [
+          "front-end",
+          "back-end",
+          "banco de dados",
+          "arquitetura",
+          "sistema",
+          "camadas"
+        ],
+        "problemas": [
+          "não entendo como um sistema funciona",
+          "não sei onde está o erro",
+          "meu código virou uma bagunça",
+          "como organizar meu projeto",
+          "não sei o que é front e back"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/o-mapa-do-sistema-onde-mora-cada-parte": {
+      "hash": "547e7d0c93cf579e32351df88d024d3746f84fe4c18901c3bd611a1f139f76e6",
+      "ficha": {
+        "resumo": "Computador, GitHub, Supabase, VPS e domínio: onde ficam o código e os dados de um sistema.",
+        "temas": [
+          "codigo-organizado",
+          "deploy-hospedagem"
+        ],
+        "termos": [
+          "arquitetura",
+          "GitHub",
+          "Supabase",
+          "VPS",
+          "domínio",
+          "infraestrutura",
+          "onde fica o código"
+        ],
+        "problemas": [
+          "não sei onde fica cada coisa do meu projeto",
+          "por que o site não cai quando desligo o PC",
+          "meu projeto está uma bagunça",
+          "como organizar o sistema"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/colocando-no-ar-vps-e-deploy": {
+      "hash": "4dcbbc634e4fcc9d19fcc9c97375e6ce537d0330f58b25d5d0ca080eddd1d5d2",
+      "ficha": {
+        "resumo": "VPS, passo a passo do deploy, variáveis de ambiente e como ler logs com o Claude Code quando dá erro.",
+        "temas": [
+          "deploy-hospedagem"
+        ],
+        "termos": [
+          "VPS",
+          "deploy",
+          "variáveis de ambiente",
+          "logs",
+          "servidor",
+          "produção",
+          "na minha máquina funciona"
+        ],
+        "problemas": [
+          "como colocar meu sistema no ar",
+          "na minha máquina funciona e no servidor não",
+          "meu site deu erro no deploy",
+          "como publicar o projeto"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/seu-endereco-na-internet-dominio-e-dns": {
+      "hash": "01288153f244a3ca08f927e7679b6cba97591a2455240c809886e7529bd1d187",
+      "ficha": {
+        "resumo": "IP, domínio e DNS: comprar e apontar o domínio para a VPS, subdomínios, propagação e HTTPS.",
+        "temas": [
+          "dominio-dns",
+          "deploy-hospedagem"
+        ],
+        "termos": [
+          "domínio",
+          "DNS",
+          "registro A",
+          "CNAME",
+          "subdomínio",
+          "propagação",
+          "HTTPS",
+          "SSL"
+        ],
+        "problemas": [
+          "meu site não abre no domínio",
+          "como apontar o domínio",
+          "como colocar o site com endereço próprio",
+          "o domínio não propagou"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/como-os-sistemas-conversam-api-e-webhook": {
+      "hash": "0ee73d7dcb2a1e3ecf51ca9289b0c2e0ec015d1fab908dc048138ed4d82b93b2",
+      "ficha": {
+        "resumo": "API e webhook explicados com exemplos de pagamento e WhatsApp, chave de API e por que o sistema precisa estar no ar.",
+        "temas": [
+          "apis-webhooks",
+          "automacao"
+        ],
+        "termos": [
+          "API",
+          "webhook",
+          "chave de API",
+          "integração",
+          "pagamento",
+          "WhatsApp",
+          "requisição"
+        ],
+        "problemas": [
+          "como um sistema fala com o outro",
+          "o que é webhook",
+          "como integrar pagamento no meu sistema",
+          "como conectar o WhatsApp no sistema"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/lendo-json-sem-medo": {
+      "hash": "8382908761f46d9a23f4deed4416cbda8e76f7f1e55d6f4f3dc53720ade82a4d",
+      "ficha": {
+        "resumo": "Ler JSON (chave e valor, listas e objetos) a partir de um webhook de pagamento real e achar o erro com o Claude.",
+        "temas": [
+          "apis-webhooks"
+        ],
+        "termos": [
+          "JSON",
+          "chave e valor",
+          "objeto",
+          "lista",
+          "webhook",
+          "payload",
+          "debug"
+        ],
+        "problemas": [
+          "não entendo JSON",
+          "o webhook chega e não sei ler",
+          "como achar o erro no JSON",
+          "tenho medo de mexer em código"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/mexer-sem-quebrar-teste-commit-e-rollback": {
+      "hash": "82c9c6466bff45018714f3187687a690f2e02f3ed388a58f76acc4572c9c512a",
+      "ficha": {
+        "resumo": "Ambiente local, de teste e produção, commit, branch e rollback para mexer no projeto sem quebrar.",
+        "temas": [
+          "codigo-organizado",
+          "deploy-hospedagem"
+        ],
+        "termos": [
+          "Git",
+          "commit",
+          "branch",
+          "rollback",
+          "versionamento",
+          "ambiente de teste",
+          "staging",
+          "backup",
+          "refatoração segura"
+        ],
+        "problemas": [
+          "tenho medo de mexer e quebrar tudo",
+          "quebrei o site e não sei voltar",
+          "meu código virou uma bagunça",
+          "como voltar uma versão",
+          "como testar antes de publicar"
+        ]
+      }
+    },
+    "aula:fundamentos-para-construir-com-ia/desenhe-antes-de-pedir-spec-e-skill": {
+      "hash": "ebf6ea852800f94cd1dab1aa03812ce0de11760fae7f8b6c8377a21233281422",
+      "ficha": {
+        "resumo": "As quatro decisões antes de abrir o Claude Code (telas, dados, regras, integrações), a spec como fonte da verdade e a skill que faz a IA seguir o desenho.",
+        "temas": [
+          "codigo-organizado",
+          "ferramentas-ia",
+          "engenharia-prompt"
+        ],
+        "termos": [
+          "spec",
+          "especificação",
+          "arquitetura",
+          "planejamento",
+          "skill",
+          "Claude Code",
+          "requisitos",
+          "documentação"
+        ],
+        "problemas": [
+          "a IA bagunça meu código",
+          "meu projeto virou uma bagunça",
+          "como planejar antes de programar",
+          "a IA faz diferente do que eu queria",
+          "como organizar o projeto com IA"
+        ]
+      }
+    },
+    "modulo:fundamentos-para-construir-com-ia": {
+      "hash": "d89d5c495a73c350b2e0d2323bc5348f3c3dc516eab785af1ce60ceaf5eca2f1",
+      "ficha": {
+        "resumo": "A base para construir com IA: como a IA funciona, partes do sistema, deploy, domínio, API, JSON e como mexer sem quebrar.",
+        "temas": [
+          "codigo-organizado",
+          "llm-fundamentos",
+          "deploy-hospedagem"
+        ],
+        "termos": [
+          "fundamentos",
+          "arquitetura",
+          "deploy",
+          "domínio",
+          "API",
+          "JSON",
+          "commit",
+          "spec"
+        ],
+        "problemas": [
+          "quero parar de pedir no escuro para a IA",
+          "meu código virou uma bagunça",
+          "não entendo como um sistema funciona"
+        ]
+      }
+    },
+    "aula:prepare-seu-ambiente/claude-no-computador-e-no-celular": {
+      "hash": "2d38e63bf0974612a99a0f9588be045fd01f9fa0df0ca4e101dbf2528b89da13",
+      "ficha": {
+        "resumo": "Qual plano do Claude assinar, instalar o app no computador e no celular e fazer o primeiro pedido.",
+        "temas": [
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "Claude",
+          "plano do Claude",
+          "app desktop",
+          "celular",
+          "aba Code",
+          "instalação"
+        ],
+        "problemas": [
+          "qual plano do Claude assinar",
+          "como instalar o Claude",
+          "quero programar com IA",
+          "como começar com o Claude"
+        ]
+      }
+    },
+    "aula:prepare-seu-ambiente/claude-2-0-as-11-novidades-do-app": {
+      "hash": "8bdf2dc433c9b985321416f765199e4cefb1dfd85e09dfcd0e9cab923c27b470",
+      "ficha": {
+        "resumo": "As novidades do app do Claude no computador: aba Code, Remote Control, Projects, chats paralelos, artefatos e atalhos.",
+        "temas": [
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "Claude",
+          "aba Code",
+          "Remote Control",
+          "Projects",
+          "artefatos",
+          "atalhos",
+          "comandos"
+        ],
+        "problemas": [
+          "o que mudou no app do Claude",
+          "como usar melhor o Claude",
+          "quero ser mais produtivo com o Claude"
+        ]
+      }
+    },
+    "aula:prepare-seu-ambiente/turbine-o-claude-com-plugins": {
+      "hash": "79527483b418e0137c828e341cf91bb3723a59d91986e7a8530beac5ff835220",
+      "ficha": {
+        "resumo": "O que é um plugin do Claude, como instalar, desativar e remover, e os cuidados de segurança.",
+        "temas": [
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "plugins",
+          "Claude",
+          "marketplace",
+          "extensões",
+          "segurança"
+        ],
+        "problemas": [
+          "como deixar o Claude mais poderoso",
+          "como instalar plugin no Claude",
+          "plugin é seguro"
+        ]
+      }
+    },
+    "aula:prepare-seu-ambiente/vs-code-a-janela-do-seu-projeto": {
+      "hash": "d023b6d9b7146f747826825bd5aacfc1ee22b9aeec0c69a8742ec2451bdf52a5",
+      "ficha": {
+        "resumo": "Instalar o VS Code pelo Claude e entender as áreas da tela para acompanhar o que a IA faz.",
+        "temas": [
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "VS Code",
+          "IDE",
+          "editor de código",
+          "arquivos",
+          "terminal"
+        ],
+        "problemas": [
+          "como instalar o VS Code",
+          "não sei usar o VS Code",
+          "como acompanhar o que a IA está fazendo"
+        ]
+      }
+    },
+    "modulo:prepare-seu-ambiente": {
+      "hash": "e80661869758e756215b02327cd2602d7c09ab91c1e9d1161ce4b95113d51dc6",
+      "ficha": {
+        "resumo": "Deixe o ambiente pronto: Claude no computador e no celular, plugins e VS Code.",
+        "temas": [
+          "ferramentas-ia",
+          "comece-por-aqui"
+        ],
+        "termos": [
+          "ambiente",
+          "Claude",
+          "plugins",
+          "VS Code",
+          "instalação"
+        ],
+        "problemas": [
+          "como preparar meu computador",
+          "quero programar com IA",
+          "o que preciso instalar"
+        ]
+      }
+    },
+    "aula:codex/codex-do-zero-chatgpt-desktop": {
+      "hash": "88b82c968d9f3b27b975bffa43ff091617ff7bfe30d266b26351c8035ecb4481",
+      "ficha": {
+        "resumo": "Codex do zero pelo ChatGPT Desktop: instalar, entender o agente da OpenAI e começar o primeiro projeto com AGENTS.md e plugins.",
+        "temas": [
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "Codex",
+          "OpenAI",
+          "ChatGPT Desktop",
+          "AGENTS.md",
+          "agente de código",
+          "plugins"
+        ],
+        "problemas": [
+          "como usar o Codex",
+          "quero programar com IA da OpenAI",
+          "como criar projeto com o ChatGPT"
+        ]
+      }
+    },
+    "modulo:codex": {
+      "hash": "eb7e25c2ca57799b8323a73c9881ab6c9f62a33ebd584ae9a3aa9254b2bf5790",
+      "ficha": {
+        "resumo": "Codex, o agente de código da OpenAI: instalação, AGENTS.md, plugins e uso no dia a dia.",
+        "temas": [
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "Codex",
+          "OpenAI",
+          "AGENTS.md",
+          "agente de código"
+        ],
+        "problemas": [
+          "como usar o Codex",
+          "programar com IA"
+        ]
+      }
+    },
+    "aula:claude-code/claude-code-na-ide": {
+      "hash": "71c5b8d2759f41d48eef26f207199f0f1f9af288f4001201d7a6befd494184ff",
+      "ficha": {
+        "resumo": "Instalar e usar o Claude Code dentro da IDE para desenvolver e revisar projetos mais rápido.",
+        "temas": [
+          "ferramentas-ia",
+          "codigo-organizado"
+        ],
+        "termos": [
+          "Claude Code",
+          "IDE",
+          "VS Code",
+          "revisão de código",
+          "code review",
+          "desenvolvimento com IA"
+        ],
+        "problemas": [
+          "como programar mais rápido com IA",
+          "quero que a IA revise meu código",
+          "como usar o Claude Code",
+          "meu código está cheio de erro"
+        ]
+      }
+    },
+    "aula:claude-code/claude-code-na-pratica": {
+      "hash": "b3d4e6e118ced16eceaab1810e23642c414c61c2e6efc622c67d0e9bd86afb25",
+      "ficha": {
+        "resumo": "Claude Code como parceiro estratégico: CLAUDE.md, pasta .claude e Plan Mode para planejar, reduzir retrabalho e manter consistência.",
+        "temas": [
+          "ferramentas-ia",
+          "codigo-organizado"
+        ],
+        "termos": [
+          "Claude Code",
+          "CLAUDE.md",
+          "Plan Mode",
+          "pasta .claude",
+          "consistência",
+          "retrabalho",
+          "padrões de projeto"
+        ],
+        "problemas": [
+          "a IA faz bagunça no meu código",
+          "meu código virou uma bagunça",
+          "como manter o projeto organizado com IA",
+          "tenho muito retrabalho",
+          "a IA esquece as regras do projeto"
+        ]
+      }
+    },
+    "aula:claude-code/claude-code-na-pratica-aula-3": {
+      "hash": "2f10a8ea4e6159347277244d3c76005be3eb31d2a99187525bee7d34b34251e6",
+      "ficha": {
+        "resumo": "Construir com Claude Code um gerador de orçamentos e propostas por link em Next.js + Supabase, com erros reais e deploy.",
+        "temas": [
+          "ferramentas-ia",
+          "precificacao",
+          "saas"
+        ],
+        "termos": [
+          "Claude Code",
+          "gerador de orçamentos",
+          "proposta por link",
+          "Next.js",
+          "Supabase",
+          "PLANO.md",
+          "deploy"
+        ],
+        "problemas": [
+          "quero criar um sistema de orçamento",
+          "como fazer proposta profissional para cliente",
+          "quero criar meu próprio app com IA",
+          "como construir um SaaS com IA"
+        ]
+      }
+    },
+    "modulo:claude-code": {
+      "hash": "f217114fc3a47ad44abdcef13c83a0d5dc3f9bde6ec16b1a4b1a9a87afd6be77",
+      "ficha": {
+        "resumo": "Instale e use o Claude Code na IDE para desenvolver e revisar projetos com IA.",
+        "temas": [
+          "ferramentas-ia",
+          "codigo-organizado"
+        ],
+        "termos": [
+          "Claude Code",
+          "IDE",
+          "revisão de código",
+          "CLAUDE.md",
+          "Plan Mode"
+        ],
+        "problemas": [
+          "como programar com IA",
+          "quero organizar meu código com IA",
+          "como usar o Claude Code"
+        ]
+      }
+    },
+    "aula:grok-bots-agentes-que-fazem-trabalho-por-voce/grok-bots-na-pratica": {
+      "hash": "bacad54a063b38468ae6a807a75fcd2f9befbc834d362802d99be980e5dd054b",
+      "ficha": {
+        "resumo": "Montar ao vivo um bot do Grok que lê o e-mail de uma clínica, etiqueta e deixa respostas em rascunho usando só o FAQ.",
+        "temas": [
+          "agentes-ia",
+          "automacao"
+        ],
+        "termos": [
+          "Grok Bots",
+          "agente",
+          "Gmail",
+          "triagem de e-mail",
+          "rascunho automático",
+          "FAQ",
+          "anti-jobs"
+        ],
+        "problemas": [
+          "quero parar de responder e-mail na mão",
+          "quero um funcionário virtual",
+          "como automatizar o atendimento por e-mail",
+          "quero que a IA faça trabalho repetitivo por mim"
+        ]
+      }
+    },
+    "modulo:grok-bots-agentes-que-fazem-trabalho-por-voce": {
+      "hash": "9ab8f5af6ed49341e060e74ec988ce2761a1438b6d4535f5d6b6b6c5e0a522c6",
+      "ficha": {
+        "resumo": "Agentes no Grok que executam tarefas de verdade, do setup ao fluxo rodando sem você.",
+        "temas": [
+          "agentes-ia",
+          "automacao"
+        ],
+        "termos": [
+          "Grok Bots",
+          "agentes",
+          "automação de tarefas",
+          "Grok"
+        ],
+        "problemas": [
+          "quero uma IA que trabalhe por mim",
+          "quero parar de fazer trabalho repetitivo",
+          "quero um funcionário virtual"
+        ]
+      }
+    },
+    "aula:crm-com-ia/boas-vindas": {
+      "hash": "4e77865d318102951ad7b11a4370fb44ed1df2910b720196f67e5017bd5c22e5",
+      "ficha": {
+        "resumo": "Boas-vindas ao CRM com IA: o caminho do módulo, da instalação ao CRM atendendo no ar.",
+        "temas": [
+          "crm",
+          "atendimento-whatsapp"
+        ],
+        "termos": [
+          "CRM",
+          "CRM com IA",
+          "template",
+          "WhatsApp",
+          "agente de atendimento"
+        ],
+        "problemas": [
+          "como começar o curso de CRM",
+          "o que vou montar no CRM",
+          "quero um sistema para atender cliente"
+        ]
+      }
+    },
+    "aula:crm-com-ia/visao-geral-do-crm": {
+      "hash": "bc8b30dbca29355aa0c77bebdd55911c7c2ec960ab7a5775eb3acba73eddf8df",
+      "ficha": {
+        "resumo": "Visão geral do CRM com IA: uma instalação por negócio com WhatsApp, Instagram Direct e agente de atendimento.",
+        "temas": [
+          "crm",
+          "atendimento-whatsapp",
+          "automacao-comercial"
+        ],
+        "termos": [
+          "CRM",
+          "WhatsApp Cloud API",
+          "Instagram Direct",
+          "agente de atendimento",
+          "funil",
+          "pipeline",
+          "template"
+        ],
+        "problemas": [
+          "meu cliente não responde e eu perco a venda",
+          "quero organizar meus clientes",
+          "esqueço de responder cliente",
+          "quero centralizar WhatsApp e Instagram",
+          "como vender um CRM para o cliente"
+        ]
+      }
+    },
+    "aula:crm-com-ia/arquivos-e-instalacao": {
+      "hash": "7ef69f0f5a50eeadaec7fd9c637066c87ad385cc9b73cc97c0787ff3cf3d9847",
+      "ficha": {
+        "resumo": "Baixar o pacote do CRM, conferir Node.js 22 e Docker e subir a instalação local.",
+        "temas": [
+          "crm"
+        ],
+        "termos": [
+          "instalação",
+          "Node.js 22",
+          "Docker Desktop",
+          "template",
+          "setup",
+          "instalação assistida"
+        ],
+        "problemas": [
+          "como instalar o CRM",
+          "o setup do CRM não anda",
+          "erro no Docker"
+        ]
+      }
+    },
+    "aula:crm-com-ia/primeiro-acesso-e-configuracao": {
+      "hash": "23441a4088f83b11036dd39c9061ba916fc6a66633271947054977ea8476fa71",
+      "ficha": {
+        "resumo": "Primeiro acesso ao painel do CRM, criar o administrador e configurar a instância.",
+        "temas": [
+          "crm"
+        ],
+        "termos": [
+          "primeiro acesso",
+          "administrador",
+          "configuração",
+          "painel"
+        ],
+        "problemas": [
+          "não consigo entrar no CRM",
+          "como configurar o CRM"
+        ]
+      }
+    },
+    "aula:crm-com-ia/agente-de-ia-e-catalogo": {
+      "hash": "d39a6f82b76f78f1df9cc2b896c7c83c844ba52ce52c57009dfa4d7662567901",
+      "ficha": {
+        "resumo": "Configurar o agente de IA do CRM, o catálogo de produtos e as regras de transferência para humano.",
+        "temas": [
+          "agentes-ia",
+          "crm",
+          "automacao-comercial"
+        ],
+        "termos": [
+          "agente de IA",
+          "catálogo",
+          "transferência para humano",
+          "chave de API",
+          "Anthropic",
+          "OpenAI",
+          "atendente virtual"
+        ],
+        "problemas": [
+          "quero um funcionário virtual que atende cliente",
+          "como a IA vende meus produtos",
+          "quero responder cliente automaticamente",
+          "como vender enquanto estou fora"
+        ]
+      }
+    },
+    "aula:crm-com-ia/whatsapp-e-proximos-passos": {
+      "hash": "0976b4ebe3136d5742ad905c6af3e564b8ff9d007d3ee4afa42ca8ef839bb94b",
+      "ficha": {
+        "resumo": "Conectar WhatsApp Cloud API e Instagram Direct no CRM com a sua conta Meta.",
+        "temas": [
+          "atendimento-whatsapp",
+          "crm",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "WhatsApp Cloud API",
+          "Meta",
+          "Instagram Direct",
+          "webhook",
+          "túnel HTTPS",
+          "API oficial"
+        ],
+        "problemas": [
+          "como ligar o WhatsApp no CRM",
+          "quero atender cliente pelo WhatsApp com IA",
+          "como conectar a API oficial do WhatsApp"
+        ]
+      }
+    },
+    "aula:crm-com-ia/whatsapp-via-qr-code": {
+      "hash": "1ff5ff2a227d6db23f0612605c0b428bcb360b9054de54a099cd3e2386daa357",
+      "ficha": {
+        "resumo": "Conectar o WhatsApp do atendimento lendo um QR code (WAHA), sem aplicativo na Meta nem aprovação.",
+        "temas": [
+          "atendimento-whatsapp",
+          "crm"
+        ],
+        "termos": [
+          "WhatsApp",
+          "QR code",
+          "WAHA",
+          "sem Meta",
+          "Docker",
+          "Redis",
+          "API não oficial"
+        ],
+        "problemas": [
+          "quero ligar WhatsApp sem a Meta",
+          "a Meta não aprova meu app",
+          "como conectar WhatsApp pelo QR code",
+          "cliente não responde e quero automatizar o WhatsApp"
+        ]
+      }
+    },
+    "aula:crm-com-ia/whatsapp-via-qr-code-guia-em-texto": {
+      "hash": "1a471ad647f85098220f69861def3ade15afa7e78c7bf6caad1179d4afad754b",
+      "ficha": {
+        "resumo": "Guia em texto para conectar o WhatsApp do CRM por QR code, com os comandos para copiar.",
+        "temas": [
+          "atendimento-whatsapp",
+          "crm"
+        ],
+        "termos": [
+          "WhatsApp",
+          "QR code",
+          "WAHA",
+          "guia",
+          "comandos",
+          "Docker"
+        ],
+        "problemas": [
+          "prefiro seguir o passo a passo escrito",
+          "como ligar WhatsApp pelo QR code",
+          "quero copiar os comandos"
+        ]
+      }
+    },
+    "aula:crm-com-ia/deploy-no-railway": {
+      "hash": "041172310689f77c5f00ce168d41ede9d34cc09cbab95334f819f7bd98c346d7",
+      "ficha": {
+        "resumo": "Colocar o CRM no ar no Railway com Claude Code: GitHub, banco, Redis e investigação de erros de build.",
+        "temas": [
+          "deploy-hospedagem",
+          "crm"
+        ],
+        "termos": [
+          "Railway",
+          "deploy",
+          "GitHub",
+          "banco de dados",
+          "Redis",
+          "erro de build",
+          "produção"
+        ],
+        "problemas": [
+          "como colocar o CRM no ar",
+          "deu erro no deploy",
+          "como publicar o sistema"
+        ]
+      }
+    },
+    "aula:crm-com-ia/configurar-dominio-https-e-migrar-callbacks-da-meta": {
+      "hash": "decfb7e49d7570415bc511e23b46ae903cb357c708e91d266baf6fcc4c7ed5b5",
+      "ficha": {
+        "resumo": "Levar as configurações para produção, conferir o webhook e validar mensagem real no WhatsApp pela Meta.",
+        "temas": [
+          "atendimento-whatsapp",
+          "dominio-dns",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "produção",
+          "domínio",
+          "HTTPS",
+          "webhook",
+          "callbacks da Meta",
+          "número próprio",
+          "WhatsApp"
+        ],
+        "problemas": [
+          "o WhatsApp não recebe mensagem em produção",
+          "como configurar webhook da Meta",
+          "como usar meu número no WhatsApp"
+        ]
+      }
+    },
+    "aula:crm-com-ia/testes-de-aceitacao-operacao-custos-e-backup": {
+      "hash": "cd0c2c8f047427bae4de31b3eeb4bd0755dc7c3a4e2071bd70d2fa3ff51b216d",
+      "ficha": {
+        "resumo": "Guia em PDF para entregar o CRM ao cliente: testes antes de entregar, operação no dia a dia, custos e backup.",
+        "temas": [
+          "crm",
+          "receita-recorrente"
+        ],
+        "termos": [
+          "testes de aceitação",
+          "operação",
+          "custos",
+          "backup",
+          "manutenção",
+          "entrega ao cliente"
+        ],
+        "problemas": [
+          "como entregar o CRM para o cliente",
+          "quanto custa manter o CRM",
+          "como fazer backup",
+          "como cobrar manutenção mensal"
+        ]
+      }
+    },
+    "modulo:crm-com-ia": {
+      "hash": "e9b169be50beb093918b1cd1a7aded06a0ad6a0934088f6a05f823903bc9b47d",
+      "ficha": {
+        "resumo": "Template de CRM com WhatsApp, Instagram e agente de IA, da instalação local ao atendimento no ar.",
+        "temas": [
+          "crm",
+          "atendimento-whatsapp",
+          "automacao-comercial"
+        ],
+        "termos": [
+          "CRM",
+          "WhatsApp",
+          "Instagram",
+          "agente de IA",
+          "follow-up",
+          "funil",
+          "template para revender"
+        ],
+        "problemas": [
+          "meu cliente não responde",
+          "quero organizar meus clientes",
+          "quero vender enquanto durmo",
+          "quero responder cliente automaticamente",
+          "como revender um CRM"
+        ]
+      }
+    },
+    "modulo:fase-2-entregar-e-ligar-a-recorrencia": {
+      "hash": "7694f5ede2037f756efdffcfab5e069a8fbd1bdc551cd301db15995c73216b1d",
+      "ficha": {
+        "resumo": "Entregar o site e o agente e transformar a entrega em mensalidade.",
+        "temas": [
+          "receita-recorrente",
+          "agentes-ia",
+          "sites"
+        ],
+        "termos": [
+          "entrega",
+          "recorrência",
+          "mensalidade",
+          "site",
+          "agente"
+        ],
+        "problemas": [
+          "como fazer o cliente pagar todo mês",
+          "como entregar o projeto",
+          "quero renda recorrente",
+          "como ganhar dinheiro dormindo"
+        ]
+      }
+    },
+    "aula:fase-2-m06-entregue-o-site/deploy-e-dominio-do-cliente": {
+      "hash": "9663818c4727f6102925b319ff7cfb61c1cdaea8b08d8c9162c89fb66bd5c33d",
+      "ficha": {
+        "resumo": "Hospedagem, deploy, domínio e configuração final para o site do cliente ficar no ar.",
+        "temas": [
+          "deploy-hospedagem",
+          "dominio-dns"
+        ],
+        "termos": [
+          "hospedagem",
+          "deploy",
+          "domínio",
+          "site no ar",
+          "publicação"
+        ],
+        "problemas": [
+          "como colocar o site do cliente no ar",
+          "como configurar o domínio do cliente",
+          "onde hospedar o site"
+        ]
+      }
+    },
+    "aula:fase-2-m06-entregue-o-site/portfolio-e-design-de-sites": {
+      "hash": "091ba1b2adb89d60b4320c25477091224a9fbbaebb684cbeeaf4cdf97dc86712",
+      "ficha": {
+        "resumo": "Portfólio que vende e direção visual de sites.",
+        "temas": [
+          "portfolio",
+          "sites"
+        ],
+        "termos": [
+          "portfólio",
+          "design",
+          "direção visual",
+          "layout",
+          "site bonito"
+        ],
+        "problemas": [
+          "não tenho portfólio",
+          "meu site é feio",
+          "como mostrar meus trabalhos",
+          "como fazer um site bonito"
+        ]
+      }
+    },
+    "modulo:fase-2-m06-entregue-o-site": {
+      "hash": "99a9fe914da5b2208379e029be08a96906e4c8981c6f3f7fe30f3db14f02216c",
+      "ficha": {
+        "resumo": "Do template ao site profissional: direção visual, portfólio, deploy e domínio.",
+        "temas": [
+          "sites",
+          "deploy-hospedagem",
+          "portfolio"
+        ],
+        "termos": [
+          "site profissional",
+          "template",
+          "deploy",
+          "domínio",
+          "portfólio"
+        ],
+        "problemas": [
+          "como entregar o site do cliente",
+          "como publicar o site"
+        ]
+      }
+    },
+    "aula:fase-2-m07-entregue-o-agente/preview-gpt-maker": {
+      "hash": "f66be8c49b859fa5fcf19c7cb3cdc993c9ba1058054b5522ae1833f91f612682",
+      "ficha": {
+        "resumo": "Primeiro contato com o GPT Maker e como o preview entra na entrega do agente.",
+        "temas": [
+          "agentes-ia"
+        ],
+        "termos": [
+          "GPT Maker",
+          "preview",
+          "agente",
+          "chatbot"
+        ],
+        "problemas": [
+          "o que é o GPT Maker",
+          "como mostrar o agente para o cliente"
+        ]
+      }
+    },
+    "aula:fase-2-m07-entregue-o-agente/os-agentes-que-voce-pode-vender": {
+      "hash": "64455e99797260d2476ace84e98156a51905fec6ed310ca3e53c10cec42a650a",
+      "ficha": {
+        "resumo": "Os quatro tipos de agente que você pode vender e o agente que nunca inventa.",
+        "temas": [
+          "agentes-ia",
+          "nicho-oferta"
+        ],
+        "termos": [
+          "tipos de agente",
+          "agente de atendimento",
+          "agente de agendamento",
+          "chatbot",
+          "oferta"
+        ],
+        "problemas": [
+          "que tipo de robô posso vender",
+          "quero vender agentes de IA",
+          "quero criar um funcionário virtual para empresas"
+        ]
+      }
+    },
+    "aula:fase-2-m07-entregue-o-agente/intencoes-webhook-e-integracoes": {
+      "hash": "6f1f05a98e0c14a6bdfcc27d81a8d6f4be64370783969ce217641de8d52d6a89",
+      "ficha": {
+        "resumo": "Intenções, webhook, n8n e integração do agente com outros sistemas.",
+        "temas": [
+          "apis-webhooks",
+          "n8n",
+          "agentes-ia"
+        ],
+        "termos": [
+          "intenções",
+          "webhook",
+          "n8n",
+          "integração",
+          "conexões"
+        ],
+        "problemas": [
+          "como o agente conversa com outro sistema",
+          "como integrar o robô com planilha",
+          "como usar webhook no agente"
+        ]
+      }
+    },
+    "aula:fase-2-m07-entregue-o-agente/o-cerebro-do-agente": {
+      "hash": "8105a1148f7936efaa1d54808ace574324271107ccb06659241624d8e4d84b12",
+      "ficha": {
+        "resumo": "Descrição, instruções, base de conhecimento e FAQ do agente no GPT Maker.",
+        "temas": [
+          "agentes-ia",
+          "rag",
+          "engenharia-prompt"
+        ],
+        "termos": [
+          "base de conhecimento",
+          "FAQ",
+          "instruções",
+          "GPT Maker",
+          "treinar agente"
+        ],
+        "problemas": [
+          "como treinar o robô com as informações da empresa",
+          "o agente responde errado",
+          "quero que a IA conheça o negócio do cliente"
+        ]
+      }
+    },
+    "aula:fase-2-m07-entregue-o-agente/o-agente-que-agenda-sozinho": {
+      "hash": "61edf9f358ddc96ff72ced833a3b6a3137d89926604ab288e2b3d67e994a67d2",
+      "ficha": {
+        "resumo": "Construção do agente que agenda sozinho com Google Calendar, configuração e testes.",
+        "temas": [
+          "agentes-ia",
+          "automacao-comercial",
+          "atendimento-whatsapp"
+        ],
+        "termos": [
+          "agendamento automático",
+          "Google Calendar",
+          "agente",
+          "WhatsApp",
+          "marcar horário",
+          "GPT Maker"
+        ],
+        "problemas": [
+          "quero vender enquanto estou na praia",
+          "quero que o robô marque horário sozinho",
+          "perco cliente porque demoro a responder",
+          "quero atender 24 horas",
+          "como vender dormindo"
+        ]
+      }
+    },
+    "modulo:fase-2-m07-entregue-o-agente": {
+      "hash": "4c2e2b51a9efa284f493ce15e01330158dbcce5f19e937679b6020844f7dd697",
+      "ficha": {
+        "resumo": "Entregar o agente: tipos de agente, cérebro no GPT Maker, agendamento, webhook e WhatsApp.",
+        "temas": [
+          "agentes-ia",
+          "atendimento-whatsapp",
+          "automacao-comercial"
+        ],
+        "termos": [
+          "agente",
+          "GPT Maker",
+          "agendamento",
+          "webhook",
+          "WhatsApp"
+        ],
+        "problemas": [
+          "quero criar um funcionário virtual",
+          "quero vender enquanto durmo",
+          "quero responder cliente no WhatsApp sozinho"
+        ]
+      }
+    },
+    "modulo:formacao-ia-e-automacoes": {
+      "hash": "a3e354624bf8eae3132a190a0a1930c1181ff3ee02e7d106f823968a6799a5b6",
+      "ficha": {
+        "resumo": "Formação com IA aplicada e automações com n8n.",
+        "temas": [
+          "automacao",
+          "llm-fundamentos",
+          "n8n"
+        ],
+        "termos": [
+          "IA aplicada",
+          "automações",
+          "n8n",
+          "formação"
+        ],
+        "problemas": [
+          "quero aprender IA e automação",
+          "quero parar de fazer trabalho repetitivo"
+        ]
+      }
+    },
+    "modulo:automacoes-n8n": {
+      "hash": "09711968ad96ede19ae5af30961c960d56092c50f971b90b9d660e291ac60c3b",
+      "ficha": {
+        "resumo": "Do zero ao primeiro agente no n8n: workflows, webhooks e automações práticas.",
+        "temas": [
+          "n8n",
+          "automacao",
+          "agentes-ia"
+        ],
+        "termos": [
+          "n8n",
+          "workflow",
+          "webhook",
+          "automação",
+          "agentes"
+        ],
+        "problemas": [
+          "quero parar de fazer trabalho repetitivo",
+          "como automatizar tarefas",
+          "quero que as coisas rodem sozinhas",
+          "como ganhar tempo"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-27-projeto-doc-pilot": {
+      "hash": "99fa23e56fd48b0ea7ce4eef2683aca4e845e3e83eb506fd3694a4c5edf5b5ea",
+      "ficha": {
+        "resumo": "Visão do Doc Pilot, produto com chat sobre documentos, e o recorte que será construído.",
+        "temas": [
+          "rag",
+          "saas"
+        ],
+        "termos": [
+          "Doc Pilot",
+          "produto com IA",
+          "chat com documentos",
+          "projeto final",
+          "SaaS"
+        ],
+        "problemas": [
+          "quero construir meu próprio produto com IA",
+          "como fazer um chat com PDF",
+          "quero criar um SaaS de IA"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-28-projeto-doc-pilot-continuacao": {
+      "hash": "d5d14a19c482ab1f002b9c0ec643d41d10138eee348a71ebd659ab2cd1dafd30",
+      "ficha": {
+        "resumo": "Continuação da construção do Doc Pilot passo a passo.",
+        "temas": [
+          "rag",
+          "saas"
+        ],
+        "termos": [
+          "Doc Pilot",
+          "construção",
+          "chat com documentos"
+        ],
+        "problemas": [
+          "quero ver um produto de IA sendo construído"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-29-design-e-configs-iniciais": {
+      "hash": "4088d83a7e319ecb106862ecfcb00b94a05221081786dbc18e4d7a40baa118ec",
+      "ficha": {
+        "resumo": "Base visual e configurações iniciais do Doc Pilot.",
+        "temas": [
+          "saas"
+        ],
+        "termos": [
+          "design",
+          "configuração inicial",
+          "layout",
+          "projeto"
+        ],
+        "problemas": [
+          "como começar um projeto do zero"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-30-integrando-o-design": {
+      "hash": "e93da356552d86c44b2415f9a7c93041fcbeac177e385864dd42d226408c5d1a",
+      "ficha": {
+        "resumo": "Encaixar o layout no fluxo da aplicação.",
+        "temas": [
+          "saas"
+        ],
+        "termos": [
+          "design",
+          "layout",
+          "front-end",
+          "integração"
+        ],
+        "problemas": [
+          "como ligar o layout ao sistema"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-31-configs-extra-openai": {
+      "hash": "33e51b3c9dc23d7a2e179ca3292ca8312be57d686591bf0050df352eb50938a7",
+      "ficha": {
+        "resumo": "Ajustes extras da API da OpenAI no projeto.",
+        "temas": [
+          "apis-webhooks",
+          "llm-fundamentos"
+        ],
+        "termos": [
+          "OpenAI",
+          "API",
+          "configuração",
+          "chave de API"
+        ],
+        "problemas": [
+          "como configurar a API da OpenAI"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-32-salvar-vetores-no-banco": {
+      "hash": "7adaa5beebc57d1a6bce19e040e9c941d6318b863e6a1167175f13e8db32c460",
+      "ficha": {
+        "resumo": "Persistir embeddings no banco para a busca do produto.",
+        "temas": [
+          "rag"
+        ],
+        "termos": [
+          "vetores",
+          "embeddings",
+          "banco de dados",
+          "pgvector",
+          "busca semântica"
+        ],
+        "problemas": [
+          "como salvar embedding no banco",
+          "como fazer busca por significado"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-33-enviar-mensagem-pelo-chat": {
+      "hash": "3158e29077e7b8ea1416ff71ec8d02486595f47d94abe8b597c30b3b4b8259cc",
+      "ficha": {
+        "resumo": "Fluxo de envio e resposta no chat do Doc Pilot.",
+        "temas": [
+          "rag",
+          "agentes-ia"
+        ],
+        "termos": [
+          "chat",
+          "chatbot",
+          "mensagem",
+          "resposta da IA"
+        ],
+        "problemas": [
+          "como criar um chat com IA no meu sistema"
+        ]
+      }
+    },
+    "aula:ia-aplicada-projeto-final/aula-34-upload-de-arquivos": {
+      "hash": "37ab78321f363a1f470e068c624aac1b6ae1687a083d283562d1499769cecfd8",
+      "ficha": {
+        "resumo": "Enviar arquivos, indexar e usar no chat.",
+        "temas": [
+          "rag"
+        ],
+        "termos": [
+          "upload",
+          "arquivos",
+          "indexação",
+          "PDF",
+          "documentos"
+        ],
+        "problemas": [
+          "como a IA lê meus arquivos",
+          "como fazer chat com PDF"
+        ]
+      }
+    },
+    "modulo:ia-aplicada-projeto-final": {
+      "hash": "26e0b57c9d0da9e04af960ee49086284d9b64a80394da5b5fe5ecefea45d938f",
+      "ficha": {
+        "resumo": "Projeto final Doc Pilot: produto com chat, vetores, upload e integração de ponta a ponta.",
+        "temas": [
+          "rag",
+          "saas",
+          "agentes-ia"
+        ],
+        "termos": [
+          "Doc Pilot",
+          "RAG",
+          "vetores",
+          "chat com documentos",
+          "produto de IA"
+        ],
+        "problemas": [
+          "quero criar um funcionário virtual que lê documentos",
+          "quero construir um SaaS de IA",
+          "como fazer chat com PDF"
+        ]
+      }
+    },
+    "aula:fundamentos-do-builder-profissional/a-maneira-certeira-para-conseguir-os-primeiros-clientes": {
+      "hash": "49f6b9402a0c0deab674c63e76ebb3f2163cdceaaa1a8cb5f68e18fc930b8b6f",
+      "ficha": {
+        "resumo": "As ferramentas e as melhores formas de prospectar e fechar os primeiros clientes no começo da carreira.",
+        "temas": [
+          "prospeccao",
+          "freelancing",
+          "vendas"
+        ],
+        "termos": [
+          "primeiros clientes",
+          "prospecção",
+          "fechar negócio",
+          "freelancer",
+          "portfólio",
+          "abordagem"
+        ],
+        "problemas": [
+          "como conseguir meu primeiro cliente",
+          "ninguém me contrata",
+          "onde acho cliente",
+          "comecei agora e não tenho cliente",
+          "como fechar o primeiro trabalho"
+        ]
+      }
+    },
+    "aula:fundamentos-do-builder-profissional/como-criar-um-contrato-a-prova-de-calotes": {
+      "hash": "2d6bb0d49d029cd0b6c4e651cefdf82a6a02827114018c81e532b3fe6c98e3f9",
+      "ficha": {
+        "resumo": "Como criar um contrato à prova de calote que protege você e o cliente.",
+        "temas": [
+          "contrato"
+        ],
+        "termos": [
+          "contrato",
+          "calote",
+          "sinal",
+          "garantia",
+          "modelo de contrato"
+        ],
+        "problemas": [
+          "tenho medo de levar calote",
+          "o cliente não pagou",
+          "como me proteger do cliente",
+          "preciso de um modelo de contrato"
+        ]
+      }
+    },
+    "aula:fundamentos-do-builder-profissional/precificacao": {
+      "hash": "bf98f78853df5b867f6ae1c795d080666b40f1651e7a688afa8f239feed8826d",
+      "ficha": {
+        "resumo": "Uma fórmula fácil para calcular quanto cobrar pelo seu serviço, com planilha de horas.",
+        "temas": [
+          "precificacao"
+        ],
+        "termos": [
+          "precificação",
+          "quanto cobrar",
+          "valor hora",
+          "planilha de horas",
+          "orçamento"
+        ],
+        "problemas": [
+          "não sei quanto cobrar",
+          "estou cobrando barato",
+          "cliente acha caro",
+          "como fazer orçamento"
+        ]
+      }
+    },
+    "aula:fundamentos-do-builder-profissional/como-hospedar-sites": {
+      "hash": "9538baf9e411a7f17d2bc737bf6900e670cc10e3d96b4bf5fc68074a3e80682c",
+      "ficha": {
+        "resumo": "Como hospedar os sites dos clientes de forma fácil com o Netlify.",
+        "temas": [
+          "deploy-hospedagem"
+        ],
+        "termos": [
+          "hospedagem",
+          "Netlify",
+          "deploy",
+          "publicar site",
+          "site no ar"
+        ],
+        "problemas": [
+          "onde hospedar o site do cliente",
+          "como colocar o site no ar",
+          "hospedagem grátis"
+        ]
+      }
+    },
+    "aula:fundamentos-do-builder-profissional/criacao-de-dominios": {
+      "hash": "3e5d88d016c7a59c69adb9b1988d22bd0d2a07ec34bea1d56acf35b5d3bc359d",
+      "ficha": {
+        "resumo": "Criar um domínio no GoDaddy e apontar para o Netlify.",
+        "temas": [
+          "dominio-dns"
+        ],
+        "termos": [
+          "domínio",
+          "GoDaddy",
+          "DNS",
+          "Netlify",
+          "endereço do site"
+        ],
+        "problemas": [
+          "como comprar domínio",
+          "como colocar o site com o nome do cliente",
+          "site não abre no domínio"
+        ]
+      }
+    },
+    "aula:fundamentos-do-builder-profissional/preciso-de-cnpj": {
+      "hash": "0b6a16bd8a126e03759c37814d960df3bd545ca96f25825aa45a3fb3abe773f0",
+      "ficha": {
+        "resumo": "Se precisa abrir empresa para trabalhar como freela e se o MEI é uma opção.",
+        "temas": [
+          "postura-empresa",
+          "freelancing"
+        ],
+        "termos": [
+          "CNPJ",
+          "MEI",
+          "empresa",
+          "nota fiscal",
+          "formalização"
+        ],
+        "problemas": [
+          "preciso de CNPJ para ser freela",
+          "como emitir nota fiscal",
+          "vale abrir MEI"
+        ]
+      }
+    },
+    "aula:fundamentos-do-builder-profissional/lista-de-templates": {
+      "hash": "bb98b64a1c18464e9a80aeaf0e3dea338a57d603684fc3796ad381a590f7d973",
+      "ficha": {
+        "resumo": "Mais de 10 templates de várias áreas para se inspirar e montar seu projeto.",
+        "temas": [
+          "sites"
+        ],
+        "termos": [
+          "templates",
+          "modelos de site",
+          "HTML",
+          "CSS",
+          "Bootstrap",
+          "inspiração"
+        ],
+        "problemas": [
+          "não sei como começar o site",
+          "quero um modelo de site pronto",
+          "preciso de inspiração para site"
+        ]
+      }
+    },
+    "modulo:fundamentos-do-builder-profissional": {
+      "hash": "69ec6b769a19af573ff1bd7e14e2f19b242ec3815a14ab69bbc4bcbadc91c2af",
+      "ficha": {
+        "resumo": "A base para operar como profissional: CNPJ, precificação, contrato, hospedagem, domínio e primeiros clientes.",
+        "temas": [
+          "freelancing",
+          "precificacao",
+          "contrato"
+        ],
+        "termos": [
+          "freelancer",
+          "CNPJ",
+          "precificação",
+          "contrato",
+          "hospedagem",
+          "domínio",
+          "primeiros clientes"
+        ],
+        "problemas": [
+          "como começar como freela",
+          "como conseguir meu primeiro cliente",
+          "quanto cobrar"
+        ]
+      }
+    },
+    "aula:fase-1-m04-abordagem-e-amostra/a-abordagem-que-gera-resposta": {
+      "hash": "b44504369ce0121c7db3e8a4bdfa6a48090520bb69a44fe7bb9706e6079e0dd6",
+      "ficha": {
+        "resumo": "Scripts por origem do lead, follow-up, o que fazer quando o cliente responde ou some e uso de áudio.",
+        "temas": [
+          "follow-up",
+          "scripts-venda",
+          "prospeccao"
+        ],
+        "termos": [
+          "abordagem",
+          "follow-up",
+          "script",
+          "lead frio",
+          "mensagem",
+          "áudio",
+          "resposta do cliente"
+        ],
+        "problemas": [
+          "meu cliente não responde",
+          "o cliente visualiza e não responde",
+          "o que falar na primeira mensagem",
+          "o cliente sumiu depois da conversa",
+          "como retomar contato com cliente"
+        ]
+      }
+    },
+    "aula:fase-1-m04-abordagem-e-amostra/nicho-promissor-e-amostra": {
+      "hash": "2fc1a26a8daa19f54c44e301bd258de115aef07653df84bf6a455e766bf3cc1e",
+      "ficha": {
+        "resumo": "Como escolher um nicho promissor e montar a amostra.",
+        "temas": [
+          "nicho-oferta",
+          "portfolio"
+        ],
+        "termos": [
+          "nicho",
+          "amostra",
+          "oferta",
+          "prospecção"
+        ],
+        "problemas": [
+          "qual nicho escolher",
+          "o que mandar para o cliente ver"
+        ]
+      }
+    },
+    "aula:fase-1-m04-abordagem-e-amostra/a-amostra-que-abre-a-porta": {
+      "hash": "cf93dc1e5f5a8e5efdc08efd504b459ba1709f1934efa367f207f271f8b5079d",
+      "ficha": {
+        "resumo": "Montagem ao vivo da amostra: template, Claude Code/Cursor e adaptação para o cliente.",
+        "temas": [
+          "sites",
+          "prospeccao",
+          "portfolio"
+        ],
+        "termos": [
+          "amostra",
+          "template",
+          "Claude Code",
+          "Cursor",
+          "site de exemplo",
+          "prospecção"
+        ],
+        "problemas": [
+          "como impressionar o cliente antes de vender",
+          "não tenho portfólio",
+          "como mostrar o site antes de fechar",
+          "como conseguir meu primeiro cliente"
+        ]
+      }
+    },
+    "modulo:fase-1-m04-abordagem-e-amostra": {
+      "hash": "ac3031b23ca3a195f8eda2205c86284eaa7c644fddd3b8149d0983252318c314",
+      "ficha": {
+        "resumo": "Abordagem que gera resposta, a amostra que abre a porta e o cliente que já tem site.",
+        "temas": [
+          "prospeccao",
+          "follow-up",
+          "scripts-venda"
+        ],
+        "termos": [
+          "abordagem",
+          "amostra",
+          "follow-up",
+          "scripts"
+        ],
+        "problemas": [
+          "meu cliente não responde",
+          "como abordar cliente",
+          "o que mandar para o cliente"
+        ]
+      }
+    },
+    "aula:fase-1-m03-ache-seus-clientes/comece-pela-sua-rede-quente": {
+      "hash": "769c6b44fff90e6d501758aa762ec96c378e57238941eea7c09942019103932a",
+      "ficha": {
+        "resumo": "Lista de 20 pessoas da rede quente, abordagem de conhecidos e visitas presenciais.",
+        "temas": [
+          "prospeccao",
+          "freelancing"
+        ],
+        "termos": [
+          "rede quente",
+          "indicação",
+          "conhecidos",
+          "lista de contatos",
+          "visita presencial"
+        ],
+        "problemas": [
+          "como conseguir meu primeiro cliente",
+          "não sei para quem vender",
+          "como vender para conhecidos",
+          "onde acho cliente"
+        ]
+      }
+    },
+    "aula:fase-1-m03-ache-seus-clientes/voce-e-empresa-e-rede-quente": {
+      "hash": "30bb9f0a6aeb6151ea807983ba13884bf7b4c6ed54c41c98d2563a3ad2ca308b",
+      "ficha": {
+        "resumo": "Pensar como empresa e abordar conhecidos da rede quente.",
+        "temas": [
+          "postura-empresa",
+          "prospeccao"
+        ],
+        "termos": [
+          "empresa",
+          "rede quente",
+          "abordagem",
+          "conhecidos"
+        ],
+        "problemas": [
+          "tenho vergonha de oferecer para conhecidos",
+          "como vender para amigos"
+        ]
+      }
+    },
+    "aula:fase-1-m03-ache-seus-clientes/como-vencer-a-vergonha-de-abordar": {
+      "hash": "d08458e291ee7778006f01ad3f5bbaaec35dbccad067a6633a85dbd5af844e4f",
+      "ficha": {
+        "resumo": "Destravar a abordagem: o que trava, como começar e manter o ritmo sem se sabotar.",
+        "temas": [
+          "postura-empresa",
+          "prospeccao"
+        ],
+        "termos": [
+          "vergonha",
+          "medo de vender",
+          "abordagem",
+          "constância",
+          "autossabotagem"
+        ],
+        "problemas": [
+          "tenho vergonha de abordar cliente",
+          "tenho medo de vender",
+          "travo na hora de mandar mensagem",
+          "não consigo manter a prospecção"
+        ]
+      }
+    },
+    "aula:fase-1-m03-ache-seus-clientes/outras-formas-de-encontrar-clientes": {
+      "hash": "cd68e4e285b93e83368becfe1c3bc8b8ab6112c60b639cf0e088e7d9cce61cb0",
+      "ficha": {
+        "resumo": "Outras formas de prospecção para aumentar as chances de fechar negócio.",
+        "temas": [
+          "prospeccao"
+        ],
+        "termos": [
+          "prospecção",
+          "canais",
+          "encontrar clientes",
+          "leads",
+          "Instagram",
+          "Google Maps"
+        ],
+        "problemas": [
+          "onde mais acho cliente",
+          "acabou minha rede quente",
+          "como conseguir mais clientes"
+        ]
+      }
+    },
+    "modulo:fase-1-m03-ache-seus-clientes": {
+      "hash": "e1780b641313de879c0a072518949e55c1a3a3341027f444d5c19cec691fdb5f",
+      "ficha": {
+        "resumo": "Rede quente, vergonha de abordar, prospecção fria com Orion e outras formas de encontrar cliente.",
+        "temas": [
+          "prospeccao",
+          "freelancing"
+        ],
+        "termos": [
+          "prospecção",
+          "rede quente",
+          "Orion",
+          "prospecção fria",
+          "abordagem"
+        ],
+        "problemas": [
+          "como conseguir meu primeiro cliente",
+          "onde acho cliente",
+          "tenho vergonha de abordar"
+        ]
+      }
+    },
+    "aula:fase-1-m05-feche-seguro/contrato-sinal-e-protecao": {
+      "hash": "29d1d19d5f23fafdce340c84206d2b9322596f9f125befe3c0d7ea09af3849dd",
+      "ficha": {
+        "resumo": "Contrato, sinal e proteção contra calote, e quando começar o projeto.",
+        "temas": [
+          "contrato",
+          "vendas"
+        ],
+        "termos": [
+          "contrato",
+          "sinal",
+          "calote",
+          "entrada",
+          "início do projeto"
+        ],
+        "problemas": [
+          "tenho medo de levar calote",
+          "cobro adiantado",
+          "quando começar o projeto",
+          "cliente não pagou"
+        ]
+      }
+    },
+    "aula:fase-1-m05-feche-seguro/orion-scripts-e-contratos": {
+      "hash": "35adb85faf14e4ff1d93539fbd4322c0e61fc397904d3ebeaa08dac84f225a41",
+      "ficha": {
+        "resumo": "Acesso free do Orion, scripts de abordagem e contratos.",
+        "temas": [
+          "scripts-venda",
+          "contrato",
+          "prospeccao"
+        ],
+        "termos": [
+          "Orion",
+          "scripts",
+          "contrato",
+          "abordagem",
+          "prospecção fria"
+        ],
+        "problemas": [
+          "o que falar com o cliente",
+          "preciso de script de venda",
+          "preciso de modelo de contrato"
+        ]
+      }
+    },
+    "modulo:fase-1-m05-feche-seguro": {
+      "hash": "727bb83ce35f58c4d49a1fc12bf788059eede7290019c4afeb8d4734214c0bf5",
+      "ficha": {
+        "resumo": "Fechar seguro: contrato, sinal, precificação, briefing e início do projeto.",
+        "temas": [
+          "vendas",
+          "contrato",
+          "precificacao"
+        ],
+        "termos": [
+          "fechamento",
+          "contrato",
+          "sinal",
+          "proposta",
+          "briefing"
+        ],
+        "problemas": [
+          "como fechar o cliente",
+          "como mandar proposta",
+          "tenho medo de calote"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-introducao/introducao-ao-n8n": {
+      "hash": "c77ad15eb69d483f32a0332ed2e6a1b73e19fd720acc7c7cbc55315481a71486",
+      "ficha": {
+        "resumo": "O que é o n8n, quando faz sentido usar e o panorama da formação de automações.",
+        "temas": [
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "n8n",
+          "automação",
+          "workflow",
+          "no-code",
+          "Zapier",
+          "Make"
+        ],
+        "problemas": [
+          "quero parar de fazer trabalho repetitivo",
+          "como automatizar tarefas",
+          "o que é n8n"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-introducao/criando-conta-e-dashboard": {
+      "hash": "5254560e4c2f098b64694f4d95e78e4340cc47bd1b9d727cc8f3b785aa22b748",
+      "ficha": {
+        "resumo": "Criar a conta e se orientar na interface do n8n.",
+        "temas": [
+          "n8n"
+        ],
+        "termos": [
+          "n8n",
+          "conta",
+          "dashboard",
+          "interface"
+        ],
+        "problemas": [
+          "como criar conta no n8n",
+          "não entendo a tela do n8n"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-introducao/workflows": {
+      "hash": "1a9c85a918ef38c9fdc8ff40bb51099337d2a184d6ce4da8a7f75deba939e7ac",
+      "ficha": {
+        "resumo": "Como um workflow é estruturado e como montar o primeiro fluxo no n8n.",
+        "temas": [
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "workflow",
+          "fluxo",
+          "nós",
+          "automação",
+          "primeiro fluxo"
+        ],
+        "problemas": [
+          "como criar minha primeira automação",
+          "quero automatizar uma tarefa"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-introducao/hospedagem-na-hostinger": {
+      "hash": "cc124b8f9a31aceb91eb6c62796ac08c56d9ed0e58b661ef1838bf63aae43c4f",
+      "ficha": {
+        "resumo": "Subir o n8n numa VPS da Hostinger para rodar 24 horas.",
+        "temas": [
+          "n8n",
+          "deploy-hospedagem"
+        ],
+        "termos": [
+          "Hostinger",
+          "VPS",
+          "self-hosted",
+          "n8n 24 horas",
+          "servidor"
+        ],
+        "problemas": [
+          "quero que a automação rode sozinha 24 horas",
+          "como hospedar o n8n",
+          "n8n parou quando desliguei o PC"
+        ]
+      }
+    },
+    "modulo:automacoes-n8n-introducao": {
+      "hash": "6c0a268edfd5404f182a2e464648aba3efae5e575ef5ae9d9bf02bc215b3825b",
+      "ficha": {
+        "resumo": "Introdução ao n8n: conta, dashboard, primeiro workflow e hospedagem.",
+        "temas": [
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "n8n",
+          "workflow",
+          "hospedagem",
+          "automação"
+        ],
+        "problemas": [
+          "quero começar com automação",
+          "quero parar de fazer trabalho repetitivo"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-banco-integracoes/introducao-banco-de-integracoes": {
+      "hash": "d0b3d785426141cdc7d3f79cd224884ab29d0afd47169372b661f82df9721a8c",
+      "ficha": {
+        "resumo": "Conectar o n8n a qualquer ferramenta usando chaves de API.",
+        "temas": [
+          "n8n",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "integrações",
+          "chave de API",
+          "credenciais",
+          "n8n",
+          "conectar ferramentas"
+        ],
+        "problemas": [
+          "como conectar o n8n com outras ferramentas",
+          "como integrar sistemas"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-banco-integracoes/chave-api-gemini": {
+      "hash": "3da4b3e161b8eb099958885265008befd6cf334738677d598ceac130c75e2107",
+      "ficha": {
+        "resumo": "Gerar uma API Key do Gemini no Google AI Studio para usar no n8n.",
+        "temas": [
+          "n8n",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "Gemini",
+          "API key",
+          "Google AI Studio",
+          "chave de API"
+        ],
+        "problemas": [
+          "como pegar chave do Gemini",
+          "como usar IA do Google no n8n"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-banco-integracoes/chave-api-openai": {
+      "hash": "8630cd9ec33ed247115e48354f0676541759d9680fd0a40e26d2fff4d32675f4",
+      "ficha": {
+        "resumo": "Criar e configurar uma API Key da OpenAI para os fluxos no n8n.",
+        "temas": [
+          "n8n",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "OpenAI",
+          "ChatGPT",
+          "API key",
+          "chave de API",
+          "créditos"
+        ],
+        "problemas": [
+          "como pegar chave da OpenAI",
+          "como usar ChatGPT no n8n"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-banco-integracoes/credencial-ferramentas-google": {
+      "hash": "73f4687f373e600453465585ef78a2327effc714d996d1470de51a22abcac81f",
+      "ficha": {
+        "resumo": "OAuth 2.0 no Google Cloud (Client ID e Secret) para conectar o n8n ao Google.",
+        "temas": [
+          "n8n",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "OAuth",
+          "Google Cloud",
+          "Client ID",
+          "Client Secret",
+          "Google Sheets",
+          "Gmail"
+        ],
+        "problemas": [
+          "como conectar o n8n com Google Sheets",
+          "erro de credencial do Google"
+        ]
+      }
+    },
+    "modulo:automacoes-n8n-banco-integracoes": {
+      "hash": "e704e3443b96c78a3ee69ba18938c66313213c4251d2ebee0045bbd47ff4263d",
+      "ficha": {
+        "resumo": "Autenticar o n8n em APIs e no Google: Gemini, OpenAI e OAuth.",
+        "temas": [
+          "n8n",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "integrações",
+          "API key",
+          "OAuth",
+          "Gemini",
+          "OpenAI"
+        ],
+        "problemas": [
+          "como conectar ferramentas no n8n"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-fundamentos/triggers": {
+      "hash": "709799dc683483a9feaae1d6a73a5536aa212b01f11815c5df2d1f6eed29761f",
+      "ficha": {
+        "resumo": "O que dispara um fluxo: tipos de trigger e quando usar cada um.",
+        "temas": [
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "trigger",
+          "gatilho",
+          "agendamento",
+          "cron",
+          "evento"
+        ],
+        "problemas": [
+          "como fazer a automação rodar sozinha",
+          "como agendar uma tarefa automática"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-fundamentos/formularios": {
+      "hash": "04909fb733ff2fd4abd5d5b25d23d4e8c7a96fd2310c2c55d1b60a1fc115e95c",
+      "ficha": {
+        "resumo": "Capturar dados com formulários e ligar o envio a um workflow.",
+        "temas": [
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "formulário",
+          "captura de dados",
+          "form",
+          "workflow"
+        ],
+        "problemas": [
+          "como automatizar formulário",
+          "quero receber dados e processar sozinho"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-fundamentos/edit-fields-e-if": {
+      "hash": "a7b2ad40c2aa81134f02d33c327e3d934bd7ce7a24ce81443b823e94863f5b58",
+      "ficha": {
+        "resumo": "Transformar dados no meio do fluxo e ramificar com condições (Edit Fields e IF).",
+        "temas": [
+          "n8n"
+        ],
+        "termos": [
+          "Edit Fields",
+          "IF",
+          "condição",
+          "transformar dados",
+          "ramificação"
+        ],
+        "problemas": [
+          "como fazer condição no n8n",
+          "como mudar os dados no fluxo"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-fundamentos/filter-e-switch": {
+      "hash": "fa030442da466f907c16eeaa5261557d65164311ba4f38fc78b2ebd82eb919e9",
+      "ficha": {
+        "resumo": "Filtrar itens e escolher caminhos diferentes com Filter e Switch.",
+        "temas": [
+          "n8n"
+        ],
+        "termos": [
+          "Filter",
+          "Switch",
+          "filtro",
+          "caminhos",
+          "roteamento"
+        ],
+        "problemas": [
+          "como filtrar dados no n8n",
+          "como ter vários caminhos no fluxo"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-fundamentos/http-requests-e-webhook": {
+      "hash": "366ebc3b87d7275321ea4321f5f7c0abcb393c984c00ab896c25fa45917ff80e",
+      "ficha": {
+        "resumo": "Integrar APIs externas com HTTP Request e receber eventos via webhook.",
+        "temas": [
+          "n8n",
+          "apis-webhooks"
+        ],
+        "termos": [
+          "HTTP Request",
+          "webhook",
+          "API",
+          "integração",
+          "evento"
+        ],
+        "problemas": [
+          "como integrar uma API no n8n",
+          "como receber dados de outro sistema"
+        ]
+      }
+    },
+    "modulo:automacoes-n8n-fundamentos": {
+      "hash": "23cfbae7aae913ab42ccf225a59408a1938579e38c548b425218dd29009b1f25",
+      "ficha": {
+        "resumo": "Fundamentos do n8n: triggers, formulários, nós de fluxo, webhooks e HTTP requests.",
+        "temas": [
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "triggers",
+          "formulários",
+          "webhook",
+          "HTTP request",
+          "nós"
+        ],
+        "problemas": [
+          "quero aprender automação de verdade"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-agentes/agente-planejador-de-conteudos": {
+      "hash": "0ca00d6ac623925a5708f57d3eaba7f85ffe2b36f588d988ca073afd4083364d",
+      "ficha": {
+        "resumo": "Agente no n8n que planeja conteúdos e registra tudo numa planilha do Google Sheets.",
+        "temas": [
+          "agentes-ia",
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "agente",
+          "Google Sheets",
+          "planejamento de conteúdo",
+          "planilha",
+          "automação"
+        ],
+        "problemas": [
+          "quero uma IA que planeje meus posts",
+          "quero parar de fazer trabalho repetitivo",
+          "como automatizar planilha"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-agentes/agente-gestor-financeiro": {
+      "hash": "c5a46e950e1e73e70e4f0ac10d5961fd0892fdb9743160e728abf7fd7aff8ded",
+      "ficha": {
+        "resumo": "Agente no n8n para organizar e acompanhar o financeiro.",
+        "temas": [
+          "agentes-ia",
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "agente",
+          "financeiro",
+          "controle de gastos",
+          "n8n",
+          "assistente"
+        ],
+        "problemas": [
+          "quero um assistente que organize meu financeiro",
+          "quero um funcionário virtual",
+          "como automatizar o controle financeiro"
+        ]
+      }
+    },
+    "modulo:automacoes-n8n-agentes": {
+      "hash": "ed2a8854231241a3b8e0c3b7564f0c999f4708d9852cc1ead950d632ca99a876",
+      "ficha": {
+        "resumo": "Agentes práticos no n8n: planejador de conteúdos e gestor financeiro.",
+        "temas": [
+          "agentes-ia",
+          "n8n"
+        ],
+        "termos": [
+          "agentes",
+          "n8n",
+          "Google Sheets",
+          "financeiro"
+        ],
+        "problemas": [
+          "quero criar um funcionário virtual",
+          "quero parar de fazer trabalho repetitivo"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-ia/criando-automacoes-com-skills": {
+      "hash": "8dd3846e8222169cc0fada33e925f35882b21d10534e70b20e7c1e6ef8558e6f",
+      "ficha": {
+        "resumo": "Usar skills de IA na IDE para gerar automações completas no n8n.",
+        "temas": [
+          "n8n",
+          "ferramentas-ia",
+          "automacao"
+        ],
+        "termos": [
+          "Skills",
+          "IDE",
+          "gerar automação",
+          "n8n",
+          "Claude"
+        ],
+        "problemas": [
+          "quero que a IA monte a automação para mim",
+          "montar fluxo na mão dá muito trabalho"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-ia/criando-automacoes-com-buildai": {
+      "hash": "ba4f027aad6820ba3c8c246478add806b0463952714f745f30bca2203ab99bdd",
+      "ficha": {
+        "resumo": "Descrever o fluxo em texto e deixar o Build AI do n8n montar a estrutura.",
+        "temas": [
+          "n8n",
+          "automacao"
+        ],
+        "termos": [
+          "Build AI",
+          "n8n",
+          "gerar workflow",
+          "texto para automação"
+        ],
+        "problemas": [
+          "quero criar automação só descrevendo",
+          "não sei montar o fluxo"
+        ]
+      }
+    },
+    "aula:automacoes-n8n-ia/mcp-do-n8n": {
+      "hash": "63f4b2e8c8f07047937769bc1eb8bda1729f5c853d530c3ed74e0b00a048a5ae",
+      "ficha": {
+        "resumo": "Conectar a IA ao n8n via MCP para criar workflows direto na plataforma.",
+        "temas": [
+          "n8n",
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "MCP",
+          "n8n",
+          "Claude",
+          "criar workflow com IA"
+        ],
+        "problemas": [
+          "como a IA cria automação direto no n8n",
+          "o que é MCP"
+        ]
+      }
+    },
+    "modulo:automacoes-n8n-ia": {
+      "hash": "567b2f30c460e6cd46f7e80a80d07cb536ea6f2652d77d9bb03a7c687e184b90",
+      "ficha": {
+        "resumo": "Gerar fluxos no n8n com Skills, Build AI e MCP em vez de montar tudo na mão.",
+        "temas": [
+          "n8n",
+          "automacao",
+          "ferramentas-ia"
+        ],
+        "termos": [
+          "Skills",
+          "Build AI",
+          "MCP",
+          "n8n"
+        ],
+        "problemas": [
+          "quero parar de fazer tudo na mão",
+          "quero que a IA monte a automação"
+        ]
+      }
+    },
+    "modulo:ia-aplicada": {
+      "hash": "91823bef828377696607c99cd11fd2b1e858fd0a46732c5774927a744463a163",
+      "ficha": {
+        "resumo": "Da origem da IA até um produto guiado por modelos: LLMs, prompt, RAG e projeto final.",
+        "temas": [
+          "llm-fundamentos",
+          "rag",
+          "engenharia-prompt"
+        ],
+        "termos": [
+          "IA aplicada",
+          "LLM",
+          "prompt",
+          "RAG",
+          "projeto final"
+        ],
+        "problemas": [
+          "quero aprender IA de verdade",
+          "quero criar produto com IA"
+        ]
+      }
+    },
+    "material:arsenal-sites": {
+      "hash": "ea17cdad7ade95e4e3e2fab931aea5bb2ca41d4b5f23eb29e94e78e3dbfe89a7",
+      "ficha": {
+        "resumo": "12 templates de site por nicho (academia, clínica, barbearia, petshop...) para trocar os dados do cliente e publicar em minutos.",
+        "temas": [
+          "sites"
+        ],
+        "termos": [
+          "templates",
+          "site pronto",
+          "modelos de site",
+          "landing page",
+          "nicho",
+          "academia",
+          "clínica",
+          "barbearia"
+        ],
+        "problemas": [
+          "preciso de um site pronto para o cliente",
+          "quero entregar site rápido",
+          "não sei fazer site do zero"
+        ]
+      }
+    },
+    "material:prompts": {
+      "hash": "a86793c6dbebea3f7791f9c52ca132c66d9d6559d3e2b48ae1f99fc43ccfaa82",
+      "ficha": {
+        "resumo": "Prompts prontos para gerar site do zero, adaptar template, escrever a copy e otimizar performance e responsivo.",
+        "temas": [
+          "engenharia-prompt",
+          "sites",
+          "performance-web"
+        ],
+        "termos": [
+          "prompts",
+          "prompt-mestre",
+          "copy",
+          "otimizar performance",
+          "responsivo",
+          "PageSpeed",
+          "lazy loading",
+          "otimização de imagem",
+          "velocidade do site"
+        ],
+        "problemas": [
+          "meu site demora para abrir",
+          "site lento no celular",
+          "quero um prompt pronto para gerar site",
+          "como escrever a copy do site",
+          "como melhorar a nota do PageSpeed"
+        ]
+      }
+    },
+    "material:portfolio": {
+      "hash": "fa2087ea0356e82bd7ddd6736d79861f43cfa763fa785bcd9eadf67bf8837da0",
+      "ficha": {
+        "resumo": "Página de portfólio pronta: troca nome, cidade e WhatsApp e publica no GitHub Pages.",
+        "temas": [
+          "portfolio"
+        ],
+        "termos": [
+          "portfólio",
+          "página pronta",
+          "GitHub Pages",
+          "apresentação",
+          "template"
+        ],
+        "problemas": [
+          "não tenho portfólio",
+          "o que mostrar para o cliente",
+          "não tenho experiência para mostrar"
+        ]
+      }
+    },
+    "material:contrato": {
+      "hash": "9ca86979592d066737a4d0e93b42b9692dfcae4ebde4638705bcb72c070fc513",
+      "ficha": {
+        "resumo": "Modelo de contrato para projetos simples: sinal, garantia e escopo extra cobrado à parte.",
+        "temas": [
+          "contrato"
+        ],
+        "termos": [
+          "modelo de contrato",
+          "sinal",
+          "garantia",
+          "escopo",
+          "calote",
+          "anexo"
+        ],
+        "problemas": [
+          "preciso de contrato",
+          "tenho medo de calote",
+          "o cliente pede só mais uma coisinha",
+          "como me proteger"
+        ]
+      }
+    },
+    "material:scripts-venda": {
+      "hash": "49c35fb76765030a76199bfbc155ce8857dfdfa4d3c82042ed72061a8538fc27",
+      "ficha": {
+        "resumo": "Scripts prontos do primeiro oi ao contrato: abertura, follow-up, chamada para a call, objeções, fechamento e pós-venda.",
+        "temas": [
+          "scripts-venda",
+          "follow-up",
+          "vendas"
+        ],
+        "termos": [
+          "scripts de venda",
+          "follow-up",
+          "objeções",
+          "fechamento",
+          "call",
+          "proposta",
+          "tá caro",
+          "vou pensar",
+          "indicação"
+        ],
+        "problemas": [
+          "o que falar se o cliente fechar na call",
+          "o que responder quando o cliente acha caro",
+          "meu cliente não responde",
+          "não sei o que dizer para o cliente",
+          "preciso de mensagem pronta para vender",
+          "o cliente disse que vai pensar"
+        ]
+      }
+    },
+    "material:briefing": {
+      "hash": "baa20a448b180e8dcda5e0ee1c78b0e82d08b620d9d9f062e0a4243a2ae88a24",
+      "ficha": {
+        "resumo": "Formulário de briefing para levantar tudo com o cliente antes de codar e evitar retrabalho.",
+        "temas": [
+          "vendas",
+          "codigo-organizado"
+        ],
+        "termos": [
+          "briefing",
+          "levantamento de requisitos",
+          "formulário",
+          "escopo",
+          "retrabalho"
+        ],
+        "problemas": [
+          "entreguei e o cliente disse que não era isso",
+          "como saber o que o cliente quer",
+          "tenho muito retrabalho"
+        ]
+      }
+    },
+    "material:precificacao": {
+      "hash": "b4f8565dd98ed3fec68a4d1ce152741d32b9aca8473cdf251a59d2b6e2dda451",
+      "ficha": {
+        "resumo": "Faixas de preço de referência para site, landing, bot e manutenção mensal.",
+        "temas": [
+          "precificacao",
+          "receita-recorrente"
+        ],
+        "termos": [
+          "tabela de preços",
+          "precificação",
+          "manutenção mensal",
+          "quanto cobrar",
+          "valor"
+        ],
+        "problemas": [
+          "não sei quanto cobrar",
+          "quanto cobrar por site",
+          "quanto cobrar por chatbot",
+          "como cobrar mensalidade"
+        ]
+      }
+    },
+    "material:crm": {
+      "hash": "9aa5f3b9a8cc6d3111554ff0fbcc65e06fc45123b82fbaedb6bf06d934a022ce",
+      "ficha": {
+        "resumo": "Modelo de CRM com IA para usar e revender: instalação, agente, catálogo e WhatsApp.",
+        "temas": [
+          "crm",
+          "atendimento-whatsapp",
+          "saas"
+        ],
+        "termos": [
+          "CRM",
+          "modelo de CRM",
+          "revender",
+          "WhatsApp",
+          "agente de IA",
+          "follow-up"
+        ],
+        "problemas": [
+          "meu cliente não responde",
+          "quero organizar meus clientes",
+          "quero revender um sistema"
+        ]
+      }
+    },
+    "material:cms": {
+      "hash": "079c0ee6af7a5e581f98d209c625481fafd02864244d91e8f581c25dbb2a22f8",
+      "ficha": {
+        "resumo": "Template para gerar o painel em que o cliente edita o próprio site, com uma pasta por cliente.",
+        "temas": [
+          "sites",
+          "saas",
+          "receita-recorrente"
+        ],
+        "termos": [
+          "CMS",
+          "painel administrativo",
+          "cliente edita o site",
+          "template",
+          "Vercel"
+        ],
+        "problemas": [
+          "o cliente quer editar o site sozinho",
+          "quero cobrar mensalidade pelo painel"
+        ]
+      }
+    },
+    "material:agentes-whatsapp": {
+      "hash": "c184783a7847b0c84a62a4f64027439d894ae0e2b4ad9519cb7f8fd80b44c1af",
+      "ficha": {
+        "resumo": "Tutorial de agente no WhatsApp em produção: domínio, HTTPS e callbacks da Meta.",
+        "temas": [
+          "atendimento-whatsapp",
+          "agentes-ia"
+        ],
+        "termos": [
+          "agente",
+          "WhatsApp",
+          "Meta",
+          "webhook",
+          "HTTPS",
+          "produção"
+        ],
+        "problemas": [
+          "quero colocar um robô no WhatsApp",
+          "meu agente não recebe mensagem",
+          "como atender cliente no WhatsApp com IA"
+        ]
+      }
+    }
+  }
+}

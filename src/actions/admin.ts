@@ -19,6 +19,7 @@ import {
   removeAllowedEmail,
 } from "@/lib/membership/allowlist";
 import { prisma } from "@/lib/db";
+import { reindexarBuscaDepois } from "@/lib/busca/agendar";
 import {
   createLesson,
   createModule,
@@ -41,6 +42,8 @@ function bustSpacesCache() {
 }
 
 function bustAulasCache() {
+  // F152 — aula ou módulo mudou: índice da busca se atualiza depois da resposta.
+  reindexarBuscaDepois();
   revalidateTag("aulas");
   revalidatePath("/admin");
   revalidatePath("/admin", "layout");

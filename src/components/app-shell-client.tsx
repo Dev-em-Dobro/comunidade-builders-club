@@ -10,6 +10,7 @@ import {
 } from "@/components/notification-bell";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UpgradeProvider, useUpgrade } from "@/components/upgrade-modal";
+import { BuscaPaletaProvider, useBuscaPaleta } from "@/components/busca-paleta";
 import { UserMenu } from "@/components/user-menu";
 import { hrefPlanos, isFreeSpaceSlug } from "@/lib/membership/capabilities";
 import { METODO_HREF } from "@/lib/metodo/copy";
@@ -347,46 +348,47 @@ function SpaceNav({
   );
 }
 
-/** F062 — busca virou lupa ao lado da pill, como na referência. */
-function BuscaButton({
-  isPaid,
-  onNavigate,
-}: {
-  isPaid: boolean;
-  onNavigate?: () => void;
-}) {
+/**
+ * F062 — busca virou lupa ao lado da pill, como na referência.
+ * F152 — a lupa abre a paleta (Ctrl/⌘+K); free continua vendo o upgrade.
+ */
+/**
+ * F152 — busca geral em evidência. `campo`: cara de campo de busca no topo do
+ * menu lateral (desktop). `icone`: lupa no cabeçalho do celular. Os dois abrem
+ * a paleta (free/restrito: convite de planos, tratado no provider).
+ */
+function BuscaButton({ variante }: { variante: "campo" | "icone" }) {
   const pathname = usePathname();
-  const { openUpgrade } = useUpgrade();
+  const { abrir, atalho } = useBuscaPaleta();
   const active = pathname.startsWith("/busca");
-  const className = `btn-ghost shrink-0 px-2 ${active ? "text-accent" : ""}`;
-
-  if (!isPaid) {
+  if (variante === "icone") {
     return (
       <button
         type="button"
-        className={className}
-        aria-label="Busca (requer upgrade)"
-        title="Busca"
-        onClick={() => {
-          openUpgrade("busca");
-          onNavigate?.();
-        }}
+        className={`btn-ghost px-2 ${active ? "text-accent" : ""}`}
+        aria-label="Buscar aulas e materiais"
+        onClick={() => abrir()}
       >
         {ICON_BUSCA}
       </button>
     );
   }
-
   return (
-    <Link
-      href="/busca"
-      className={className}
-      aria-label="Busca"
-      title="Busca"
-      onClick={onNavigate}
+    <button
+      type="button"
+      aria-label={`Buscar aulas e materiais (${atalho})`}
+      aria-keyshortcuts="Control+K Meta+K"
+      onClick={() => abrir()}
+      className={`mt-4 flex w-full items-center gap-2.5 rounded-lg border bg-card px-3 py-2 text-left text-sm shadow-sm transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none ${
+        active ? "border-accent text-accent" : "border-border text-muted"
+      }`}
     >
-      {ICON_BUSCA}
-    </Link>
+      <span className="shrink-0">{ICON_BUSCA}</span>
+      <span className="flex-1 truncate">Buscar aulas…</span>
+      <kbd className="shrink-0 rounded border border-border px-1.5 py-0.5 text-[11px] text-muted">
+        {atalho}
+      </kbd>
+    </button>
   );
 }
 
@@ -521,7 +523,6 @@ function SidebarFooter({
           isVitalicio={isVitalicio}
           onNavigate={onNavigate}
         />
-        <BuscaButton isPaid={isPaid} onNavigate={onNavigate} />
       </div>
     </div>
   );
@@ -655,7 +656,8 @@ function ShellInner({
         >
           {NOME_PRODUTO}
         </Link>
-        <div className="sidebar-scroll mt-5 flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <BuscaButton variante="campo" />
+        <div className="sidebar-scroll mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto">
           <ComecePorAquiNav />
           <div className="my-3 border-t border-border" />
           <FeedLink />
@@ -777,6 +779,7 @@ function ShellInner({
             {NOME_PRODUTO}
           </Link>
           <div className="flex items-center gap-0.5">
+            <BuscaButton variante="icone" />
             <ThemeToggle variant="icon" />
             {isRestrito ? null : (
               <NotificationBell unread={unread} items={notifPreview} compact />
@@ -882,6 +885,7 @@ export function AppShellClient({
       isRestrito={isRestrito}
       autoOpen={autoOpen}
     >
+      <BuscaPaletaProvider isPaid={isPaid}>
       <ShellInner
         displayName={displayName}
         email={email}
@@ -899,6 +903,7 @@ export function AppShellClient({
       >
         {children}
       </ShellInner>
+      </BuscaPaletaProvider>
       <PresentePosCadastroPopup />
     </UpgradeProvider>
   );
