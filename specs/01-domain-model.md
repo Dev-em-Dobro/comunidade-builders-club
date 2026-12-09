@@ -36,6 +36,15 @@ Diagnóstico, Outreach, Entregável — este último só na Fase 2 de migração
 | **Live semanal** | Encontro semanal ao vivo, benefício da oferta **Elite** (regra padrão: terça 20h, com exceção pontual). Tem gravação. Aviso: lembrete por e-mail na véspera e pouco antes (F079). Desde a F102 **não tem faixa no Club** — o aviso é só por e-mail. |
 | **Bastidores** | Live **aberta a qualquer pessoa**, toda quinta às 20h, no Zoom (F102). Não é entrega de plano: é topo de funil. Quem assiste **não leva gravação** — gravação é benefício de aluno pagante. Aviso: faixa no topo do Club, que leva ao grupo de WhatsApp. Não confundir com a Live semanal; "live", sozinho, é ambíguo e não deve ser usado. |
 
+## Busca (F152)
+
+| Termo | Significado |
+|-------|-------------|
+| **Índice de busca** | Tabela `search_document`: uma linha por aula, módulo ou material buscável. A pesquisa do aluno só lê o índice, nunca chama IA. |
+| **Ficha de busca** | O que a IA escreve por item na indexação: `resumo`, `temas`, `termos` e `problemas` (a dor na voz do aluno). |
+| **Conceito** | Item da taxonomia versionada (`src/lib/busca/conceitos.ts`): rótulo, termos técnicos e expressões do aluno ("dinheiro dormindo" → receita recorrente). |
+| **Ficha pendente** | Ficha gerada de uma versão antiga da aula (hash diferente) ou ausente; refeita na próxima sincronização com IA. |
+
 ## Spaces iniciais (seed)
 
 | Slug | Nome |
