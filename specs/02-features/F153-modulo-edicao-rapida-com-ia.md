@@ -53,15 +53,19 @@ a aula 7, o vídeo vertical completo editado com o Fable
 (`/materiais/edicao-rapida-exemplo-video-vertical.mp4`, 44 s, 1080x1920),
 que o Roberto promete na gravação.
 
-### Aula de fechamento só para compradores
+### Aula de fechamento com duas versões
 
 O vídeo da aula 8 vende o Builders Club PRO e Elite e fala do “botão embaixo
-do vídeo”. Ela usa a regra da F143: `somenteCompradores` true, sem
-`pandaVideoNaoCompradores`.
+do vídeo”, e a aula 7 termina chamando a 8. Por isso ela usa a regra da F143
+com as duas versões (o Roberto apontou em 2026-12-09 que esconder a aula deixava o curso sem fim):
 
-- Comprador sem plano: vê a aula com o botão **Ver os planos do Builders**.
-- PRO e Elite que não compraram: a aula não aparece (o curso termina na 7).
-- Assinante que também comprou: vê a aula, sem o botão.
+- `somenteCompradores` true e `pandaVideoNaoCompradores` =
+  `404b4561-f83f-43e4-8200-fac5ce3441d8` (“aula9_edicao_rapida_final_pro.mp4”,
+  92 s: corta de “Mas se tu quiser ir além” até as lives e o “quem sabe lá
+  dentro do Builders”).
+- Comprador sem plano: vídeo completo + botão **Ver os planos do Builders**.
+- PRO, Elite e staff (com ou sem compra): versão curta, sem botão.
+- A descrição não cita o botão, porque vale para as duas versões.
 
 ## Seed
 
@@ -79,7 +83,7 @@ não está na lista acima, para não aparecerem aulas repetidas.
 - [ ] PRO e Elite abrem as aulas 1 a 7 na ordem, todas com vídeo
 - [ ] Free sem compra vê o card com cadeado
 - [ ] Comprador sem plano vê só este módulo e as 8 aulas
-- [ ] Na aula 8, o comprador vê o botão dos planos; PRO/Elite sem compra não veem a aula
+- [ ] Na aula 8, o comprador vê o vídeo completo e o botão dos planos; PRO/Elite veem a versão curta, sem botão
 - [ ] Aula 3 com o link da skill de edição
 - [ ] Aula 7 com o link do vídeo vertical completo, que abre e toca
 - [ ] Compra do produto na Hubla libera o módulo; reembolso tira
