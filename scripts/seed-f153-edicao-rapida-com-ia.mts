@@ -1,7 +1,7 @@
 /**
  * F153 — módulo Edição Rápida com IA (8 aulas gravadas), vendido avulso na
- * Hubla e aberto para PRO e Elite. A aula de fechamento é só de compradores
- * (F143), com o botão dos planos.
+ * Hubla e aberto para PRO e Elite. A aula de fechamento tem duas versões
+ * (F143): comprador vê a venda e o botão dos planos; PRO/Elite, um corte sem a venda.
  *
  * Sobrescreve vídeo, título e descrição das aulas do módulo. Aula editada no
  * admin precisa entrar aqui antes de rodar de novo.
@@ -28,8 +28,10 @@ type Aula = {
   /** `video_external_id` do Panda (pasta `Builders - Edição Rápida com IA`). */
   video: string;
   description: string;
-  /** F143 — só quem comprou o módulo avulso vê (com o botão dos planos). */
+  /** F143 — versão com o botão dos planos para quem comprou e não assina. */
   somenteCompradores?: boolean;
+  /** F143 — vídeo para PRO/Elite (sem a parte de venda). */
+  videoNaoCompradores?: string;
 };
 
 const AULAS: Aula[] = [
@@ -160,11 +162,13 @@ O criativo da aula, editado inteiro com o Fable, com as cores e fontes da marca 
     title: "Fechamento: seus próximos passos",
     video: "e4dd2ada-2e6a-4f3b-8a22-690b33df69ec",
     somenteCompradores: true,
+    // "aula9_edicao_rapida_final_pro.mp4": corta a venda do PRO/Elite e o botão.
+    videoNaoCompradores: "404b4561-f83f-43e4-8200-fac5ce3441d8",
     description: `Você chegou ao fim! Entendeu como a IA lê um vídeo, montou o estúdio, definiu o estilo, aprovou o plano e a amostra, gerou o vídeo final e ensinou a skill a editar do seu jeito, sem abrir programa de edição.
 
 Agora o que faz diferença é constância: grave com pauta, peça a edição no seu estilo, confira e coloque isso na rotina. E a mesma lógica serve para construir muito mais: um site, um sistema, uma automação, e até oferecer edição de vídeo como serviço.
 
-Para ir além, conheça o Builders Club no botão abaixo do vídeo.`,
+Valeu demais por fazer o mini curso junto comigo!`,
   },
 ];
 
@@ -231,6 +235,7 @@ try {
         pandaLibraryId: PANDA_LIBRARY,
         thumbnailUrl: `https://cdn.pandavideo.com/vz-${PANDA_LIBRARY}/${aula.video}/thumbnail.jpg`,
         somenteCompradores: Boolean(aula.somenteCompradores),
+        pandaVideoNaoCompradores: aula.videoNaoCompradores ?? null,
         sortOrder,
         published: true,
       };
@@ -240,7 +245,7 @@ try {
         update: campos,
       });
       out.push(
-        `  ${sortOrder + 1}. ${aula.title}${aula.somenteCompradores ? " (só compradores)" : ""}`,
+        `  ${sortOrder + 1}. ${aula.title}${aula.somenteCompradores ? " (versão comprador + versão PRO)" : ""}`,
       );
     }
     // Aulas "Em breve" criadas antes pelo admin, com outros slugs: some do
