@@ -1,0 +1,1027 @@
+{
+ "descricao": "F152 — retrato do catálogo (staging, 2026-12-08) para o teste de aceite. Texto cortado em 1500 caracteres.",
+ "itens": [
+  {
+   "key": "aula:criando-um-site-premium/criando-um-site-premium",
+   "kind": "aula",
+   "title": "Criando um site premium",
+   "context": "Criando um site premium",
+   "texto": "Nesta aula você monta um site premium de relógio com animação no scroll e vídeo 3D: do mockup à página no navegador, controlando o filme pela rolagem.\n\nO guia passo a passo traz as etapas, os prompts para copiar e o que conferir antes de cada geração paga. O ZIP tem o site pronto para abrir e estudar.\n\n## Materiais\n- [Baixar guia passo a passo (PDF)](/materiais/guia-passo-a-passo-aluno.pdf)\n- [Baixar o site pronto (ZIP)](https://drive.google.com/uc?export=download&id=16N--KGFcfjbIYqKbO1nG4lOIIBpD24hX)"
+  },
+  {
+   "key": "modulo:criando-um-site-premium",
+   "kind": "modulo",
+   "title": "Criando um site premium",
+   "context": null,
+   "texto": "Projeto guiado: site premium de relógio com animação no scroll e vídeo 3D."
+  },
+  {
+   "key": "aula:ia-aplicada-introducao/aula-1-introducao",
+   "kind": "aula",
+   "title": "Introdução",
+   "context": "Formação IA e Automações › IA Aplicada › Introdução à formação e ao surgimento da IA",
+   "texto": "Abertura da formação: o que você vai construir e por quê."
+  },
+  {
+   "key": "aula:ia-aplicada-introducao/aula-2-formacao-e-surgimento-da-ia",
+   "kind": "aula",
+   "title": "A formação e o surgimento da IA",
+   "context": "Formação IA e Automações › IA Aplicada › Introdução à formação e ao surgimento da IA",
+   "texto": "Como a IA evoluiu e o recorte que usamos nesta formação."
+  },
+  {
+   "key": "aula:ia-aplicada-introducao/aula-3-ia-pra-quem-nao-quer-ser-programador",
+   "kind": "aula",
+   "title": "IA pra quem não quer ser programador",
+   "context": "Formação IA e Automações › IA Aplicada › Introdução à formação e ao surgimento da IA",
+   "texto": "Como usar IA no dia a dia mesmo sem viver só de código."
+  },
+  {
+   "key": "modulo:ia-aplicada-introducao",
+   "kind": "modulo",
+   "title": "Introdução à formação e ao surgimento da IA",
+   "context": "Formação IA e Automações › IA Aplicada",
+   "texto": "Contexto da formação, como a IA chegou até aqui e o que muda para quem não quer ser só programador."
+  },
+  {
+   "key": "aula:ia-aplicada-fundamentos-llms/aula-4-como-as-llms-pensam",
+   "kind": "aula",
+   "title": "Como as LLMs pensam",
+   "context": "Formação IA e Automações › IA Aplicada › Fundamentos de LLMs para Devs",
+   "texto": "Intuição prática de como um modelo de linguagem gera respostas."
+  },
+  {
+   "key": "aula:ia-aplicada-fundamentos-llms/aula-6-configuracoes",
+   "kind": "aula",
+   "title": "Configurações",
+   "context": "Formação IA e Automações › IA Aplicada › Fundamentos de LLMs para Devs",
+   "texto": "Parâmetros e configs que mudam o comportamento do modelo."
+  },
+  {
+   "key": "modulo:ia-aplicada-fundamentos-llms",
+   "kind": "modulo",
+   "title": "Fundamentos de LLMs para Devs",
+   "context": "Formação IA e Automações › IA Aplicada",
+   "texto": "Como os modelos de linguagem funcionam e quais configurações realmente importam."
+  },
+  {
+   "key": "aula:ia-aplicada-engenharia-prompt/aula-8-prompts",
+   "kind": "aula",
+   "title": "Prompts",
+   "context": "Formação IA e Automações › IA Aplicada › Engenharia de Prompt Essencial",
+   "texto": "Estrutura de um bom prompt e padrões que se repetem no dia a dia."
+  },
+  {
+   "key": "aula:ia-aplicada-engenharia-prompt/aula-10-few-shot",
+   "kind": "aula",
+   "title": "Mão na massa: few-shot",
+   "context": "Formação IA e Automações › IA Aplicada › Engenharia de Prompt Essencial",
+   "texto": "Ensinar o modelo com exemplos e iterar o prompt na prática."
+  },
+  {
+   "key": "modulo:ia-aplicada-engenharia-prompt",
+   "kind": "modulo",
+   "title": "Engenharia de Prompt Essencial",
+   "context": "Formação IA e Automações › IA Aplicada",
+   "texto": "Escrever prompts que funcionam: estrutura, few-shot e prática."
+  },
+  {
+   "key": "aula:ia-aplicada-rag/aula-13-o-que-e-rag",
+   "kind": "aula",
+   "title": "O que é RAG",
+   "context": "Formação IA e Automações › IA Aplicada › RAG: usando seus próprios dados",
+   "texto": "Retrieval-Augmented Generation: por que o modelo precisa da sua base."
+  },
+  {
+   "key": "aula:ia-aplicada-rag/aula-14-embeddings",
+   "kind": "aula",
+   "title": "Embeddings",
+   "context": "Formação IA e Automações › IA Aplicada › RAG: usando seus próprios dados",
+   "texto": "Como transformar texto em vetores e buscar trechos relevantes."
+  },
+  {
+   "key": "modulo:ia-aplicada-rag",
+   "kind": "modulo",
+   "title": "RAG: usando seus próprios dados",
+   "context": "Formação IA e Automações › IA Aplicada",
+   "texto": "Fazer o modelo responder com a sua base: o que é RAG e o papel dos embeddings."
+  },
+  {
+   "key": "aula:fundamentos-gpt-maker/criar-conta-e-falar-com-o-suporte",
+   "kind": "aula",
+   "title": "Criar conta e falar com o suporte",
+   "context": "Fundamentos do Builder Profissional › Fundamentos GPT Maker",
+   "texto": "Abre a conta no GPT Maker, entende o painel inicial e sabe quando (e como) acionar o suporte sem se perder."
+  },
+  {
+   "key": "aula:fundamentos-gpt-maker/criacao-de-agente",
+   "kind": "aula",
+   "title": "Criação de agente",
+   "context": "Fundamentos do Builder Profissional › Fundamentos GPT Maker",
+   "texto": "Monta o primeiro agente: nome, objetivo, instruções e o básico pra ele responder do jeito certo."
+  },
+  {
+   "key": "aula:fundamentos-gpt-maker/conectando-o-agente-ao-whatsapp",
+   "kind": "aula",
+   "title": "Conectando o agente ao WhatsApp",
+   "context": "Fundamentos do Builder Profissional › Fundamentos GPT Maker",
+   "texto": "Liga o agente ao WhatsApp pra atender conversa real — do vínculo à primeira mensagem chegando."
+  },
+  {
+   "key": "aula:fundamentos-gpt-maker/integracao-google-agenda-no-gpt-maker",
+   "kind": "aula",
+   "title": "Integração Google Agenda no GPT Maker",
+   "context": "Fundamentos do Builder Profissional › Fundamentos GPT Maker",
+   "texto": "Conecta a Google Agenda para o agente marcar e consultar horários sem você ficar no meio."
+  },
+  {
+   "key": "aula:fundamentos-gpt-maker/como-cobrar-por-agentes",
+   "kind": "aula",
+   "title": "Como cobrar por agentes no GPT Maker",
+   "context": "Fundamentos do Builder Profissional › Fundamentos GPT Maker",
+   "texto": "O agente no ar não é o fim do trabalho. Alguém precisa acompanhar as mensagens do bot e ir melhorando com o tempo.\n\nPor isso a referência da casa é **R$ 150 de recorrência** por mês. Esse valor paga o acompanhamento — não o \"configurei e fui embora\".\n\nCom o tempo, o caminho é pegar um plano maior do GPT Maker e colocar **todos os clientes no mesmo plano**. O custo da ferramenta dilui; a recorrência de cada cliente continua.\n\n## Precificação\nA tabela (site, bot, manutenção) está no material:\n\n- [Ver precificação](/entregaveis/precificacao)"
+  },
+  {
+   "key": "modulo:fundamentos-gpt-maker",
+   "kind": "modulo",
+   "title": "Fundamentos GPT Maker",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "Do zero ao agente no ar: criar conta, montar o agente, ligar no WhatsApp, integrar a Google Agenda e cobrar a recorrência."
+  },
+  {
+   "key": "aula:gravacoes-das-lives-semanais/estrategias-de-prospeccao-para-vender-mais",
+   "kind": "aula",
+   "title": "Estratégias de prospecção para vender mais",
+   "context": "Gravações das Lives Semanais",
+   "texto": "Outras formas de prospecção de leads para aumentar as chances de fechar negócios."
+  },
+  {
+   "key": "aula:gravacoes-das-lives-semanais/skills-como-usar-para-vender-mais",
+   "kind": "aula",
+   "title": "Skills — Como usar as Skills para vender mais",
+   "context": "Gravações das Lives Semanais",
+   "texto": "Live sobre Skills: o que são, quais entram no dia a dia do builder e como isso vira argumento na venda — você entrega mais rápido, no mesmo padrão, e mostra o método na conversa com o cliente.\n\n## O que você leva\n- Quais Skills entram na operação\n- Como aplicar no projeto sem virar gambiarra\n- Como isso aparece na hora de fechar"
+  },
+  {
+   "key": "aula:gravacoes-das-lives-semanais/raas-como-cobrar-pelo-resultado-do-cliente",
+   "kind": "aula",
+   "title": "RaaS — Como cobrar pelo resultado do cliente",
+   "context": "Gravações das Lives Semanais",
+   "texto": "RaaS (Result as a Service) é cobrar pelo que o cliente ganha — agenda cheia, leads, recorrência — e não pelo tempo que você passou no projeto.\n\nNesta live a gente abre o modelo: o que entra no pacote, como explicar o valor sem parecer \"eu cobro caro\", e como transformar a entrega em uma mensalidade que o cliente quer continuar pagando.\n\n## O que você leva\n- Uma definição clara de RaaS na prática do builder\n- Como estruturar a oferta em cima do resultado, não da hora\n- Argumentos para a conversa de preço com o cliente local"
+  },
+  {
+   "key": "modulo:gravacoes-das-lives-semanais",
+   "kind": "modulo",
+   "title": "Gravações das Lives Semanais",
+   "context": null,
+   "texto": "Arquivo das lives semanais do Club — só PRO e Elite. Prospecção, Skills e RaaS: o que rolou ao vivo, gravado para assistir no seu ritmo."
+  },
+  {
+   "key": "modulo:fase-1-do-zero-ao-primeiro-sim",
+   "kind": "modulo",
+   "title": "FASE 1 — Do zero ao primeiro sim",
+   "context": null,
+   "texto": "Jornada até o primeiro cliente fechado: nicho, abordagem, amostra e o lado empresa.\nSubmódulos: Comece por aqui; Escolha o nicho e o que vender; Aborde e mande a amostra; Ache seus clientes; Feche seguro — o lado empresa."
+  },
+  {
+   "key": "aula:fase-1-m01-comece-por-aqui/desafio-quick-win-lovable",
+   "kind": "aula",
+   "title": "Desafio primeiro projeto em 7 dias com Lovable",
+   "context": "FASE 1 — Do zero ao primeiro sim › Comece por aqui",
+   "texto": "Primeiro projeto do desafio de 7 dias: montar uma landing no Lovable para um estabelecimento da sua rede quente e postar no space **Desafio Projetos**.\n\nQuer transformar este primeiro projeto em uma oferta que você consiga vender? [Conheça o Builders Club PRO e veja os planos](/planos?motivo=aula-descricao)."
+  },
+  {
+   "key": "aula:fase-1-m01-comece-por-aqui/aula-introducao-builders-club",
+   "kind": "aula",
+   "title": "Introdução ao Builders Club",
+   "context": "FASE 1 — Do zero ao primeiro sim › Comece por aqui",
+   "texto": "Aula de abertura: o que é o Builders Club, para quem é e como você entra na jornada."
+  },
+  {
+   "key": "aula:fase-1-m01-comece-por-aqui/tutorial-intro-comunidade",
+   "kind": "aula",
+   "title": "Como usar a comunidade",
+   "context": "FASE 1 — Do zero ao primeiro sim › Comece por aqui",
+   "texto": "Tour completo da plataforma: o Feed, os Spaces, as Aulas e como circular na comunidade. É o tutorial do Club completo — tudo o que aparece aqui está aberto nos planos PRO e Elite."
+  },
+  {
+   "key": "aula:fase-1-m01-comece-por-aqui/bem-vindo-e-mapa-da-jornada",
+   "kind": "aula",
+   "title": "Bem-vindo e mapa da jornada",
+   "context": "FASE 1 — Do zero ao primeiro sim › Comece por aqui",
+   "texto": "Boas-vindas, como funciona a formação, mapa das fases, como usar a plataforma, regras e a primeira ação."
+  },
+  {
+   "key": "aula:fase-1-m01-comece-por-aqui/o-que-voce-vai-construir",
+   "kind": "aula",
+   "title": "O que você vai construir e vender com IA",
+   "context": "FASE 1 — Do zero ao primeiro sim › Comece por aqui",
+   "texto": "Nivelamento: o que é a formação, o que não é, e o objetivo de construir e vender soluções com IA."
+  },
+  {
+   "key": "modulo:fase-1-m01-comece-por-aqui",
+   "kind": "modulo",
+   "title": "Comece por aqui",
+   "context": "FASE 1 — Do zero ao primeiro sim",
+   "texto": "Desafio quick win no Lovable, introdução ao clube, tutorial da comunidade, mapa da formação e o que você vai construir e vender com IA.\n\nEntregável: apresentar-se no grupo, definir um nicho inicial e postar o quick win no Desafio Projetos."
+  },
+  {
+   "key": "aula:fase-1-m02-nicho-e-oferta/voce-nao-e-freela",
+   "kind": "aula",
+   "title": "Você não é freela: pense como empresa",
+   "context": "FASE 1 — Do zero ao primeiro sim › Escolha o nicho e o que vender",
+   "texto": "Sair da lógica de freelancer hora/projeto e operar como empresa: oferta, processo e relacionamento com o cliente."
+  },
+  {
+   "key": "aula:fase-1-m02-nicho-e-oferta/sua-escada-de-ofertas",
+   "kind": "aula",
+   "title": "Sua escada de ofertas",
+   "context": "FASE 1 — Do zero ao primeiro sim › Escolha o nicho e o que vender",
+   "texto": "Lead quente x frio, por que a amostra abre a porta e a progressão: landing page → agente → sistema → recorrência."
+  },
+  {
+   "key": "aula:fase-1-m02-nicho-e-oferta/o-mercado-pede-isso",
+   "kind": "aula",
+   "title": "O mercado pede isso",
+   "context": "FASE 1 — Do zero ao primeiro sim › Escolha o nicho e o que vender",
+   "texto": "O que o mercado local está comprando agora e como isso guia o que você oferece."
+  },
+  {
+   "key": "modulo:fase-1-m02-nicho-e-oferta",
+   "kind": "modulo",
+   "title": "Escolha o nicho e o que vender",
+   "context": "FASE 1 — Do zero ao primeiro sim",
+   "texto": "Pensar como empresa, escolher nicho, ler o mercado e montar a escada de ofertas.\n\nEntregável: nicho definido + oferta escolhida."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/como-a-ia-funciona-llm-prompt-e-contexto",
+   "kind": "aula",
+   "title": "Como a IA funciona: LLM, prompt e contexto",
+   "context": "Fundamentos para construir com IA",
+   "texto": "O que é uma LLM, por que ela sabe muito do mundo e nada do seu projeto, o que é alucinação e por que o contexto que você entrega pesa mais que a frase perfeita do prompt."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/as-3-partes-de-todo-sistema",
+   "kind": "aula",
+   "title": "As 3 partes de todo sistema: front-end, back-end e banco",
+   "context": "Fundamentos para construir com IA",
+   "texto": "Front-end, back-end e banco de dados explicados com um restaurante e um app de barbearia, e como saber onde está o problema para pedir a correção no lugar certo."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/o-mapa-do-sistema-onde-mora-cada-parte",
+   "kind": "aula",
+   "title": "O mapa do sistema: onde mora cada parte",
+   "context": "Fundamentos para construir com IA",
+   "texto": "Seu computador, GitHub, Supabase, VPS e domínio: o que cada um faz, onde ficam o código e os dados, e por que o site não cai quando você desliga o notebook."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/colocando-no-ar-vps-e-deploy",
+   "kind": "aula",
+   "title": "Colocando no ar: VPS e deploy",
+   "context": "Fundamentos para construir com IA",
+   "texto": "O que é uma VPS, o passo a passo do deploy, variáveis de ambiente, o famoso “na minha máquina funciona” e como usar os logs com o Claude Code quando der erro."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/seu-endereco-na-internet-dominio-e-dns",
+   "kind": "aula",
+   "title": "Seu endereço na internet: domínio e DNS",
+   "context": "Fundamentos para construir com IA",
+   "texto": "IP, domínio e DNS, como comprar e apontar o domínio para a VPS (registros A e CNAME), subdomínios, propagação, HTTPS e o cuidado com o e-mail do cliente."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/como-os-sistemas-conversam-api-e-webhook",
+   "kind": "aula",
+   "title": "Como os sistemas conversam: API e webhook",
+   "context": "Fundamentos para construir com IA",
+   "texto": "API é pedir e receber resposta; webhook é o outro sistema tocar a campainha. Chave de API, exemplos com pagamento e WhatsApp, e por que o sistema precisa estar no ar."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/lendo-json-sem-medo",
+   "kind": "aula",
+   "title": "Lendo JSON sem medo",
+   "context": "Fundamentos para construir com IA",
+   "texto": "Chave e valor, texto, número, listas e objetos dentro de objetos. Você lê um webhook de pagamento de verdade e aprende a achar o erro com a ajuda do Claude."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/mexer-sem-quebrar-teste-commit-e-rollback",
+   "kind": "aula",
+   "title": "Mexer sem quebrar: ambiente de teste, commit e rollback",
+   "context": "Fundamentos para construir com IA",
+   "texto": "Local, teste e produção, cada um com seu banco. Commit como save de videogame, branch como rascunho, rollback para voltar atrás e por que dado só volta com backup."
+  },
+  {
+   "key": "aula:fundamentos-para-construir-com-ia/desenhe-antes-de-pedir-spec-e-skill",
+   "kind": "aula",
+   "title": "Desenhe antes de pedir: spec e skill",
+   "context": "Fundamentos para construir com IA",
+   "texto": "As quatro decisões antes de abrir o Claude Code (telas, dados, regras e integrações), a spec como fonte da verdade e a skill que faz a IA ler o desenho toda vez."
+  },
+  {
+   "key": "modulo:fundamentos-para-construir-com-ia",
+   "kind": "modulo",
+   "title": "Fundamentos para construir com IA",
+   "context": null,
+   "texto": "A base para parar de pedir no escuro: como a IA funciona, as partes de um sistema e onde cada uma mora, deploy, domínio, API, JSON e como mexer sem quebrar. Fecha com o método de desenhar antes de pedir para o Claude Code."
+  },
+  {
+   "key": "aula:prepare-seu-ambiente/claude-no-computador-e-no-celular",
+   "kind": "aula",
+   "title": "Claude no computador e no celular: plano, app e primeiro pedido",
+   "context": "Prepare seu ambiente: Claude, plugins e VS Code",
+   "texto": "Qual plano assinar, como instalar o app do Claude no computador e no celular, o que é a aba Code e o seu primeiro pedido. E a boa notícia: daqui pra frente o próprio Claude instala as ferramentas para você."
+  },
+  {
+   "key": "aula:prepare-seu-ambiente/claude-2-0-as-11-novidades-do-app",
+   "kind": "aula",
+   "title": "Claude 2.0: as 11 novidades do app no computador",
+   "context": "Prepare seu ambiente: Claude, plugins e VS Code",
+   "texto": "A aba Code, o painel da sessão com Remote Control, grupos e conversas fixadas na barra lateral, sessões aninhadas com uma conversa master, Projects na nuvem, chats paralelos com /btw, tela dividida, artefatos (inclusive com o Claude dentro deles), comandos com barra, mods e atalhos."
+  },
+  {
+   "key": "aula:prepare-seu-ambiente/turbine-o-claude-com-plugins",
+   "kind": "aula",
+   "title": "Turbine o Claude com plugins",
+   "context": "Prepare seu ambiente: Claude, plugins e VS Code",
+   "texto": "O que é um plugin, como encontrar, instalar, desativar e remover, e os cuidados de segurança com marketplaces de terceiros."
+  },
+  {
+   "key": "aula:prepare-seu-ambiente/vs-code-a-janela-do-seu-projeto",
+   "kind": "aula",
+   "title": "VS Code: a janela para acompanhar seu projeto",
+   "context": "Prepare seu ambiente: Claude, plugins e VS Code",
+   "texto": "Instale o VS Code pedindo para o Claude e conheça as três áreas da tela, onde você vê os arquivos e acompanha o que a IA está fazendo."
+  },
+  {
+   "key": "modulo:prepare-seu-ambiente",
+   "kind": "modulo",
+   "title": "Prepare seu ambiente: Claude, plugins e VS Code",
+   "context": null,
+   "texto": "Deixe a sua bancada pronta para construir: Claude no computador e no celular, plugins que turbinam o Claude e o VS Code para acompanhar o projeto. Sem sofrimento com instalação: o próprio Claude instala as ferramentas para você."
+  },
+  {
+   "key": "aula:codex/codex-do-zero-chatgpt-desktop",
+   "kind": "aula",
+   "title": "Codex do zero (ChatGPT Desktop)",
+   "context": "Codex",
+   "texto": "Do zero no Codex pelo ChatGPT Desktop: instalar o app, entender o fluxo do agente da OpenAI e começar o primeiro projeto — AGENTS.md, plugins e o uso no dia a dia."
+  },
+  {
+   "key": "modulo:codex",
+   "kind": "modulo",
+   "title": "Codex",
+   "context": null,
+   "texto": "Agente da OpenAI: instalação, AGENTS.md, plugins e uso no dia a dia."
+  },
+  {
+   "key": "aula:claude-code/claude-code-na-ide",
+   "kind": "aula",
+   "title": "Claude Code na IDE",
+   "context": "Claude Code",
+   "texto": "Nessa aula você vai aprender a instalar e usar o Claude Code dentro da IDE para agilizar o desenvolvimento de projetos.\n\nO Claude Code requer um plano pago do Claude (Pro). Mesmo sem a assinatura, vale assistir: as técnicas de desenvolvimento e revisão mostradas aqui funcionam com outras IAs, inclusive gratuitas.\n\n[Guia da aula](https://comunidade-builders-club.devemdobro.com/presentes/inicio/inicio-2026-10-08)\n\n[Baixar material da aula (ZIP)](/materiais/claude-code-print-lp.zip)"
+  },
+  {
+   "key": "aula:claude-code/claude-code-na-pratica",
+   "kind": "aula",
+   "title": "Claude Code na prática",
+   "context": "Claude Code",
+   "texto": "Aprenda a transformar o Claude Code em um parceiro de desenvolvimento mais estratégico. Nesta aula, vamos melhorar nossa base no uso do Claude Code, aprofundar o CLAUDE.md, a pasta .claude e o Plan Mode para planejar melhor, reduzir retrabalho e criar projetos com mais velocidade e consistência.\n\n## Materiais\n- [Baixar projeto da aula (ZIP)](/materiais/claude-code-na-pratica-aula-2.zip)\n- [Baixar tutorial da aula (PDF)](/materiais/tutorial-aula-2-claude-code.pdf)"
+  },
+  {
+   "key": "aula:claude-code/claude-code-na-pratica-aula-3",
+   "kind": "aula",
+   "title": "Claude Code na prática: gerador de orçamentos",
+   "context": "Claude Code",
+   "texto": "Nesta aula a gente sai do plano e constrói, com Claude Code, um gerador de orçamentos e propostas por link: briefing, faixas de preço, aprovação do valor e página pública para o cliente pagar.\n\nVocê acompanha o PLANO.md virando um app Next.js + Supabase, os erros reais no caminho e o deploy.\n\n## Materiais\n- [Baixar projeto da aula (ZIP)](/materiais/claude-code-na-pratica-aula-3.zip)"
+  },
+  {
+   "key": "modulo:claude-code",
+   "kind": "modulo",
+   "title": "Claude Code",
+   "context": null,
+   "texto": "Instale e use o Claude Code na IDE para desenvolver e revisar projetos com IA."
+  },
+  {
+   "key": "aula:grok-bots-agentes-que-fazem-trabalho-por-voce/grok-bots-na-pratica",
+   "kind": "aula",
+   "title": "Grok Bots na prática",
+   "context": "Grok Bots — Agentes que fazem trabalho por você",
+   "texto": "Nessa aula a gente monta ao vivo o Emaildo – Recepção: um bot do Grok Bot que lê a caixa de e-mail de uma clínica fictícia, etiqueta cada mensagem e deixa a resposta em rascunho usando só o FAQ. Quem revisa e envia é uma pessoa.\n\nVocê vê criar o bot do zero e com o dr eggbot, escrever instruções com anti-jobs (o que o bot não faz), conectar o Gmail, criar rotina, salvar skill, colocar um segundo bot pra revisar o primeiro e os cuidados de segurança — com os tropeços reais junto.\n\nA regra da aula inteira: o bot propõe e rascunha, e a pessoa aprova.\n\n## Material\n- [Baixar material da aula (PDF)](/materiais/grok-bots-na-pratica.pdf) — capítulos, prompts e o FAQ da clínica fictícia\n- [Baixar o Grok Bot](https://x.ai/bot)"
+  },
+  {
+   "key": "modulo:grok-bots-agentes-que-fazem-trabalho-por-voce",
+   "kind": "modulo",
+   "title": "Grok Bots — Agentes que fazem trabalho por você",
+   "context": null,
+   "texto": "Agentes no Grok que executam tarefas de verdade: do setup ao fluxo rodando sem você no meio de cada passo."
+  },
+  {
+   "key": "aula:crm-com-ia/boas-vindas",
+   "kind": "aula",
+   "title": "Boas-vindas ao CRM com IA",
+   "context": "CRM com IA",
+   "texto": "Boas-vindas ao CRM com IA! Comece por este vídeo: ele mostra o caminho do módulo, da instalação ao CRM atendendo no ar.\n\nDepois siga as aulas na ordem. Na próxima você conhece o CRM por dentro e baixa o pacote com o template e os guias."
+  },
+  {
+   "key": "aula:crm-com-ia/visao-geral-do-crm",
+   "kind": "aula",
+   "title": "Visão geral do CRM",
+   "context": "CRM com IA",
+   "texto": "Nesta aula você vê o CRM com IA do ponto de vista do aluno: uma instalação independente por negócio, com WhatsApp Cloud API, WhatsApp via QR code, Instagram Direct e agente de atendimento.\n\nA ideia é começar o caminho — o ZIP traz o template 1.0.5, os guias e os prompts de instalação assistida.\n\n## Materiais\n- [Baixar template e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)"
+  },
+  {
+   "key": "aula:crm-com-ia/arquivos-e-instalacao",
+   "kind": "aula",
+   "title": "Arquivos e instalação",
+   "context": "CRM com IA",
+   "texto": "Aqui você baixa o pacote, extrai o template, confere Node.js 22 LTS e Docker Desktop, e sobe a instalação local com o setup.\n\nO ZIP da aula 1 tem o template e o guia de instalação assistida (prompts para o agente). Sem Docker aberto e sem Node 22, o setup não anda.\n\n## Materiais\n- [Baixar template e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip) — o mesmo pacote da aula 1\n- [Node.js 22 LTS](https://nodejs.org/)\n- [Docker Desktop](https://www.docker.com/products/docker-desktop/)"
+  },
+  {
+   "key": "aula:crm-com-ia/primeiro-acesso-e-configuracao",
+   "kind": "aula",
+   "title": "Primeiro acesso e configuração",
+   "context": "CRM com IA",
+   "texto": "Depois do setup, você entra no painel, cria o administrador e faz a configuração inicial da instância.\n\nSe travar no primeiro acesso, volte ao README e à instalação assistida que estão no ZIP da aula 1."
+  },
+  {
+   "key": "aula:crm-com-ia/agente-de-ia-e-catalogo",
+   "kind": "aula",
+   "title": "Agente de IA e catálogo",
+   "context": "CRM com IA",
+   "texto": "Nesta aula você configura o primeiro agente de IA, o catálogo e as regras de transferência para humano.\n\nVocê precisa de uma chave de API da Anthropic ou da OpenAI — assinatura de chat não substitui crédito de API. O guia de agentes está no ZIP da aula 1."
+  },
+  {
+   "key": "aula:crm-com-ia/whatsapp-e-proximos-passos",
+   "kind": "aula",
+   "title": "WhatsApp e próximos passos",
+   "context": "CRM com IA",
+   "texto": "Aqui você conecta WhatsApp Cloud API (e Instagram Direct, se for usar) com os ativos da sua própria conta Meta.\n\nO guia META.md está no ZIP da aula 1. A Meta não alcança localhost: para webhook no desenvolvimento use um túnel HTTPS; na produção entra o domínio da aula de deploy.\n\nPrefere não passar pela Meta? Na próxima aula você conecta o WhatsApp só lendo um QR code.\n\n## Links\n- [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api)\n- [Meta for Developers](https://developers.facebook.com/)"
+  },
+  {
+   "key": "aula:crm-com-ia/whatsapp-via-qr-code",
+   "kind": "aula",
+   "title": "WhatsApp via QR code (sem Meta)",
+   "context": "CRM com IA",
+   "texto": "Nesta aula você conecta o WhatsApp do atendimento só lendo um QR code: sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.\n\nA API oficial continua valendo e os dois canais podem ficar ligados ao mesmo tempo. Mas a conexão via QR **não é oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.\n\nOs riscos, os comandos e os erros comuns estão na próxima aula, em texto, para você seguir com calma.\n\n## Materiais\n- [Baixar template 1.0.5 e guias (ZIP)](/materiais/crm-para-alunos-template-1.0.5.zip)\n- [Documentação do WAHA](https://waha.devlike.pro)"
+  },
+  {
+   "key": "aula:crm-com-ia/whatsapp-via-qr-code-guia-em-texto",
+   "kind": "aula",
+   "title": "WhatsApp via QR code — guia em texto",
+   "context": "CRM com IA",
+   "texto": "Este é o guia em texto da aula anterior: o caminho para conectar o WhatsApp só lendo um QR code, para você seguir no seu ritmo e copiar os comandos. Sem aplicativo na Meta, sem aprovação e sem janela de 24 horas. O template 1.0.5 faz isso com o WAHA, que roda no Docker junto com o banco e o Redis.\n\nA API oficial (aula “WhatsApp e próximos passos”) continua valendo. Os dois canais podem ficar ligados ao mesmo tempo.\n\n## Antes de usar\n- A conexão é **não oficial**: o WhatsApp pode desconectar a sessão ou bloquear o número.\n- O risco sobe com disparo frio, lista comprada, volume alto e texto igual em massa. Responder quem escreveu primeiro é o uso de menor risco.\n- Prefira um número com histórico. Para atendimento crítico de cliente, prefira a API oficial.\n- Um número por instalação: se você ler o QR no CRM local e no do Railway, o cliente recebe resposta em dobro.\n\n## Passo a passo (local)\n- Baixe o template 1.0.5 abaixo. Quem instalou o 1.0.4 precisa do projeto novo.\n- Rode `npm run setup`. Ele gera a `WAQR_API_KEY` e o `WAQR_WEBHOOK_SECRET` no `.env`.\n- No `.env`, confira `WAQR_BASE_URL=http://127.0.0.1:3000` e `WAQR_WEBHOOK_BASE_URL=http://host.docker.internal:3100`. Não precisa de ngrok.\n- Suba o WAHA com `docker compose --profile waha up -d --wait` e espere o serviço `waha` ficar `healthy`.\n- Reinicie o CRM: `Ctrl+C` e `npm run dev`.\n- No CRM, abra **Onboarding → Canais** e clique em **Conectar WhatsApp** no card **WhatsApp via QR**.\n- No celular do número de atendimento: "
+  },
+  {
+   "key": "aula:crm-com-ia/deploy-no-railway",
+   "kind": "aula",
+   "title": "Deploy no Railway",
+   "context": "CRM com IA",
+   "texto": "Nesta aula, colocamos o CRM no ar usando Railway e Claude Code. Você acompanha a criação do projeto, o envio do código ao GitHub, a configuração do banco de dados e do Redis, e a conexão do repositório ao serviço.\n\nTambém mostramos como investigar erros de build e de banco, até validar o acesso ao CRM publicado e trocar a senha inicial. Na próxima aula, vamos configurar os dados, as chaves e os agentes no ambiente de produção.\n\n## Links úteis\n- [Railway](https://railway.com/)\n- [Claude Code](https://code.claude.com/docs/en/overview)\n- [GitHub](https://github.com/)\n- [Railway CLI](https://docs.railway.com/cli)\n- [Docker Desktop](https://docs.docker.com/desktop/)"
+  },
+  {
+   "key": "aula:crm-com-ia/configurar-dominio-https-e-migrar-callbacks-da-meta",
+   "kind": "aula",
+   "title": "Configurações em produção e WhatsApp",
+   "context": "CRM com IA",
+   "texto": "Nesta aula, continuo a configuração do CRM publicado no Railway e testo a integração com o WhatsApp pela Meta. Mostro como levar as configurações do ambiente local para a produção, atualizar a chave da API, conferir o webhook e validar o envio e o recebimento de uma mensagem real.\n\nTambém explico os próximos passos para usar um número próprio: configurar a cobrança, verificar a empresa, criar um usuário do sistema, gerar um token duradouro e conferir suas permissões. Ao seguir a aula, use o Business, o aplicativo, o número e as credenciais da sua própria empresa.\n\n## Links da aula\n- [Railway](https://railway.com/)\n- [Chaves da API Claude](https://platform.claude.com/settings/keys)\n- [Aplicativos no Meta for Developers](https://developers.facebook.com/apps/)\n- [Graph API Explorer](https://developers.facebook.com/tools/explorer/)\n- [Depurador de tokens da Meta](https://developers.facebook.com/tools/debug/accesstoken/)\n- [WhatsApp Manager](https://business.facebook.com/wa/manage/home/)\n- [Números no WhatsApp Manager](https://business.facebook.com/wa/manage/phone-numbers/)\n- [Usuários do sistema no Meta Business](https://business.facebook.com/settings/system-users)\n- [Configurações de pagamento da Meta](https://business.facebook.com/billing_hub/payment_settings)"
+  },
+  {
+   "key": "aula:crm-com-ia/testes-de-aceitacao-operacao-custos-e-backup",
+   "kind": "aula",
+   "title": "Testes de aceitação, operação, custos e backup",
+   "context": "CRM com IA",
+   "texto": "Esta aula é um guia em PDF, não um vídeo. Ele fecha o curso com o que falta para entregar o CRM a um cliente: testar antes de entregar, acompanhar no dia a dia, saber quanto custa e ter backup.\n\n## Este PDF foi feito para você jogar no Claude\nBaixe o arquivo, anexe na conversa com o Claude (no Claude Code, dentro da pasta do seu CRM, ou no claude.ai) e peça para ele conduzir as revisões com você. Ele lê o guia inteiro e passa etapa por etapa, olhando o seu projeto. Você também pode ler sozinho: os links de cada painel estão no próprio PDF.\n\nPedidos prontos para copiar, depois de anexar o PDF:\n- \"Leia este guia e conduza comigo os testes de aceitação, um cenário por vez.\"\n- \"Com base neste guia, revise a operação e os custos do meu CRM e diga o que falta.\"\n- \"Siga a parte de backup deste guia e me ajude a fazer e testar um backup do banco.\"\n- \"Monte a verificação diária automática descrita no guia.\"\n\n## O que tem no guia\n- **Testes de aceitação:** 7 cenários para rodar antes de entregar, com espaço para registrar o resultado.\n- **Operação:** a rotina de 5 minutos por dia, logs do Railway, saldo da IA e status do WhatsApp.\n- **Custos:** Railway, API de IA e Meta, e quem paga cada conta.\n- **Backup:** o que guardar, backup nativo do Railway (só nos planos Pro e Enterprise) e o caminho com pg_dump no plano Hobby.\n- **Verificação diária automática:** como conectar o Claude ao Railway e agendar uma tarefa que confere o CRM todo dia e avisa se algo estiver fora do normal.\n- **Entreg"
+  },
+  {
+   "key": "modulo:crm-com-ia",
+   "kind": "modulo",
+   "title": "CRM com IA",
+   "context": null,
+   "texto": "Template de CRM com WhatsApp, Instagram e agente de IA: da instalação local ao atendimento no ar."
+  },
+  {
+   "key": "modulo:fase-2-entregar-e-ligar-a-recorrencia",
+   "kind": "modulo",
+   "title": "FASE 2 — Entregar e ligar a recorrência",
+   "context": null,
+   "texto": "Entregar o site, o agente e transformar a entrega em mensalidade. Marco: cliente entregue + receita recorrente.\nSubmódulos: Entregue o site; Entregue o agente; Ligue a recorrência."
+  },
+  {
+   "key": "aula:fase-2-m06-entregue-o-site/deploy-e-dominio-do-cliente",
+   "kind": "aula",
+   "title": "Deploy e domínio do cliente",
+   "context": "FASE 2 — Entregar e ligar a recorrência › Entregue o site",
+   "texto": "Hospedagem, deploy, domínio e configuração final para o site do cliente ficar no ar."
+  },
+  {
+   "key": "aula:fase-2-m06-entregue-o-site/portfolio-e-design-de-sites",
+   "kind": "aula",
+   "title": "Portfólio e design de sites",
+   "context": "FASE 2 — Entregar e ligar a recorrência › Entregue o site",
+   "texto": "Portfólio que vende e direção visual no mesmo vídeo. Versão ainda misturada; entra no preview até a edição separar."
+  },
+  {
+   "key": "modulo:fase-2-m06-entregue-o-site",
+   "kind": "modulo",
+   "title": "Entregue o site",
+   "context": "FASE 2 — Entregar e ligar a recorrência",
+   "texto": "Do template ao site profissional, direção visual, portfólio que vende, deploy e domínio.\n\nEntregável: site do cliente publicado + portfólio atualizado."
+  },
+  {
+   "key": "aula:fase-2-m07-entregue-o-agente/preview-gpt-maker",
+   "kind": "aula",
+   "title": "Preview do GPT Maker",
+   "context": "FASE 2 — Entregar e ligar a recorrência › Entregue o agente",
+   "texto": "Primeiro contato com o GPT Maker: o que a ferramenta faz e como o preview se encaixa na entrega do agente."
+  },
+  {
+   "key": "aula:fase-2-m07-entregue-o-agente/os-agentes-que-voce-pode-vender",
+   "kind": "aula",
+   "title": "Os agentes que você pode vender",
+   "context": "FASE 2 — Entregar e ligar a recorrência › Entregue o agente",
+   "texto": "Os quatro tipos de agentes, o preview da ferramenta e o conceito do agente que nunca inventa."
+  },
+  {
+   "key": "aula:fase-2-m07-entregue-o-agente/intencoes-webhook-e-integracoes",
+   "kind": "aula",
+   "title": "Intenções, webhook e integrações",
+   "context": "FASE 2 — Entregar e ligar a recorrência › Entregue o agente",
+   "texto": "Conexões, intenções, webhook, n8n e integração com outros sistemas."
+  },
+  {
+   "key": "aula:fase-2-m07-entregue-o-agente/o-cerebro-do-agente",
+   "kind": "aula",
+   "title": "O cérebro do agente",
+   "context": "FASE 2 — Entregar e ligar a recorrência › Entregue o agente",
+   "texto": "Descrição, instruções, base de conhecimento, FAQ e configuração no GPT Maker."
+  },
+  {
+   "key": "aula:fase-2-m07-entregue-o-agente/o-agente-que-agenda-sozinho",
+   "kind": "aula",
+   "title": "O agente que agenda sozinho",
+   "context": "FASE 2 — Entregar e ligar a recorrência › Entregue o agente",
+   "texto": "Aula principal de construção: configuração, Google Calendar, agendamento e testes."
+  },
+  {
+   "key": "modulo:fase-2-m07-entregue-o-agente",
+   "kind": "modulo",
+   "title": "Entregue o agente",
+   "context": "FASE 2 — Entregar e ligar a recorrência",
+   "texto": "Os quatro tipos de agente, cérebro no GPT Maker, agendamento, webhook e WhatsApp.\n\nEntregável: agente funcionando no WhatsApp real do cliente, agendando e registrando."
+  },
+  {
+   "key": "modulo:formacao-ia-e-automacoes",
+   "kind": "modulo",
+   "title": "Formação IA e Automações",
+   "context": null,
+   "texto": "Produto-base da comunidade: criação de software com IA aplicada e automações com n8n.\nSubmódulos: Automações com n8n; IA Aplicada."
+  },
+  {
+   "key": "modulo:automacoes-n8n",
+   "kind": "modulo",
+   "title": "Automações com n8n",
+   "context": "Formação IA e Automações",
+   "texto": "Do zero ao primeiro agente: n8n, workflows, webhooks e automações práticas para o dia a dia de quem constrói produto.\nSubmódulos: Introdução ao n8n; Banco de integrações n8n; Fundamentos n8n; Criação de agentes; Criando automações com IA."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-27-projeto-doc-pilot",
+   "kind": "aula",
+   "title": "Projeto Doc Pilot",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "Visão do produto final e o recorte que vamos construir."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-28-projeto-doc-pilot-continuacao",
+   "kind": "aula",
+   "title": "Projeto Doc Pilot (continuação)",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "Seguindo a construção do Doc Pilot passo a passo."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-29-design-e-configs-iniciais",
+   "kind": "aula",
+   "title": "Design e configs iniciais",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "Base visual e configurações iniciais do produto."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-30-integrando-o-design",
+   "kind": "aula",
+   "title": "Integrando o design",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "Encaixar o layout no fluxo da aplicação."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-31-configs-extra-openai",
+   "kind": "aula",
+   "title": "Configs extra da OpenAI",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "Ajustes extras da API da OpenAI no projeto."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-32-salvar-vetores-no-banco",
+   "kind": "aula",
+   "title": "Salvar vetores no banco",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "Persistir embeddings para busca no produto."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-33-enviar-mensagem-pelo-chat",
+   "kind": "aula",
+   "title": "Enviar mensagem pelo chat",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "O fluxo de envio e resposta no chat do Doc Pilot."
+  },
+  {
+   "key": "aula:ia-aplicada-projeto-final/aula-34-upload-de-arquivos",
+   "kind": "aula",
+   "title": "Upload de arquivos",
+   "context": "Formação IA e Automações › IA Aplicada › Projeto final: produto guiado por IA",
+   "texto": "Enviar arquivos, indexar e usar no chat."
+  },
+  {
+   "key": "modulo:ia-aplicada-projeto-final",
+   "kind": "modulo",
+   "title": "Projeto final: produto guiado por IA",
+   "context": "Formação IA e Automações › IA Aplicada",
+   "texto": "Doc Pilot: um produto com chat, vetores, upload e integração de ponta a ponta."
+  },
+  {
+   "key": "aula:fundamentos-do-builder-profissional/a-maneira-certeira-para-conseguir-os-primeiros-clientes",
+   "kind": "aula",
+   "title": "A maneira certeira para conseguir os primeiros clientes",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "Nessa aula mostramos as principais ferramentas para conseguir mais clientes, assim como as melhores maneiras para prospectar e fechar negócios no começo da carreira.\n\n## Links úteis\n- [Aulas criação de portfólio](https://cursos.devemdobro.com/area/produto/item/3577319)\n- [Frontend Mentor](https://www.frontendmentor.io/)\n- [Criação de logotipos — Tailor Brands](https://www.tailorbrands.com/pt-br/logo-maker)\n- [Vibbra](https://vibbra.com.br/)\n- [Toptal](https://www.toptal.com/)\n- [Workana](https://www.workana.com/pt)\n- [99freelas](https://www.99freelas.com.br/)\n- [Freelancer](https://www.freelancer.com.br/)\n- [Medium](https://medium.com/)"
+  },
+  {
+   "key": "aula:fundamentos-do-builder-profissional/como-criar-um-contrato-a-prova-de-calotes",
+   "kind": "aula",
+   "title": "Como criar um contrato à prova de calotes",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "Nessa aula te mostramos como criar um contrato à prova de calote, para proteger você e seu cliente e te dar mais segurança.\n\n## Modelo de contrato\n- [Abrir modelo no Google Docs](https://docs.google.com/document/d/1pqMkazCfszikXM7HLcBMEr_scUGxWydN/edit)"
+  },
+  {
+   "key": "aula:fundamentos-do-builder-profissional/precificacao",
+   "kind": "aula",
+   "title": "Precificação",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "Essa é uma dúvida que muita gente que está começando tem: como eu sei quanto cobrar no meu serviço?\n\nAqui vamos te dar uma fórmula pra calcular o valor do teu trabalho de uma forma bem fácil e direta.\n\n## Materiais\n- [Baixar planilha de cálculo de horas](/materiais/calculo-horas-freelance.xlsx)"
+  },
+  {
+   "key": "aula:fundamentos-do-builder-profissional/como-hospedar-sites",
+   "kind": "aula",
+   "title": "Como hospedar sites",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "Trabalhando como freelancer você vai precisar hospedar os sites dos seus clientes. Nessa aula vamos te explicar como fazer isso de forma fácil usando o Netlify.\n\n## Ferramentas\n- [Netlify](https://www.netlify.com/)"
+  },
+  {
+   "key": "aula:fundamentos-do-builder-profissional/criacao-de-dominios",
+   "kind": "aula",
+   "title": "Criação de domínios",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "Além de hospedar os sites, muitas vezes você vai precisar criar links customizados para os seus clientes. Nessa aula vamos te ensinar como criar um domínio no GoDaddy e apontar esse domínio para o Netlify.\n\n## Ferramentas\n- [GoDaddy](https://www.godaddy.com/)"
+  },
+  {
+   "key": "aula:fundamentos-do-builder-profissional/preciso-de-cnpj",
+   "kind": "aula",
+   "title": "Preciso de CNPJ",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "Nessa aula vamos falar se precisa ou não abrir uma empresa para ser freelancer.\n\nE se o MEI é uma opção viável para quem quer abrir uma empresa."
+  },
+  {
+   "key": "aula:fundamentos-do-builder-profissional/lista-de-templates",
+   "kind": "aula",
+   "title": "Lista de templates",
+   "context": "Fundamentos do Builder Profissional",
+   "texto": "No anexo abaixo, estarão disponíveis mais de 10 templates de variadas áreas para você se inspirar e basear na construção do seu projeto.\n\nOBS: Eles estão em inglês. Alguns foram utilizados bootstrap, mas pode ser usado CSS puro normalmente.\n\n## Materiais\n- [Baixar templates](/materiais/templates.zip)"
+  },
+  {
+   "key": "modulo:fundamentos-do-builder-profissional",
+   "kind": "modulo",
+   "title": "Fundamentos do Builder Profissional",
+   "context": null,
+   "texto": "A base para operar como profissional: CNPJ, precificação, contrato, hospedagem, domínio, primeiros clientes e agentes no GPT Maker.\nSubmódulos: Fundamentos GPT Maker."
+  },
+  {
+   "key": "aula:fase-1-m04-abordagem-e-amostra/a-abordagem-que-gera-resposta",
+   "kind": "aula",
+   "title": "A abordagem que gera resposta",
+   "context": "FASE 1 — Do zero ao primeiro sim › Aborde e mande a amostra",
+   "texto": "Scripts por origem do lead, follow-up, o que fazer quando o cliente responde, lead frio que some e uso de áudio."
+  },
+  {
+   "key": "aula:fase-1-m04-abordagem-e-amostra/nicho-promissor-e-amostra",
+   "kind": "aula",
+   "title": "Nicho promissor e amostra",
+   "context": "FASE 1 — Do zero ao primeiro sim › Aborde e mande a amostra",
+   "texto": "Nicho e amostra no mesmo vídeo. Versão ainda misturada; entra no preview até a edição separar."
+  },
+  {
+   "key": "aula:fase-1-m04-abordagem-e-amostra/a-amostra-que-abre-a-porta",
+   "kind": "aula",
+   "title": "A amostra que abre a porta",
+   "context": "FASE 1 — Do zero ao primeiro sim › Aborde e mande a amostra",
+   "texto": "Montagem ao vivo: template → Claude Code/Cursor → adaptação → construção da amostra. Aula principal da formação."
+  },
+  {
+   "key": "modulo:fase-1-m04-abordagem-e-amostra",
+   "kind": "modulo",
+   "title": "Aborde e mande a amostra",
+   "context": "FASE 1 — Do zero ao primeiro sim",
+   "texto": "Abordagem que gera resposta, a amostra que abre a porta, publicação e o cliente que já tem site.\n\nEntregável: uma amostra publicada + abordagens enviadas."
+  },
+  {
+   "key": "aula:fase-1-m03-ache-seus-clientes/comece-pela-sua-rede-quente",
+   "kind": "aula",
+   "title": "Comece pela sua rede quente",
+   "context": "FASE 1 — Do zero ao primeiro sim › Ache seus clientes",
+   "texto": "Lista das 20 pessoas, abordagem de conhecidos, contatos próximos e visitas presenciais."
+  },
+  {
+   "key": "aula:fase-1-m03-ache-seus-clientes/voce-e-empresa-e-rede-quente",
+   "kind": "aula",
+   "title": "Você é uma empresa e a rede quente",
+   "context": "FASE 1 — Do zero ao primeiro sim › Ache seus clientes",
+   "texto": "Pensar como empresa e abordar conhecidos. Versão ainda misturada; entra no preview até a edição separar."
+  },
+  {
+   "key": "aula:fase-1-m03-ache-seus-clientes/como-vencer-a-vergonha-de-abordar",
+   "kind": "aula",
+   "title": "Como vencer a vergonha de abordar",
+   "context": "FASE 1 — Do zero ao primeiro sim › Ache seus clientes",
+   "texto": "Destravar a abordagem: o que trava, como começar e como manter o ritmo sem se sabotar."
+  },
+  {
+   "key": "aula:fase-1-m03-ache-seus-clientes/outras-formas-de-encontrar-clientes",
+   "kind": "aula",
+   "title": "Outras formas de encontrar clientes",
+   "context": "FASE 1 — Do zero ao primeiro sim › Ache seus clientes",
+   "texto": "Outras formas de prospecção de leads para aumentar as chances de fechar negócios."
+  },
+  {
+   "key": "modulo:fase-1-m03-ache-seus-clientes",
+   "kind": "modulo",
+   "title": "Ache seus clientes",
+   "context": "FASE 1 — Do zero ao primeiro sim",
+   "texto": "Rede quente, vergonha de abordar, prospecção fria com Orion e outras formas de encontrar cliente.\n\nEntregável: 20 nomes na lista quente + 3 visitas marcadas + Orion rodando."
+  },
+  {
+   "key": "aula:fase-1-m05-feche-seguro/contrato-sinal-e-protecao",
+   "kind": "aula",
+   "title": "Contrato, sinal e proteção contra calote",
+   "context": "FASE 1 — Do zero ao primeiro sim › Feche seguro — o lado empresa",
+   "texto": "Contrato, sinal, proteção e quando começar o projeto. Conferir se a régua de preços no vídeo é a versão atual aprovada."
+  },
+  {
+   "key": "aula:fase-1-m05-feche-seguro/orion-scripts-e-contratos",
+   "kind": "aula",
+   "title": "Orion, scripts e contratos",
+   "context": "FASE 1 — Do zero ao primeiro sim › Feche seguro — o lado empresa",
+   "texto": "Acesso free do Orion, scripts de abordagem e contratos no mesmo vídeo. Versão ainda misturada; entra no preview até a edição separar."
+  },
+  {
+   "key": "modulo:fase-1-m05-feche-seguro",
+   "kind": "modulo",
+   "title": "Feche seguro — o lado empresa",
+   "context": "FASE 1 — Do zero ao primeiro sim",
+   "texto": "Contrato, sinal, precificação, briefing e início do projeto. Marco da fase: primeiro cliente fechado.\n\nEntregável: proposta enviada + contrato assinado + sinal recebido."
+  },
+  {
+   "key": "aula:automacoes-n8n-introducao/introducao-ao-n8n",
+   "kind": "aula",
+   "title": "Introdução ao n8n",
+   "context": "Formação IA e Automações › Automações com n8n › Introdução ao n8n",
+   "texto": "O que é o n8n, quando faz sentido usar e o panorama desta formação."
+  },
+  {
+   "key": "aula:automacoes-n8n-introducao/criando-conta-e-dashboard",
+   "kind": "aula",
+   "title": "Criando conta e conhecendo o dashboard",
+   "context": "Formação IA e Automações › Automações com n8n › Introdução ao n8n",
+   "texto": "Como criar a conta e se orientar na interface do n8n."
+  },
+  {
+   "key": "aula:automacoes-n8n-introducao/workflows",
+   "kind": "aula",
+   "title": "Workflows",
+   "context": "Formação IA e Automações › Automações com n8n › Introdução ao n8n",
+   "texto": "Como um workflow é estruturado e como montar o primeiro fluxo."
+  },
+  {
+   "key": "aula:automacoes-n8n-introducao/hospedagem-na-hostinger",
+   "kind": "aula",
+   "title": "Hospedando o n8n na Hostinger",
+   "context": "Formação IA e Automações › Automações com n8n › Introdução ao n8n",
+   "texto": "Subir o n8n em um VPS da Hostinger para rodar 24 horas."
+  },
+  {
+   "key": "modulo:automacoes-n8n-introducao",
+   "kind": "modulo",
+   "title": "Introdução ao n8n",
+   "context": "Formação IA e Automações › Automações com n8n",
+   "texto": "O que são automações, conta, dashboard, primeiro workflow e hospedagem."
+  },
+  {
+   "key": "aula:automacoes-n8n-banco-integracoes/introducao-banco-de-integracoes",
+   "kind": "aula",
+   "title": "Introdução ao banco de integrações",
+   "context": "Formação IA e Automações › Automações com n8n › Banco de integrações n8n",
+   "texto": "Como conectar o n8n a qualquer ferramenta usando chaves de API."
+  },
+  {
+   "key": "aula:automacoes-n8n-banco-integracoes/chave-api-gemini",
+   "kind": "aula",
+   "title": "Pegando chave API do Gemini",
+   "context": "Formação IA e Automações › Automações com n8n › Banco de integrações n8n",
+   "texto": "Gerar uma API Key do Gemini no Google AI Studio para usar no n8n."
+  },
+  {
+   "key": "aula:automacoes-n8n-banco-integracoes/chave-api-openai",
+   "kind": "aula",
+   "title": "Pegando chave API do ChatGPT",
+   "context": "Formação IA e Automações › Automações com n8n › Banco de integrações n8n",
+   "texto": "Criar e configurar uma API Key da OpenAI para os fluxos no n8n."
+  },
+  {
+   "key": "aula:automacoes-n8n-banco-integracoes/credencial-ferramentas-google",
+   "kind": "aula",
+   "title": "Se conectando com qualquer ferramenta do Google",
+   "context": "Formação IA e Automações › Automações com n8n › Banco de integrações n8n",
+   "texto": "OAuth 2.0 no Google Cloud: Client ID e Client Secret para o n8n."
+  },
+  {
+   "key": "modulo:automacoes-n8n-banco-integracoes",
+   "kind": "modulo",
+   "title": "Banco de integrações n8n",
+   "context": "Formação IA e Automações › Automações com n8n",
+   "texto": "Autenticar o n8n em APIs e no Google: Gemini, OpenAI e OAuth."
+  },
+  {
+   "key": "aula:automacoes-n8n-fundamentos/triggers",
+   "kind": "aula",
+   "title": "Triggers",
+   "context": "Formação IA e Automações › Automações com n8n › Fundamentos n8n",
+   "texto": "O que dispara um fluxo: tipos de trigger e quando usar cada um."
+  },
+  {
+   "key": "aula:automacoes-n8n-fundamentos/formularios",
+   "kind": "aula",
+   "title": "Formulários",
+   "context": "Formação IA e Automações › Automações com n8n › Fundamentos n8n",
+   "texto": "Capturar dados com forms e ligar o envio a um workflow."
+  },
+  {
+   "key": "aula:automacoes-n8n-fundamentos/edit-fields-e-if",
+   "kind": "aula",
+   "title": "Nós que modificam o fluxo: Edit Fields e IF",
+   "context": "Formação IA e Automações › Automações com n8n › Fundamentos n8n",
+   "texto": "Transformar dados no meio do caminho e ramificar com condições."
+  },
+  {
+   "key": "aula:automacoes-n8n-fundamentos/filter-e-switch",
+   "kind": "aula",
+   "title": "Nós que modificam o fluxo: Filter e Switch",
+   "context": "Formação IA e Automações › Automações com n8n › Fundamentos n8n",
+   "texto": "Filtrar itens e escolher caminhos diferentes com Switch."
+  },
+  {
+   "key": "aula:automacoes-n8n-fundamentos/http-requests-e-webhook",
+   "kind": "aula",
+   "title": "HTTP Requests e Webhook",
+   "context": "Formação IA e Automações › Automações com n8n › Fundamentos n8n",
+   "texto": "Integrar APIs externas e receber eventos via webhook."
+  },
+  {
+   "key": "modulo:automacoes-n8n-fundamentos",
+   "kind": "modulo",
+   "title": "Fundamentos n8n",
+   "context": "Formação IA e Automações › Automações com n8n",
+   "texto": "Triggers, formulários, nós de fluxo, webhooks e HTTP requests."
+  },
+  {
+   "key": "aula:automacoes-n8n-agentes/agente-planejador-de-conteudos",
+   "kind": "aula",
+   "title": "Agente planejador de conteúdos com Google Sheets",
+   "context": "Formação IA e Automações › Automações com n8n › Criação de agentes",
+   "texto": "Montar um agente que planeja conteúdos e registra tudo em planilha."
+  },
+  {
+   "key": "aula:automacoes-n8n-agentes/agente-gestor-financeiro",
+   "kind": "aula",
+   "title": "Agente gestor financeiro",
+   "context": "Formação IA e Automações › Automações com n8n › Criação de agentes",
+   "texto": "Um agente para organizar e acompanhar o financeiro no n8n."
+  },
+  {
+   "key": "modulo:automacoes-n8n-agentes",
+   "kind": "modulo",
+   "title": "Criação de agentes",
+   "context": "Formação IA e Automações › Automações com n8n",
+   "texto": "Agentes práticos no n8n: planilha de conteúdos e gestor financeiro."
+  },
+  {
+   "key": "aula:automacoes-n8n-ia/criando-automacoes-com-skills",
+   "kind": "aula",
+   "title": "Criando automações com Skills no n8n",
+   "context": "Formação IA e Automações › Automações com n8n › Criando automações com IA",
+   "texto": "Usar skills de IA na IDE para gerar automações completas no n8n."
+  },
+  {
+   "key": "aula:automacoes-n8n-ia/criando-automacoes-com-buildai",
+   "kind": "aula",
+   "title": "Criando automações com o Build AI do n8n",
+   "context": "Formação IA e Automações › Automações com n8n › Criando automações com IA",
+   "texto": "Descrever o fluxo em texto e deixar o Build AI montar a estrutura inicial."
+  },
+  {
+   "key": "aula:automacoes-n8n-ia/mcp-do-n8n",
+   "kind": "aula",
+   "title": "MCP do n8n",
+   "context": "Formação IA e Automações › Automações com n8n › Criando automações com IA",
+   "texto": "Conectar a IA ao n8n via MCP para criar workflows direto na plataforma."
+  },
+  {
+   "key": "modulo:automacoes-n8n-ia",
+   "kind": "modulo",
+   "title": "Criando automações com IA",
+   "context": "Formação IA e Automações › Automações com n8n",
+   "texto": "Gerar fluxos no n8n com Skills, Build AI e MCP, em vez de montar tudo na mão."
+  },
+  {
+   "key": "modulo:ia-aplicada",
+   "kind": "modulo",
+   "title": "IA Aplicada",
+   "context": "Formação IA e Automações",
+   "texto": "Da origem da IA até um produto guiado por modelos: LLMs, prompt, RAG e um projeto final na prática.\nSubmódulos: Introdução à formação e ao surgimento da IA; Fundamentos de LLMs para Devs; Engenharia de Prompt Essencial; RAG: usando seus próprios dados; Projeto final: produto guiado por IA."
+  },
+  {
+   "key": "material:arsenal-sites",
+   "kind": "material",
+   "title": "Arsenal de sites",
+   "context": "Materiais",
+   "texto": "12 templates por nicho. Abre, troca os dados do cliente e publica em minutos.\n\nItens: academia-arena, academia-personal, academia-titan, advocacia, barbearia, cafeteria-artesanal, cafeteria-restaurante, clinica-medica, clinica-odonto, estetica-salao, petshop-vet, salao-beleza"
+  },
+  {
+   "key": "material:prompts",
+   "kind": "material",
+   "title": "Biblioteca de prompts",
+   "context": "Materiais",
+   "texto": "Prompt-mestre para gerar site novo do zero, mais prompts de copy e performance.\n\n# adaptar-template.md\n# Prompt: adaptar um template pro cliente X\r\n\r\n> **Quando usar:** o nicho **tem** template em `01-SITES-PRONTOS/` (ou você tem um site que já\r\n> fez pra outro cliente) e você quer adaptar em vez de gerar do zero. É o caminho **mais rápido**\r\n> e o que você vai usar em 80% dos casos.\r\n> **Regra:** adaptar não é trocar o nome. É trocar o nome, a cor, a copy e as provas.\r\n> Se você só trocar o nome, seus 5 clientes vão ter o mesmo site e alguém vai perceber.\r\n\r\n---\r\n\r\n## O prompt\r\n\r\n```\r\n# CONTEXTO\r\nEu tenho um template de site pronto (código anexo / na pasta [PASTA]).\r\nQuero adaptar ele pro cliente abaixo, sem refazer do zero.\r\n\r\n# O CLIENTE\r\n- Nicho: [NICHO]\r\n- Nome: [NOME]\r\n- Cidade / bairro: [CIDADE]\r\n- WhatsApp: [TELEFONE]        (só números, com país e DDD. Ex: 5585999998888)\r\n- Serviço principal: [SERVICO_PRINCIPAL]\r\n- Maior dor dele hoje: [DOR]\r\n- Cor da marca: [COR]          (se vazio, mantenha a do template)\r\n- Endereço e horário: [ENDERECO_HORARIO]\r\n\r\n# TAREFA\r\n1. Primeiro LEIA o template e me diga em 5 linhas: quais seções existem, onde está a cor\r\n   de marca, onde estão os links de WhatsApp e o que é conteúdo fixo vs. o que é do cliente.\r\n2. Depois adapte, nesta ordem de prioridade:\r\n   a. Todos os pontos de contato (wa.me, telefone, e-mail, mensagem do ?text=).\r\n   b. Nome do negócio em TODOS os lugares (topo, hero, sobre, rodapé, <title>, Open Graph).\r\n   c. Cor"
+  },
+  {
+   "key": "material:portfolio",
+   "kind": "material",
+   "title": "Seu portfólio pronto",
+   "context": "Materiais",
+   "texto": "Página pronta para mostrar nas abordagens. Troca nome, cidade e WhatsApp.\n\n# _GUIA-personalizar.md\n# Guia: personalizar o seu portfólio (5 minutos)\r\n\r\n> Você recebeu um portfólio **pronto** (`index.html`). Aqui você só troca os seus dados e ele já é seu.\r\n> Não precisa saber programar. Abra o `index.html` no bloco de notas, no VS Code ou no Claude Code.\r\n\r\n---\r\n\r\n## O que trocar (use Ctrl+F pra achar cada um)\r\n\r\n| Ache com Ctrl+F | Troque por | Aparece em |\r\n|---|---|---|\r\n| `[SEU NOME]` | seu nome | topo, \"quem sou\", rodapé, título da aba |\r\n| `[SUA CIDADE]` | sua cidade | título, textos, dados do Google |\r\n| `SEU_WHATSAPP` | seu número **só com números**, país e DDD (ex: `5585999998888`) | todos os botões de WhatsApp |\r\n| `[SEU EMAIL]` | seu e-mail (ou apague a linha do e-mail no rodapé) | rodapé |\r\n| `[PLACEHOLDER: sua foto aqui]` | (opcional) uma foto sua | seção \"Quem sou\" |\r\n\r\n> **Atenção no WhatsApp:** o número vai **sem** `+`, **sem** espaço e **sem** traço. Só números.\r\n> Ex: `5585999998888` (55 = Brasil, 85 = DDD, resto = número).\r\n\r\n---\r\n\r\n## Trocar a cor (opcional, avançado)\r\n\r\nO portfólio usa um verde-esmeralda como cor principal. Ela aparece nos códigos `#0b6b5b` (tom principal)\r\ne `#073d34` (tom escuro, usado ao passar o mouse). Se quiser outra cor, use Ctrl+H (substituir tudo):\r\ntroque `#0b6b5b` pela sua cor e `#073d34` por um tom mais escuro dela. É opcional, o padrão já fica bom.\r\n\r\n---\r\n\r\n## Antes de publicar, confira\r\n\r\n- [ ] Não sobrou nenhum `[SEU NOME]`"
+  },
+  {
+   "key": "material:contrato",
+   "kind": "material",
+   "title": "Modelo de contrato",
+   "context": "Materiais",
+   "texto": "Contrato para projetos simples: sinal, garantia e escopo fora cobrado à parte.\n\n# _GUIA-como-usar.md\n# Guia rápido: como usar o modelo de contrato\r\n\r\nUm contrato simples resolve 90% dos problemas com cliente: atraso de pagamento, \"só mais uma coisinha\" e desistência no meio. Use este modelo em todo projeto, mesmo os pequenos.\r\n\r\n## Passo a passo\r\n\r\n1. **Abra o `contrato-desenvolvimento.md`** (ou copie o texto pela página de entregáveis).\r\n2. **Preencha tudo que está entre `[COLCHETES]`** com os dados reais: seus dados, os do cliente, valor, prazo e o Anexo I.\r\n3. **Capriche no Anexo I.** É onde você define o que entra e o que fica de fora. Quanto mais claro, menos discussão depois.\r\n4. **Ajuste os números se quiser:** dias de prazo, dias de aceite, valor-hora dos extras. Os padrões são só sugestão.\r\n5. **Gere o PDF** (botão \"Imprimir / Salvar PDF\" na página) ou cole o texto no Google Docs / Word.\r\n6. **Assine.** Pode ser assinatura física (duas vias) ou digital (Gov.br, Autentique, Docusign, Clicksign). Assinatura por app é válida.\r\n7. **Cobre o sinal de 30% antes de começar.** Sinal pago = projeto começa. É o que separa cliente sério de curioso.\r\n\r\n## Os 4 pontos que te protegem\r\n\r\n- **Sinal de 30% na assinatura.** Você não trabalha de graça esperando \"ver se dá certo\".\r\n- **60 dias de garantia (manutenção corretiva grátis).** Depois disso, correção é cobrada.\r\n- **Fora do escopo é cobrado à parte.** Todo pedido novo passa por orçamento aprovado por escrito.\r\n- **Aceite auto"
+  },
+  {
+   "key": "material:scripts-venda",
+   "kind": "material",
+   "title": "Scripts de venda",
+   "context": "Materiais",
+   "texto": "Do primeiro oi ao contrato: abertura, follow-up, objeção e fechamento.\n\n# _GUIA-como-usar.md\n# Guia rápido: como usar os scripts de venda\r\n\r\nEsses scripts existem pra você nunca mais travar na hora de mandar mensagem pro cliente. Eles cobrem toda a jornada, do primeiro \"oi\" até o pós-venda e a indicação. Use como base, não como roteiro decorado.\r\n\r\n## Passo a passo\r\n\r\n1. **Abra a página de scripts** (ou o arquivo `scripts-de-venda.md`) e ache a etapa em que você está.\r\n2. **Copie o script** no botão \"Copiar\" e cole no WhatsApp, direct ou e-mail.\r\n3. **Troque tudo que está entre `[COLCHETES]`** pelos dados reais antes de enviar. Mensagem com `[NOME]` no meio queima o contato na hora.\r\n4. **Personalize a primeira linha.** Uma frase específica sobre o negócio da pessoa (\"vi que vocês atendem em [BAIRRO]\") aumenta muito a taxa de resposta.\r\n5. **Mande um bloco por vez.** Deixe a pessoa responder. Textão só afasta.\r\n\r\n## A jornada em 6 etapas\r\n\r\n1. **Abertura:** o primeiro contato. Lista quente (quem te conhece) fecha mais rápido; lista fria (Orion) escala mais.\r\n2. **Qualificação e diagnóstico:** entenda antes de propor e mostre o problema antes de vender a solução.\r\n3. **Proposta e preço:** ancore no valor que a pessoa leva, depois no número. Três opções vendem mais que uma.\r\n4. **Objeções:** \"tá caro\", \"vou pensar\", \"já tenho site\". Cada uma tem um caminho de volta pra conversa.\r\n5. **Fechamento e contrato:** puxe o sim, mande o contrato e o Pix do sinal juntos. Sinal pago = pr"
+  },
+  {
+   "key": "material:briefing",
+   "kind": "material",
+   "title": "Briefing do cliente",
+   "context": "Materiais",
+   "texto": "Formulário para levantar tudo antes de codar e evitar retrabalho.\n\n# _GUIA-como-usar.md\n# Guia rápido: como usar o briefing\r\n\r\nUm bom briefing evita o pior pesadelo do freela: entregar e ouvir \"não era bem isso\". Ele levanta tudo antes de você abrir o editor e ainda passa profissionalismo pro cliente. Use em todo projeto, do site simples ao sistema.\r\n\r\n## 3 formas de usar\r\n\r\n1. **Como formulário (recomendado).** Jogue as perguntas do `briefing-cliente.md` num **Google Forms** e mande o link pro cliente. Ele responde no tempo dele, você recebe tudo organizado e não precisa ficar cobrando por mensagem.\r\n2. **Como checklist na conversa.** Numa call ou no WhatsApp, vá passando pelas seções e anotando as respostas. Bom pra cliente que \"não gosta de formulário\".\r\n3. **Como documento de escopo.** Depois de preenchido, o briefing vira o registro do que foi combinado. Se aparecer um \"isso não estava incluído?\", você tem a referência por escrito.\r\n\r\n## Como virar um Google Forms em 2 minutos\r\n\r\n- Abra o [Google Forms](https://forms.google.com), crie um formulário em branco.\r\n- Copie cada seção do briefing como uma **seção do formulário**.\r\n- Perguntas com `[ ]` viram **múltipla escolha** ou **caixas de seleção**; as demais, **resposta curta** ou **parágrafo**.\r\n- Dica: peça e-mail no início pra você saber quem respondeu.\r\n- Atalho: cole o `briefing-cliente.md` no Claude e peça \"transforme este briefing em perguntas prontas pra Google Forms, com o tipo de cada campo\". Ele já te devolve "
+  },
+  {
+   "key": "material:precificacao",
+   "kind": "material",
+   "title": "Precificação",
+   "context": "Materiais",
+   "texto": "Faixas de referência para site, landing, bot e manutenção mensal.\n\n# _GUIA-como-precificar.md\n# Guia rápido: como precificar\r\n\r\nPrecificar trava mais gente do que codar. A dúvida \"quanto eu cobro?\" faz o freelancer aceitar qualquer valor com medo de perder o cliente. Esse guia te tira desse lugar.\r\n\r\n## O princípio que muda tudo\r\n\r\nVocê **não vende horas, vende resultado.** O cliente não paga pelas 5 horas que você passou no editor; ele paga por aparecer no Google, atender melhor e vender mais. Com IA você entrega rápido, e a velocidade é vantagem sua, não desconto pro cliente.\r\n\r\n## Passo a passo pra chegar no número\r\n\r\n1. **Entenda a dor** (use o [briefing](../08-BRIEFING/index.html)). Um site que resolve \"perco cliente por não ter onde mostrar meu trabalho\" vale mais que \"queria um site\".\r\n2. **Escolha a faixa** na tabela pelo tipo de projeto.\r\n3. **Ajuste pra cima ou pra baixo** conforme: complexidade, tamanho do cliente, se é seu primeiro case, e a urgência dele.\r\n4. **Monte 3 opções.** Essencial, completo e premium. A do meio é a que mais fecha.\r\n5. **Apresente o valor antes do preço.** Liste o que ele leva, depois o número.\r\n6. **Ofereça recorrência.** Sempre tente amarrar manutenção ou bot mensal.\r\n\r\n## Primeiros cases: cobre barato, mas cobre\r\n\r\nNos primeiros projetos, tudo bem cobrar pouco (ou até fazer de graça pra alguém próximo) pra montar portfólio. Mas deixe o combinado claro: **\"faço com esse valor especial de início, e em troca uso como case e você me indica "
+  },
+  {
+   "key": "material:crm",
+   "kind": "material",
+   "title": "Modelo de CRM",
+   "context": "Materiais",
+   "texto": "CRM com IA para usar e revender: instalação, agente, catálogo e WhatsApp, nas aulas do módulo."
+  },
+  {
+   "key": "material:cms",
+   "kind": "material",
+   "title": "Modelo de CMS",
+   "context": "Materiais",
+   "texto": "Template pra gerar o painel em que o cliente edita o site. Baixa o zip, pasta por cliente e tutorial completo.\n\n# _GUIA-modelo-cms.md\n# Modelo de CMS — guia do aluno (Builders Club)\r\n\r\nCrie o painel em que o **cliente edita o próprio site**. No final você tem o CMS\r\nrodando no PC e sabe repetir o fluxo pra cada cliente novo.\r\n\r\nBaixe o template em `.zip` na página do material (não precisa fazer fork).\r\n\r\n---\r\n\r\n## Um CMS por cliente\r\n\r\nCada cliente ganha a própria pasta no seu projeto:\r\n\r\n```\r\nclients/\r\n  padaria-da-rua/\r\n  clinica-sorriso/\r\nconfigs/\r\n  padaria-da-rua.config.ts\r\n  clinica-sorriso.config.ts\r\n```\r\n\r\nNa Vercel: **um projeto por cliente**, com Root Directory = `clients/<slug>/`.\r\n\r\n---\r\n\r\n## O que você entrega\r\n\r\n- **É** o painel admin (textos, posts, fotos).\r\n- **Não é** o site público. O site continua separado e lê o CMS pela API.\r\n\r\n---\r\n\r\n## O que você precisa ter\r\n\r\n1. Node.js 18+ e pnpm (`npm i -g pnpm`)\r\n2. Supabase (plano free)\r\n3. Vercel (na hora de publicar)\r\n4. GitHub — opcional no começo; útil depois pra versionar e ligar na Vercel\r\n\r\n---\r\n\r\n## Passo a passo\r\n\r\n### 1. Instale Node e pnpm\r\n\r\n```bash\r\nnpm i -g pnpm\r\nnode -v\r\npnpm -v\r\n```\r\n\r\n### 2. Baixe e abra o template\r\n\r\nNa página do material, baixe o `.zip`, extraia a pasta `criador-de-cms-builders`\r\ne abra no terminal.\r\n\r\n### 3. Instale as dependências\r\n\r\n```bash\r\ncd caminho/para/criador-de-cms-builders\r\npnpm install\r\n```\r\n\r\n### 4. Config do cliente\r\n\r\n```bash\r\ncp templates/config-examples/demo-cor"
+  },
+  {
+   "key": "material:agentes-whatsapp",
+   "kind": "material",
+   "title": "Agentes no WhatsApp",
+   "context": "Materiais",
+   "texto": "Tutorial de agente conectado ao WhatsApp: domínio, HTTPS e callbacks da Meta em produção."
+  }
+ ]
+}

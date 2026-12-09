@@ -15,6 +15,7 @@ export function SimularLoginBanner({ email }: { email: string }) {
       <p>
         <span className="font-semibold">Simulando login:</span>{" "}
         <span className="text-muted">{email}</span>
+        <span className="text-muted"> · o que você fizer aqui fica no nome deste membro</span>
       </p>
       <button
         type="button"

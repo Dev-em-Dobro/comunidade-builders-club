@@ -316,6 +316,9 @@ entregar entra com a fatia C). Link a partir do `/admin`.
 - Filtros: **atrasados**, sem check-in, sem conta Orion, com proposta aberta.
 - Totais da turma: inscritos, % em dia, abordagens, propostas, vendas.
 - Exportar CSV.
+- **Ver como aluno** (só admin): simula o login do inscrito e abre o `/desafio`
+  dele; parar a simulação volta para este painel. Ver
+  `F151-ver-desafio-como-aluno.md`.
 
 ### Farol
 - **Verde** — dentro do ritmo da meta da semana (proporcional aos dias

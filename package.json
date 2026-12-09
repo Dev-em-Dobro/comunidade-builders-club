@@ -17,6 +17,7 @@
     "db:seed:welcome-cards": "npx tsx scripts/seed-welcome-cards.mts",
     "db:seed:dev-posts": "npx tsx scripts/seed-dev-posts.mts",
     "db:seed:aulas-panda": "npx tsx scripts/seed-aulas-panda.mts",
+    "busca:indexar": "npx tsx scripts/busca-indexar.mts",
     "db:seed:devquest": "npx tsx scripts/seed-devquest-allowed.mts",
     "db:seed:regua": "npx tsx scripts/seed-regua-qa.mts",
     "db:import-allowed": "npx tsx scripts/import-allowed-emails.mts",
@@ -30,6 +31,7 @@
     "pesquisa:reenviar": "npx tsx scripts/reenviar-pesquisa-perfil.mts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@prisma/client": "^6.1.0",
     "@vercel/blob": "^2.6.1",
     "better-auth": "^1.6.23",

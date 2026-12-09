@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { simularLoginDesafioAction } from "@/actions/admin-simular-login";
 import { decideEnrollment } from "@/actions/desafio";
 import { ActionButton, ChallengeForm } from "@/components/desafio/forms";
 import { Farol, Field, StatCard, brandEyebrow, displayTitle, field, panel, plural } from "@/components/desafio/ui";
@@ -186,7 +187,15 @@ function EnrolledTable({ rows, canDecide }: { rows: TeamRow[]; canDecide: boolea
                 {!row.proposals && !row.sales && !row.declaredSales && "—"}
               </td>
               {canDecide && (
-                <td className={td}>
+                <td className={`${td} space-y-2`}>
+                  {!row.isAdmin && (
+                    <form action={simularLoginDesafioAction.bind(null, row.userId)}>
+                      <button type="submit" className="btn-outline min-h-9 whitespace-nowrap text-xs"
+                        title="Simula o login do aluno e abre o desafio dele. O que for feito lá fica no nome dele.">
+                        Ver como aluno
+                      </button>
+                    </form>
+                  )}
                   <details>
                     <summary className="cursor-pointer text-xs text-muted hover:text-foreground">Remover</summary>
                     <ChallengeForm action={decideEnrollment} submit="Remover do desafio" className="mt-2 w-56">
