@@ -876,7 +876,8 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
 - Como estruturar a oferta em cima do resultado, não da hora
 - Argumentos para a conversa de preço com o cliente local`,
         pandaVideoExternalId: "fe436016-92cc-487e-986e-651d31e79fcb",
-        sortOrder: 0,
+        // 0 e 1 são lives cadastradas pelo admin (Estratégias de prospecção, Skills).
+        sortOrder: 2,
       },
       {
         // F103 — live de 2026-12-08, sem o trecho do Desafio 45 dias (0:00–28:37).
@@ -894,7 +895,7 @@ Você vê criar o projeto, entender Git (repositório, commit, branch), subir o 
 ## Tarefa
 Suba o seu projeto no GitHub, conecte na Vercel e crie a branch \`feature/preview\`.`,
         pandaVideoExternalId: "9fdbb3b7-51c5-466d-8f01-cb322884424a",
-        sortOrder: 1,
+        sortOrder: 3,
       },
     ],
   },
