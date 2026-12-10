@@ -5,6 +5,8 @@ import { NOME_PRODUTO } from "@/lib/produto";
 
 export type CompraEmail =
   | { tipo: "modulo"; tituloModulo: string }
+  /** F156 — material de apoio avulso (order bump do CRM). */
+  | { tipo: "material"; titulos: string[] }
   | { tipo: "pro" }
   | { tipo: "elite" };
 
@@ -25,6 +27,18 @@ export function conteudoCompraEmail(compra: CompraEmail): ConteudoCompraEmail {
       liberado: `As aulas do ${titulo} já estão liberadas para você no ${NOME_PRODUTO}.`,
     };
   }
+  if (compra.tipo === "material") {
+    const titulos = compra.titulos.map((t) => t.trim()).filter(Boolean);
+    const lista = juntarTitulos(titulos);
+    const assunto = titulos.length === 1 ? titulos[0]! : "seus materiais";
+    return {
+      subject: `Seu acesso: ${assunto} — ${NOME_PRODUTO}`,
+      titulo: `Seu acesso: ${assunto}`,
+      liberado: lista
+        ? `${lista} já ${titulos.length === 1 ? "está liberado" : "estão liberados"} para você no ${NOME_PRODUTO}, em Materiais de apoio.`
+        : `Seus materiais já estão liberados para você no ${NOME_PRODUTO}, em Materiais de apoio.`,
+    };
+  }
   if (compra.tipo === "pro") {
     return {
       subject: `Seu acesso PRO — ${NOME_PRODUTO}`,
@@ -39,6 +53,11 @@ export function conteudoCompraEmail(compra: CompraEmail): ConteudoCompraEmail {
     liberado:
       "Seu plano Elite já está ativo: tudo do PRO, o grupo de WhatsApp, as lives exclusivas e o Modelo de CMS.",
   };
+}
+
+function juntarTitulos(titulos: string[]): string {
+  if (titulos.length <= 1) return titulos[0] ?? "";
+  return `${titulos.slice(0, -1).join(", ")} e ${titulos[titulos.length - 1]}`;
 }
 
 export const INSTRUCAO_LOGIN_COMPRA =

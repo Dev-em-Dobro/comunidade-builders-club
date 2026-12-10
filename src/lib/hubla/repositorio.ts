@@ -17,9 +17,13 @@ import { interpretarEventoHubla } from "./interpretar";
 import { emailDoEvento, offerIdsDoEvento, productIdDoEvento } from "./normalizar";
 import { mapaOfertasHubla, mapaProdutosHubla, type PlanoPagoHubla } from "./produtos";
 import { aplicarAulaAvulsa, interpretarAulaAvulsa, moduloDaAulaAvulsa } from "./aula-avulsa";
+import { aplicarMaterialAvulso } from "./material-avulso";
+import { itensDoPayload } from "./itens";
+import { materiaisDoProdutoHubla, titulosDosMateriais } from "@/lib/entregaveis/avulsos";
 import {
   CHAVES_COMPRA_PLANO,
   avisarCompra,
+  chaveCompraMaterial,
   chaveCompraModulo,
   chaveCompraPlano,
   esquecerAvisoCompra,
@@ -565,6 +569,143 @@ async function liberarEntregaAposFalha(idempotencyKey: string, erro: string): Pr
   });
 }
 
+type ResultadoItem = {
+  status: StatusWebhook;
+  erro: string | null;
+  membershipId: string | null;
+  resultado: ResultadoProcessamentoHubla;
+};
+
+/**
+ * Um produto do evento. Ordem: produto do Club (plano) → módulo avulso
+ * (F126) → material avulso (F156) → fluxo do Club por oferta (que ignora o
+ * que não estiver filtrado).
+ */
+async function processarItemHubla(
+  payload: HublaWebhookPayload,
+  ctx: {
+    productPlanMap?: Map<string, PlanoPagoHubla> | null;
+    offerPlanMap?: Map<string, PlanoPagoHubla> | null;
+    recebidoEm: Date;
+    emailFallback: string | null;
+  },
+): Promise<ResultadoItem> {
+  const productId = payload.event ? productIdDoEvento(payload.event) : null;
+  const email = (payload.event ? emailDoEvento(payload.event) : null) ?? ctx.emailFallback;
+
+  // F126 — produto do Club tem precedência; só fora dele procura aula avulsa.
+  const produtoDoClub =
+    !!productId && (ctx.productPlanMap ?? mapaProdutosHubla()).has(productId);
+  const modulo = produtoDoClub ? null : await moduloDaAulaAvulsa(productId);
+  const materiais = produtoDoClub || modulo ? null : materiaisDoProdutoHubla(productId);
+
+  if (modulo || (materiais && productId)) {
+    const acaoAvulsa = interpretarAulaAvulsa(payload);
+    const membershipId = await buscarMembershipIdPorEmail(email);
+    if (acaoAvulsa.acao === "ignorar") {
+      return {
+        status: "ignored",
+        erro: acaoAvulsa.motivo,
+        membershipId,
+        resultado: { ignorado: true, motivo: acaoAvulsa.motivo },
+      };
+    }
+    if (modulo) {
+      await aplicarAulaAvulsa(modulo.id, acaoAvulsa);
+      // F127 — depois do acesso; nenhuma das duas lança.
+      const chave = chaveCompraModulo(modulo.id);
+      if (acaoAvulsa.acao === "liberar") {
+        await avisarCompra(acaoAvulsa.emails, chave, {
+          tipo: "modulo",
+          tituloModulo: modulo.title,
+        });
+      } else {
+        await esquecerAvisoCompra(acaoAvulsa.emails, [chave]);
+      }
+    } else if (materiais && productId) {
+      await aplicarMaterialAvulso(productId, materiais, acaoAvulsa);
+      const chave = chaveCompraMaterial(productId);
+      if (acaoAvulsa.acao === "liberar") {
+        await avisarCompra(acaoAvulsa.emails, chave, {
+          tipo: "material",
+          titulos: titulosDosMateriais(materiais),
+        });
+      } else {
+        await esquecerAvisoCompra(acaoAvulsa.emails, [chave]);
+      }
+    }
+    return { status: "processed", erro: null, membershipId, resultado: { ignorado: false } };
+  }
+
+  const acao = interpretarEventoHubla(payload, {
+    productPlanMap: ctx.productPlanMap,
+    offerPlanMap: ctx.offerPlanMap,
+  });
+
+  if (acao.acao === "ignorar") {
+    return {
+      status: "ignored",
+      erro: acao.motivo,
+      membershipId: await buscarMembershipIdPorEmail(email),
+      resultado: { ignorado: true, motivo: acao.motivo },
+    };
+  }
+
+  const res = await aplicarAcaoAllowlist(acao, ctx.recebidoEm);
+  const membershipId = res.membershipId ?? (await buscarMembershipIdPorEmail(email));
+  // F127 — depois do acesso; nenhuma das duas lança.
+  if (acao.acao === "conceder") {
+    await avisarCompra(
+      acao.emails.length > 0 ? acao.emails : [acao.email],
+      chaveCompraPlano(acao.plan),
+      { tipo: acao.plan },
+    );
+  } else {
+    await esquecerAvisoCompra([acao.email], CHAVES_COMPRA_PLANO);
+  }
+  return {
+    status: "processed",
+    erro: null,
+    membershipId,
+    resultado: { ignorado: false, conversao: res.conversao },
+  };
+}
+
+/**
+ * Junta os itens numa entrega só. Algum processado → processed (motivos dos
+ * ignorados ficam em `erro` para auditoria). Todos ignorados → ignored.
+ * Evento de um item só devolve exatamente o resultado dele.
+ */
+function consolidarItens(itens: ResultadoItem[]): ResultadoItem {
+  if (itens.length === 1) return itens[0]!;
+  const processados = itens.filter((i) => i.status === "processed");
+  const motivos = itens
+    .filter((i) => i.status !== "processed")
+    .map((i) => i.erro)
+    .filter((m): m is string => Boolean(m));
+  const membershipId =
+    processados.find((i) => i.membershipId)?.membershipId ??
+    itens.find((i) => i.membershipId)?.membershipId ??
+    null;
+  if (processados.length === 0) {
+    const motivo = motivos.join("; ") || "nenhum item tratado";
+    return {
+      status: "ignored",
+      erro: motivo,
+      membershipId,
+      resultado: { ignorado: true, motivo },
+    };
+  }
+  const conversao = processados.some((i) => i.resultado.conversao === true);
+  const temPlano = processados.some((i) => i.resultado.conversao !== undefined);
+  return {
+    status: "processed",
+    erro: motivos.length > 0 ? `itens ignorados: ${motivos.join("; ")}` : null,
+    membershipId,
+    resultado: temPlano ? { ignorado: false, conversao } : { ignorado: false },
+  };
+}
+
 export async function processarWebhookHubla(
   payload: unknown,
   opts: {
@@ -611,63 +752,31 @@ export async function processarWebhookHubla(
   let falha: unknown = null;
 
   try {
-    // F126 — produto do Club tem precedência; só fora dele procura aula avulsa.
-    const produtoDoClub =
-      !!dadosPayload.productId &&
-      (opts.productPlanMap ?? mapaProdutosHubla()).has(dadosPayload.productId);
-    const modulo = produtoDoClub ? null : await moduloDaAulaAvulsa(dadosPayload.productId);
-    const acao = modulo
-      ? null
-      : interpretarEventoHubla(payload as HublaWebhookPayload, {
-          productPlanMap: opts.productPlanMap,
-          offerPlanMap: opts.offerPlanMap,
-        });
-
-    if (modulo) {
-      const acaoAvulsa = interpretarAulaAvulsa(payload as HublaWebhookPayload);
-      membershipId = await buscarMembershipIdPorEmail(dadosPayload.email);
-      if (acaoAvulsa.acao === "ignorar") {
-        status = "ignored";
-        erro = acaoAvulsa.motivo;
-        resultado = { ignorado: true, motivo: acaoAvulsa.motivo };
-      } else {
-        await aplicarAulaAvulsa(modulo.id, acaoAvulsa);
-        // F127 — depois do acesso; nenhuma das duas lança.
-        const chave = chaveCompraModulo(modulo.id);
-        if (acaoAvulsa.acao === "liberar") {
-          await avisarCompra(acaoAvulsa.emails, chave, {
-            tipo: "modulo",
-            tituloModulo: modulo.title,
-          });
-        } else {
-          await esquecerAvisoCompra(acaoAvulsa.emails, [chave]);
-        }
-        resultado = { ignorado: false };
-      }
-    } else if (acao?.acao === "ignorar") {
-      status = "ignored";
-      erro = acao.motivo;
-      membershipId = await buscarMembershipIdPorEmail(dadosPayload.email);
-      resultado = { ignorado: true, motivo: acao.motivo };
-    } else if (acao) {
-      const res = await aplicarAcaoAllowlist(acao, recebidoEm);
-      membershipId = res.membershipId;
-      if (!membershipId) {
-        membershipId = await buscarMembershipIdPorEmail(dadosPayload.email);
-      }
-      // F127 — depois do acesso; nenhuma das duas lança.
-      if (acao.acao === "conceder") {
-        await avisarCompra(
-          acao.emails.length > 0 ? acao.emails : [acao.email],
-          chaveCompraPlano(acao.plan),
-          { tipo: acao.plan },
+    // F156 — bump no mesmo evento: cada produto é um item. Um item não impede
+    // o outro; se algum falhar, a entrega fica 'error' e o reenvio reaplica
+    // tudo (todas as operações são idempotentes).
+    const itens = itensDoPayload(payload as HublaWebhookPayload);
+    const resultados: ResultadoItem[] = [];
+    for (const item of itens) {
+      try {
+        resultados.push(
+          await processarItemHubla(item, {
+            productPlanMap: opts.productPlanMap,
+            offerPlanMap: opts.offerPlanMap,
+            recebidoEm,
+            emailFallback: dadosPayload.email,
+          }),
         );
-      } else {
-        await esquecerAvisoCompra([acao.email], CHAVES_COMPRA_PLANO);
+      } catch (e) {
+        falha ??= e;
       }
-      status = "processed";
-      resultado = { ignorado: false, conversao: res.conversao };
     }
+    if (falha) throw falha;
+    const consolidado = consolidarItens(resultados);
+    status = consolidado.status;
+    erro = consolidado.erro;
+    membershipId = consolidado.membershipId;
+    resultado = consolidado.resultado;
   } catch (e) {
     status = "error";
     erro = e instanceof Error ? e.message : "Erro desconhecido";

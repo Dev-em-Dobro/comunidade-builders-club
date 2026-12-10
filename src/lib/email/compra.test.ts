@@ -43,3 +43,20 @@ describe("textoCompraEmail — F127", () => {
     assert.match(texto, /código/);
   });
 });
+
+describe("conteudoCompraEmail — F156 (material avulso)", () => {
+  it("um material", () => {
+    const c = conteudoCompraEmail({ tipo: "material", titulos: ["Kit de venda do CRM"] });
+    assert.equal(c.subject, "Seu acesso: Kit de venda do CRM — Builders Club");
+    assert.match(c.liberado, /Kit de venda do CRM já está liberado .* em Materiais de apoio\./);
+  });
+
+  it("dois materiais", () => {
+    const c = conteudoCompraEmail({
+      tipo: "material",
+      titulos: ["Arsenal de sites", "Seu portfólio pronto"],
+    });
+    assert.equal(c.subject, "Seu acesso: seus materiais — Builders Club");
+    assert.match(c.liberado, /^Arsenal de sites e Seu portfólio pronto já estão liberados/);
+  });
+});

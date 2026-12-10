@@ -16,6 +16,7 @@ import { ContratoConteudosModal } from "@/components/contrato-conteudos-modal";
 import { getImpersonationState } from "@/lib/auth/impersonation";
 import { estadoPesquisa } from "@/lib/pesquisa-perfil/repositorio";
 import { PesquisaPerfilModal } from "@/components/pesquisa-perfil-modal";
+import { temMaterialComprado } from "@/lib/entregaveis/compras";
 
 export default async function AppSegmentLayout({
   children,
@@ -73,6 +74,9 @@ export default async function AppSegmentLayout({
           membership: member.membership,
         });
 
+  // F156 — menu "Materiais de apoio" aberto para quem comprou material avulso.
+  const temMateriais = isPaid ? false : await temMaterialComprado(member.user.email);
+
   return (
     <AppShell
       userId={member.user.id}
@@ -81,6 +85,7 @@ export default async function AppSegmentLayout({
       isElite={isElite}
       isVitalicio={isVitalicio}
       isRestrito={isRestritoMembership(member.membership)}
+      temMateriais={temMateriais}
       displayName={member.profile.displayName}
       email={member.user.email}
       avatarUrl={member.profile.avatarUrl}

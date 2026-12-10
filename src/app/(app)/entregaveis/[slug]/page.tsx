@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { requireActiveMemberOrRedirect } from "@/lib/membership/require-member";
 import {
-  requireEliteMemberOrRedirect,
-  requirePaidMemberOrRedirect,
-} from "@/lib/membership/require-member";
-import { hrefPlanos } from "@/lib/membership/capabilities";
-import {
-  entregavelExigeElite,
-  entregavelPorSlug,
-} from "@/lib/entregaveis/catalogo";
+  hrefPlanos,
+  isEliteMembership,
+  isPaidMembership,
+  isRestritoMembership,
+} from "@/lib/membership/capabilities";
+import { entradaContaRestrita } from "@/lib/membership/restrito";
+import { entregavelPorSlug } from "@/lib/entregaveis/catalogo";
+import { podeVerMaterial } from "@/lib/entregaveis/avulsos";
+import { materiaisComprados } from "@/lib/entregaveis/compras";
 import { urlInternaEntregavel } from "@/lib/entregaveis/servir";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -40,12 +42,24 @@ export default async function EntregavelPage({ params }: Props) {
     notFound();
   }
 
-  if (entregavelExigeElite(item)) {
-    await requireEliteMemberOrRedirect(
-      hrefPlanos({ motivo: "materiais-elite", destaque: "elite" }),
+  // F156 — pago pelo plano; free/restrito só o que comprou avulso.
+  const member = await requireActiveMemberOrRedirect({ restritoOk: true });
+  const isPaid = isPaidMembership(member.membership);
+  const acesso = {
+    pago: isPaid,
+    elite: isEliteMembership(member.membership),
+    comprados: isPaid ? new Set<string>() : await materiaisComprados(member.user.email),
+  };
+  if (!podeVerMaterial(item, acesso)) {
+    if (isPaid) {
+      redirect(hrefPlanos({ motivo: "materiais-elite", destaque: "elite" }));
+    }
+    if (acesso.comprados.size > 0) redirect("/entregaveis");
+    redirect(
+      isRestritoMembership(member.membership)
+        ? await entradaContaRestrita(member.user.email)
+        : hrefPlanos({ motivo: "materiais" }),
     );
-  } else {
-    await requirePaidMemberOrRedirect(hrefPlanos({ motivo: "materiais" }));
   }
 
   const src = urlInternaEntregavel(item.pasta);

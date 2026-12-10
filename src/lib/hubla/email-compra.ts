@@ -18,6 +18,11 @@ export function chaveCompraModulo(moduleId: string): string {
   return `modulo:${moduleId}`;
 }
 
+/** F156 — material avulso: uma chave por produto Hubla. */
+export function chaveCompraMaterial(hublaProductId: string): string {
+  return `material:${hublaProductId}`;
+}
+
 export function chaveCompraPlano(plan: PlanoPagoHubla): string {
   return `plano:${plan}`;
 }
