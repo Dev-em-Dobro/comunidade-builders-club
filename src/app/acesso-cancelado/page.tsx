@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { ensureMemberBootstrap } from "@/lib/membership/bootstrap";
 import { isRestritoMembership } from "@/lib/membership/capabilities";
 import { comprasDeModulo } from "@/lib/membership/restrito";
+import { temMaterialComprado } from "@/lib/entregaveis/compras";
 import { NOME_PRODUTO } from "@/lib/produto";
 import { WHATSAPP_SUPORTE_ACESSO_CANCELADO_URL } from "@/lib/suporte";
 import { LogoutButton } from "@/components/logout-button";
@@ -39,7 +40,9 @@ export default async function AcessoCanceladoPage() {
   const cancelado =
     membership.status === "revoked" ||
     (isRestritoMembership(membership) &&
-      (await comprasDeModulo(user.email)).length === 0);
+      (await comprasDeModulo(user.email)).length === 0 &&
+      // F156 — material avulso que ficou segura o acesso (vai para /entregaveis).
+      !(await temMaterialComprado(user.email)));
 
   if (!cancelado) redirect("/");
 

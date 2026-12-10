@@ -35,6 +35,7 @@ const TABS = [
   ["Contatos quentes", "/desafio/contatos"],
   ["Check-in", "/desafio/checkin"],
   ["Ranking", "/desafio/ranking"],
+  ["Premiação", "/desafio/premiacao"],
 ] as const;
 
 export function ChallengeNav({ current, contacts, staff }: { current: string; contacts?: number; staff?: boolean }) {

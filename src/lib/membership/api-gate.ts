@@ -5,6 +5,8 @@ import {
   isEliteMembership,
   isPaidMembership,
 } from "@/lib/membership/capabilities";
+import type { AcessoMateriais } from "@/lib/entregaveis/avulsos";
+import { materiaisComprados } from "@/lib/entregaveis/compras";
 
 /** API: sessão + membership paid (ou staff). */
 export async function membroPagoAtivo(): Promise<boolean> {
@@ -24,4 +26,23 @@ export async function membroEliteAtivo(): Promise<boolean> {
     where: { userId: session.user.id },
   });
   return !!m && isEliteMembership(m);
+}
+
+/**
+ * F156 — API de materiais: `null` sem sessão/membership ativa; senão o que o
+ * membro pode abrir (plano + materiais comprados avulso pelo e-mail).
+ */
+export async function acessoMateriaisDaSessao(): Promise<AcessoMateriais | null> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user?.id) return null;
+  const m = await prisma.membership.findUnique({
+    where: { userId: session.user.id },
+  });
+  if (!m || m.status !== "active") return null;
+  const pago = isPaidMembership(m);
+  return {
+    pago,
+    elite: isEliteMembership(m),
+    comprados: pago ? new Set() : await materiaisComprados(session.user.email),
+  };
 }

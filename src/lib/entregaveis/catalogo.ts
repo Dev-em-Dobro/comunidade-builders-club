@@ -116,6 +116,20 @@ export const ENTREGAVEIS: Entregavel[] = [
     aulaHref: "/aulas/crm-com-ia",
   },
   {
+    // F156 — vendido avulso como order bump do CRM; PRO e Elite também veem.
+    slug: "kit-venda-crm",
+    titulo: "Kit de venda do CRM",
+    descricao:
+      "Do primeiro contato ao contrato: scripts, preço, briefing, contrato e o roteiro para vender o CRM com mensalidade.",
+    pasta: "11-KIT-VENDA-CRM",
+    kitZip: {
+      nomeArquivo: "kit-de-venda-do-crm.zip",
+      pastaInterna: "kit-de-venda-do-crm",
+      arquivos: [],
+      arquivoPronto: "kit-de-venda-do-crm.zip",
+    },
+  },
+  {
     slug: "cms",
     titulo: "Modelo de CMS",
     descricao:

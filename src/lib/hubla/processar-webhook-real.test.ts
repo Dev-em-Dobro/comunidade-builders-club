@@ -39,7 +39,10 @@ let allowed: Map<string, Allowed>;
 /** F126 — módulos vendidos avulso (hublaProductId → moduleId) e compras. */
 let modulosAvulsos: Map<string, string>;
 let compras: Set<string>;
+/** F156 — materiais comprados avulso (`email|slug` → produto Hubla). */
+let materiais: Map<string, string>;
 let falhas: {
+  materialCreate?: boolean;
   allowedUpsert: boolean;
   deliveryUpdate: boolean;
   deliveryLiberar: boolean;
@@ -53,6 +56,7 @@ function resetDb() {
   allowed = new Map();
   modulosAvulsos = new Map();
   compras = new Set();
+  materiais = new Map();
   falhas = { allowedUpsert: false, deliveryUpdate: false, deliveryLiberar: false };
 }
 
@@ -180,6 +184,30 @@ const fakePrisma = {
     deleteMany: async (args: { where: { moduleId: string; email: { in: string[] } } }) => {
       for (const email of args.where.email.in) compras.delete(`${email}|${args.where.moduleId}`);
       return { count: 0 };
+    },
+  },
+  materialPurchase: {
+    createMany: async (args: {
+      data: { email: string; slug: string; hublaProductId: string }[];
+    }) => {
+      if (falhas.materialCreate) throw new Error("falha simulada no material");
+      let count = 0;
+      for (const c of args.data) {
+        const k = `${c.email}|${c.slug}`;
+        if (materiais.has(k)) continue;
+        materiais.set(k, c.hublaProductId);
+        count++;
+      }
+      return { count };
+    },
+    deleteMany: async (args: { where: { email: { in: string[] }; slug: { in: string[] } } }) => {
+      let count = 0;
+      for (const email of args.where.email.in) {
+        for (const slug of args.where.slug.in) {
+          if (materiais.delete(`${email}|${slug}`)) count++;
+        }
+      }
+      return { count };
     },
   },
 };
@@ -363,6 +391,159 @@ describe("processarWebhookHubla — código REAL com Prisma fake", () => {
 
       assert.equal(compras.size, 0);
       assert.ok(allowed.get("club@teste.com"));
+    });
+  });
+
+  describe("F156: order bumps do CRM (materiais avulsos e Pro)", () => {
+    const CRM = "prod-crm";
+    const SITES = "vtG9Fo7VV6o4JfXqwelc";
+    const KIT = "o9plKzKawYpuCU4VE66w";
+    const OFERTA_PRO_BUMP = "wXRjDlyPemlWX8ddBjcO";
+
+    function payloadComBump(
+      email: string,
+      produtos: { id: string; offers: { id: string; isOrderBump?: boolean; amountInCents?: number }[] }[],
+      type = "invoice.payment_succeeded",
+    ) {
+      return {
+        type,
+        version: "2.0.0",
+        event: {
+          product: produtos[0],
+          products: produtos,
+          user: { id: "hubla-user-1", email },
+          invoice: { amountInCents: 34400, currency: "BRL", paidAt: "2026-12-10T12:00:00.000Z" },
+        },
+      };
+    }
+
+    it("compra do Sites prontos libera arsenal-sites e portfolio, sem allowlist nem tier", async () => {
+      const { membershipId } = usuarioFree("free@teste.com");
+      const r = await processar(payloadFatura({ email: "free@teste.com", productId: SITES }), "mat-1");
+      assert.deepEqual(r, { ignorado: false });
+      assert.equal(materiais.get("free@teste.com|arsenal-sites"), SITES);
+      assert.equal(materiais.get("free@teste.com|portfolio"), SITES);
+      assert.equal(materiais.size, 2);
+      assert.equal(allowed.size, 0);
+      assert.equal(memberships.get(membershipId)!.tier, "free");
+      assert.equal(deliveries.get("mat-1")!.status, "processed");
+    });
+
+    it("compra do Kit libera kit-venda-crm (mesmo sem conta)", async () => {
+      await processar(payloadFatura({ email: "semconta@teste.com", productId: KIT }), "mat-2");
+      assert.deepEqual([...materiais.keys()], ["semconta@teste.com|kit-venda-crm"]);
+    });
+
+    it("reembolso e remoção retiram só o material daquele produto", async () => {
+      materiais.set("a@teste.com|kit-venda-crm", KIT);
+      materiais.set("a@teste.com|arsenal-sites", SITES);
+      materiais.set("a@teste.com|portfolio", SITES);
+      compras.add("a@teste.com|mod-crm");
+
+      await processar(
+        { ...payloadFatura({ email: "a@teste.com", productId: KIT }), type: "invoice.refunded" },
+        "mat-3",
+      );
+      assert.equal(materiais.has("a@teste.com|kit-venda-crm"), false);
+      assert.equal(materiais.size, 2);
+      assert.ok(compras.has("a@teste.com|mod-crm"));
+
+      await processar(
+        { ...payloadFatura({ email: "a@teste.com", productId: SITES }), type: "customer.member_removed" },
+        "mat-4",
+      );
+      assert.equal(materiais.size, 0);
+    });
+
+    it("produto do Club tem precedência sobre o mapa de materiais", async () => {
+      usuarioFree("club@teste.com");
+      await processar(payloadFatura({ email: "club@teste.com" }), "mat-5");
+      assert.equal(materiais.size, 0);
+      assert.ok(allowed.get("club@teste.com"));
+    });
+
+    it("bump em evento separado (outra chave): CRM e Kit liberam cada um", async () => {
+      modulosAvulsos.set(CRM, "mod-crm");
+      await processar(payloadFatura({ email: "b@teste.com", productId: CRM }), "fat-1-offer-1");
+      await processar(payloadFatura({ email: "b@teste.com", productId: KIT }), "fat-1-offer-2");
+      assert.ok(compras.has("b@teste.com|mod-crm"));
+      assert.ok(materiais.has("b@teste.com|kit-venda-crm"));
+    });
+
+    it("CRM + Kit + Sites no mesmo evento: módulo e materiais, sem um anular o outro", async () => {
+      modulosAvulsos.set(CRM, "mod-crm");
+      const r = await processar(
+        payloadComBump("c@teste.com", [
+          { id: CRM, offers: [{ id: "o-crm-97" }] },
+          { id: KIT, offers: [{ id: "o-kit", isOrderBump: true }] },
+          { id: SITES, offers: [{ id: "o-sites", isOrderBump: true }] },
+        ]),
+        "mat-6",
+      );
+      assert.deepEqual(r, { ignorado: false });
+      assert.ok(compras.has("c@teste.com|mod-crm"));
+      assert.deepEqual([...materiais.keys()].sort(), [
+        "c@teste.com|arsenal-sites",
+        "c@teste.com|kit-venda-crm",
+        "c@teste.com|portfolio",
+      ]);
+      assert.equal(allowed.size, 0);
+      assert.equal(deliveries.get("mat-6")!.status, "processed");
+    });
+
+    it("CRM + Pro a R$ 197 no mesmo evento: módulo e plano PRO com o valor do bump", async () => {
+      modulosAvulsos.set(CRM, "mod-crm");
+      const { membershipId } = usuarioFree("d@teste.com");
+      const r = await repo.processarWebhookHubla(
+        payloadComBump("d@teste.com", [
+          { id: CRM, offers: [{ id: "o-crm-147", amountInCents: 14700 }] },
+          { id: PRODUTO, offers: [{ id: OFERTA_PRO_BUMP, isOrderBump: true, amountInCents: 19700 }] },
+        ]),
+        {
+          productPlanMap,
+          offerPlanMap: new Map([[OFERTA_PRO_BUMP, "pro" as const]]),
+          idempotencyKey: "mat-7",
+          eventType: "invoice.payment_succeeded",
+          recebidoEm: RECEBIDO_EM,
+        },
+      );
+      assert.deepEqual(r, { ignorado: false, conversao: true });
+      assert.ok(compras.has("d@teste.com|mod-crm"));
+      const m = memberships.get(membershipId)!;
+      assert.equal(m.tier, "pro");
+      assert.equal(m.valorCentavos, 19700);
+      assert.ok(allowed.get("d@teste.com"));
+    });
+
+    it("falha num item não impede o outro; entrega fica error e o reenvio completa", async () => {
+      modulosAvulsos.set(CRM, "mod-crm");
+      falhas.materialCreate = true;
+      const payload = payloadComBump("e@teste.com", [
+        { id: CRM, offers: [{ id: "o-crm" }] },
+        { id: KIT, offers: [{ id: "o-kit", isOrderBump: true }] },
+      ]);
+      await silenciarConsoleError(() =>
+        assert.rejects(() => processar(payload, "mat-8"), /falha simulada no material/),
+      );
+      assert.ok(compras.has("e@teste.com|mod-crm"));
+      assert.equal(deliveries.get("mat-8")!.status, "error");
+
+      falhas.materialCreate = false;
+      await processar(payload, "mat-8");
+      assert.ok(materiais.has("e@teste.com|kit-venda-crm"));
+      assert.equal(deliveries.get("mat-8")!.status, "processed");
+    });
+
+    it("evento só com produtos desconhecidos fica ignored", async () => {
+      const r = await processar(
+        payloadComBump("f@teste.com", [
+          { id: "x", offers: [{ id: "ox" }] },
+          { id: "y", offers: [{ id: "oy" }] },
+        ]),
+        "mat-9",
+      );
+      assert.equal(r.ignorado, true);
+      assert.equal(deliveries.get("mat-9")!.status, "ignored");
     });
   });
 

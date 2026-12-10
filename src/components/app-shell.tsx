@@ -15,6 +15,7 @@ export function AppShell({
   isElite,
   isVitalicio = false,
   isRestrito = false,
+  temMateriais = false,
   displayName,
   email,
   avatarUrl,
@@ -28,6 +29,8 @@ export function AppShell({
   isVitalicio?: boolean;
   /** F128 — conta restrita ao módulo comprado. */
   isRestrito?: boolean;
+  /** F156 — free/restrito com material comprado avulso. */
+  temMateriais?: boolean;
   displayName: string;
   /** F062 — exibido no topo do popup da pill do usuário. */
   email: string;
@@ -44,6 +47,7 @@ export function AppShell({
       isElite={isElite}
       isVitalicio={isVitalicio}
       isRestrito={isRestrito}
+      temMateriais={temMateriais}
       orionUrl={urlOrionApp()}
       unread={0}
       spaces={EMPTY_SPACES}

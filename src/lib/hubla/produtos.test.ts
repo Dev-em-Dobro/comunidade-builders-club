@@ -276,3 +276,23 @@ describe("offerIdsDoEvento — F053", () => {
     assert.deepEqual(ids, [OFFER_PRO]);
   });
 });
+
+describe("F156 — Pro a R$ 197 (order bump do CRM)", () => {
+  it("oferta wXRjDlyPemlWX8ddBjcO dá PRO sem depender de env", () => {
+    const antes = process.env.HUBLA_OFFER_ID_PRO;
+    delete process.env.HUBLA_OFFER_ID_PRO;
+    try {
+      assert.equal(mapaOfertasHubla().get("wXRjDlyPemlWX8ddBjcO"), "pro");
+    } finally {
+      if (antes !== undefined) process.env.HUBLA_OFFER_ID_PRO = antes;
+    }
+  });
+
+  it("bump marcado isOrderBump sozinho no item ainda é lido como a oferta", () => {
+    const evento = {
+      products: [{ id: "VL3e0iDO3A32SyjJWr9S", offers: [{ id: "wXRjDlyPemlWX8ddBjcO", isOrderBump: true }] }],
+    };
+    const ids = offerIdsDoEvento(evento);
+    assert.deepEqual(ids, ["wXRjDlyPemlWX8ddBjcO"]);
+  });
+});
