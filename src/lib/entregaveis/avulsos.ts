@@ -15,15 +15,35 @@ export const MATERIAIS_POR_PRODUTO_HUBLA: Readonly<Record<string, readonly strin
   [HUBLA_PRODUCT_ID_KIT_VENDA_CRM]: ["kit-venda-crm"],
 };
 
-/** Slugs vendidos por este produto, ou `null` se ele não vende material. */
+/**
+ * `legacyId` da Hubla → id do produto. O `invoice.payment_succeeded` traz o
+ * CRM e os bumps juntos em `products[]`, mas com o legacyId; o
+ * `customer.member_added` de cada produto traz o id. Os dois liberam o mesmo
+ * material e usam a mesma chave de e-mail (visto na compra de teste de 10/12).
+ */
+const PRODUTO_POR_LEGACY_ID: Readonly<Record<string, string>> = {
+  "7Z6kd8dWtrESTmtK6m1F": HUBLA_PRODUCT_ID_SITES_PRONTOS,
+  IGJMjFL1JsEtwyyrxgKs: HUBLA_PRODUCT_ID_KIT_VENDA_CRM,
+};
+
+function temChave(obj: object, chave: string): boolean {
+  return Object.prototype.hasOwnProperty.call(obj, chave);
+}
+
+/** Id do produto de material (resolve legacyId), ou `null` se não vende material. */
+export function produtoDeMaterialHubla(productId: string | null | undefined): string | null {
+  const id = productId?.trim();
+  if (!id) return null;
+  const canonico = temChave(PRODUTO_POR_LEGACY_ID, id) ? PRODUTO_POR_LEGACY_ID[id]! : id;
+  return temChave(MATERIAIS_POR_PRODUTO_HUBLA, canonico) ? canonico : null;
+}
+
+/** Slugs vendidos por este produto (id ou legacyId), ou `null` se ele não vende material. */
 export function materiaisDoProdutoHubla(
   productId: string | null | undefined,
 ): readonly string[] | null {
-  const id = productId?.trim();
-  if (!id) return null;
-  return Object.prototype.hasOwnProperty.call(MATERIAIS_POR_PRODUTO_HUBLA, id)
-    ? MATERIAIS_POR_PRODUTO_HUBLA[id]!
-    : null;
+  const id = produtoDeMaterialHubla(productId);
+  return id ? MATERIAIS_POR_PRODUTO_HUBLA[id]! : null;
 }
 
 /** Títulos dos materiais (para o e-mail de acesso), na ordem do mapa. */

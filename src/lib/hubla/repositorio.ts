@@ -19,7 +19,11 @@ import { mapaOfertasHubla, mapaProdutosHubla, type PlanoPagoHubla } from "./prod
 import { aplicarAulaAvulsa, interpretarAulaAvulsa, moduloDaAulaAvulsa } from "./aula-avulsa";
 import { aplicarMaterialAvulso } from "./material-avulso";
 import { itensDoPayload } from "./itens";
-import { materiaisDoProdutoHubla, titulosDosMateriais } from "@/lib/entregaveis/avulsos";
+import {
+  materiaisDoProdutoHubla,
+  produtoDeMaterialHubla,
+  titulosDosMateriais,
+} from "@/lib/entregaveis/avulsos";
 import {
   CHAVES_COMPRA_PLANO,
   avisarCompra,
@@ -597,9 +601,11 @@ async function processarItemHubla(
   const produtoDoClub =
     !!productId && (ctx.productPlanMap ?? mapaProdutosHubla()).has(productId);
   const modulo = produtoDoClub ? null : await moduloDaAulaAvulsa(productId);
-  const materiais = produtoDoClub || modulo ? null : materiaisDoProdutoHubla(productId);
+  // F156 — id canônico (o evento da fatura traz o legacyId).
+  const produtoMaterial = produtoDoClub || modulo ? null : produtoDeMaterialHubla(productId);
+  const materiais = produtoMaterial ? materiaisDoProdutoHubla(produtoMaterial) : null;
 
-  if (modulo || (materiais && productId)) {
+  if (modulo || (materiais && produtoMaterial)) {
     const acaoAvulsa = interpretarAulaAvulsa(payload);
     const membershipId = await buscarMembershipIdPorEmail(email);
     if (acaoAvulsa.acao === "ignorar") {
@@ -622,9 +628,9 @@ async function processarItemHubla(
       } else {
         await esquecerAvisoCompra(acaoAvulsa.emails, [chave]);
       }
-    } else if (materiais && productId) {
-      await aplicarMaterialAvulso(productId, materiais, acaoAvulsa);
-      const chave = chaveCompraMaterial(productId);
+    } else if (materiais && produtoMaterial) {
+      await aplicarMaterialAvulso(produtoMaterial, materiais, acaoAvulsa);
+      const chave = chaveCompraMaterial(produtoMaterial);
       if (acaoAvulsa.acao === "liberar") {
         await avisarCompra(acaoAvulsa.emails, chave, {
           tipo: "material",
