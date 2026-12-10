@@ -51,9 +51,11 @@ export default async function AulasPage() {
       mapModule(mod, completed, false, purchased, restrito, garantia.curto),
     ),
     temCompra,
-    // F154 — conta restrita: o curso comprado no topo, antes dos bloqueados.
-    { compradoPrimeiro: restrito },
   );
+  // F154 — conta restrita: "Seus cursos" (comprados) em cima e "Outros
+  // treinamentos" embaixo, com Fundamentos e Prepare seu ambiente lado a lado.
+  const seus = restrito ? catalog.filter(temCompra) : [];
+  const outros = seus.length > 0 ? catalog.filter((m) => !temCompra(m)) : catalog;
 
   return (
     <div className="feed-wrap-wide">
@@ -65,7 +67,7 @@ export default async function AulasPage() {
           ? "Escolha um módulo para ver as aulas."
           : restrito
             ? purchased.size > 0
-              ? "O módulo que você comprou está liberado logo no início. PRO e Elite abrem o resto da formação — nicho, prospecção, abordagem e fechamento."
+              ? "Seu curso está liberado logo abaixo. PRO e Elite abrem os outros treinamentos — nicho, prospecção, abordagem e fechamento."
               : "PRO e Elite abrem a formação completa — nicho, prospecção, abordagem e fechamento."
           : purchased.size > 0
             ? "A aula que você comprou está liberada logo no início. PRO e Elite abrem o resto da formação — nicho, prospecção, abordagem e fechamento."
@@ -85,6 +87,21 @@ export default async function AulasPage() {
             description="Os administradores vão liberar as aulas em breve."
           />
         </div>
+      ) : seus.length > 0 ? (
+        <>
+          <h2 className="mt-8 font-[family-name:var(--font-outfit)] text-xl font-semibold">
+            {seus.length === 1 ? "Seu curso" : "Seus cursos"}
+          </h2>
+          <div className="-mt-4">
+            <AulasCatalog modules={seus} isPaid={isPaid} />
+          </div>
+          <h2 className="mt-12 font-[family-name:var(--font-outfit)] text-xl font-semibold">
+            Outros treinamentos
+          </h2>
+          <div className="-mt-4">
+            <AulasCatalog modules={outros} isPaid={isPaid} />
+          </div>
+        </>
       ) : (
         <AulasCatalog modules={catalog} isPaid={isPaid} />
       )}
