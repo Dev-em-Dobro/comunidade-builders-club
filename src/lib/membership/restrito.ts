@@ -15,7 +15,7 @@ export type CompraDeModulo = { slug: string; published: boolean };
 /** Decide a entrada a partir dos slugs dos módulos comprados e publicados. */
 export function entradaPorModulos(slugs: readonly string[]): string {
   if (slugs.length === 0) return ENTRADA_SEM_MODULO;
-  if (slugs.length === 1) return `/aulas/${slugs[0]}`;
+  // F154 — com 1 módulo também cai na listagem, com ele no topo.
   return ENTRADA_VARIOS_MODULOS;
 }
 

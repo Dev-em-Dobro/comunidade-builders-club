@@ -4,8 +4,6 @@ import {
   isPaidMembership,
   isRestritoMembership,
 } from "@/lib/membership/capabilities";
-import { entradaContaRestrita } from "@/lib/membership/restrito";
-import { AULAS_FREE_HREF } from "@/lib/aulas/access";
 import {
   filtrarAulasSoCompradores,
   listBoughtModuleIds,
@@ -16,6 +14,7 @@ import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { EmptyState } from "@/components/empty-state";
 import { AulaBreadcrumb } from "@/components/aula-breadcrumb";
+import { CursoBloqueado } from "@/components/curso-bloqueado";
 import {
   findModuleBySlug,
   findModulePath,
@@ -25,10 +24,12 @@ import {
 
 type Props = {
   params: Promise<{ moduleSlug: string }>;
+  searchParams: Promise<{ bloqueado?: string }>;
 };
 
-export default async function AulasModulePage({ params }: Props) {
+export default async function AulasModulePage({ params, searchParams }: Props) {
   const { moduleSlug } = await params;
+  const { bloqueado } = await searchParams;
   const member = await requireActiveMemberOrRedirect({ restritoOk: true });
   const isPaid = isPaidMembership(member.membership);
   const restrito = isRestritoMembership(member.membership);
@@ -56,14 +57,16 @@ export default async function AulasModulePage({ params }: Props) {
   const mod = findModuleBySlug(catalog, moduleSlug);
   if (!mod) notFound();
 
-  const first = flattenLessons(mod)[0];
-  // F128 — o card já traz o que vale para esta conta (gratuito, comprado ou
-  // nenhum dos dois, no caso da restrita). Conta restrita volta para a entrada
-  // dela; se a entrada for esta mesma página, cai em Aulas.
+  const aulas = flattenLessons(mod);
+  const first = aulas[0];
+  // F154 — sem plano pago e sem nenhuma aula liberada aqui: página que explica
+  // o curso e leva aos planos. `?bloqueado=1` vem da aula travada e mostra a
+  // página direto (sem redirecionar de novo, nunca dá loop).
   if (first && !isPaid && !mod.freeAccess) {
-    if (!restrito) redirect(AULAS_FREE_HREF);
-    const entrada = await entradaContaRestrita(member.user.email);
-    redirect(entrada === `/aulas/${moduleSlug}` ? "/aulas" : entrada);
+    const liberada = aulas.find((l) => l.freeAccess);
+    if (!liberada || bloqueado) return <CursoBloqueado mod={mod} />;
+    // F128 — o card já traz o que vale para esta conta (gratuito ou comprado).
+    redirect(`/aulas/${liberada.moduleSlug}/${liberada.slug}`);
   }
   if (first) {
     redirect(`/aulas/${first.moduleSlug}/${first.slug}`);

@@ -8,9 +8,7 @@ import {
   isPaidMembership,
   isRestritoMembership,
 } from "@/lib/membership/capabilities";
-import { entradaContaRestrita } from "@/lib/membership/restrito";
 import {
-  AULAS_FREE_HREF,
   canWatchLesson,
   lessonVideoId,
   versaoAulaSoCompradores,
@@ -80,12 +78,8 @@ export default async function LessonPage({ params }: Props) {
   const canWatch =
     canWatchLesson(isPaid, lesson.module, purchased, restrito) && !bloqueadoCrm;
   if (!canWatch && !bloqueadoCrm) {
-    // F128 — conta restrita volta para o módulo dela, não para a aula gratuita.
-    redirect(
-      restrito
-        ? await entradaContaRestrita(member.user.email)
-        : AULAS_FREE_HREF,
-    );
+    // F154 — aula travada abre a página que explica o curso dela.
+    redirect(`/aulas/${moduleSlug}?bloqueado=1`);
   }
   // F143 — aula de comprador: PRO/Elite (comprou ou não) vê a outra versão.
   const versao = versaoAulaSoCompradores(

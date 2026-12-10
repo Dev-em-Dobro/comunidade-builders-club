@@ -71,8 +71,8 @@ describe("nasceRestrita — F128", () => {
 });
 
 describe("entradaPorModulos — F128", () => {
-  it("um módulo: cai direto nele", () => {
-    assert.equal(entradaPorModulos(["crm-com-ia"]), "/aulas/crm-com-ia");
+  it("um módulo: cai no catálogo, com ele no topo (F154)", () => {
+    assert.equal(entradaPorModulos(["crm-com-ia"]), "/aulas");
   });
 
   it("mais de um: cai no catálogo", () => {
@@ -89,10 +89,10 @@ describe("entradaPorCompras — F135", () => {
     assert.equal(entradaPorCompras([]), "/acesso-cancelado");
   });
 
-  it("compra publicada: cai direto no módulo", () => {
+  it("compra publicada: cai no catálogo (F154)", () => {
     assert.equal(
       entradaPorCompras([{ slug: "crm-com-ia", published: true }]),
-      "/aulas/crm-com-ia",
+      "/aulas",
     );
   });
 
@@ -109,7 +109,7 @@ describe("entradaPorCompras — F135", () => {
         { slug: "velho", published: false },
         { slug: "crm-com-ia", published: true },
       ]),
-      "/aulas/crm-com-ia",
+      "/aulas",
     );
   });
 });
