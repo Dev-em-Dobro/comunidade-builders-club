@@ -265,6 +265,9 @@ já foi conquistado e **como ganhar**, em passos concretos:
 Só troféus: **1º, 2º e 3º lugar do ranking geral** dos 45 dias ganham troféu.
 Não há prêmio por marco semanal, primeiro cliente ou constância — selos e
 pontos continuam, mas não dão prêmio. A aba Hoje mostra só essa regra.
+Em 10/12 (F155): o **1º lugar** ganha, além do troféu, **R$ 500 para investir
+em ferramentas de IA**. 2º e 3º seguem só com troféu. A premiação ganha aba
+própria (`/desafio/premiacao`).
 
 `: item com cadeado → modal de upgrade (padrão F041).
 - `paid` não inscrito: página de apresentação + "Quero participar".
@@ -283,6 +286,7 @@ pontos continuam, mas não dão prêmio. A aba Hoje mostra só essa regra.
 | `/desafio/contatos` | Contatos quentes: lista + funil, ações rápidas de status e retorno |
 | `/desafio/checkin` | Check-in da semana e histórico |
 | `/desafio/ranking` | Ranking da semana e geral, selos |
+| `/desafio/premiacao` | Premiação: foto dos troféus e prêmio de cada posição (F155) |
 
 Missões diárias, metas, fases e textos do calendário ficam versionados no repo
 (`src/lib/desafio/calendario.ts`), conforme o roteiro do desafio (texto curto de
@@ -290,7 +294,7 @@ cada dia do canvas de design; dias marcados como `leve` = pausa/opcional).
 
 Detalhes de tela:
 - Abas internas: Hoje · Calendário · Contatos quentes (N) · Check-in · Ranking
-  (Ranking entra com a fatia C).
+  · Premiação (Ranking entra com a fatia C; Premiação com o F155).
 - Farol sempre com texto: verde "Em dia", amarelo "Atenção", vermelho "Atrasado".
 - Fase concluída aparece em verde com estrela na faixa de fases do Hoje.
 - Na fatia A, frias aparecem como "Integração com o Orion em breve" e o marco

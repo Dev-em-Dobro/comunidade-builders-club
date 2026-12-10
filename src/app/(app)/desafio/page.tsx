@@ -262,7 +262,7 @@ function Presentation({ status, reason, open, staff }: {
         </ol>
         <div className="space-y-2 rounded-xl border border-border bg-accent/5 px-4 py-4">
           <p className="text-[15px] font-semibold">Premiação</p>
-          <p className="text-sm leading-relaxed">O <strong>1º, o 2º e o 3º lugar do ranking geral</strong> dos 45 dias ganham troféu.</p>
+          <p className="text-sm leading-relaxed">O <strong>1º, o 2º e o 3º lugar do ranking geral</strong> dos 45 dias ganham troféu. O <strong>1º lugar</strong> também recebe <strong>R$ 500 para investir em ferramentas de IA</strong>.</p>
         </div>
         {staff && <Link className={link} href="/admin/desafio">Painel da equipe →</Link>}
       </section>
