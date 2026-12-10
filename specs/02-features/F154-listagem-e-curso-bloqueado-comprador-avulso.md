@@ -29,11 +29,17 @@ Pedido do Roberto em 2026-12-10, testando a compra do Edição Rápida com IA:
 | só de módulo despublicado | `/planos` | `/planos` (sem mudança) |
 | nenhuma (reembolso, F135) | `/acesso-cancelado` | sem mudança |
 
-### Ordem do catálogo para a conta restrita
+### Listagem da conta restrita
 
-O módulo comprado vem **antes** de Fundamentos e Prepare seu ambiente
-(que para ela estão bloqueados). Para as outras contas a ordem da F145
-fica igual: Fundamentos, Prepare seu ambiente, módulo comprado, banco.
+Em duas seções (ajuste do Roberto em 2026-12-10, vendo no HML):
+
+1. **Seu curso / Seus cursos**: os módulos comprados, liberados.
+2. **Outros treinamentos**: o resto, bloqueado, na ordem da F145:
+   Fundamentos à esquerda e Prepare seu ambiente à direita (lado a lado,
+   em destaque), depois os demais em grade.
+
+Sem compra publicada, a listagem fica numa seção só, como antes. Para as
+outras contas nada muda.
 
 ### Página do curso bloqueado
 
@@ -59,8 +65,8 @@ módulo dela (antes: aula gratuita ou entrada da restrita).
 
 ## Critérios
 
-- [ ] Conta restrita com 1 compra entra em `/aulas`, com o curso comprado no topo, liberado
-- [ ] Os outros cursos aparecem embaixo, com cadeado
+- [ ] Conta restrita com 1 compra entra em `/aulas`, com "Seu curso" no topo, liberado
+- [ ] Embaixo, "Outros treinamentos": Fundamentos e Prepare seu ambiente lado a lado, depois o resto, com cadeado
 - [ ] Conta restrita clicando num curso bloqueado vê a página explicativa, não volta ao curso comprado
 - [ ] Conta gratuita clicando num curso pago vê a mesma página
 - [ ] Botão da página leva para `/planos`
