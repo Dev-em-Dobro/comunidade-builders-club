@@ -69,6 +69,14 @@ casos funcionam:
 - A entrega (`hubla_webhook_delivery`) continua uma por evento: o claim já
   cobre todos os itens dele.
 
+**Formato real (compra de teste de 2026-12-10, checkout R$ 147 + Kit):** a
+Hubla manda os dois. Um `customer.member_added` por produto, com o id do
+produto (`o9plKzKawYpuCU4VE66w`), e um `invoice.payment_succeeded` com CRM e
+Kit juntos em `products[]`, mas com o **legacyId** de cada produto
+(`IGJMjFL1JsEtwyyrxgKs` para o Kit, `7Z6kd8dWtrESTmtK6m1F` para os Sites). O
+mapa aceita os dois ids e grava/avisa sempre com o id do produto, então o
+material é liberado uma vez e o e-mail sai uma vez.
+
 ### 4. E-mail de acesso (F127)
 
 Chave própria por produto: `material:<hubla_product_id>`. O texto diz quais

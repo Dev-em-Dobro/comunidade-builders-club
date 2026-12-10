@@ -534,6 +534,25 @@ describe("processarWebhookHubla — código REAL com Prisma fake", () => {
       assert.equal(deliveries.get("mat-8")!.status, "processed");
     });
 
+    it("formato real (10/12): fatura com legacyId + member_added com id → um material, uma chave", async () => {
+      modulosAvulsos.set("gnAB3pdoYNfkfYiE6geW", "mod-crm");
+      await processar(
+        payloadFatura({ email: "g@teste.com", productId: KIT, offerId: "Fr5xnKAMSvY9peHHVItg" }),
+        "real-member-added",
+      );
+      await processar(
+        payloadComBump("g@teste.com", [
+          { id: "gnAB3pdoYNfkfYiE6geW", offers: [{ id: "kGDZ0AGMFfpBeZNHGxDU", isOrderBump: false }] },
+          { id: "IGJMjFL1JsEtwyyrxgKs", offers: [{ id: "Fr5xnKAMSvY9peHHVItg", isOrderBump: true }] },
+        ]),
+        "real-fatura",
+      );
+      assert.ok(compras.has("g@teste.com|mod-crm"));
+      assert.equal(materiais.get("g@teste.com|kit-venda-crm"), KIT);
+      assert.equal(materiais.size, 1);
+      assert.equal(deliveries.get("real-fatura")!.erro, null);
+    });
+
     it("evento só com produtos desconhecidos fica ignored", async () => {
       const r = await processar(
         payloadComBump("f@teste.com", [
