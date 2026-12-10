@@ -8,6 +8,7 @@ import {
   MATERIAIS_POR_PRODUTO_HUBLA,
   materiaisDoProdutoHubla,
   podeServirPasta,
+  produtoDeMaterialHubla,
   podeVerMaterial,
   temAcessoAMateriais,
   titulosDosMateriais,
@@ -33,6 +34,12 @@ describe("F156 — mapa produto Hubla → materiais", () => {
   it("Kit de venda libera kit-venda-crm", () => {
     assert.deepEqual(materiaisDoProdutoHubla(" o9plKzKawYpuCU4VE66w "), ["kit-venda-crm"]);
     assert.equal(HUBLA_PRODUCT_ID_KIT_VENDA_CRM, "o9plKzKawYpuCU4VE66w");
+  });
+
+  it("legacyId do evento da fatura resolve para o mesmo produto", () => {
+    assert.deepEqual(materiaisDoProdutoHubla("IGJMjFL1JsEtwyyrxgKs"), ["kit-venda-crm"]);
+    assert.deepEqual(materiaisDoProdutoHubla("7Z6kd8dWtrESTmtK6m1F"), ["arsenal-sites", "portfolio"]);
+    assert.equal(produtoDeMaterialHubla("IGJMjFL1JsEtwyyrxgKs"), HUBLA_PRODUCT_ID_KIT_VENDA_CRM);
   });
 
   it("produto desconhecido, vazio ou do protótipo não vende material", () => {
