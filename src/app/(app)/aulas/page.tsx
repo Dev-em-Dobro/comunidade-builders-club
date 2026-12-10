@@ -51,6 +51,8 @@ export default async function AulasPage() {
       mapModule(mod, completed, false, purchased, restrito, garantia.curto),
     ),
     temCompra,
+    // F154 — conta restrita: o curso comprado no topo, antes dos bloqueados.
+    { compradoPrimeiro: restrito },
   );
 
   return (

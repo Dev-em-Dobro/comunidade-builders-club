@@ -41,6 +41,19 @@ describe("módulos de entrada — F145 / F146", () => {
     ]);
   });
 
+  it("F154 — conta restrita: o comprado vem antes de tudo", () => {
+    const ordem = ordenarCatalogo(mods, (m) => m.slug === "crm-com-ia", {
+      compradoPrimeiro: true,
+    }).map((m) => m.slug);
+    assert.deepEqual(ordem, [
+      "crm-com-ia",
+      MODULO_FUNDAMENTOS_SLUG,
+      MODULO_AMBIENTE_SLUG,
+      "fase-1-do-zero-ao-primeiro-sim",
+      "claude-code",
+    ]);
+  });
+
   it("não muda a lista recebida", () => {
     const copia = [...mods];
     ordenarCatalogo(mods);

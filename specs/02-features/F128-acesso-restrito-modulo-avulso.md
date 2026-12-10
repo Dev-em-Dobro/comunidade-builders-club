@@ -63,8 +63,8 @@ Contas que já existem ficam com `false`. Ninguém perde acesso na migração.
 **Entrada da conta** (para onde ela vai ao logar e quando tenta uma rota
 fechada):
 
-- 1 módulo comprado → página desse módulo;
-- mais de 1 → `/aulas`;
+- 1 ou mais módulos comprados → `/aulas` (até a F154, 1 módulo ia direto
+  para a página dele);
 - nenhum (reembolsou) → `/planos`.
 
 O redirecionamento da F048 para Boas-vindas não vale para conta restrita.
@@ -101,8 +101,8 @@ O bloqueio vale na página, não só no menu.
 
 ## Critérios
 
-- [ ] Compra do CRM + primeiro login com e-mail novo: cai na página do módulo
-- [ ] Conta restrita abrindo `/`, um space, um post ou `/metodo` volta para o módulo
+- [ ] Compra do CRM + primeiro login com e-mail novo: cai em `/aulas` (F154)
+- [ ] Conta restrita abrindo `/`, um space, um post ou `/metodo` volta para `/aulas`
 - [ ] Conta restrita abrindo aula de módulo gratuito ou pago pelo endereço é bloqueada
 - [ ] `/aulas` mostra só o módulo comprado aberto
 - [ ] Conta gratuita antiga que compra o CRM mantém feed, espaços e aulas gratuitas

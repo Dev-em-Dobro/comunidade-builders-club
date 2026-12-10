@@ -16,12 +16,16 @@ export function ehModuloDestaque(slug: string): boolean {
 /**
  * Fundamentos, depois Prepare seu ambiente, depois o módulo comprado avulso
  * (F126), depois a ordem do banco. `sort` é estável, então o resto não muda.
+ * F154 — `compradoPrimeiro` (conta restrita): o comprado vem antes de tudo,
+ * porque para ela Fundamentos e Prepare seu ambiente estão bloqueados.
  */
 export function ordenarCatalogo<T extends { slug: string }>(
   mods: T[],
   comprado: (mod: T) => boolean = () => false,
+  { compradoPrimeiro = false }: { compradoPrimeiro?: boolean } = {},
 ): T[] {
   const peso = (mod: T): number => {
+    if (compradoPrimeiro && comprado(mod)) return 100;
     const topo = ORDEM_TOPO.indexOf(mod.slug);
     if (topo >= 0) return 10 - topo;
     return comprado(mod) ? 1 : 0;
