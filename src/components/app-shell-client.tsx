@@ -611,6 +611,7 @@ function ShellInner({
   notifPreview,
   simulatingEmail = null,
   desafioSubtitle = "",
+  temMateriais = false,
 }: {
   children: React.ReactNode;
   displayName: string;
@@ -619,6 +620,8 @@ function ShellInner({
   isPaid: boolean;
   isElite: boolean;
   isVitalicio?: boolean;
+  /** F156 — free/restrito com material comprado avulso: menu aberto. */
+  temMateriais?: boolean;
   orionUrl: string;
   unread: number;
   spaces: SpaceLink[];
@@ -666,7 +669,7 @@ function ShellInner({
           <div className="my-3 border-t border-border" />
           <SpaceNav spaces={spaces} isPaid={isPaid} />
           <div className="my-3 border-t border-border" />
-          <MateriaisLink locked={!isPaid} />
+          <MateriaisLink locked={!isPaid && !temMateriais} />
         </div>
         <SidebarFooter
           unread={unread}
@@ -721,7 +724,7 @@ function ShellInner({
               />
               <div className="my-3 border-t border-border" />
               <MateriaisLink
-                locked={!isPaid}
+                locked={!isPaid && !temMateriais}
                 onNavigate={() => setDrawerOpen(false)}
               />
             </div>
@@ -811,6 +814,7 @@ export function AppShellClient({
   isElite,
   isVitalicio = false,
   isRestrito = false,
+  temMateriais = false,
   orionUrl,
   unread,
   spaces: initialSpaces,
@@ -829,6 +833,8 @@ export function AppShellClient({
   isVitalicio?: boolean;
   /** F128 — conta restrita ao módulo comprado. */
   isRestrito?: boolean;
+  /** F156 — free/restrito com material comprado avulso. */
+  temMateriais?: boolean;
   orionUrl: string;
   unread: number;
   spaces: SpaceLink[];
@@ -900,6 +906,7 @@ export function AppShellClient({
         notifPreview={notifPreview}
         simulatingEmail={simulatingEmail}
         desafioSubtitle={desafioSubtitle}
+        temMateriais={temMateriais}
       >
         {children}
       </ShellInner>

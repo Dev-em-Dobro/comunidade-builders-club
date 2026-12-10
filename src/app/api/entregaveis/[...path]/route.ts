@@ -1,18 +1,14 @@
 // F019 — serve entregáveis para membership active.
+// F156 — pago vê pelo plano; free/restrito só o que comprou avulso.
 
 import { NextRequest, NextResponse } from "next/server";
-import {
-  entregavelExigeElite,
-  entregavelPorPasta,
-} from "@/lib/entregaveis/catalogo";
+import { entregavelPorPasta } from "@/lib/entregaveis/catalogo";
+import { podeServirPasta } from "@/lib/entregaveis/avulsos";
 import {
   lerArquivoEntregavel,
   sanitizarCorpoEntregavel,
 } from "@/lib/entregaveis/servir";
-import {
-  membroEliteAtivo,
-  membroPagoAtivo,
-} from "@/lib/membership/api-gate";
+import { acessoMateriaisDaSessao } from "@/lib/membership/api-gate";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -20,16 +16,22 @@ export const runtime = "nodejs";
 type Params = { params: Promise<{ path: string[] }> };
 
 export async function GET(_request: NextRequest, { params }: Params) {
-  if (!(await membroPagoAtivo())) {
+  const acesso = await acessoMateriaisDaSessao();
+  if (!acesso) {
     return NextResponse.json({ erro: "Não autorizado" }, { status: 401 });
   }
 
   const { path } = await params;
   const pastaRaiz = path[0];
   const item = pastaRaiz ? entregavelPorPasta(pastaRaiz) : undefined;
-  if (item && entregavelExigeElite(item) && !(await membroEliteAtivo())) {
+  if (!podeServirPasta(item, pastaRaiz, acesso)) {
     return NextResponse.json(
-      { erro: "Disponível no plano Elite" },
+      {
+        erro:
+          acesso.pago && item?.eliteOnly
+            ? "Disponível no plano Elite"
+            : "Disponível no plano PRO",
+      },
       { status: 403 },
     );
   }

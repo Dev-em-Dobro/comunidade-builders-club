@@ -154,3 +154,18 @@ describe("canWatchLesson com conta restrita — F128", () => {
     assert.equal(canWatchLesson(false, { id: "site", freeAccess: false }, comprado, true), false);
   });
 });
+
+describe("entradaPorCompras — F156 (material avulso)", () => {
+  it("sem módulo mas com material → /entregaveis (não acesso cancelado)", () => {
+    assert.equal(entradaPorCompras([], true), "/entregaveis");
+    assert.equal(entradaPorCompras([]), "/acesso-cancelado");
+  });
+
+  it("só módulo despublicado + material → /entregaveis", () => {
+    assert.equal(entradaPorCompras([{ slug: "x", published: false }], true), "/entregaveis");
+  });
+
+  it("módulo publicado continua indo para /aulas", () => {
+    assert.equal(entradaPorCompras([{ slug: "crm-com-ia", published: true }], true), "/aulas");
+  });
+});

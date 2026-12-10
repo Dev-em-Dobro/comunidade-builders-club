@@ -517,6 +517,20 @@ model ModulePurchase {
   @@map("module_purchase")
 }
 
+/// F156 — material de apoio comprado avulso (order bump do CRM). Por e-mail:
+/// a compra chega antes da conta. `slug` é do catálogo estático (src/lib/entregaveis).
+model MaterialPurchase {
+  id             String   @id @default(cuid())
+  email          String
+  slug           String
+  hublaProductId String   @map("hubla_product_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@unique([email, slug])
+  @@index([slug])
+  @@map("material_purchase")
+}
+
 /// F127 — e-mail de acesso já enviado para esta compra. Único por e-mail + chave
 /// (`modulo:<id>`, `plano:pro`, `plano:elite`): aviso repetido não reenvia.
 model PurchaseEmailSend {

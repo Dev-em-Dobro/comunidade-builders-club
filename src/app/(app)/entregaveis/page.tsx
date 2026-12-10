@@ -1,9 +1,15 @@
 import Link from "next/link";
-import { requirePaidMemberOrRedirect } from "@/lib/membership/require-member";
+import { redirect } from "next/navigation";
+import { requireActiveMemberOrRedirect } from "@/lib/membership/require-member";
 import {
   hrefPlanos,
   isEliteMembership,
+  isPaidMembership,
+  isRestritoMembership,
 } from "@/lib/membership/capabilities";
+import { entradaContaRestrita } from "@/lib/membership/restrito";
+import { podeVerMaterial, temAcessoAMateriais } from "@/lib/entregaveis/avulsos";
+import { materiaisComprados } from "@/lib/entregaveis/compras";
 import { ENTREGAVEIS } from "@/lib/entregaveis";
 import {
   entregavelExigeElite,
@@ -40,10 +46,22 @@ function SeloElite() {
 }
 
 export default async function EntregaveisPage() {
-  const member = await requirePaidMemberOrRedirect(
-    hrefPlanos({ motivo: "materiais" }),
-  );
+  // F156 — free/restrito com material comprado avulso também entra.
+  const member = await requireActiveMemberOrRedirect({ restritoOk: true });
+  const isPaid = isPaidMembership(member.membership);
   const isElite = isEliteMembership(member.membership);
+  const acesso = {
+    pago: isPaid,
+    elite: isElite,
+    comprados: isPaid ? new Set<string>() : await materiaisComprados(member.user.email),
+  };
+  if (!temAcessoAMateriais(acesso)) {
+    redirect(
+      isRestritoMembership(member.membership)
+        ? await entradaContaRestrita(member.user.email)
+        : hrefPlanos({ motivo: "materiais" }),
+    );
+  }
   // F132 — PRO nos 7 dias da compra não abre os materiais de CRM.
   const garantiaCrm = await carregarGarantiaCrm({
     email: member.user.email,
@@ -51,6 +69,7 @@ export default async function EntregaveisPage() {
   });
   const disponiveis = ENTREGAVEIS.filter((e) => !e.emBreve);
   const emBreve = ENTREGAVEIS.filter((e) => e.emBreve);
+  const upgradePro = hrefPlanos({ motivo: "materiais" });
   const upgradeElite = hrefPlanos({
     motivo: "materiais-elite",
     destaque: "elite",
@@ -60,7 +79,9 @@ export default async function EntregaveisPage() {
     <div className="feed-wrap">
       <h1 className="page-title">Materiais</h1>
       <p className="mt-1.5 text-sm text-muted">
-        Tudo o que você recebe na Consultoria Freela, num lugar só.
+        {isPaid
+          ? "Tudo o que você recebe na Consultoria Freela, num lugar só."
+          : "Seus materiais estão liberados. Os outros vêm com o plano PRO."}
       </p>
 
       <section className="mt-8 space-y-3">
@@ -69,7 +90,10 @@ export default async function EntregaveisPage() {
         </h2>
         <ul className="space-y-3">
           {disponiveis.map((item) => {
+            const liberado = podeVerMaterial(item, acesso);
             const lockedElite = entregavelExigeElite(item) && !isElite;
+            // F156 — free com compra: o que não comprou fica com cadeado e convite.
+            const lockedPro = !liberado && !isPaid && !lockedElite;
             const travaCrm =
               entregavelNoCrm(item) && garantiaCrm.curto
                 ? garantiaCrm.curto
@@ -87,6 +111,18 @@ export default async function EntregaveisPage() {
                   <p className="text-sm text-muted" title={garantiaCrm.longo ?? undefined}>
                     {travaCrm}
                   </p>
+                ) : lockedPro ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm text-muted">
+                      🔒 Incluso no plano PRO.
+                    </p>
+                    <Link
+                      href={upgradePro}
+                      className="text-sm font-medium text-accent hover:underline"
+                    >
+                      Ver planos →
+                    </Link>
+                  </div>
                 ) : lockedElite ? (
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm text-muted">
