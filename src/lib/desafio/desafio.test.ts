@@ -14,7 +14,7 @@ function enrollment(over: Partial<ChallengeEnrollment> = {}): ChallengeEnrollmen
   return {
     userId: "u1", status: "aprovado", whatsapp: "11999999999", workStage: "nunca fiz freela", offer: "sites",
     weeklyHours: "5–10h", hasPortfolio: false, hasWarmContacts: true, motivation: "agora", commitments: [],
-    appliedAt: sp("2026-11-28T10:00:00"), approvedAt: sp("2026-11-28T10:00:00"), joinedWeek: 1, removedReason: null,
+    appliedAt: sp("2026-11-28T10:00:00"), approvedAt: sp("2026-11-28T10:00:00"), joinedWeek: 1, removedReason: null, phaseOneRecoveryAt: null,
     ...over,
   };
 }
@@ -181,6 +181,90 @@ describe("contatos e progresso", () => {
     assert.equal(checkinSchema.safeParse({ week: "1", blocker: "preço", soldThisWeek: "nao" }).success, false);
     assert.equal(checkinSchema.safeParse({ week: "1", blocker: "preço", soldThisWeek: "nao", portfolioUrl: "https://a.dev" }).success, true);
     assert.equal(checkinSchema.safeParse({ week: "2", blocker: "preço", soldThisWeek: "nao" }).success, true);
+  });
+});
+
+describe("F157 — recuperar a fase 1", () => {
+  const s1Lessons = [{ lessonId: "l1", week: 1 }];
+  const lessonDone = [{ lessonId: "l1", completedAt: sp("2026-12-05T10:00:00") }];
+  const warm = (n: number, at: string) => Array.from({ length: n }, () => contact([["abordado", at]]));
+  const cold = (dias: [string, number][]) => ({
+    encontrado: true, dias: dias.map(([data, abordagens]) => ({ data, abordagens, retornos: 0 })),
+    funil: { respondeu: 0, qualificado: 0, proposta: 0, ganho: 0 },
+  });
+  const base = { lessons: s1Lessons, completions: lessonDone };
+
+  it("atrasado da S1 vê o botão; quem bateu no prazo ou entrou na S2 não", () => {
+    const now = sp("2026-12-11T10:00:00");
+    const late = challengeProgress({ ...base, enrollment: enrollment(), contacts: warm(10, "2026-12-03T10:00:00"), checkins: [], now });
+    assert.equal(late.phaseOne.mode, "disponivel");
+    assert.equal(late.farol.color, "red");
+    const onTime = challengeProgress({ ...base, enrollment: enrollment(), contacts: warm(30, "2026-12-03T10:00:00"),
+      checkins: [checkin(1, "2026-12-07T10:00:00", "https://x.dev")], now });
+    assert.equal(onTime.phaseOne.mode, "nao-se-aplica");
+    const s2 = challengeProgress({ ...base, enrollment: enrollment({ joinedWeek: 2, approvedAt: sp("2026-12-09T09:00:00") }), contacts: [], checkins: [], now });
+    assert.equal(s2.phaseOne.mode, "nao-se-aplica");
+  });
+
+  it("antes do check-in da S1 fechar ainda não há recuperação", () => {
+    const p = challengeProgress({ ...base, enrollment: enrollment(), contacts: [], checkins: [], now: sp("2026-12-08T18:00:00") });
+    assert.equal(p.phaseOne.mode, "nao-se-aplica");
+  });
+
+  it("depois do clique, abordagens completam a S1 primeiro e o excedente vai para a semana do dia", () => {
+    const contacts = [...warm(10, "2026-12-03T10:00:00"), ...warm(25, "2026-12-11T11:00:00")];
+    const p = challengeProgress({
+      ...base, enrollment: enrollment({ phaseOneRecoveryAt: sp("2026-12-11T09:00:00") }), contacts, checkins: [],
+      now: sp("2026-12-12T10:00:00"), cold: cold([["2026-12-03", 5], ["2026-12-11", 50]]),
+    });
+    assert.equal(p.phaseOne.mode, "recuperando");
+    assert.equal(p.phaseOne.active, true);
+    assert.deepEqual([p.weeks[0]!.warmCount, p.weeks[1]!.warmCount], [30, 5]);
+    assert.deepEqual([p.weeks[0]!.coldCount, p.weeks[1]!.coldCount], [40, 15]);
+    assert.deepEqual(p.openCheckins.map((week) => week.number), [1]);
+  });
+
+  it("abordagens antes do clique não vão para a S1", () => {
+    const contacts = [...warm(10, "2026-12-03T10:00:00"), ...warm(20, "2026-12-10T10:00:00")];
+    const p = challengeProgress({
+      ...base, enrollment: enrollment({ phaseOneRecoveryAt: sp("2026-12-11T09:00:00") }), contacts, checkins: [], now: sp("2026-12-11T10:00:00"),
+    });
+    assert.deepEqual([p.weeks[0]!.warmCount, p.weeks[1]!.warmCount], [10, 20]);
+  });
+
+  it("concluir a fase 1 dá marco, +30 e selo e tira o vermelho da S1", () => {
+    const contacts = [...warm(10, "2026-12-03T10:00:00"), ...warm(20, "2026-12-11T11:00:00")];
+    const args = { ...base, enrollment: enrollment({ phaseOneRecoveryAt: sp("2026-12-11T09:00:00") }), contacts, now: sp("2026-12-11T12:00:00") };
+    const before = challengeProgress({ ...args, checkins: [] });
+    const after = challengeProgress({ ...args, checkins: [checkin(1, "2026-12-11T11:30:00", "https://x.dev")] });
+    assert.equal(after.phaseOne.mode, "concluida");
+    assert.equal(after.weeks[0]!.achieved, true);
+    assert.equal(after.score.breakdown.milestones - before.score.breakdown.milestones, 30);
+    assert.equal(after.badges.find((badge) => badge.id === "semana-1")?.earned, true);
+    assert.notEqual(after.farol.color, "red");
+  });
+
+  it("check-in da S2 sem concluir encerra a recuperação e devolve as abordagens", () => {
+    const contacts = [...warm(10, "2026-12-03T10:00:00"), ...warm(25, "2026-12-11T11:00:00")];
+    const p = challengeProgress({
+      ...base, enrollment: enrollment({ phaseOneRecoveryAt: sp("2026-12-11T09:00:00") }), contacts,
+      checkins: [checkin(2, "2026-12-14T10:00:00")], now: sp("2026-12-14T12:00:00"),
+    });
+    assert.equal(p.phaseOne.mode, "encerrada");
+    assert.deepEqual([p.weeks[0]!.warmCount, p.weeks[1]!.warmCount], [10, 25]);
+    assert.equal(p.openCheckins.some((week) => week.number === 1), false);
+  });
+
+  it("cadastro novo começa na fase 1 e não envia check-in da S2 antes de concluir", () => {
+    const enr = enrollment({ joinedWeek: 1, appliedAt: sp("2026-12-12T09:00:00"), approvedAt: sp("2026-12-12T09:00:00") });
+    const contacts = warm(30, "2026-12-12T10:00:00");
+    const open = challengeProgress({ ...base, enrollment: enr, contacts, checkins: [], now: sp("2026-12-14T10:00:00") });
+    assert.equal(open.phaseOne.mode, "obrigatoria");
+    assert.deepEqual(open.openCheckins.map((week) => week.number), [1]);
+    assert.equal(open.weeks[1]!.eligible, true);
+    const done = challengeProgress({ ...base, enrollment: enr, contacts, checkins: [checkin(1, "2026-12-14T09:00:00", "https://x.dev")], now: sp("2026-12-14T10:00:00") });
+    assert.equal(done.phaseOne.mode, "concluida");
+    assert.deepEqual(done.openCheckins.map((week) => week.number), [2]);
   });
 });
 

@@ -162,7 +162,7 @@ function EnrolledTable({ rows, canDecide }: { rows: TeamRow[]; canDecide: boolea
             <tr key={row.userId}>
               <td className={td}>
                 <p className="font-semibold">{row.name}</p>
-                <p className="text-xs text-muted">S{row.joinedWeek} · {row.offer}</p>
+                <p className="text-xs text-muted">S{row.joinedWeek}{row.inPhaseOne ? " · Fase 1" : ""} · {row.offer}</p>
                 <p className="text-xs text-muted">{row.email} · {row.whatsapp}</p>
               </td>
               <td className={td}>{row.farol && <Farol {...row.farol} small />}</td>

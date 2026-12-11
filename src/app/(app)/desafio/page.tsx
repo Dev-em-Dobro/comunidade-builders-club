@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { enroll } from "@/actions/desafio";
+import { enroll, returnToPhaseOne } from "@/actions/desafio";
 import { Badge } from "@/components/desafio/badge";
-import { EnrollmentForm } from "@/components/desafio/forms";
+import { ChallengeForm, EnrollmentForm } from "@/components/desafio/forms";
 import { DesafioVideoApresentacao } from "@/components/desafio/video-apresentacao";
 import {
   ChallengeHeading, ChallengeNav, Check, Farol, Field, GoalBar, PhaseStrip, StatCard, YesNo,
@@ -20,6 +20,48 @@ import { urlOrionApp } from "@/lib/membership/checkout";
 import { isStaff } from "@/lib/membership/require-member";
 
 export const dynamic = "force-dynamic";
+
+type Progress = Awaited<ReturnType<typeof getParticipantProgress>>;
+
+/** F157 — aviso da fase 1: botão para o atrasado; lembrete da semana atual para quem voltou. */
+function PhaseOneNotice({ phaseOne, calendarWeek, coldKnown }: {
+  phaseOne: Progress["phaseOne"]; calendarWeek: Progress["current"]; coldKnown: boolean;
+}) {
+  const s1 = phaseOne.week;
+  if (phaseOne.mode === "disponivel") {
+    const missing = [
+      s1.warmCount < s1.warm && `${s1.warm - s1.warmCount} quentes`,
+      coldKnown && s1.coldCount < s1.cold && `${s1.cold - s1.coldCount} frias`,
+      s1.completed < s1.required && `${s1.required - s1.completed} ${s1.required - s1.completed === 1 ? "aula" : "aulas"} da semana 1`,
+      !s1.checkin?.portfolioUrl && "check-in com o link do portfólio",
+    ].filter(Boolean).join(", ");
+    return (
+      <section role="status" className="space-y-3 rounded-xl border border-[#fca5a5] bg-[#fef2f2] px-4 py-4 text-sm text-[#7f1d1d]">
+        <p><strong>Você não fechou a fase 1 e está atrasado.</strong> Volte para a fase 1, feche o que falta{missing ? ` (${missing})` : ""} e fique em dia.</p>
+        <p>O que você fizer depois de voltar conta primeiro para a fase 1; o que passar da meta conta para a semana atual. Ao concluir, você ganha o marco e o selo da semana 1. A opção vale até você enviar o check-in da semana 2.</p>
+        <ChallengeForm action={returnToPhaseOne} submit="Voltar para a fase 1" />
+      </section>
+    );
+  }
+  if (phaseOne.mode === "recuperando") {
+    return (
+      <p role="status" className="rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
+        <strong>Você voltou para a fase 1.</strong> A meta da semana {calendarWeek.number} continua valendo
+        {calendarWeek.cold > 0 ? ` (${calendarWeek.coldCount} de ${calendarWeek.cold} frias até agora)` : ""}: o que passar da meta da
+        fase 1 conta para ela. Enviar o check-in da semana 2 encerra a volta para a fase 1.
+      </p>
+    );
+  }
+  if (phaseOne.mode === "obrigatoria") {
+    return (
+      <p role="status" className="rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
+        <strong>Você começa pela fase 1.</strong> Feche a meta dela para liberar a fase 2. Enquanto isso, o calendário segue:
+        as semanas seguintes também são cobradas.
+      </p>
+    );
+  }
+  return null;
+}
 
 const PHASE_COPY = [
   ["Rede quente", "1–7/12", "Oferta, portfólio simples e no mínimo 30 contatos quentes + 40 frios abordados"],
@@ -49,7 +91,10 @@ export default async function ChallengePage({ searchParams }: {
     getParticipantProgress(enrollment, member.user.email, now.toISOString()),
     getRankingSources(now.toISOString()),
   ]);
-  const { current, today, waitingReply } = progress;
+  const { today, waitingReply, phaseOne } = progress;
+  // F157 — na fase 1 (recuperando ou cadastro novo) o Hoje foca na meta da semana 1.
+  const calendarWeek = progress.current;
+  const current = phaseOne.active ? phaseOne.week : calendarWeek;
   const moment = challengeMoment(today);
   const orionUrl = urlOrionApp();
   const weekLessons = progress.lessons.filter((lesson) => lesson.week === current.number || lesson.overdue);
@@ -58,8 +103,8 @@ export default async function ChallengePage({ searchParams }: {
   const deadlines = weekDeadlines(current);
   const daysLeftInWeek = Math.max(1, dayDistance(today < current.start ? current.start : today, current.end) + 1);
   const warmMissing = Math.max(0, current.warm - current.warmCount);
-  const weekPoints = progress.score.weekTotals[current.number - 1] ?? 0;
-  const weekPosition = positionOf(buildRanking(rankingSources, current.number), member.user.id);
+  const weekPoints = progress.score.weekTotals[calendarWeek.number - 1] ?? 0;
+  const weekPosition = positionOf(buildRanking(rankingSources, calendarWeek.number), member.user.id);
   const shownBadges = progress.badges.filter((badge) => badge.kind !== "semana" || badge.earned || badge.week === current.number);
   const coldMessage = coldNotice(progress.coldStatus);
   const coldKnown = progress.coldStatus !== "indisponivel";
@@ -70,18 +115,21 @@ export default async function ChallengePage({ searchParams }: {
   const details = moment.stage === "durante"
     ? `${longDay(today)} — ${moment.daysLeft === 0 ? "último dia da turma" : `${moment.daysLeft === 1 ? "falta 1 dia" : `faltam ${moment.daysLeft} dias`} para 14 de janeiro`}`
     : moment.stage === "antes" ? "Largada na terça, 1º de dezembro, no encontro ao vivo." : "Turma de 1/12/2026 a 14/1/2027. Seu histórico continua aqui.";
-  const mission = moment.stage === "durante" ? moment.day.mission
+  const mission = phaseOne.active ? "Feche a fase 1 para seguir para a fase 2"
+    : moment.stage === "durante" ? moment.day.mission
     : moment.stage === "antes" ? "Monte sua lista de 30+ contatos quentes e defina sua oferta para a largada." : "Registre o resultado final no check-in e celebre o que você construiu.";
 
   const tasks = [
     ...(waitingReply.length ? [{ label: `Responder ${waitingReply.length === 1 ? "o contato quente que retornou" : `os ${waitingReply.length} contatos quentes que retornaram`}`, done: false, href: "/desafio/contatos" }] : []),
-    ...(warmMissing > 0 && moment.stage !== "depois" ? [{ label: `Abordar mais ${plural(warmMissing, "contato quente", "contatos quentes")} nesta semana (mínimo ${current.warm})`, done: false, href: "/desafio/contatos" }] : []),
+    ...(warmMissing > 0 && moment.stage !== "depois" ? [{ label: `Abordar mais ${plural(warmMissing, "contato quente", "contatos quentes")} ${phaseOne.active ? "para a fase 1" : "nesta semana"} (mínimo ${current.warm})`, done: false, href: "/desafio/contatos" }] : []),
     ...(current.warm > 0 && warmMissing === 0 ? [{ label: `Meta de ${current.warm} quentes da semana batida`, done: true, href: undefined }] : []),
     ...(pendingLessons[0] ? [{ label: `Assistir “${pendingLessons[0].lesson.title}”`, done: false, href: `/aulas/${pendingLessons[0].lesson.module.slug}/${pendingLessons[0].lesson.slug}` }] : []),
     ...(current.cold > 0 ? [coldKnown && coldMissing === 0
       ? { label: `Meta de ${current.cold} frias da semana batida`, done: true, href: undefined }
-      : { label: coldKnown ? `Mais ${coldMissing} abordagens frias no Orion nesta semana (meta ${current.cold})` : `Abordagens frias no Orion (meta da semana: ${current.cold})`, done: false, href: orionUrl }] : []),
-    ...(now >= window.opens && now < window.closes && current.number >= (enrollment.joinedWeek ?? 1)
+      : { label: coldKnown ? `Mais ${coldMissing} abordagens frias no Orion ${phaseOne.active ? "para a fase 1" : "nesta semana"} (meta ${current.cold})` : `Abordagens frias no Orion (meta da semana: ${current.cold})`, done: false, href: orionUrl }] : []),
+    ...(phaseOne.active
+      ? [{ label: current.checkin ? "Check-in da semana 1 enviado" : "Enviar o check-in da semana 1 com o link do portfólio", done: Boolean(current.checkin), href: "/desafio/checkin?semana=1" }]
+      : now >= window.opens && now < window.closes && current.number >= (enrollment.joinedWeek ?? 1)
       ? [{ label: current.checkin ? "Check-in da semana enviado" : `Enviar o check-in (até ${deadlines.checkinCloses})`, done: Boolean(current.checkin), href: "/desafio/checkin" }] : []),
   ];
 
@@ -103,7 +151,8 @@ export default async function ChallengePage({ searchParams }: {
       />
       <ChallengeNav current="/desafio" contacts={progress.totalContacts} staff={staff} />
       <PresentationVideo />
-      <PhaseStrip currentPhase={moment.stage === "durante" ? current.phase : null} today={today} />
+      <PhaseStrip currentPhase={moment.stage === "durante" ? current.phase : null} today={today} pending={phaseOne.active} />
+      <PhaseOneNotice phaseOne={phaseOne} calendarWeek={calendarWeek} coldKnown={coldKnown} />
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={`${panel} space-y-3.5`}>
@@ -132,26 +181,26 @@ export default async function ChallengePage({ searchParams }: {
 
         <section className={`${panel} space-y-4`}>
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <p className={eyebrow}>{current.number === 7 ? "Encerramento · 12 a 14/1" : `Meta da semana ${current.number} · ${shortRange(current.start, current.end)}`}</p>
-            <span className="text-[13px] text-muted">{current.number === 7 ? "Resultado até 14/1" : `Check-in ${windowLabel.format(window.opens)}`}</span>
+            <p className={eyebrow}>{phaseOne.active ? "Meta da fase 1 · Rede quente" : current.number === 7 ? "Encerramento · 12 a 14/1" : `Meta da semana ${current.number} · ${shortRange(current.start, current.end)}`}</p>
+            <span className="text-[13px] text-muted">{phaseOne.active ? "Conta primeiro para a fase 1" : current.number === 7 ? "Resultado até 14/1" : `Check-in ${windowLabel.format(window.opens)}`}</span>
           </div>
           {current.number < (enrollment.joinedWeek ?? 1) && <p className="text-sm text-muted">Você entrou na semana {enrollment.joinedWeek}; esta semana não é cobrada.</p>}
           {current.warm > 0 && (
             <GoalBar label="Abordagens quentes" value={current.warmCount} total={current.warm}
-              hint={warmMissing > 0 ? `Faltam ${warmMissing} em ${daysLeftInWeek} ${daysLeftInWeek === 1 ? "dia" : "dias"} — cerca de ${Math.ceil(warmMissing / daysLeftInWeek)} por dia` : "Mínimo batido. Pode e deve fazer mais."} />
+              hint={warmMissing > 0 && phaseOne.active ? `Faltam ${warmMissing} para fechar a fase 1` : warmMissing > 0 ? `Faltam ${warmMissing} em ${daysLeftInWeek} ${daysLeftInWeek === 1 ? "dia" : "dias"} — cerca de ${Math.ceil(warmMissing / daysLeftInWeek)} por dia` : "Mínimo batido. Pode e deve fazer mais."} />
           )}
           {current.cold > 0 && (
             <GoalBar label="Abordagens frias (Orion)" value={current.coldCount} total={current.cold}
               pending={coldKnown ? undefined : `meta ${current.cold}`}
-              hint={coldMessage ?? (coldMissing > 0 ? `Faltam ${coldMissing} em ${daysLeftInWeek} ${daysLeftInWeek === 1 ? "dia" : "dias"} — cerca de ${Math.ceil(coldMissing / daysLeftInWeek)} por dia` : "Meta batida. Pode e deve fazer mais.")} />
+              hint={coldMessage ?? (coldMissing > 0 && phaseOne.active ? `Faltam ${coldMissing} para fechar a fase 1` : coldMissing > 0 ? `Faltam ${coldMissing} em ${daysLeftInWeek} ${daysLeftInWeek === 1 ? "dia" : "dias"} — cerca de ${Math.ceil(coldMissing / daysLeftInWeek)} por dia` : "Meta batida. Pode e deve fazer mais.")} />
           )}
           {current.number >= 2 && current.number <= 3 && (
             <GoalBar label="Retornos feitos" value={current.returns + current.coldReturns} total={current.returns + current.coldReturns + waitingReply.length || 1}
               hint={waitingReply.length ? `${waitingReply.length} ${waitingReply.length === 1 ? "contato respondeu e espera" : "contatos responderam e esperam"} seu retorno` : "Ninguém esperando retorno agora"} />
           )}
-          {current.required > 0 && <GoalBar label={`Aulas da semana ${current.number}`} value={current.completed} total={current.required} hint={`Prazo: ${longDay(current.end)}`} />}
+          {current.required > 0 && <GoalBar label={`Aulas da semana ${current.number}`} value={current.completed} total={current.required} hint={phaseOne.active ? "Conclua para fechar a fase 1" : `Prazo: ${longDay(current.end)}`} />}
           <GoalBar label={current.number === 7 ? "Resultado final" : "Check-in"} value={current.checkin ? 1 : 0} total={1}
-            hint={`${deadlines.weekText}. ${current.number === 7 ? deadlines.checkinText : `Check-in abre ${windowLabel.format(window.opens)} e fica aberto até ${deadlines.checkinCloses}`} (horário de Brasília).`} />
+            hint={phaseOne.active ? `Com o link do portfólio publicado. ${phaseOne.mode === "recuperando" ? "Aberto até você enviar o check-in da semana 2." : "Aberto até você concluir a fase 1."}` : `${deadlines.weekText}. ${current.number === 7 ? deadlines.checkinText : `Check-in abre ${windowLabel.format(window.opens)} e fica aberto até ${deadlines.checkinCloses}`} (horário de Brasília).`} />
         </section>
       </div>
 
@@ -201,7 +250,7 @@ export default async function ChallengePage({ searchParams }: {
                   </li>
                 ))}
               </ul>
-              <p className="text-xs text-muted">Prazo da semana {current.number}: {longDay(current.end)}</p>
+              <p className="text-xs text-muted">{phaseOne.active ? "Aulas da semana 1: conclua para fechar a fase 1" : `Prazo da semana ${current.number}: ${longDay(current.end)}`}</p>
             </>
           )}
       </section>

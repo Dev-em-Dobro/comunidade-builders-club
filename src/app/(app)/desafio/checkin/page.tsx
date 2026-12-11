@@ -1,8 +1,9 @@
 import { submitCheckin } from "@/actions/desafio";
 import { ChallengeForm } from "@/components/desafio/forms";
-import { ChallengeHeading, ChallengeNav, Check, Field, YesNo, coldNotice, displayTitle, eyebrow, field, panel, plural } from "@/components/desafio/ui";
+import Link from "next/link";
+import { ChallengeHeading, ChallengeNav, Check, Field, YesNo, coldNotice, displayTitle, eyebrow, field, link, panel, plural } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
-import { canCheckIn, checkinWindow, weekDeadlines } from "@/lib/desafio/calendario";
+import { checkinWindow, weekDeadlines } from "@/lib/desafio/calendario";
 import { getParticipantProgress } from "@/lib/desafio/painel";
 import { isStaff } from "@/lib/membership/require-member";
 
@@ -13,15 +14,25 @@ const when = new Intl.DateTimeFormat("pt-BR", {
 });
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
-export default async function CheckinPage({ searchParams }: { searchParams: Promise<{ agora?: string }> }) {
+export default async function CheckinPage({ searchParams }: { searchParams: Promise<{ agora?: string; semana?: string }> }) {
   const { member, enrollment } = await requireChallengeParticipant();
-  const now = challengeNow(member.membership.role, (await searchParams).agora);
+  const params = await searchParams;
+  const now = challengeNow(member.membership.role, params.agora);
   const progress = await getParticipantProgress(enrollment, member.user.email, now.toISOString());
-  const joinedWeek = enrollment.joinedWeek ?? 1;
-  const week = progress.weeks.find((item) => !item.checkin && canCheckIn(item, joinedWeek, now));
+  // F157 — na fase 1 o check-in da S1 reabre; quem também tem outra semana aberta escolhe por ?semana=N.
+  const open = progress.openCheckins;
+  const week = open.find((item) => String(item.number) === params.semana) ?? open[0];
+  const others = open.filter((item) => item.number !== week?.number);
+  const lateFirst = week?.number === 1 && progress.phaseOne.active;
+  const closesRecovery = progress.phaseOne.mode === "recuperando" && week?.number === 2;
   const history = progress.weeks.filter((item) => item.checkin);
   const final = week?.number === 7;
-  const deadlines = week && weekDeadlines(week);
+  const deadlines = week && (lateFirst ? {
+    weekText: "Check-in da fase 1, fora do prazo original",
+    checkinText: progress.phaseOne.mode === "recuperando"
+      ? "Aberto até você enviar o check-in da semana 2"
+      : "Aberto até você concluir a fase 1",
+  } : weekDeadlines(week));
 
   const numbers = week && [
     { label: "Quentes abordados", value: String(week.warmCount), meta: week.warm ? `mínimo ${week.warm}${week.warmCount >= week.warm ? " ✓" : ""}` : "sem meta nesta semana", ok: week.warm > 0 && week.warmCount >= week.warm },
@@ -45,13 +56,30 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
     <div className="feed-wrap space-y-6">
       <ChallengeHeading
         title={week ? (final ? "Resultado final" : `Check-in da semana ${week.number}`) : "Check-in"}
-        details={deadlines ? `${deadlines.checkinText}${final ? "" : " (antes do encontro)"}, horário de Brasília` : undefined}
+        details={deadlines ? (lateFirst ? deadlines.checkinText : `${deadlines.checkinText}${final ? "" : " (antes do encontro)"}, horário de Brasília`) : undefined}
       />
       <ChallengeNav current="/desafio/checkin" contacts={progress.totalContacts} staff={isStaff(member.membership.role)} />
 
       {deadlines && (
         <p role="note" className="rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
-          <strong>{deadlines.weekText}.</strong> {deadlines.checkinText} (horário de Brasília).
+          <strong>{deadlines.weekText}.</strong> {deadlines.checkinText}{lateFirst ? "." : " (horário de Brasília)."}
+        </p>
+      )}
+
+      {closesRecovery && (
+        <p role="alert" className="rounded-xl border border-[#fcd34d] bg-[#fef3c7] px-4 py-3 text-sm text-[#92400e]">
+          <strong>Atenção:</strong> ao enviar o check-in da semana 2 você encerra a volta para a fase 1. O que você fez desde
+          que voltou deixa de contar para a fase 1 e volta para as semanas em que foi feito.
+        </p>
+      )}
+
+      {others.length > 0 && (
+        <p className="text-sm">
+          {others.map((item) => (
+            <Link key={item.number} href={`/desafio/checkin?semana=${item.number}`} className={link}>
+              Enviar o check-in da semana {item.number} →
+            </Link>
+          ))}
         </p>
       )}
 
@@ -106,7 +134,9 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
         <section className={`${panel} space-y-1`} role="status">
           <h2 className={`${displayTitle} text-lg`}>Nenhum check-in aberto agora</h2>
           <p className="text-sm text-muted">
-            {progress.nextCheckin
+            {progress.phaseOne.mode === "obrigatoria"
+              ? "Conclua a fase 1 (quentes, frias, aulas da semana 1 e check-in com portfólio) para liberar os check-ins da fase 2."
+              : progress.nextCheckin
               ? `O próximo abre ${when.format(checkinWindow(progress.nextCheckin).opens).replace(" 00:00", "")}. ${weekDeadlines(progress.nextCheckin).text}.`
               : "Você já enviou todos os check-ins disponíveis."}
           </p>
