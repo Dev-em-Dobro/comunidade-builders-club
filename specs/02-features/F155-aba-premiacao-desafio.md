@@ -18,8 +18,11 @@ dos troféus, dentro do menu do desafio.
 - Mesmo acesso das outras abas: só inscrito aprovado (`requireChallengeParticipant`).
 - Conteúdo:
   - Foto dos troféus (1º verde no centro, 2º e 3º brancos), servida de
-    `public/desafio/premiacao.webp`.
-  - Destaque do 1º lugar: troféu + **R$ 500 para investir em ferramentas de IA**.
+    `public/desafio/premiacao.webp`, na proporção original (16:9), centralizada
+    e com no máximo 768px de largura, para não ser ampliada além do arquivo
+    servido (ajuste de 11/12).
+  - Destaque do 1º lugar: troféu que **brilha no escuro** + **R$ 500 para
+    investir em ferramentas de IA** (brilho no escuro incluído em 11/12).
   - 2º e 3º lugar: troféu (nenhum prêmio além do troféu).
   - Regra: vale o **ranking geral** dos 45 dias; resultado após o encerramento
     (14/1), com link para o Ranking.
@@ -37,6 +40,6 @@ dos troféus, dentro do menu do desafio.
 ## Critérios de aceitação
 
 - [ ] Aba Premiação aparece no menu do desafio para inscrito aprovado e abre `/desafio/premiacao`
-- [ ] A página mostra a foto dos troféus e diz que o 1º colocado recebe R$ 500 para investir em ferramentas de IA
+- [ ] A página mostra a foto dos troféus sem distorção e diz que o troféu do 1º colocado brilha no escuro e que ele recebe R$ 500 para investir em ferramentas de IA
 - [ ] 2º e 3º lugar aparecem só com troféu
 - [ ] Painel da equipe, aba Prêmios a entregar, mostra o prêmio do 1º lugar com os R$ 500
