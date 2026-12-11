@@ -45,6 +45,8 @@ export function teamRow(entry: TeamEntry) {
     whatsapp: enrollment.whatsapp,
     status: enrollment.status,
     joinedWeek: enrollment.joinedWeek,
+    /** F157 — recuperando a fase 1 (atrasado) ou cadastro novo que ainda não a concluiu. */
+    inPhaseOne: progress?.phaseOne.active ?? false,
     offer: enrollment.offer,
     workStage: enrollment.workStage,
     weeklyHours: enrollment.weeklyHours,

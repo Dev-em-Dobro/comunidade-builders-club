@@ -4,8 +4,9 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma as db } from "@/lib/db";
 import { canDecideEnrollments, requireChallengeMember, requireChallengeParticipant, requireChallengeStaff } from "@/lib/desafio/acesso";
-import { canCheckIn, dayInSaoPaulo, END, LAST_ENROLLMENT_DAY, weekOn, WEEKS } from "@/lib/desafio/calendario";
+import { dayInSaoPaulo, END, LAST_ENROLLMENT_DAY } from "@/lib/desafio/calendario";
 import { writeParticipantActivity } from "@/lib/desafio/operacoes";
+import { getParticipantProgress } from "@/lib/desafio/painel";
 import { CONTACT_STATUSES, checkinSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses, undoStep } from "@/lib/desafio/regras";
 
 type Result = { message: string; ok?: boolean };
@@ -28,7 +29,8 @@ export async function enroll(_: Result, form: FormData): Promise<Result> {
   const created = await db.challengeEnrollment.createMany({
     data: {
       ...data.data, userId: member.user.id, appliedAt: now,
-      status: "aprovado", approvedAt: now, joinedWeek: weekOn(dayInSaoPaulo(now)).number,
+      // F157 — todo cadastro começa na fase 1 e é cobrado por todas as semanas.
+      status: "aprovado", approvedAt: now, joinedWeek: 1,
     },
     skipDuplicates: true,
   });
@@ -54,7 +56,7 @@ export async function decideEnrollment(_: Result, form: FormData): Promise<Resul
     data: {
       status,
       removedReason: reason || null,
-      ...(status === "aprovado" ? { approvedAt: now, joinedWeek: weekOn(dayInSaoPaulo(now)).number } : {}),
+      ...(status === "aprovado" ? { approvedAt: now, joinedWeek: 1 } : {}),
     },
   });
   return result(Boolean(updated.count), "Cadastro atualizado.", "O status do cadastro já mudou.");
@@ -171,8 +173,12 @@ export async function submitCheckin(_: Result, form: FormData): Promise<Result> 
   if (!data.success) return { message: "Confira as respostas. Na semana 1, informe o link publicado do portfólio." };
   const now = new Date();
   const { week, blocker, portfolioUrl, soldThisWeek, soldValue } = data.data;
-  if (!canCheckIn(WEEKS[week - 1]!, enrollment.joinedWeek ?? 1, now)) {
-    return { message: "O formulário desta semana está fora da janela de envio." };
+  // F157 — a fase 1 reabre o check-in da S1 e segura o cadastro novo antes da S2.
+  const progress = await getParticipantProgress(enrollment, member.user.email, now.toISOString());
+  if (!progress.openCheckins.some((item) => item.number === week)) {
+    return { message: progress.phaseOne.mode === "obrigatoria" && week > 1
+      ? "Conclua a fase 1 para liberar o check-in desta semana."
+      : "O formulário desta semana está fora da janela de envio." };
   }
   const ok = await writeParticipantActivity(member.user.id, async (tx) => {
     const created = await tx.challengeCheckin.createMany({
@@ -185,4 +191,24 @@ export async function submitCheckin(_: Result, form: FormData): Promise<Result> 
     return Boolean(created.count);
   });
   return result(ok, week === 7 ? "Resultado final registrado." : "Check-in enviado.", "O cadastro mudou ou este check-in já foi enviado.");
+}
+
+/** F157 — atrasado da S1 volta para a fase 1 (sem volta pelo membro). */
+export async function returnToPhaseOne(): Promise<Result> {
+  const { member, enrollment } = await requireChallengeParticipant();
+  const now = new Date();
+  if (dayInSaoPaulo(now) > END) return { message: "O desafio já terminou." };
+  const progress = await getParticipantProgress(enrollment, member.user.email, now.toISOString());
+  if (progress.phaseOne.mode !== "disponivel") return { message: "A volta para a fase 1 não está disponível para você agora." };
+  const ok = await writeParticipantActivity(member.user.id, async (tx) => {
+    // O check-in da S2 encerra a opção; a trava do cadastro serializa com o envio dele.
+    const sent = await tx.challengeCheckin.count({ where: { userId: member.user.id, week: 2 } });
+    if (sent) return false;
+    const updated = await tx.challengeEnrollment.updateMany({
+      where: { userId: member.user.id, phaseOneRecoveryAt: null },
+      data: { phaseOneRecoveryAt: now },
+    });
+    return Boolean(updated.count);
+  });
+  return result(ok, "Você voltou para a fase 1. Feche o que falta para ficar em dia.", "Não foi possível voltar para a fase 1. Atualize a página.");
 }

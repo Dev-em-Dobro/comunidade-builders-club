@@ -26,7 +26,10 @@ Princípios:
 | Semana do desafio | **terça → segunda** (S1 = 1–7/12). Check-in na segunda, encontro ao vivo na terça |
 | Fuso | `America/Sao_Paulo` para dias, semanas e contagens |
 
-Quem entra depois do dia 1 não é cobrado pelas semanas anteriores à entrada.
+Quem entra depois do dia 1 começa na **fase 1** e é cobrado por todas as semanas;
+quem perdeu o marco da semana 1 pode voltar para a fase 1 até enviar o check-in
+da semana 2 (F157, a partir de 11/12). Até 10/12, quem entrava depois do dia 1
+não era cobrado pelas semanas anteriores à entrada (`joinedWeek` = semana da entrada).
 
 ## Cadastro (antes de liberar o desafio)
 Objetivo: filtrar quem vai se dedicar de verdade e dar contexto à equipe.
@@ -336,7 +339,7 @@ aula concluída ou check-in.
 
 ## Modelo de dados (Builders)
 - `ChallengeEnrollment` (userId, status, respostas do cadastro, appliedAt,
-  approvedAt, joinedWeek, removedReason?)
+  approvedAt, joinedWeek, removedReason?, phaseOneRecoveryAt? — F157)
 - `WarmContact` (userId, name, kind, note, status, approachedAt, followUps,
   closedValue, timestamps) + `WarmContactEvent` (contactId, type, at) para
   pontos e farol por data
@@ -373,7 +376,7 @@ aula concluída ou check-in.
 - [ ] `free` vê Desafio com cadeado; `paid` vê apresentação e o formulário de cadastro
 - [ ] Cadastro só envia com todos os compromissos marcados; telas do desafio só liberam após aprovação
 - [ ] Equipe vê as respostas do cadastro e pode aprovar/recusar/remover com motivo
-- [ ] Inscrição fecha após 14/12; quem entra depois não é cobrado pelas semanas anteriores
+- [ ] Inscrição fecha após 14/12; quem entra depois começa na fase 1 (F157)
 - [ ] `/desafio` mostra dia, fase, missão e meta da semana corretos no fuso de SP
 - [ ] Contato quente: criar, mudar status, registrar retorno; `abordado` conta para a meta
 - [ ] Contato quente: "Voltar etapa" desfaz a última mudança (inclusive `fechado`/`perdido`) e tira os pontos e o selo dela

@@ -136,14 +136,15 @@ function phaseDates(phase: number) {
 }
 
 /** Faixa das 4 fases; concluída em verde com estrela. */
-export function PhaseStrip({ currentPhase, today }: { currentPhase: number | null; today: string }) {
+/** `pending` (F157): a fase atual é a 1, ainda aberta para o inscrito mesmo com o calendário à frente. */
+export function PhaseStrip({ currentPhase, today, pending = false }: { currentPhase: number | null; today: string; pending?: boolean }) {
   return (
     <section aria-label="Fases do desafio" className="grid grid-cols-2 gap-2 md:grid-cols-4">
       {PHASES.map((name, index) => {
         const phase = index + 1;
         const lastDay = WEEKS.filter((week) => week.phase === phase).at(-1)!.end;
-        const done = today > lastDay;
-        const current = currentPhase === phase && !done;
+        const current = currentPhase === phase && (pending || today <= lastDay);
+        const done = today > lastDay && !current;
         return (
           <div key={name} aria-current={current ? "step" : undefined}
             className={`flex flex-col gap-0.5 rounded-xl px-3.5 py-3 ${
@@ -154,7 +155,7 @@ export function PhaseStrip({ currentPhase, today }: { currentPhase: number | nul
             <span className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] ${
               current ? "text-accent-hover" : done ? "text-[#166534]" : "text-muted"
             }`}>
-              {done && <Star />}Fase {phase}{done ? " · concluída" : current ? " · agora" : ""}
+              {done && <Star />}Fase {phase}{done ? " · concluída" : current ? (pending ? " · pendente" : " · agora") : ""}
             </span>
             <span className={`${displayTitle} text-base`}>{name}</span>
             <span className={`text-[13px] ${done ? "text-[#166534]" : "text-muted"}`}>{phaseDates(phase)}</span>

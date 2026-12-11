@@ -1,12 +1,22 @@
 import type { ChallengeCheckin, ChallengeEnrollment, WarmContact, WarmContactEvent } from "@prisma/client";
 import type { ColdStats } from "./orion";
 import { activeDays, challengeBadges, scoreChallenge, streaks } from "./pontos";
-import { addDays, checkinWindow, dayDistance, dayInSaoPaulo, END, START, weekOn, WEEKS } from "./calendario";
+import { addDays, canCheckIn, checkinWindow, dayDistance, dayInSaoPaulo, END, START, weekOn, WEEKS } from "./calendario";
 
 type Contact = WarmContact & { events: WarmContactEvent[] };
 type Lesson = { lessonId: string; week: number };
 type Completion = { lessonId: string; completedAt: Date | null };
 const COLORS = { green: "Em dia", yellow: "Atenção", red: "Atrasado", upcoming: "Aguardando início" } as const;
+/**
+ * F157 — fase 1 do inscrito.
+ * - `nao-se-aplica`: marco da S1 batido no prazo, entrou na S2 (legado) ou S1 ainda aberta.
+ * - `disponivel`: atrasado da S1 que pode clicar em "Voltar para a fase 1".
+ * - `recuperando`: atrasado que voltou e ainda não concluiu.
+ * - `obrigatoria`: cadastro novo (aprovado depois de 7/12) que ainda não concluiu.
+ * - `concluida`: concluiu a fase 1 fora do prazo (recuperação ou cadastro novo).
+ * - `encerrada`: enviou o check-in da S2 sem concluir; nada é emprestado.
+ */
+export type PhaseOneMode = "nao-se-aplica" | "disponivel" | "recuperando" | "obrigatoria" | "concluida" | "encerrada";
 
 export function challengeProgress<T extends Lesson>({
   enrollment, contacts, checkins, lessons, completions, now, cold,
@@ -37,15 +47,49 @@ export function challengeProgress<T extends Lesson>({
     const end = WEEKS[lesson.week - 1]?.end ?? END;
     return { ...lesson, completedAt, overdue: !completedAt && today > end };
   });
-  const weeks = WEEKS.map((week) => {
+  // F157 — fase 1 primeiro: na recuperação (ou no cadastro novo), abordagens
+  // feitas desde o início da fase 1 completam a meta da S1 antes de contar na
+  // semana do dia. `borrow` = o que foi emprestado da semana do dia para a S1.
+  type Borrow = { warm: Set<string>; cold: Map<string, number>; lessonsUntil: Date };
+  const phaseOneWeek = WEEKS[0]!;
+  const borrowFrom = (start: Date, end: Date): Borrow => {
+    const warmInWeek = events.filter((event) => event.type === "abordado"
+      && event.day >= phaseOneWeek.start && event.day <= phaseOneWeek.end).length;
+    const warm = new Set(events
+      .filter((event) => event.type === "abordado" && event.day > phaseOneWeek.end && event.at >= start && event.at <= end)
+      .sort((a, b) => a.at.getTime() - b.at.getTime())
+      .slice(0, Math.max(0, phaseOneWeek.warm - warmInWeek))
+      .map((event) => event.id));
+    // O Orion só informa o dia: as frias do próprio dia do início entram inteiras.
+    const coldTaken = new Map<string, number>();
+    let missing = Math.max(0, phaseOneWeek.cold - coldIn(phaseOneWeek.start, phaseOneWeek.end, "abordagens"));
+    const [first, last] = [dayInSaoPaulo(start), dayInSaoPaulo(end)];
+    for (const day of [...coldDays].sort((a, b) => a.data.localeCompare(b.data))) {
+      if (missing === 0) break;
+      if (day.data <= phaseOneWeek.end || day.data < first || day.data > last || day.abordagens === 0) continue;
+      const taken = Math.min(missing, day.abordagens);
+      coldTaken.set(day.data, (coldTaken.get(day.data) ?? 0) + taken);
+      missing -= taken;
+    }
+    return { warm, cold: coldTaken, lessonsUntil: end };
+  };
+  const borrowedColdIn = (borrow: Borrow | null, start = START, end = END) =>
+    [...(borrow?.cold ?? [])].filter(([day]) => day >= start && day <= end).reduce((sum, [, taken]) => sum + taken, 0);
+
+  const buildWeeks = (borrow: Borrow | null) => WEEKS.map((week) => {
     const checkin = checkins.find((item) => item.week === week.number);
-    const warm = events.filter((event) => event.type === "abordado" && event.day >= week.start && event.day <= week.end).length;
+    const inWeek = (event: { day: string }) => event.day >= week.start && event.day <= week.end;
+    const warm = week.number === 1 && borrow
+      ? events.filter((event) => event.type === "abordado" && (inWeek(event) || borrow.warm.has(event.id))).length
+      : events.filter((event) => event.type === "abordado" && inWeek(event) && !borrow?.warm.has(event.id)).length;
     const returns = events.filter((event) => event.type === "retorno" && event.day >= week.start && event.day <= week.end).length;
     const responded = events.filter((event) => event.type === "respondeu" && event.day >= week.start && event.day <= week.end).length;
     // Aulas exigidas no marco: as da própria semana (configuradas por seed).
     const required = lessons.filter((lesson) => lesson.week === week.number).length;
     const completed = lessonsWithProgress.filter((lesson) =>
-      lesson.week === week.number && lesson.completedAt && dayInSaoPaulo(lesson.completedAt) <= week.end,
+      lesson.week === week.number && lesson.completedAt && (week.number === 1 && borrow
+        ? lesson.completedAt <= borrow.lessonsUntil
+        : dayInSaoPaulo(lesson.completedAt) <= week.end),
     ).length;
     const contactsToFollow = contacts.filter((contact) => {
       const history = contact.events.filter((event) => dayInSaoPaulo(event.at) <= week.end);
@@ -59,7 +103,9 @@ export function challengeProgress<T extends Lesson>({
       );
     });
     const eligible = week.number >= joinedWeek;
-    const coldCount = coldIn(week.start, week.end, "abordagens");
+    const coldCount = week.number === 1 && borrow
+      ? coldIn(week.start, week.end, "abordagens") + borrowedColdIn(borrow)
+      : coldIn(week.start, week.end, "abordagens") - borrowedColdIn(borrow, week.start, week.end);
     const coldReturns = coldIn(week.start, week.end, "retornos");
     const achieved = eligible && Boolean(checkin) && warm >= week.warm && completed >= required
       && (!cold || coldCount >= week.cold)
@@ -68,6 +114,36 @@ export function challengeProgress<T extends Lesson>({
     const expired = now >= checkinWindow(week).closes;
     return { ...week, checkin, warmCount: warm, coldCount, coldReturns, returns, responded, pendingFollowUps: contactsToFollow.length, required, completed, achieved, expired, eligible };
   });
+
+  // F157 — situação da fase 1 (ver specs/02-features/F157-recuperar-fase-1.md).
+  const plainWeeks = buildWeeks(null);
+  const lateJoiner = joinedWeek === 1 && joinedOn > phaseOneWeek.end;
+  const secondCheckin = checkins.find((item) => item.week === 2 && item.submittedAt <= now);
+  const recoveryStart = lateJoiner ? enrollment.approvedAt : enrollment.phaseOneRecoveryAt;
+  const recoveryEnd = secondCheckin?.submittedAt ?? now;
+  let phaseOneMode: PhaseOneMode = "nao-se-aplica";
+  let weeks = plainWeeks;
+  if (joinedWeek === 1 && !plainWeeks[0]!.achieved) {
+    const recovered = recoveryStart && recoveryStart <= recoveryEnd ? buildWeeks(borrowFrom(recoveryStart, recoveryEnd)) : null;
+    if (recovered?.[0]!.achieved) {
+      phaseOneMode = "concluida";
+      weeks = recovered;
+    } else if (secondCheckin) {
+      phaseOneMode = "encerrada";
+    } else if (recovered) {
+      phaseOneMode = lateJoiner ? "obrigatoria" : "recuperando";
+      weeks = recovered;
+    } else if (now >= checkinWindow(phaseOneWeek).closes) {
+      phaseOneMode = "disponivel";
+    }
+  }
+  const phaseOneActive = phaseOneMode === "recuperando" || phaseOneMode === "obrigatoria";
+  const phaseOne = {
+    mode: phaseOneMode,
+    /** Na fase 1 agora: a tela Hoje e o check-in focam na semana 1. */
+    active: phaseOneActive,
+    week: weeks[0]!,
+  };
 
   const current = weeks[currentWeek.number - 1]!;
   const lastRecord = [
@@ -133,7 +209,13 @@ export function challengeProgress<T extends Lesson>({
     totalProposals: events.filter((event) => event.type === "proposta").length,
     sales: events.filter((event) => event.type === "fechado").length,
     declaredSales: checkins.filter((item) => item.week <= 6 && item.soldThisWeek).length,
+    phaseOne,
     nextCheckin: weeks.find((week) => week.eligible && !week.checkin && !week.expired),
+    /** Semanas cujo check-in pode ser enviado agora (F157: S1 reabre na fase 1; cadastro novo não passa da S1). */
+    openCheckins: weeks.filter((week) => !week.checkin && (
+      (week.number === 1 && phaseOneActive)
+      || (canCheckIn(week, joinedWeek, now) && !(phaseOneMode === "obrigatoria" && week.number > 1))
+    )),
     through: addDays(through, 0),
   };
 }
