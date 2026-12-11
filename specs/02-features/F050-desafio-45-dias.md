@@ -265,7 +265,7 @@ já foi conquistado e **como ganhar**, em passos concretos:
 Só troféus: **1º, 2º e 3º lugar do ranking geral** dos 45 dias ganham troféu.
 Não há prêmio por marco semanal, primeiro cliente ou constância — selos e
 pontos continuam, mas não dão prêmio. A aba Hoje mostra só essa regra.
-Em 10/12 (F155): o **1º lugar** ganha, além do troféu, **R$ 500 para investir
+Em 10/12 (F155): o **1º lugar** ganha, além do troféu (que brilha no escuro), **R$ 500 para investir
 em ferramentas de IA**. 2º e 3º seguem só com troféu. A premiação ganha aba
 própria (`/desafio/premiacao`).
 

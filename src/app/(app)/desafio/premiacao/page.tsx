@@ -20,16 +20,16 @@ export default async function PrizesPage() {
       <ChallengeNav current="/desafio/premiacao" contacts={contacts.length} staff={isStaff(member.membership.role)} />
 
       <Image src="/desafio/premiacao.webp" width={1344} height={756} priority
-        sizes="(min-width: 768px) 720px, 100vw"
+        sizes="(min-width: 768px) 768px, 100vw" quality={90}
         alt="Três troféus do Builders Club numa prateleira: 1º lugar em verde no centro, 2º e 3º lugar em branco, com a inscrição Desafio: meu primeiro freela em 45 dias."
-        className="h-auto w-full rounded-2xl border border-border" />
+        className="mx-auto block h-auto w-full max-w-3xl rounded-2xl border border-border object-contain" />
 
       <section aria-labelledby="primeiro-lugar" className="space-y-2 rounded-2xl border border-accent bg-accent/5 p-4 sm:p-5">
         <p className={eyebrow}>1º lugar</p>
         <h2 id="primeiro-lugar" className={`${displayTitle} text-2xl leading-tight`}>
-          Troféu + R$ 500 para investir em ferramentas de IA
+          Troféu que brilha no escuro + R$ 500 para investir em ferramentas de IA
         </h2>
-        <p className="text-sm text-muted">Quem terminar em 1º no ranking geral recebe o troféu verde e R$ 500 para usar em ferramentas de IA.</p>
+        <p className="text-sm text-muted">Quem terminar em 1º no ranking geral recebe o troféu verde, que brilha no escuro, e R$ 500 para usar em ferramentas de IA.</p>
       </section>
 
       <ul className="grid gap-2.5 sm:grid-cols-2" aria-label="Demais posições premiadas">
