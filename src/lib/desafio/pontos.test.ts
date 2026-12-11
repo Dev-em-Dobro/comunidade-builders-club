@@ -90,7 +90,7 @@ describe("selos e sequência", () => {
     const after = prizeWinners(sources, ranking, "2027-01-15");
     assert.deepEqual(after.map((p) => p.winners.map((w) => w.userId)), [["a"], ["b"], ["c"]]);
     assert.deepEqual(after.map((p) => p.prize), [
-      "Troféu de 1º lugar + R$ 500 para investir em ferramentas de IA", "Troféu de 2º lugar", "Troféu de 3º lugar",
+      "Troféu de 1º lugar (brilha no escuro) + R$ 500 para investir em ferramentas de IA", "Troféu de 2º lugar", "Troféu de 3º lugar",
     ]);
   });
 });
