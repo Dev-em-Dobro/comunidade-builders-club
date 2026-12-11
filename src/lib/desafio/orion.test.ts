@@ -9,7 +9,7 @@ const sp = (local: string) => new Date(`${local}-03:00`);
 const enrollment: ChallengeEnrollment = {
   userId: "u1", status: "aprovado", whatsapp: "11999999999", workStage: "x", offer: "sites", weeklyHours: "5–10h",
   hasPortfolio: true, hasWarmContacts: true, motivation: "x", commitments: [], appliedAt: sp("2026-11-28T10:00:00"),
-  approvedAt: sp("2026-11-28T10:00:00"), joinedWeek: 1, removedReason: null,
+  approvedAt: sp("2026-11-28T10:00:00"), joinedWeek: 1, removedReason: null, phaseOneRecoveryAt: null,
 };
 const funil = { respondeu: 2, qualificado: 1, proposta: 1, ganho: 0 };
 const realFetch = globalThis.fetch;
