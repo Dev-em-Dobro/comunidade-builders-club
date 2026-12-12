@@ -79,11 +79,12 @@ botão "Copiar prompt".
 - "Como usar" em 3 passos: adaptar à marca, escolher um estilo, colar no
   Claude. Logo abaixo, o prompt "Adapte à sua marca": o Claude pergunta
   cores, fontes e logo e salva em `marca.md`, que todos os estilos usam.
-- **O que tem aqui**: um card por camada do vídeo, cada um com os estilos
-  dentro (6 visíveis e o botão "Ver os 15 estilos"), o botão "ver mais" da
+- **O que tem aqui** (ajuste do Roberto em 2026-12-12): uma grade de cards,
+  cada um com um estilo de exemplo rodando. Clicar abre a página daquele
+  card (`#ver/<id>`, com "Voltar para o kit" e o voltar do navegador), com
+  todos os estilos, o lembrete do prompt da marca, o botão "ver mais" da
   biblioteca de origem e o crédito com a licença.
-  - Legendas: 15 estilos de legenda do HyperFrames e um exemplo rodando
-    grande no topo do card.
+  - Legendas: 15 estilos de legenda do HyperFrames.
   - Textos na tela: 15 animações de texto do HyperFrames.
   - Transições: 15 transições do HyperFrames.
   - Estilos de animação: 15 animações da Opus Motion Library (MIT, feita
@@ -93,7 +94,8 @@ botão "Copiar prompt".
     áudio do YouTube, Pixabay Música e Efeitos, Mixkit) com a licença de
     cada uma e um prompt para colocar a trilha e os efeitos no vídeo. Só
     link: essas licenças não permitem redistribuir os arquivos num pacote.
-  - Em breve: Formatos prontos, Um vídeo vira dez (bônus) e Capas.
+  - Em breve (card sem clique): Formatos prontos, Um vídeo vira dez (bônus)
+    e Capas.
 - Os fundos animados saíram (servem mais para site do que para vídeo), assim
   como os comandos para copiar.
 - Prévias do HyperFrames: vídeo servido pelo site deles, que roda sozinho,
