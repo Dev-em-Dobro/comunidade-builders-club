@@ -75,6 +75,19 @@ visual dos outros materiais (fundo escuro, verde da marca, Ubuntu):
   português e o botão "Copiar prompt", que pede ao Claude
   `npx hyperframes add <nome>` e o uso com as cores do `marca.md`. Botão
   para o catálogo completo e crédito com a licença.
+- **Títulos e chamadas (Opus Motion Library)** (escolha do Roberto em
+  2026-12-12): quinta aba com 15 animações da Opus Motion Library (MIT,
+  feita com Remotion): legenda, tarja de nome, gancho, número de impacto,
+  capítulo, "neste vídeo", depoimento, tela final, revelação da marca etc.
+  A biblioteca não publica prévia por animação, então as prévias foram
+  gravadas por nós com textos de exemplo em português e ficam na pasta
+  `opus/` do kit como WebP animado (toca em qualquer navegador, sem depender
+  de streaming de vídeo; com "reduzir movimento" mostra a imagem parada).
+  O prompt pede ao Claude para clonar a biblioteca e rodar
+  `node cli/mgl.mjs render <nome>` com os textos e o `marca.md`. O botão
+  "ver mais" e o crédito mudam conforme a aba (HyperFrames ou Opus), e o
+  crédito da Opus avisa da licença do Remotion (grátis para pessoa física e
+  empresa de até 3 pessoas).
 - **Inspiração do Prompt Motion** (decisão do Roberto em 2026-12-12: lista
   de links curada): 15 vídeos feitos com Claude, com título e descrição
   nossos, crédito ao @ do criador e link para a página do vídeo. Sem copiar
@@ -116,5 +129,5 @@ em `/planos`.
 - [ ] Comprador free, restrito, PRO ou Elite abre o kit; staff abre
 - [ ] PRO ou Elite sem compra não vê o card e recebe 403 nas APIs do kit
 - [ ] Os outros materiais seguem a regra de antes para todos os planos
-- [ ] Página do kit mostra a galeria (4 categorias, 15 estilos cada), as partes, os passos e os espaços de vídeo e arquivo
+- [ ] Página do kit mostra a galeria (5 categorias, 15 estilos cada, de duas bibliotecas), as partes, os passos e os espaços de vídeo e arquivo
 - [ ] Compra da oferta `69SxoPJMIwM52XuzvxJ3` dá Elite
