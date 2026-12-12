@@ -115,8 +115,10 @@ botão "Copiar prompt".
 - Créditos e licenças, e onde tirar dúvida.
 
 Os cards, os sites de áudio e o vídeo de boas-vindas ficam no objeto `KIT`
-no começo do script; os estilos ficam em `GALERIA`. Vídeo vazio mostra
-"Vídeo em breve".
+no começo do script; os estilos ficam em `GALERIA`. Sem vídeo, a tela mostra
+`KIT.capa` (print de um vídeo editado da Dev em Dobro, `exemplo-edicao.jpg`,
+com o selo "exemplo de vídeo editado"; pedido do Roberto em 12/12). Sem capa
+nem vídeo, mostra "Vídeo em breve".
 
 ### 4. Elite de R$ 997 do Edição Rápida
 
