@@ -28,6 +28,13 @@ No player (`/aulas/[moduleSlug]/[lessonSlug]`), trocar o link único
 - O `h1` da aula abaixo permanece; o subtítulo do módulo sob o player
   também
 
+### Atualização 2026-12-12 (pedido do Roberto)
+
+Hoje o player mostra só o nome do módulo raiz. Antes dele entra um botão
+**← Aulas** que leva para a listagem (`/aulas`):
+
+`[← Aulas] › {módulo raiz}`
+
 ## Critérios
 
 1. Na página da aula, o nome da fase/formação raiz aparece no breadcrumb
@@ -36,6 +43,7 @@ No player (`/aulas/[moduleSlug]/[lessonSlug]`), trocar o link único
 4. `Aulas`, fase, trilha e módulo são clicáveis; a aula atual não
 5. Clique num submódulo abre a 1ª aula **desse** submódulo (não a da fase)
 6. O subtítulo do módulo sob o player permanece (não some)
+7. Botão **← Aulas** antes do nome do módulo, levando para `/aulas` (2026-12-12)
 
 ## Fora de escopo
 
