@@ -17,6 +17,9 @@ Pautas, transcrições, zip do projeto e guia no Drive do Roberto, pasta
 - **Acesso:** PRO e Elite (`freeAccess` false, sem `hublaProductId`).
 - **Catálogo:** logo depois dos dois destaques (Fundamentos e Prepare seu
   ambiente): `sortOrder` -3, que fica antes de todo módulo de `sortOrder` 0+.
+- **Reordenação (pedido do Roberto, 2026-12-12):** Formação IA e Automações
+  e Gravações das Lives Semanais vão para o fim do catálogo (`sortOrder` 30 e
+  31, nessa ordem).
 - **Capa:** `/15-construa-projetos-empresa.png` (1600×900) — pendente.
 - **Vídeos:** pasta “Builders Club - Criando um projeto do zero com IA” do
   Panda, library `77c52f03-dc6`, todos com legenda em português.
@@ -59,6 +62,7 @@ e descrição das aulas.
 
 - [ ] Card do módulo no catálogo, com capa, logo depois de Prepare seu ambiente
 - [ ] PRO e Elite abrem as 11 aulas na ordem, todas com vídeo tocando e legenda em português
+- [ ] Formação IA e Automações e Gravações das Lives Semanais são os últimos cards
 - [ ] Free vê o card com cadeado
 - [ ] Prompts das aulas 3 e 4 aparecem em bloco de código, inteiros
 - [ ] Aulas 1 e 11 com os links do zip e do guia, que abrem para qualquer pessoa
