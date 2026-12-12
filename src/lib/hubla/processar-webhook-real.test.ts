@@ -553,6 +553,21 @@ describe("processarWebhookHubla — código REAL com Prisma fake", () => {
       assert.equal(deliveries.get("real-fatura")!.erro, null);
     });
 
+    it("F158: bump do Kit Edição Pronta na fatura do Edição Rápida (legacyId) libera o kit", async () => {
+      modulosAvulsos.set("5eDCPxsM7NMXyGKo4rHQ", "mod-edicao");
+      await processar(
+        payloadComBump("h@teste.com", [
+          { id: "5eDCPxsM7NMXyGKo4rHQ", offers: [{ id: "qp5MwKkWk00PsNIB4IFB", isOrderBump: false }] },
+          { id: "vct67rtQMgO8LIUQXzOD", offers: [{ id: "UQvvJT7SiKwm4j4JhvAp", isOrderBump: true, amountInCents: 4700 }] },
+        ]),
+        "edicao-fatura",
+      );
+      assert.ok(compras.has("h@teste.com|mod-edicao"));
+      assert.equal(materiais.get("h@teste.com|kit-edicao-pronta"), "32phpKJhiF0H6e8A0b40");
+      assert.equal(deliveries.get("edicao-fatura")!.status, "processed");
+      assert.equal(deliveries.get("edicao-fatura")!.erro, null);
+    });
+
     it("evento só com produtos desconhecidos fica ignored", async () => {
       const r = await processar(
         payloadComBump("f@teste.com", [
