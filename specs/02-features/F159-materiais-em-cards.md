@@ -42,9 +42,11 @@ perto do catálogo de aulas, que já usa cards com capa.
    Quando liberado, a capa e o título também abrem o material. Trancado
    (PRO, Elite ou trava do CRM), a capa fica em cinza, com um véu cinza por
    cima, e o vídeo também.
-6. Selo **Elite** passa para cima da capa. "Em breve" (se voltar a existir)
+6. **Ordem:** o que o membro já pode abrir vem primeiro; os trancados vão
+   para o fim. Dentro de cada grupo, vale a ordem do catálogo.
+7. Selo **Elite** passa para cima da capa. "Em breve" (se voltar a existir)
    usa o mesmo card, tracejado e apagado, sem ação.
-7. Item sem `capa` continua funcionando: o card mostra um fundo neutro com o
+8. Item sem `capa` continua funcionando: o card mostra um fundo neutro com o
    título.
 
 ## Critérios
@@ -55,7 +57,8 @@ perto do catálogo de aulas, que já usa cards com capa.
    avulso, `soCompra`) seguem iguais aos de antes, só em card
 4. Celular: 1 coluna, capa e botões legíveis; desktop: 3 colunas
 5. Tema claro e escuro sem quebra
-6. A página interna de cada material (`/entregaveis/[slug]`) não muda
+6. Materiais liberados aparecem antes dos trancados
+7. A página interna de cada material (`/entregaveis/[slug]`) não muda
 
 ## Fora de escopo
 

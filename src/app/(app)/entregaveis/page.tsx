@@ -16,7 +16,11 @@ import { entradaContaRestrita } from "@/lib/membership/restrito";
 import { podeVerMaterial, temAcessoAMateriais } from "@/lib/entregaveis/avulsos";
 import { materiaisComprados } from "@/lib/entregaveis/compras";
 import { ENTREGAVEIS } from "@/lib/entregaveis";
-import { entregavelExigeElite, entregavelNoCrm } from "@/lib/entregaveis/catalogo";
+import {
+  abertosPrimeiro,
+  entregavelExigeElite,
+  entregavelNoCrm,
+} from "@/lib/entregaveis/catalogo";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 
 export default async function EntregaveisPage() {
@@ -54,6 +58,33 @@ export default async function EntregaveisPage() {
     destaque: "elite",
   });
 
+  // F159 — card com estado de acesso; os liberados vêm primeiro.
+  const cards = abertosPrimeiro(
+    disponiveis.map((item) => {
+      const liberado = podeVerMaterial(item, acesso);
+      const lockedElite = entregavelExigeElite(item) && !isElite;
+      // F156 — free com compra: o que não comprou fica com cadeado e convite.
+      const lockedPro = !liberado && !isPaid && !lockedElite;
+      const travaCrm =
+        entregavelNoCrm(item) && garantiaCrm.curto
+          ? garantiaCrm.curto
+          : null;
+      const estado: EstadoMaterial = travaCrm
+        ? {
+            tipo: "travaCrm",
+            curto: travaCrm,
+            longo: garantiaCrm.longo ?? undefined,
+          }
+        : lockedPro
+          ? { tipo: "pro", upgradeHref: upgradePro }
+          : lockedElite
+            ? { tipo: "elite", upgradeHref: upgradeElite }
+            : { tipo: "aberto" };
+      return { item, estado };
+    }),
+    (c) => c.estado.tipo === "aberto",
+  );
+
   return (
     <div className="feed-wrap">
       <h1 className="page-title">Materiais</h1>
@@ -68,32 +99,11 @@ export default async function EntregaveisPage() {
           Disponível agora
         </h2>
         <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {disponiveis.map((item) => {
-            const liberado = podeVerMaterial(item, acesso);
-            const lockedElite = entregavelExigeElite(item) && !isElite;
-            // F156 — free com compra: o que não comprou fica com cadeado e convite.
-            const lockedPro = !liberado && !isPaid && !lockedElite;
-            const travaCrm =
-              entregavelNoCrm(item) && garantiaCrm.curto
-                ? garantiaCrm.curto
-                : null;
-            const estado: EstadoMaterial = travaCrm
-              ? {
-                  tipo: "travaCrm",
-                  curto: travaCrm,
-                  longo: garantiaCrm.longo ?? undefined,
-                }
-              : lockedPro
-                ? { tipo: "pro", upgradeHref: upgradePro }
-                : lockedElite
-                  ? { tipo: "elite", upgradeHref: upgradeElite }
-                  : { tipo: "aberto" };
-            return (
-              <li key={item.slug} className="flex">
-                <MaterialCard item={item} estado={estado} />
-              </li>
-            );
-          })}
+          {cards.map(({ item, estado }) => (
+            <li key={item.slug} className="flex">
+              <MaterialCard item={item} estado={estado} />
+            </li>
+          ))}
         </ul>
       </section>
 
