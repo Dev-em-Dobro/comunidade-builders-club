@@ -69,10 +69,18 @@ visual dos outros materiais (fundo escuro, verde da marca, Ubuntu):
   projeto dele, não no estilo da Dev em Dobro): 60 estilos do catálogo aberto
   do HyperFrames (HeyGen, Apache 2.0, a mesma ferramenta de preview do
   curso), 15 por categoria (legendas, textos na tela, transições, fundos).
-  Cada card mostra a capa e a prévia (servidas pelo site do HyperFrames),
-  uma descrição em português e o botão "Copiar prompt", que pede ao Claude
+  Cada card mostra a prévia em vídeo (servida pelo site do HyperFrames),
+  que roda sozinha, muda e em loop, quando o card aparece na tela (com
+  "reduzir movimento" ligado, só roda no clique), uma descrição em
+  português e o botão "Copiar prompt", que pede ao Claude
   `npx hyperframes add <nome>` e o uso com as cores do `marca.md`. Botão
   para o catálogo completo e crédito com a licença.
+- **Inspiração do Prompt Motion** (decisão do Roberto em 2026-12-12: lista
+  de links curada): 15 vídeos feitos com Claude, com título e descrição
+  nossos, crédito ao @ do criador e link para a página do vídeo. Sem copiar
+  o prompt e sem mostrar o vídeo: os termos do site não licenciam os
+  prompts e o site bloqueia o vídeo fora dele. Botão "Ver todos no Prompt
+  Motion".
 - Prompt "Adapte à sua marca": o Claude pergunta cores, fontes e logo e
   salva em `marca.md`, que todos os estilos usam.
 - As partes do kit, cada uma com o que traz, vídeo curto e botão de
