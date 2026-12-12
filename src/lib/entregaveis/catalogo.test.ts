@@ -86,3 +86,19 @@ describe("materiais de CRM seguem a carência do PRO — F132", () => {
     assert.equal(entregavelNoCrm({ aulaHref: "/aulas/crm-com-ia-x" }), false);
   });
 });
+
+describe("capas dos cards — F159", () => {
+  it("todo material listado tem capa, e os arquivos existem em public/", async () => {
+    const { existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    for (const e of ENTREGAVEIS.filter((x) => !x.emBreve)) {
+      assert.ok(e.capa, `${e.slug} sem capa`);
+      for (const arquivo of [e.capa.imagem, e.capa.video].filter(Boolean)) {
+        assert.ok(
+          existsSync(join(process.cwd(), "public", arquivo as string)),
+          `${e.slug}: falta public${arquivo}`,
+        );
+      }
+    }
+  });
+});
