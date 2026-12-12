@@ -152,7 +152,9 @@
     .estilo .autor{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
     .estilo .abrir{align-self:flex-start;text-decoration:none}
     .grade-pm .estilo{border-left:3px solid var(--verde)}
+    .inspiracao{margin-top:56px}
 
+    [hidden]{display:none!important}
     /* blocos de O que tem aqui */
     .blocos{display:grid;gap:18px}
     .bloco{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
@@ -173,8 +175,28 @@
     .audio a.fonte small{font-family:var(--mono);font-size:.7rem;color:var(--verde)}
     .prompt-box{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:14px;background:var(--panel2);border:1px dashed var(--line2);border-radius:14px;padding:14px 16px}
     .prompt-box p{margin:0;color:var(--muted);font-size:.92rem}
-    .grade.recolhida .estilo:nth-child(n+7){display:none}
-    .ver-todos{margin-top:14px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    a.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s}
+    a.card:hover{border-color:var(--verde);transform:translateY(-2px)}
+    a.card:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+    .card .midia{position:relative;aspect-ratio:16/9;background:#06080a;border-bottom:1px solid var(--line)}
+    .card .midia .previa{position:absolute;inset:0;aspect-ratio:auto}
+    .card .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .card .corpo .parte-topo{padding:0}
+    .card h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:-.3px}
+    .card h3 em{font-style:normal;font-family:var(--mono);font-size:.66rem;font-weight:600;color:#14110a;background:var(--legenda);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+    .card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+    .card .abrir-card{font-family:var(--mono);font-size:.74rem;color:var(--verde)}
+    .card.breve{pointer-events:none;opacity:.7}
+    .card.breve .abrir-card{color:var(--muted)}
+    .onda{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px}
+    .onda i{width:6px;border-radius:3px;background:linear-gradient(#ff8f6b,#ffd23f);animation:onda 1.1s ease-in-out infinite}
+    .breve-midia{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:.74rem;color:var(--muted);background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px)}
+    @keyframes onda{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+    #vista-detalhe{border-top:0;padding-top:28px}
+    .voltar{display:inline-flex;align-items:center;gap:8px;font:500 .9rem Ubuntu,system-ui,sans-serif;color:var(--muted);text-decoration:none;margin-bottom:18px}
+    .voltar:hover{color:var(--verde)}
+    .lembrete{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border:1px solid rgba(43,213,118,.3);border-radius:12px;background:rgba(43,213,118,.06);font-size:.92rem;color:var(--muted)}
     .em-breve{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
     .em-breve .parte{opacity:.85}
 
@@ -196,15 +218,16 @@
     @media (max-width:860px){
       .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
       .partes,.info,.em-breve,.audio{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
       .bloco-cab.com-exemplo{grid-template-columns:1fr}
       .prompt-box{flex-direction:column;align-items:flex-start}
       .grade{grid-template-columns:1fr 1fr}
       .marca-box{flex-direction:column;align-items:flex-start}
       .passos{grid-template-columns:1fr}
     }
-    @media (max-width:520px){ .grade{grid-template-columns:1fr} }
+    @media (max-width:520px){ .grade,.cards{grid-template-columns:1fr} }
     @media (prefers-reduced-motion:reduce){
-      .rec,.playhead{animation:none}
+      .rec,.playhead,.onda i{animation:none}
       h1 .p{transition:none}
     }
   </style>
@@ -216,13 +239,13 @@
       <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
     </header>
 
-    <div class="hero">
+    <div class="hero" id="hero">
       <div>
         <span class="selo">Seu kit está liberado</span>
         <h1 id="titulo" aria-label="Edite seus vídeos com estilos prontos">Edite seus vídeos com estilos prontos</h1>
         <p class="lead">Tudo fica aqui na página: veja cada estilo rodando, copie o prompt e cole no Claude. Legendas, textos na tela, transições e animações saem com as cores e fontes da sua marca.</p>
         <div class="acoes">
-          <a class="btn pri" href="#partes">Ver os estilos</a>
+          <a class="btn pri" href="#partes">Ver o que tem no kit</a>
         </div>
       </div>
 
@@ -238,6 +261,7 @@
       </div>
     </div>
 
+    <div id="vista-kit">
     <section aria-labelledby="como-usar">
       <div class="cab">
         <h2 id="como-usar">Como usar</h2>
@@ -260,23 +284,15 @@
     <section id="partes" aria-labelledby="o-que-tem">
       <div class="cab">
         <h2 id="o-que-tem">O que tem aqui</h2>
-        <p>Cada card mexe numa camada do vídeo. Veja rodando, copie o prompt e use junto ou separado.</p>
+        <p>Cada card mexe numa camada do vídeo. Clique para ver todos os estilos e copiar o prompt.</p>
       </div>
-      <div class="blocos" id="lista-blocos"></div>
-      <div class="em-breve" id="lista-em-breve"></div>
+      <div class="cards" id="lista-cards"></div>
     </section>
 
-    <section aria-labelledby="pm-titulo">
-      <div class="cab">
-        <h2 id="pm-titulo">Inspiração</h2>
-        <p>15 vídeos que a comunidade fez só com prompt no Claude. O Prompt Motion não deixa mostrar os vídeos fora do site, então cada card abre o vídeo e o prompt lá.</p>
-      </div>
-      <div class="grade grade-pm" id="grade-pm"></div>
-      <div class="mais">
-        <a class="btn sec" href="https://prompt-motion.com/" target="_blank" rel="noopener">Ver todos no Prompt Motion</a>
-        <small>Vídeos e prompts são dos criadores e ficam no <a href="https://prompt-motion.com/" target="_blank" rel="noopener">prompt-motion.com</a>. Aqui só listamos, com crédito e link.</small>
-      </div>
-    </section>
+
+    </div>
+
+    <section id="vista-detalhe" hidden aria-live="polite"></section>
 
     <section aria-labelledby="uso">
       <div class="info">
@@ -302,15 +318,15 @@
     var KIT = {
       video: "", // embed do Panda do vídeo de boas-vindas
       blocos: [
-        { tag: "CC", cor: "#ffd23f", titulo: "Legendas", galeria: "legendas", exemplo: "caption-highlight",
+        { tag: "CC", cor: "#ffd23f", titulo: "Legendas", galeria: "legendas", exemplo: "caption-kinetic-slam", resumo: "15 estilos que acompanham a fala, do karaokê ao estilo TikTok.",
           texto: "15 estilos de legenda que acompanham a fala, do karaokê ao estilo TikTok. Copie o prompt do que gostar e o Claude aplica no seu vídeo." },
-        { tag: "TXT", cor: "#2bd576", titulo: "Textos na tela", galeria: "textos",
+        { tag: "TXT", cor: "#2bd576", titulo: "Textos na tela", galeria: "textos", exemplo: "top-down-letters", resumo: "15 animações para títulos e frases de destaque.",
           texto: "Animações para títulos e frases de destaque: surgir do desfoque, máquina de escrever, marca-texto e mais." },
-        { tag: "TR", cor: "#78a0ff", titulo: "Transições", galeria: "transicoes",
+        { tag: "TR", cor: "#78a0ff", titulo: "Transições", galeria: "transicoes", exemplo: "transitions-3d", resumo: "15 trocas de cena para dar ritmo ao corte.",
           texto: "Trocas de cena prontas para dar ritmo ao corte: dissolver, empurrar, zoom, flash, glitch." },
-        { tag: "ANI", cor: "#c792ff", titulo: "Estilos de animação", galeria: "opus",
+        { tag: "ANI", cor: "#c792ff", titulo: "Estilos de animação", galeria: "opus", exemplo: "kinetic-type-slam", resumo: "15 peças prontas: gancho, tarja, número, depoimento, tela final.",
           texto: "Peças prontas para vídeo: gancho, tarja de nome, número de impacto, capítulo, depoimento, chamada para se inscrever e tela final." },
-        { tag: "A1", cor: "#ff8f6b", titulo: "Trilhas e efeitos sonoros", audio: true,
+        { tag: "A1", cor: "#ff8f6b", titulo: "Trilhas e efeitos sonoros", audio: true, resumo: "Sites com trilhas e efeitos grátis e um prompt para colocar no vídeo.",
           texto: "Sites com trilhas e efeitos grátis para usar nos seus vídeos. Baixe o que gostar, coloque na pasta do vídeo e use o prompt abaixo." }
       ],
       audio: [
@@ -437,36 +453,61 @@
       tag.style.background = p.cor;
       return el("div", { "class": "parte-topo" }, [tag, status ? el("span", { "class": "status", texto: status }) : null]);
     }
-    var blocos = document.getElementById("lista-blocos");
+    function categoria(id) {
+      var achou = null;
+      GALERIA.forEach(function (c) { if (c.id === id) achou = c; });
+      return achou;
+    }
+    function idBloco(bl) { return bl.galeria || "audio"; }
+    // cards da página inicial: um exemplo rodando em cada um
+    var cards = document.getElementById("lista-cards");
     KIT.blocos.forEach(function (bl) {
-      var cat = null;
-      GALERIA.forEach(function (c) { if (c.id === bl.galeria) cat = c; });
-      var texto = el("div", {}, [topoCard(bl), el("h3", { "class": "tit", texto: bl.titulo }), el("p", { "class": "desc", texto: bl.texto })]);
-      var exemplo = null;
+      var cat = categoria(bl.galeria);
+      var midia = el("div", { "class": "midia" });
       if (cat && bl.exemplo) {
-        cat.estilos.forEach(function (e) {
-          if (e.id !== bl.exemplo) return;
-          exemplo = el("div", { "class": "exemplo" }, [el("span", { "class": "rot", texto: "exemplo · " + e.nome }), montarPrevia(e, linkHf, "Exemplo: " + e.nome)]);
+        cat.estilos.forEach(function (e) { if (e.id === bl.exemplo) midia.appendChild(montarPrevia(e, linkHf, "Exemplo: " + e.nome)); });
+      } else if (bl.audio) {
+        var onda = el("div", { "class": "onda", "aria-hidden": "true" });
+        [18, 34, 52, 28, 64, 40, 22, 48, 30, 58, 36, 20, 44, 26].forEach(function (a, i) {
+          var b = el("i", {}); b.style.height = a + "px"; b.style.animationDelay = (i * 0.08) + "s"; onda.appendChild(b);
         });
+        midia.appendChild(onda);
       }
-      var filhos = [el("div", { "class": "bloco-cab" + (exemplo ? " com-exemplo" : "") }, [texto, exemplo])];
+      var qtd = cat ? "Ver os " + cat.estilos.length + " estilos →" : "Ver os sites →";
+      cards.appendChild(el("a", { "class": "card", href: "#ver/" + idBloco(bl), "aria-label": bl.titulo + ": " + qtd }, [
+        midia,
+        el("div", { "class": "corpo" }, [topoCard(bl), el("h3", { texto: bl.titulo }), el("p", { texto: bl.resumo || bl.texto }), el("span", { "class": "abrir-card", texto: qtd })])
+      ]));
+    });
+    KIT.emBreve.forEach(function (p) {
+      var h3 = el("h3", { texto: p.titulo });
+      if (p.bonus) h3.appendChild(el("em", { texto: "BÔNUS" }));
+      cards.appendChild(el("a", { "class": "card breve", "aria-disabled": "true", tabindex: "-1" }, [
+        el("div", { "class": "midia" }, [el("div", { "class": "breve-midia", texto: "em breve" })]),
+        el("div", { "class": "corpo" }, [topoCard(p, "Em breve"), h3, el("p", { texto: p.texto })])
+      ]));
+    });
+
+    // página de cada card (#ver/<id>)
+    var vistaKit = document.getElementById("vista-kit"), hero = document.getElementById("hero"), detalhe = document.getElementById("vista-detalhe");
+    function montarDetalhe(bl) {
+      detalhe.textContent = "";
+      var cat = categoria(bl.galeria);
+      var marcaBtn = el("button", { "class": "copiar", type: "button", texto: "Copiar prompt da marca" });
+      marcaBtn.addEventListener("click", function () { copiar(KIT.marca, marcaBtn, "Copiar prompt da marca"); });
+      var filhos = [
+        el("a", { "class": "voltar", href: "#o-que-tem", texto: "← Voltar para o kit" }),
+        el("div", { "class": "bloco-cab" }, [el("div", {}, [topoCard(bl), el("h2", { "class": "tit", texto: bl.titulo }), el("p", { "class": "desc", texto: bl.texto })])])
+      ];
       if (cat) {
-        var grade = el("div", { "class": "grade recolhida" }, cat.estilos.map(function (e) { return cardEstilo(cat, e); }));
-        filhos.push(grade);
-        if (cat.estilos.length > 6) {
-          var abre = el("button", { "class": "btn sec ver-todos", type: "button", "aria-expanded": "false", texto: "Ver os " + cat.estilos.length + " estilos" });
-          abre.addEventListener("click", function () {
-            var aberta = grade.classList.toggle("recolhida") === false;
-            abre.setAttribute("aria-expanded", String(aberta));
-            abre.textContent = aberta ? "Mostrar menos" : "Ver os " + cat.estilos.length + " estilos";
-          });
-          filhos.push(abre);
-        }
+        filhos.push(el("div", { "class": "lembrete" }, [el("span", { texto: "Antes do primeiro estilo, rode uma vez o prompt da marca para o Claude usar suas cores e fontes." }), marcaBtn]));
+        filhos.push(el("div", { "class": "grade" }, cat.estilos.map(function (e) { return cardEstilo(cat, e); })));
         var fonte = FONTES[cat.fonte] || FONTES.hf;
         var credito = el("small", {});
         credito.innerHTML = fonte.credito;
         filhos.push(el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: fonte.url, target: "_blank", rel: "noopener", texto: fonte.botao }), credito]));
       }
+      if (bl.galeria === "opus") filhos.push(blocoInspiracao());
       if (bl.audio) {
         filhos.push(el("div", { "class": "audio" }, KIT.audio.map(function (a) {
           return el("a", { "class": "fonte", href: a.url, target: "_blank", rel: "noopener" }, [el("b", { texto: a.nome + " ↗" }), el("span", { texto: a.texto }), el("small", { texto: a.licenca })]);
@@ -475,17 +516,25 @@
         ba.addEventListener("click", function () { copiar(KIT.promptAudio, ba, "Copiar prompt"); });
         filhos.push(el("div", { "class": "prompt-box" }, [el("p", { texto: KIT.promptAudio }), ba]));
       }
-      blocos.appendChild(el("article", { "class": "bloco", id: "bloco-" + (bl.galeria || "audio") }, filhos));
-    });
-    var emBreve = document.getElementById("lista-em-breve");
-    KIT.emBreve.forEach(function (p) {
-      var h3 = el("h3", { texto: p.titulo });
-      if (p.bonus) h3.appendChild(el("em", { texto: "BÔNUS" }));
-      emBreve.appendChild(el("article", { "class": "parte" + (p.bonus ? " bonus" : "") }, [
-        topoCard(p, "Em breve"),
-        el("div", { "class": "parte-corpo" }, [h3, el("p", { texto: p.texto })])
-      ]));
-    });
+      filhos.push(el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: "#o-que-tem", texto: "← Voltar para o kit" })]));
+      filhos.forEach(function (n) { detalhe.appendChild(n); });
+    }
+    function rotear() {
+      var m = /^#ver\/([a-z-]+)$/.exec(location.hash);
+      var bl = null;
+      if (m) KIT.blocos.forEach(function (b) { if (idBloco(b) === m[1]) bl = b; });
+      if (bl) {
+        montarDetalhe(bl);
+        vistaKit.hidden = true; hero.hidden = true; detalhe.hidden = false;
+        window.scrollTo(0, 0);
+      } else {
+        if (vistos) Array.prototype.forEach.call(detalhe.querySelectorAll(".previa"), function (p) { vistos.unobserve(p); });
+        detalhe.hidden = true; detalhe.textContent = ""; vistaKit.hidden = false; hero.hidden = false;
+        if (location.hash === "#o-que-tem") { var alvo = document.getElementById("partes"); if (alvo) alvo.scrollIntoView(); }
+      }
+    }
+    window.addEventListener("hashchange", rotear);
+    rotear();
     var copiarMarca = document.getElementById("copiar-marca");
     copiarMarca.addEventListener("click", function () { copiar(KIT.marca, copiarMarca, "Copiar prompt"); });
 
@@ -506,20 +555,31 @@
         navigator.clipboard.writeText(texto).then(ok, reserva);
       } else reserva();
     }
-    // Prompt Motion: só link e prévia, com crédito (o prompt é do criador)
-    var gradePm = document.getElementById("grade-pm");
-    PROMPT_MOTION.forEach(function (e) {
-      if (!linkPm(e.url)) return;
-      var abrir = el("a", { "class": "copiar abrir", href: e.url, target: "_blank", rel: "noopener", texto: "Ver o prompt ↗" });
-      gradePm.appendChild(el("article", { "class": "estilo" }, [
-        el("div", { "class": "estilo-corpo" }, [
-          el("h3", { texto: e.nome }),
-          el("span", { "class": "autor", texto: "por @" + e.autor }),
-          el("p", { texto: e.texto }),
-          abrir
-        ])
-      ]));
-    });
+    // Prompt Motion: só link, com crédito (o prompt é do criador). Fica dentro de "Estilos de animação".
+    function blocoInspiracao() {
+      var grade = el("div", { "class": "grade grade-pm" });
+      PROMPT_MOTION.forEach(function (e) {
+        if (!linkPm(e.url)) return;
+        grade.appendChild(el("article", { "class": "estilo" }, [
+          el("div", { "class": "estilo-corpo" }, [
+            el("h3", { texto: e.nome }),
+            el("span", { "class": "autor", texto: "por @" + e.autor }),
+            el("p", { texto: e.texto }),
+            el("a", { "class": "copiar abrir", href: e.url, target: "_blank", rel: "noopener", texto: "Ver o prompt ↗" })
+          ])
+        ]));
+      });
+      var credito = el("small", {});
+      credito.innerHTML = 'Vídeos e prompts são dos criadores e ficam no <a href="https://prompt-motion.com/" target="_blank" rel="noopener">prompt-motion.com</a>. Aqui só listamos, com crédito e link.';
+      return el("section", { "class": "inspiracao", "aria-labelledby": "pm-titulo" }, [
+        el("div", { "class": "cab" }, [
+          el("h2", { id: "pm-titulo", texto: "Inspiração" }),
+          el("p", { texto: "15 vídeos que a comunidade fez só com prompt no Claude. O Prompt Motion não deixa mostrar os vídeos fora do site, então cada card abre o vídeo e o prompt lá." })
+        ]),
+        grade,
+        el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: "https://prompt-motion.com/", target: "_blank", rel: "noopener", texto: "Ver todos no Prompt Motion" }), credito])
+      ]);
+    }
 
     // licença
     document.getElementById("licenca").textContent = KIT.licenca;

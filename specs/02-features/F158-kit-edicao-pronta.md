@@ -79,11 +79,12 @@ botão "Copiar prompt".
 - "Como usar" em 3 passos: adaptar à marca, escolher um estilo, colar no
   Claude. Logo abaixo, o prompt "Adapte à sua marca": o Claude pergunta
   cores, fontes e logo e salva em `marca.md`, que todos os estilos usam.
-- **O que tem aqui**: um card por camada do vídeo, cada um com os estilos
-  dentro (6 visíveis e o botão "Ver os 15 estilos"), o botão "ver mais" da
+- **O que tem aqui** (ajuste do Roberto em 2026-12-12): uma grade de cards,
+  cada um com um estilo de exemplo rodando. Clicar abre a página daquele
+  card (`#ver/<id>`, com "Voltar para o kit" e o voltar do navegador), com
+  todos os estilos, o lembrete do prompt da marca, o botão "ver mais" da
   biblioteca de origem e o crédito com a licença.
-  - Legendas: 15 estilos de legenda do HyperFrames e um exemplo rodando
-    grande no topo do card.
+  - Legendas: 15 estilos de legenda do HyperFrames.
   - Textos na tela: 15 animações de texto do HyperFrames.
   - Transições: 15 transições do HyperFrames.
   - Estilos de animação: 15 animações da Opus Motion Library (MIT, feita
@@ -93,7 +94,8 @@ botão "Copiar prompt".
     áudio do YouTube, Pixabay Música e Efeitos, Mixkit) com a licença de
     cada uma e um prompt para colocar a trilha e os efeitos no vídeo. Só
     link: essas licenças não permitem redistribuir os arquivos num pacote.
-  - Em breve: Formatos prontos, Um vídeo vira dez (bônus) e Capas.
+  - Em breve (card sem clique): Formatos prontos, Um vídeo vira dez (bônus)
+    e Capas.
 - Os fundos animados saíram (servem mais para site do que para vídeo), assim
   como os comandos para copiar.
 - Prévias do HyperFrames: vídeo servido pelo site deles, que roda sozinho,
@@ -105,7 +107,7 @@ botão "Copiar prompt".
   movimento" mostra a imagem parada). O prompt pede para clonar a biblioteca
   e rodar `node cli/mgl.mjs render <nome>`. O crédito avisa da licença do
   Remotion (grátis para pessoa física e empresa de até 3 pessoas).
-- **Inspiração** (decisão do Roberto em 2026-12-12: lista de links curada):
+- **Inspiração** (decisão do Roberto em 2026-12-12: lista de links curada; desde 12/12 18h37 fica dentro da página do card "Estilos de animação", abaixo dos 15 estilos, e não mais na página principal):
   15 vídeos do Prompt Motion feitos com Claude, com título e descrição
   nossos, crédito ao @ do criador e link. Sem copiar o prompt e sem mostrar
   o vídeo: os termos do site não licenciam os prompts e o site bloqueia o
@@ -138,5 +140,5 @@ em `/planos`.
 - [ ] Comprador free, restrito, PRO ou Elite abre o kit; staff abre
 - [ ] PRO ou Elite sem compra não vê o card e recebe 403 nas APIs do kit
 - [ ] Os outros materiais seguem a regra de antes para todos os planos
-- [ ] Página do kit mostra os cards com os estilos rodando (legendas, textos, transições, animações), as trilhas, os itens em breve e a inspiração, sem nada para baixar
+- [ ] Página do kit mostra os cards com os estilos rodando (legendas, textos, transições, animações), as trilhas, os itens em breve (a inspiração fica dentro de "Estilos de animação"), sem nada para baixar
 - [ ] Compra da oferta `69SxoPJMIwM52XuzvxJ3` dá Elite
