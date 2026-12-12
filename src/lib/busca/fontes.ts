@@ -166,7 +166,8 @@ export async function fontesDeMateriais(): Promise<FontesMateriais> {
   const fontes: FonteBusca[] = [];
   const ilegiveis: string[] = [];
   for (const e of ENTREGAVEIS) {
-    if (e.emBreve) continue;
+    // F158 — material só de compra não entra na busca.
+    if (e.emBreve || e.soCompra) continue;
     const key = `material:${e.slug}`;
     let texto = e.descricao;
     if (e.pasta) {

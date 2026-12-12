@@ -6,6 +6,7 @@ import {
   isEliteMembership,
   isPaidMembership,
   isRestritoMembership,
+  isStaffMembership,
 } from "@/lib/membership/capabilities";
 import { entradaContaRestrita } from "@/lib/membership/restrito";
 import { entregavelPorSlug } from "@/lib/entregaveis/catalogo";
@@ -48,7 +49,9 @@ export default async function EntregavelPage({ params }: Props) {
   const acesso = {
     pago: isPaid,
     elite: isEliteMembership(member.membership),
-    comprados: isPaid ? new Set<string>() : await materiaisComprados(member.user.email),
+    staff: isStaffMembership(member.membership),
+    // F158 — comprados também para pago (material `soCompra`).
+    comprados: await materiaisComprados(member.user.email),
   };
   if (!podeVerMaterial(item, acesso)) {
     if (isPaid) {

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!--
+  KIT EDIÇÃO PRONTA - Builders Club (F158)
+  Entrega do upsell do Edição Rápida com IA. Self-contained.
+  Copy sem travessão/em-dash.
+
+  A página É o kit: nada para baixar. Cada card de "O que tem aqui" traz os
+  estilos rodando e o botão de copiar o prompt.
+  COMO PREENCHER: o que muda está no objeto KIT, no começo do <script>.
+  - video: link do embed do Panda do vídeo de boas-vindas (vazio = mostra a capa).
+  - blocos: os cards. `galeria` aponta para uma categoria da GALERIA;
+    `exemplo` é o estilo que roda grande no topo do card.
+  - emBreve: cards que ainda não estão prontos.
+  - GALERIA: estilos do HyperFrames (Apache 2.0, prévia servida pelo site deles)
+    e da Opus Motion Library (MIT, prévias gravadas por nós em opus/).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Edição Pronta | Builders Club</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; --panel:#12161c; --panel2:#171c24;
+      --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+      --text:#f2f4f7; --muted:#8b95a3;
+      --verde:#2bd576; --legenda:#ffd23f;
+      --display:"Bricolage Grotesque",Ubuntu,system-ui,sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+      --maxw:1040px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--bg);color:var(--text);font-family:Ubuntu,system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--legenda);outline-offset:3px;border-radius:6px}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+    /* barra do topo */
+    .topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+    .marca{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .rec{width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 12px rgba(255,77,77,.8);animation:pisca 1.6s steps(2,start) infinite}
+    .marca small{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:.78rem;letter-spacing:0}
+    .tc{font-family:var(--mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 40px}
+    .selo{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--verde);border:1px solid rgba(43,213,118,.35);border-radius:999px;padding:6px 13px;margin-bottom:22px}
+    h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5.2vw,3.7rem);line-height:1.02;letter-spacing:-1.2px;margin:0 0 22px}
+    /* assinatura: título que acende palavra por palavra, como a legenda das VSLs */
+    h1 .p{display:inline-block;padding:0 .08em;margin:0 -.04em;border-radius:.12em;transition:background .18s,color .18s}
+    h1 .p.on{background:var(--legenda);color:#14110a}
+    .lead{color:var(--muted);font-size:1.08rem;max-width:46ch;margin:0 0 28px}
+    .acoes{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:9px;font:500 .95rem Ubuntu,system-ui,sans-serif;border-radius:12px;padding:12px 18px;min-height:46px;border:1px solid var(--line2);background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+    .btn svg{width:16px;height:16px;flex:none}
+    .btn.pri{background:var(--verde);border-color:var(--verde);color:#06210f}
+    .btn.pri:hover{filter:brightness(1.08)}
+    .btn.sec:hover{border-color:var(--verde)}
+    .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+    /* monitor do vídeo */
+    .monitor{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+    .tela{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#06080a}
+    .tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .tela .capa-exemplo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .tela .selo-exemplo{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:.7rem;color:var(--text);background:rgba(6,8,10,.72);border:1px solid var(--line2);border-radius:6px;padding:4px 8px}
+    .vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:16px;
+      background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px)}
+    .vazio .play{width:54px;height:54px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+    .vazio .play svg{width:18px;height:18px;margin-left:3px;color:var(--text)}
+    .vazio strong{color:var(--text);font-weight:500}
+    .vazio span{font-family:var(--mono);font-size:.74rem}
+    /* cantos de área segura */
+    .tela::before,.tela::after{content:"";position:absolute;width:22px;height:22px;border:2px solid rgba(255,255,255,.22);pointer-events:none;z-index:1}
+    .tela::before{top:10px;left:10px;border-right:0;border-bottom:0}
+    .tela::after{bottom:10px;right:10px;border-left:0;border-top:0}
+    .tela.tem-video::before,.tela.tem-video::after{display:none}
+
+    /* timeline do kit */
+    .timeline{margin-top:10px;display:grid;gap:5px;position:relative;padding:6px 0 2px}
+    .faixa{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+    .faixa b{font-family:var(--mono);font-weight:600;font-size:.68rem;color:var(--muted)}
+    .trilho{position:relative;height:16px;border-radius:4px;background:rgba(255,255,255,.035)}
+    .clip{position:absolute;top:0;bottom:0;border-radius:4px}
+    .playhead{position:absolute;top:0;bottom:0;left:52px;width:2px;background:var(--legenda);box-shadow:0 0 10px var(--legenda);animation:corre 9s linear infinite}
+
+    /* seções */
+    section{padding:56px 0;border-top:1px solid var(--line)}
+    .cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+    h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.6px;line-height:1.1;margin:0}
+    .cab p{margin:0;color:var(--muted);max-width:52ch}
+
+    /* passos */
+    .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0;counter-reset:p}
+    .passos li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:p}
+    .passos li::before{content:"0" counter(p);display:block;font-family:var(--mono);font-size:.8rem;color:var(--verde);margin-bottom:10px}
+    .passos h3{margin:0 0 6px;font-size:1.05rem}
+    .passos p{margin:0;color:var(--muted);font-size:.95rem}
+    .passos code{font-family:var(--mono);font-size:.85em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--text)}
+
+    /* partes do kit */
+    .partes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .parte{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .parte.bonus{border-color:rgba(255,210,63,.35);background:linear-gradient(180deg,rgba(255,210,63,.06),var(--panel) 40%)}
+    .parte-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .tag{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:6px;color:#0b0d10}
+    .status{font-family:var(--mono);font-size:.7rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+    .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+    .status.ok{color:var(--verde)}
+    .status.ok::before{background:var(--verde)}
+    .parte-corpo{padding:12px 18px 18px;flex:1;display:flex;flex-direction:column;gap:12px}
+    .parte h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.3px}
+    .parte h3 em{font-style:normal;font-family:var(--mono);font-size:.68rem;font-weight:600;color:#14110a;background:var(--legenda);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle;letter-spacing:.5px}
+    .parte p{margin:0;color:var(--muted);font-size:.95rem}
+    .parte ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.92rem}
+    .parte li{display:flex;gap:9px}
+    .parte li::before{content:"";flex:none;width:6px;height:6px;margin-top:.6em;border-radius:2px;background:var(--line2)}
+    .parte .tela{aspect-ratio:16/9;margin-top:auto}
+    .parte .vazio .play{width:40px;height:40px}
+    .parte .acoes{margin-top:2px}
+
+    /* galeria */
+    .marca-box{display:flex;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(43,213,118,.10),var(--panel) 60%);border:1px solid rgba(43,213,118,.3);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+    .marca-box b{display:block;margin-bottom:4px}
+    .marca-box p{margin:0;color:var(--muted);font-size:.93rem}
+    .marca-box code{font-family:var(--mono);font-size:.85em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--text)}
+    .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .estilo{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .estilo:hover{border-color:var(--line2)}
+    .previa{position:relative;aspect-ratio:16/9;background:#06080a;overflow:hidden;cursor:pointer}
+    .previa img,.previa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .previa video{opacity:0;transition:opacity .3s}
+    .previa.pronto video{opacity:1}
+    .previa .sem{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:.72rem}
+    .previa .dica{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:.66rem;background:rgba(0,0,0,.6);color:#fff;border-radius:5px;padding:2px 6px}
+    .estilo-corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .estilo-corpo h3{margin:0;font-size:.98rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+    .estilo-corpo h3 a{font-family:var(--mono);font-size:.68rem;font-weight:400;color:var(--muted);text-decoration:none;white-space:nowrap}
+    .estilo-corpo h3 a:hover{color:var(--verde)}
+    .estilo-corpo p{margin:0;color:var(--muted);font-size:.88rem;flex:1}
+    .estilo-corpo .copiar{align-self:flex-start}
+    .mais{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+    .mais small{color:var(--muted);font-size:.8rem}
+    .mais small a{color:var(--muted)}
+    .fonte2{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+    .fonte2 h3.sub{margin:0 0 6px;font-size:1.2rem}
+    .fonte2 > p{margin:0 0 18px;color:var(--muted);max-width:640px}
+    .estilo .autor{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+    .estilo .abrir{align-self:flex-start;text-decoration:none}
+    .grade-pm .estilo{border-left:3px solid var(--verde)}
+    .inspiracao{margin-top:56px}
+
+    [hidden]{display:none!important}
+    /* blocos de O que tem aqui */
+    .blocos{display:grid;gap:18px}
+    .bloco{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+    .bloco-cab{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:18px}
+    .bloco-cab.com-exemplo{grid-template-columns:1fr 1.1fr;align-items:center}
+    .bloco-cab .parte-topo{padding:0;justify-content:flex-start}
+    .bloco h3.tit{margin:10px 0 6px;font-family:var(--display);font-weight:600;font-size:1.6rem;letter-spacing:-.4px}
+    .bloco .desc{margin:0;color:var(--muted);max-width:60ch}
+    .bloco .exemplo{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#06080a;border:1px solid var(--line)}
+    .bloco .exemplo .previa{position:absolute;inset:0;aspect-ratio:auto}
+    .bloco .exemplo .rot{position:absolute;left:10px;top:10px;z-index:2;font-family:var(--mono);font-size:.68rem;background:rgba(0,0,0,.65);color:#fff;border-radius:5px;padding:3px 7px}
+    .bloco .mais{margin-top:18px}
+    .audio{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .audio a.fonte{display:flex;flex-direction:column;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);text-decoration:none}
+    .audio a.fonte:hover{border-color:var(--verde)}
+    .audio a.fonte b{font-size:1rem}
+    .audio a.fonte span{color:var(--muted);font-size:.9rem}
+    .audio a.fonte small{font-family:var(--mono);font-size:.7rem;color:var(--verde)}
+    .prompt-box{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:14px;background:var(--panel2);border:1px dashed var(--line2);border-radius:14px;padding:14px 16px}
+    .prompt-box p{margin:0;color:var(--muted);font-size:.92rem}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    a.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s}
+    a.card:hover{border-color:var(--verde);transform:translateY(-2px)}
+    a.card:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+    .card .midia{position:relative;aspect-ratio:16/9;background:#06080a;border-bottom:1px solid var(--line)}
+    .card .midia .previa{position:absolute;inset:0;aspect-ratio:auto}
+    .card .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .card .corpo .parte-topo{padding:0}
+    .card h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:-.3px}
+    .card h3 em{font-style:normal;font-family:var(--mono);font-size:.66rem;font-weight:600;color:#14110a;background:var(--legenda);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+    .card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+    .card .abrir-card{font-family:var(--mono);font-size:.74rem;color:var(--verde)}
+    .card.breve{pointer-events:none;opacity:.7}
+    .card.breve .abrir-card{color:var(--muted)}
+    .onda{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px}
+    .onda i{width:6px;border-radius:3px;background:linear-gradient(#ff8f6b,#ffd23f);animation:onda 1.1s ease-in-out infinite}
+    .breve-midia{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:.74rem;color:var(--muted);background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px)}
+    @keyframes onda{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+    #vista-detalhe{border-top:0;padding-top:28px}
+    .voltar{display:inline-flex;align-items:center;gap:8px;font:500 .9rem Ubuntu,system-ui,sans-serif;color:var(--muted);text-decoration:none;margin-bottom:18px}
+    .voltar:hover{color:var(--verde)}
+    .lembrete{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border:1px solid rgba(43,213,118,.3);border-radius:12px;background:rgba(43,213,118,.06);font-size:.92rem;color:var(--muted)}
+    .em-breve{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .em-breve .parte{opacity:.85}
+
+    .copiar{font:500 .82rem Ubuntu,system-ui,sans-serif;color:var(--text);background:transparent;border:1px solid var(--line2);border-radius:9px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+    .copiar:hover{border-color:var(--verde)}
+    .copiar.feito{border-color:var(--verde);color:var(--verde)}
+
+    /* rodapé */
+    .info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .info div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .info h3{margin:0 0 6px;font-size:1rem}
+    .info p{margin:0;color:var(--muted);font-size:.95rem}
+    .info a{color:var(--verde)}
+    footer{padding:28px 0 48px;color:var(--muted);font-family:var(--mono);font-size:.74rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    @keyframes pisca{to{opacity:.25}}
+    @keyframes corre{from{left:52px}to{left:100%}}
+
+    @media (max-width:860px){
+      .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
+      .partes,.info,.em-breve,.audio{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .bloco-cab.com-exemplo{grid-template-columns:1fr}
+      .prompt-box{flex-direction:column;align-items:flex-start}
+      .grade{grid-template-columns:1fr 1fr}
+      .marca-box{flex-direction:column;align-items:flex-start}
+      .passos{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){ .grade,.cards{grid-template-columns:1fr} }
+    @media (prefers-reduced-motion:reduce){
+      .rec,.playhead,.onda i{animation:none}
+      h1 .p{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topo">
+      <div class="marca"><span class="rec" aria-hidden="true"></span>Kit Edição Pronta <small>Builders Club</small></div>
+      <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
+    </header>
+
+    <div class="hero" id="hero">
+      <div>
+        <span class="selo">Seu kit está liberado</span>
+        <h1 id="titulo" aria-label="Edite seus vídeos com estilos prontos">Edite seus vídeos com estilos prontos</h1>
+        <p class="lead">Tudo fica aqui na página: veja cada estilo rodando, copie o prompt e cole no Claude. Legendas, textos na tela, transições e animações saem com as cores e fontes da sua marca.</p>
+        <div class="acoes">
+          <a class="btn pri" href="#partes">Ver o que tem no kit</a>
+        </div>
+      </div>
+
+      <div class="monitor">
+        <div class="tela" id="video-boas-vindas"></div>
+        <div class="timeline" aria-hidden="true">
+          <div class="faixa"><b>V1</b><div class="trilho"><span class="clip" style="left:0;width:34%;background:rgba(43,213,118,.55)"></span><span class="clip" style="left:36%;width:40%;background:rgba(43,213,118,.55)"></span><span class="clip" style="left:78%;width:22%;background:rgba(43,213,118,.55)"></span></div></div>
+          <div class="faixa"><b>CC</b><div class="trilho"><span class="clip" style="left:2%;width:12%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:16%;width:9%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:27%;width:15%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:44%;width:11%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:58%;width:16%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:77%;width:13%;background:rgba(255,210,63,.7)"></span></div></div>
+          <div class="faixa"><b>A1</b><div class="trilho"><span class="clip" style="left:0;width:100%;background:rgba(120,160,255,.45)"></span></div></div>
+          <div class="faixa"><b>FX</b><div class="trilho"><span class="clip" style="left:33%;width:4%;background:rgba(255,255,255,.4)"></span><span class="clip" style="left:75%;width:4%;background:rgba(255,255,255,.4)"></span></div></div>
+          <span class="playhead"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="vista-kit">
+    <section aria-labelledby="como-usar">
+      <div class="cab">
+        <h2 id="como-usar">Como usar</h2>
+        <p>Você já viu no Edição Rápida com IA como pedir para o Claude editar. Esta página entra nesse mesmo fluxo, sem nada para baixar.</p>
+      </div>
+      <ol class="passos">
+        <li><h3>Adapte à sua marca</h3><p>Copie o prompt da marca aqui embaixo e cole no Claude uma vez. Ele guarda suas cores, fontes e logo.</p></li>
+        <li><h3>Escolha um estilo</h3><p>Veja os estilos rodando nos cards e clique em Copiar prompt no que gostar.</p></li>
+        <li><h3>Cole no Claude</h3><p>Cole o prompt no Claude Code, na pasta do seu vídeo. Ele aplica o estilo e devolve o vídeo pronto.</p></li>
+      </ol>
+      <div class="marca-box" style="margin:18px 0 0">
+        <div>
+          <b>Comece por aqui: adapte à sua marca</b>
+          <p>Rode este prompt uma vez. O Claude pergunta suas cores, fontes e logo e guarda tudo em <code>marca.md</code>. Todos os estilos usam esse arquivo.</p>
+        </div>
+        <button class="copiar" type="button" id="copiar-marca">Copiar prompt</button>
+      </div>
+    </section>
+
+    <section id="partes" aria-labelledby="o-que-tem">
+      <div class="cab">
+        <h2 id="o-que-tem">O que tem aqui</h2>
+        <p>Cada card mexe numa camada do vídeo. Clique para ver todos os estilos e copiar o prompt.</p>
+      </div>
+      <div class="cards" id="lista-cards"></div>
+    </section>
+
+
+    </div>
+
+    <section id="vista-detalhe" hidden aria-live="polite"></section>
+
+    <section aria-labelledby="uso">
+      <div class="info">
+        <div>
+          <h3 id="uso">Créditos e licenças</h3>
+          <p id="licenca"></p>
+        </div>
+        <div>
+          <h3>Dúvidas</h3>
+          <p>Travou em algum comando? Pergunte na <a href="/" target="_top">comunidade</a>, com o comando que usou e o que apareceu.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Kit Edição Pronta · Builders Club</span>
+      <span>Dev em Dobro</span>
+    </footer>
+  </div>
+
+  <script>
+    /* ===== PREENCHER AQUI ===== */
+    var KIT = {
+      video: "", // embed do Panda do vídeo de boas-vindas
+      capa: "exemplo-edicao.jpg", // print de um vídeo editado nosso, aparece enquanto não há vídeo
+      blocos: [
+        { tag: "CC", cor: "#ffd23f", titulo: "Legendas", galeria: "legendas", exemplo: "caption-kinetic-slam", resumo: "15 estilos que acompanham a fala, do karaokê ao estilo TikTok.",
+          texto: "15 estilos de legenda que acompanham a fala, do karaokê ao estilo TikTok. Copie o prompt do que gostar e o Claude aplica no seu vídeo." },
+        { tag: "TXT", cor: "#2bd576", titulo: "Textos na tela", galeria: "textos", exemplo: "top-down-letters", resumo: "15 animações para títulos e frases de destaque.",
+          texto: "Animações para títulos e frases de destaque: surgir do desfoque, máquina de escrever, marca-texto e mais." },
+        { tag: "TR", cor: "#78a0ff", titulo: "Transições", galeria: "transicoes", exemplo: "transitions-3d", resumo: "15 trocas de cena para dar ritmo ao corte.",
+          texto: "Trocas de cena prontas para dar ritmo ao corte: dissolver, empurrar, zoom, flash, glitch." },
+        { tag: "ANI", cor: "#c792ff", titulo: "Estilos de animação", galeria: "opus", exemplo: "kinetic-type-slam", resumo: "15 peças prontas: gancho, tarja, número, depoimento, tela final.",
+          texto: "Peças prontas para vídeo: gancho, tarja de nome, número de impacto, capítulo, depoimento, chamada para se inscrever e tela final." },
+        { tag: "A1", cor: "#ff8f6b", titulo: "Trilhas e efeitos sonoros", audio: true, resumo: "Sites com trilhas e efeitos grátis e um prompt para colocar no vídeo.",
+          texto: "Sites com trilhas e efeitos grátis para usar nos seus vídeos. Baixe o que gostar, coloque na pasta do vídeo e use o prompt abaixo." }
+      ],
+      audio: [
+        { nome: "Biblioteca de áudio do YouTube", texto: "Trilhas e efeitos grátis, com filtro por gênero, clima e duração.", licenca: "Grátis · a maioria sem crédito (o site avisa quando precisa)", url: "https://www.youtube.com/audiolibrary" },
+        { nome: "Pixabay Música", texto: "Milhares de trilhas de fundo para vídeo, de lo-fi a corporativo.", licenca: "Grátis · uso comercial · sem crédito", url: "https://pixabay.com/music/" },
+        { nome: "Pixabay Efeitos sonoros", texto: "Whoosh, clique, pop, notificação e outros efeitos curtos.", licenca: "Grátis · uso comercial · sem crédito", url: "https://pixabay.com/sound-effects/" },
+        { nome: "Mixkit", texto: "Trilhas e efeitos selecionados, bons para reels e anúncios.", licenca: "Grátis · uso comercial · sem crédito", url: "https://mixkit.co/free-sound-effects/" }
+      ],
+      promptAudio: "Coloca a trilha trilha.mp3 no fundo do video.mp4, bem baixinha, abaixando mais quando eu estiver falando, e o efeito whoosh.mp3 em cada troca de cena.",
+      emBreve: [
+        { tag: "FMT", cor: "#c792ff", titulo: "Formatos prontos", texto: "Um prompt para cada tipo de vídeo: reels, aula, anúncio e vídeo de vendas." },
+        { tag: "CUT", cor: "#ffd23f", titulo: "Um vídeo vira dez", bonus: true, texto: "De uma gravação longa saem os cortes para reels, as legendas, a capa e o texto do post." },
+        { tag: "IMG", cor: "#ff8f6b", titulo: "Capas", texto: "Modelos de capa para YouTube e reels." }
+      ],
+      marca: "Quero que meus vídeos tenham a cara da minha marca. Me pergunta as cores principais, as fontes e se tenho logo, e salva tudo num arquivo marca.md nesta pasta. Daqui pra frente, usa esse arquivo em toda legenda, texto, capa e animação que fizer.",
+      licenca: "Os estilos de legenda, texto e transição vêm do HyperFrames (HeyGen, licença Apache 2.0) e os estilos de animação da Opus Motion Library (licença MIT, feita com Remotion, grátis para pessoa física e empresa de até 3 pessoas). As trilhas e efeitos seguem a licença de cada site: confira antes de usar em anúncio."
+    };
+    /* ========================== */
+
+    var GALERIA = [{"id": "legendas", "nome": "Legendas", "prompt": "Usando o HyperFrames, instala o estilo de legenda {n} (npx hyperframes add {n}) e usa nas legendas do video.mp4, com as cores e fontes do meu marca.md.", "estilos": [{"id": "caption-pill-karaoke", "nome": "Pill Karaoke", "texto": "Pílula com a palavra falada acendendo, estilo karaokê", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-pill-karaoke.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-pill-karaoke/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-pill-karaoke"}, {"id": "caption-highlight", "nome": "Highlight", "texto": "Fundo colorido corre atrás de cada palavra, estilo TikTok", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-highlight.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-highlight/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-highlight"}, {"id": "caption-clip-wipe", "nome": "Clip Wipe", "texto": "Cada palavra aparece num corte da esquerda para a direita", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-clip-wipe.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-clip-wipe/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-clip-wipe"}, {"id": "caption-editorial-emphasis", "nome": "Editorial Emphasis", "texto": "Duas fontes, com as palavras-chave bem maiores", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-editorial-emphasis.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-editorial-emphasis/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-editorial-emphasis"}, {"id": "caption-weight-shift", "nome": "Weight Shift", "texto": "Minimalista, a fonte engrossa na palavra falada", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-weight-shift.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-weight-shift/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-weight-shift"}, {"id": "caption-kinetic-slam", "nome": "Kinetic Slam", "texto": "Uma palavra por vez em tela cheia, entrando de lados diferentes", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-kinetic-slam.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-kinetic-slam/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-kinetic-slam"}, {"id": "caption-emoji-pop", "nome": "Emoji Pop", "texto": "Texto com contorno e emojis que pulam na tela", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-emoji-pop.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-emoji-pop/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-emoji-pop"}, {"id": "caption-gradient-fill", "nome": "Gradient Fill", "texto": "Texto em degradê com entrada elástica", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-gradient-fill.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-gradient-fill/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-gradient-fill"}, {"id": "caption-neon-glow", "nome": "Neon Glow", "texto": "Neon ciano e magenta, com destaque nas palavras-chave", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-neon-glow.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-neon-glow/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-neon-glow"}, {"id": "caption-neon-accent", "nome": "Neon Accent", "texto": "Neon de várias cores, com um leve balanço", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-neon-accent.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-neon-accent/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-neon-accent"}, {"id": "caption-glitch-rgb", "nome": "Glitch RGB", "texto": "Falha de cor RGB com linhas de TV antiga", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-glitch-rgb.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-glitch-rgb/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-glitch-rgb"}, {"id": "caption-matrix-decode", "nome": "Matrix Decode", "texto": "Letras embaralham antes de formar a palavra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-matrix-decode.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-matrix-decode/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-matrix-decode"}, {"id": "caption-particle-burst", "nome": "Particle Burst", "texto": "Palavras-chave soltam partículas coloridas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-particle-burst.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-particle-burst/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-particle-burst"}, {"id": "caption-parallax-layers", "nome": "Parallax Layers", "texto": "Texto em camadas 3D atrás da pessoa", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-parallax-layers.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-parallax-layers/preview.mp4?v=1779051692", "url": "https://hyperframes.heygen.com/catalog/components/caption-parallax-layers"}, {"id": "caption-texture", "nome": "Texture", "texto": "Letras grandes com textura em movimento por dentro", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-texture.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-texture-lava/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-texture"}], "fonte": "hf"}, {"id": "textos", "nome": "Textos na tela", "prompt": "Usando o HyperFrames, instala a animação de texto {n} (npx hyperframes add {n}) e usa nos textos de destaque do video.mp4, com as cores e fontes do meu marca.md.", "estilos": [{"id": "soft-blur-in", "nome": "Soft Blur In", "texto": "Surge suave, saindo do desfoque e subindo um pouco", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/soft-blur-in.mp4", "url": "https://hyperframes.heygen.com/catalog/components/soft-blur-in"}, {"id": "staggered-fade-up", "nome": "Staggered Fade Up", "texto": "Palavras sobem e aparecem uma depois da outra", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/staggered-fade-up.mp4", "url": "https://hyperframes.heygen.com/catalog/components/staggered-fade-up"}, {"id": "per-word-crossfade", "nome": "Per-Word Crossfade", "texto": "Palavras surgem com calma, ritmo de palestra", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/per-word-crossfade.mp4", "url": "https://hyperframes.heygen.com/catalog/components/per-word-crossfade"}, {"id": "typewriter", "nome": "Typewriter", "texto": "Letra por letra, com o cursor piscando", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/typewriter.mp4", "url": "https://hyperframes.heygen.com/catalog/components/typewriter"}, {"id": "tracking-in", "nome": "Tracking In", "texto": "As letras se aproximam até formar o título", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/tracking-in.mp4", "url": "https://hyperframes.heygen.com/catalog/components/tracking-in"}, {"id": "focus-blur-resolve", "nome": "Focus Blur Resolve", "texto": "Sai do desfoque forte até ficar nítido", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/focus-blur-resolve.mp4", "url": "https://hyperframes.heygen.com/catalog/components/focus-blur-resolve"}, {"id": "bottom-up-letters", "nome": "Bottom Up Letters", "texto": "Cada letra sobe de baixo, em sequência", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/bottom-up-letters.mp4", "url": "https://hyperframes.heygen.com/catalog/components/bottom-up-letters"}, {"id": "top-down-letters", "nome": "Top-Down Letters", "texto": "As letras descem em escada, sem desfoque", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/top-down-letters.mp4", "url": "https://hyperframes.heygen.com/catalog/components/top-down-letters"}, {"id": "line-by-line-slide", "nome": "Line-by-Line Slide", "texto": "Cada linha entra pela esquerda e sai pela direita", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/line-by-line-slide.mp4", "url": "https://hyperframes.heygen.com/catalog/components/line-by-line-slide"}, {"id": "inline-highlight", "nome": "Inline Highlight", "texto": "Marca-texto passando atrás das palavras", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/inline-highlight.mp4", "url": "https://hyperframes.heygen.com/catalog/components/inline-highlight"}, {"id": "strikethrough-replace", "nome": "Strikethrough Replace", "texto": "Risca o texto antigo e mostra o novo", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/strikethrough-replace.mp4", "url": "https://hyperframes.heygen.com/catalog/components/strikethrough-replace"}, {"id": "matrix-decode", "nome": "Matrix Decode", "texto": "Caracteres embaralhados viram o texto certo", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/matrix-decode.mp4", "url": "https://hyperframes.heygen.com/catalog/components/matrix-decode"}, {"id": "rgb-glitch-text", "nome": "RGB Glitch Text", "texto": "Falha rápida com as cores separadas", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/rgb-glitch-text.mp4", "url": "https://hyperframes.heygen.com/catalog/components/rgb-glitch-text"}, {"id": "shimmer-sweep", "nome": "Shimmer Sweep", "texto": "Um brilho atravessa o texto", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/shimmer-sweep.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/shimmer-sweep.mp4", "url": "https://hyperframes.heygen.com/catalog/components/shimmer-sweep"}, {"id": "morph-text", "nome": "Morph Text", "texto": "Uma palavra se derrete e vira a próxima", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/morph-text.mp4", "url": "https://hyperframes.heygen.com/catalog/components/morph-text"}], "fonte": "hf"}, {"id": "transicoes", "nome": "Transições", "prompt": "Usando o HyperFrames, instala a transição {n} (npx hyperframes add {n}) e usa nas trocas de cena do video.mp4.", "estilos": [{"id": "transitions-dissolve", "nome": "Dissolve Transitions", "texto": "Dissolver e esmaecer entre cenas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-dissolve.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-dissolve.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-dissolve"}, {"id": "transitions-push", "nome": "Push Transitions", "texto": "Uma cena empurra a outra para fora", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-push.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-push.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-push"}, {"id": "transitions-blur", "nome": "Blur Transitions", "texto": "Troca de cena passando pelo desfoque", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-blur.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-blur.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-blur"}, {"id": "transitions-scale", "nome": "Scale Transitions", "texto": "Zoom de entrada e saída entre cenas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-scale.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-scale.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-scale"}, {"id": "transitions-cover", "nome": "Cover Transitions", "texto": "Uma cena desliza por cima da outra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-cover.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-cover.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-cover"}, {"id": "transitions-light", "nome": "Light Transitions", "texto": "Brilhos e flashes de luz na troca", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-light.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-light.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-light"}, {"id": "transitions-3d", "nome": "3D Transitions", "texto": "Giros e viradas em perspectiva 3D", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-3d.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-3d.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-3d"}, {"id": "transitions-grid", "nome": "Grid Transitions", "texto": "A tela se divide em blocos na troca", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-grid.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-grid.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-grid"}, {"id": "transitions-radial", "nome": "Radial Transitions", "texto": "Revelação em círculo a partir do centro", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-radial.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-radial.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-radial"}, {"id": "whip-pan", "nome": "Whip Pan", "texto": "Chicote de câmera rápido para o lado", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/whip-pan.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/whip-pan.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/whip-pan"}, {"id": "flash-through-white", "nome": "Flash Through White", "texto": "Flash branco entre uma cena e outra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flash-through-white.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flash-through-white.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/flash-through-white"}, {"id": "light-leak", "nome": "Light Leak", "texto": "Vazamento de luz de filme antigo", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/light-leak.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/light-leak.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/light-leak"}, {"id": "glitch", "nome": "Glitch", "texto": "Falha digital na troca de cena", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glitch.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glitch.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/glitch"}, {"id": "cinematic-zoom", "nome": "Cinematic Zoom", "texto": "Zoom com desfoque de movimento, estilo cinema", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cinematic-zoom.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cinematic-zoom.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/cinematic-zoom"}, {"id": "chromatic-aberration-wipe", "nome": "Chromatic Aberration Wipe", "texto": "Corte rápido com as cores separadas", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/chromatic-aberration-wipe.mp4", "url": "https://hyperframes.heygen.com/catalog/components/chromatic-aberration-wipe"}], "fonte": "hf"}, {"id": "opus", "nome": "Estilos de animação", "fonte": "opus", "prompt": "Clona a Opus Motion Library (github.com/GovinduSasanka/opus-motion-library), roda npm install e renderiza a animação {n} (node cli/mgl.mjs render {n}) com os textos do meu vídeo e as cores e fontes do meu marca.md. Depois coloca no video.mp4.", "estilos": [{"id": "kinetic-captions", "nome": "Legenda Cinética", "texto": "Legenda frase a frase com a palavra-chave numa caixa colorida", "anim": "opus/kinetic-captions.webp", "capa": "opus/kinetic-captions-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/kinetic-captions.tsx"}, {"id": "hanazi-caption", "nome": "Legenda de Reação", "texto": "Letras que pulam, para momentos de reação em reels e vlogs", "anim": "opus/hanazi-caption.webp", "capa": "opus/hanazi-caption-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/hanazi-caption.tsx"}, {"id": "news-strap", "nome": "Tarja de Nome", "texto": "Tarja na parte de baixo com nome, cargo ou assunto", "anim": "opus/news-strap.webp", "capa": "opus/news-strap-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/news-strap.tsx"}, {"id": "subscribe-like-bell", "nome": "Inscreva-se e Curta", "texto": "Chamada com botão de inscrever, sininho e curtida", "anim": "opus/subscribe-like-bell.webp", "capa": "opus/subscribe-like-bell-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/ui/subscribe-like-bell.tsx"}, {"id": "kinetic-type-slam", "nome": "Gancho Forte", "texto": "Frases curtas batendo na tela, ótimo para os 3 primeiros segundos", "anim": "opus/kinetic-type-slam.webp", "capa": "opus/kinetic-type-slam-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/kinetic-type-slam.tsx"}, {"id": "big-stat-slide", "nome": "Número de Impacto", "texto": "Um número grande que conta até o valor, com a frase embaixo", "anim": "opus/big-stat-slide.webp", "capa": "opus/big-stat-slide-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/big-stat-slide.tsx"}, {"id": "mask-rise-title", "nome": "Título de Capítulo", "texto": "Número e título do capítulo subindo de uma máscara", "anim": "opus/mask-rise-title.webp", "capa": "opus/mask-rise-title-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/mask-rise-title.tsx"}, {"id": "chapter-countdown", "nome": "Contagem do Capítulo", "texto": "Contagem 3, 2, 1 antes de começar uma parte nova", "anim": "opus/chapter-countdown.webp", "capa": "opus/chapter-countdown-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/chapter-countdown.tsx"}, {"id": "rundown-board", "nome": "Neste Vídeo", "texto": "Lista do que a pessoa vai ver, item por item", "anim": "opus/rundown-board.webp", "capa": "opus/rundown-board-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/rundown-board.tsx"}, {"id": "key-takeaway-highlight", "nome": "Resumo com Marca-texto", "texto": "Parágrafo com trechos marcados e o resumo numa caixa", "anim": "opus/key-takeaway-highlight.webp", "capa": "opus/key-takeaway-highlight-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/key-takeaway-highlight.tsx"}, {"id": "quote-slide", "nome": "Depoimento", "texto": "Frase de aluno ou cliente aparecendo palavra por palavra", "anim": "opus/quote-slide.webp", "capa": "opus/quote-slide-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/quote-slide.tsx"}, {"id": "typewriter-delete-retype", "nome": "Digita e Apaga", "texto": "Frase que se digita, apaga e troca o final", "anim": "opus/typewriter-delete-retype.webp", "capa": "opus/typewriter-delete-retype-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/typewriter-delete-retype.tsx"}, {"id": "talking-head-pip", "nome": "Você no Cantinho", "texto": "Sua câmera num círculo enquanto os tópicos mudam ao lado", "anim": "opus/talking-head-pip.webp", "capa": "opus/talking-head-pip-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/ui/talking-head-pip.tsx"}, {"id": "end-screen-cards", "nome": "Tela Final", "texto": "Agradecimento com cards de próximos vídeos e botão de inscrever", "anim": "opus/end-screen-cards.webp", "capa": "opus/end-screen-cards-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/end-screen-cards.tsx"}, {"id": "logo-reveal-lines", "nome": "Revelação da Marca", "texto": "Linhas que varrem a tela e revelam o nome da marca", "anim": "opus/logo-reveal-lines.webp", "capa": "opus/logo-reveal-lines-capa.webp", "url": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/src/motions/text/logo-reveal-lines.tsx"}]}];
+
+    var FONTES = {
+      hf: { botao: "Ver mais estilos no catálogo do HyperFrames", url: "https://hyperframes.heygen.com/catalog",
+            credito: 'Estilos do catálogo aberto do <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> (HeyGen), licença Apache 2.0. É a mesma ferramenta de preview do curso.' },
+      opus: { botao: "Ver as 616 animações da Opus Motion Library", url: "https://govindusasanka.github.io/opus-motion-library/",
+            credito: 'Animações da <a href="https://github.com/GovinduSasanka/opus-motion-library" target="_blank" rel="noopener">Opus Motion Library</a>, licença MIT, feita com Remotion (grátis para pessoa física e empresa de até 3 pessoas; acima disso, veja a <a href="https://www.remotion.dev/license" target="_blank" rel="noopener">licença do Remotion</a>). Prévias gravadas pela Dev em Dobro com textos de exemplo.' }
+    };
+    var PROMPT_MOTION = [{"nome": "Edição de vídeo falado", "texto": "Cortes, zoom e textos num vídeo de pessoa falando", "autor": "sab8a", "url": "https://prompt-motion.com/sab8a-364a5a"}, {"nome": "Letra no ritmo da música", "texto": "Texto cinético sincronizado com a trilha", "autor": "samaote", "url": "https://prompt-motion.com/samaote-5e2fc2"}, {"nome": "Texto cinético vertical", "texto": "Frases que se montam na tela, formato reels", "autor": "gizakdag", "url": "https://prompt-motion.com/gizakdag-cf4ae6"}, {"nome": "Vinheta de abertura", "texto": "Tipografia rápida para abrir um vídeo", "autor": "techhalla", "url": "https://prompt-motion.com/techhalla-90b8ec"}, {"nome": "Revelação de logo", "texto": "Logo se formando a partir de formas", "autor": "tdinh_me", "url": "https://prompt-motion.com/tdinh-me-815acb"}, {"nome": "Explicação de negócio", "texto": "Diagramas animados para explicar uma ideia", "autor": "alex_prompter", "url": "https://prompt-motion.com/alex-prompter-1ea044"}, {"nome": "Explicando o Git", "texto": "Conceito técnico com diagramas e código", "autor": "Yunn260414", "url": "https://prompt-motion.com/yunn260414-60d996"}, {"nome": "Conceito de matemática", "texto": "Gráficos animados no estilo aula", "autor": "LinearUncle", "url": "https://prompt-motion.com/linearuncle-5d2bae"}, {"nome": "Linha do tempo", "texto": "História contada em uma timeline animada", "autor": "kloss_xyz", "url": "https://prompt-motion.com/kloss-xyz-fe0c31"}, {"nome": "Showreel estilo suíço", "texto": "Grid, tipografia forte e formas geométricas", "autor": "levabashidze", "url": "https://prompt-motion.com/levabashidze-2d713a"}, {"nome": "Showreel editorial", "texto": "Visual de revista em azul, com trilha", "autor": "fionntobin", "url": "https://prompt-motion.com/fionntobin-97b7af"}, {"nome": "Easing e morph", "texto": "Formas e textos se transformando com suavidade", "autor": "RoundtableSpace", "url": "https://prompt-motion.com/roundtablespace-d3a1be"}, {"nome": "Anúncio estilo gravura", "texto": "Ilustração com textura de gravura, vertical", "autor": "LexnLin", "url": "https://prompt-motion.com/lexnlin-038035"}, {"nome": "Lançamento estilo papel", "texto": "Filme de produto com visual de papel recortado", "autor": "ik_builds", "url": "https://prompt-motion.com/ik-builds-b8bdcf"}, {"nome": "Promo para redes", "texto": "Vídeo vertical curto com texto e código", "autor": "davidmarcus", "url": "https://prompt-motion.com/davidmarcus-a28a60"}];
+
+    function el(tag, attrs, filhos) {
+      var n = document.createElement(tag);
+      for (var k in attrs || {}) {
+        if (k === "texto") n.textContent = attrs[k];
+        else n.setAttribute(k, attrs[k]);
+      }
+      (filhos || []).forEach(function (f) { if (f) n.appendChild(f); });
+      return n;
+    }
+
+    function linkSeguro(url) {
+      return /^https:\/\/[a-z0-9.-]+\.pandavideo\.com\.br\//i.test(url || "");
+    }
+
+    var ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+
+
+    function montarTela(alvo, url, titulo, rotulo, capa) {
+      if (linkSeguro(url)) {
+        alvo.classList.add("tem-video");
+        alvo.appendChild(el("iframe", {
+          src: url, title: titulo, loading: "lazy",
+          allow: "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen",
+          allowfullscreen: ""
+        }));
+        return;
+      }
+      if (capa) {
+        alvo.classList.add("tem-video");
+        alvo.appendChild(el("img", { "class": "capa-exemplo", src: capa, alt: "Print de um vídeo editado pela Dev em Dobro, com legenda animada e texto na tela", loading: "eager" }));
+        alvo.appendChild(el("span", { "class": "selo-exemplo", texto: "exemplo de vídeo editado" }));
+        return;
+      }
+      var vazio = el("div", { "class": "vazio" });
+      var play = el("div", { "class": "play" });
+      play.innerHTML = ICONE_PLAY;
+      vazio.appendChild(play);
+      vazio.appendChild(el("strong", { texto: "Vídeo em breve" }));
+      vazio.appendChild(el("span", { texto: rotulo }));
+      alvo.appendChild(vazio);
+    }
+
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // vídeo de boas-vindas
+    montarTela(document.getElementById("video-boas-vindas"), KIT.video, "Boas-vindas ao Kit Edição Pronta", "boas-vindas · 3 min", /^[a-z0-9-]+\.jpg$/.test(KIT.capa || "") ? KIT.capa : "");
+
+    // galeria
+    function linkHf(url) { return /^https:\/\/(static\.heygen\.ai|hyperframes\.heygen\.com)\//.test(url || ""); }
+    function linkLocal(url) { return /^opus\/[a-z0-9-]+\.webp$/.test(url || ""); }
+    function linkFonte(url) { return linkHf(url) || /^https:\/\/github\.com\/GovinduSasanka\/opus-motion-library\//.test(url || ""); }
+    function linkPm(url) { return /^https:\/\/prompt-motion\.com\//.test(url || ""); }
+    // prévias: o vídeo roda sozinho (mudo, em loop) quando o card aparece na tela
+    var vistos = "IntersectionObserver" in window ? new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        var v = en.target.querySelector("video");
+        if (!v) return;
+        if (en.isIntersecting) {
+          if (!v.getAttribute("src")) v.src = v.dataset.src;
+          if (!calmo) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else v.pause();
+      });
+    }, { rootMargin: "120px" }) : null;
+    function montarPrevia(e, permitido, rotulo) {
+      var previa = el("div", { "class": "previa", role: "img", "aria-label": rotulo });
+      if (linkLocal(e.anim)) {
+        previa.appendChild(el("img", { src: calmo && linkLocal(e.capa) ? e.capa : e.anim, alt: "", loading: "lazy", decoding: "async" }));
+        return previa;
+      }
+      if (permitido(e.poster)) {
+        var img = el("img", { src: e.poster, alt: "", loading: "lazy" });
+        img.addEventListener("error", function () { img.remove(); });
+        previa.appendChild(img);
+      }
+      if (permitido(e.video)) {
+        var v = el("video", { muted: "", loop: "", playsinline: "", preload: calmo ? "metadata" : "none" });
+        v.muted = true;
+        v.dataset.src = e.video;
+        v.addEventListener("loadeddata", function () { previa.classList.add("pronto"); });
+        v.addEventListener("error", function () { v.remove(); });
+        previa.appendChild(v);
+        if (calmo) {
+          previa.appendChild(el("span", { "class": "dica", texto: "▶ clique para ver" }));
+          previa.addEventListener("click", function () { v.paused ? v.play() : v.pause(); });
+        }
+        if (vistos) vistos.observe(previa); else { v.src = e.video; v.autoplay = !calmo; }
+      } else if (!permitido(e.poster)) previa.appendChild(el("span", { "class": "sem", texto: e.nome }));
+      return previa;
+    }
+    function cardEstilo(cat, e) {
+      var previa = montarPrevia(e, linkHf, "Prévia de " + e.nome);
+      var prompt = cat.prompt.replace(/\{n\}/g, e.id);
+      var b = el("button", { "class": "copiar", type: "button", texto: "Copiar prompt", "aria-label": "Copiar prompt do estilo " + e.nome });
+      b.addEventListener("click", function () { copiar(prompt, b, "Copiar prompt"); });
+      var h3 = el("h3", {}, [document.createTextNode(e.nome)]);
+      if (linkFonte(e.url)) h3.appendChild(el("a", { href: e.url, target: "_blank", rel: "noopener", texto: "ver ↗" }));
+      return el("article", { "class": "estilo" }, [previa, el("div", { "class": "estilo-corpo" }, [h3, el("p", { texto: e.texto }), b])]);
+    }
+    function topoCard(p, status) {
+      var tag = el("span", { "class": "tag", texto: p.tag });
+      tag.style.background = p.cor;
+      return el("div", { "class": "parte-topo" }, [tag, status ? el("span", { "class": "status", texto: status }) : null]);
+    }
+    function categoria(id) {
+      var achou = null;
+      GALERIA.forEach(function (c) { if (c.id === id) achou = c; });
+      return achou;
+    }
+    function idBloco(bl) { return bl.galeria || "audio"; }
+    // cards da página inicial: um exemplo rodando em cada um
+    var cards = document.getElementById("lista-cards");
+    KIT.blocos.forEach(function (bl) {
+      var cat = categoria(bl.galeria);
+      var midia = el("div", { "class": "midia" });
+      if (cat && bl.exemplo) {
+        cat.estilos.forEach(function (e) { if (e.id === bl.exemplo) midia.appendChild(montarPrevia(e, linkHf, "Exemplo: " + e.nome)); });
+      } else if (bl.audio) {
+        var onda = el("div", { "class": "onda", "aria-hidden": "true" });
+        [18, 34, 52, 28, 64, 40, 22, 48, 30, 58, 36, 20, 44, 26].forEach(function (a, i) {
+          var b = el("i", {}); b.style.height = a + "px"; b.style.animationDelay = (i * 0.08) + "s"; onda.appendChild(b);
+        });
+        midia.appendChild(onda);
+      }
+      var qtd = cat ? "Ver os " + cat.estilos.length + " estilos →" : "Ver os sites →";
+      cards.appendChild(el("a", { "class": "card", href: "#ver/" + idBloco(bl), "aria-label": bl.titulo + ": " + qtd }, [
+        midia,
+        el("div", { "class": "corpo" }, [topoCard(bl), el("h3", { texto: bl.titulo }), el("p", { texto: bl.resumo || bl.texto }), el("span", { "class": "abrir-card", texto: qtd })])
+      ]));
+    });
+    KIT.emBreve.forEach(function (p) {
+      var h3 = el("h3", { texto: p.titulo });
+      if (p.bonus) h3.appendChild(el("em", { texto: "BÔNUS" }));
+      cards.appendChild(el("a", { "class": "card breve", "aria-disabled": "true", tabindex: "-1" }, [
+        el("div", { "class": "midia" }, [el("div", { "class": "breve-midia", texto: "em breve" })]),
+        el("div", { "class": "corpo" }, [topoCard(p, "Em breve"), h3, el("p", { texto: p.texto })])
+      ]));
+    });
+
+    // página de cada card (#ver/<id>)
+    var vistaKit = document.getElementById("vista-kit"), hero = document.getElementById("hero"), detalhe = document.getElementById("vista-detalhe");
+    function montarDetalhe(bl) {
+      detalhe.textContent = "";
+      var cat = categoria(bl.galeria);
+      var marcaBtn = el("button", { "class": "copiar", type: "button", texto: "Copiar prompt da marca" });
+      marcaBtn.addEventListener("click", function () { copiar(KIT.marca, marcaBtn, "Copiar prompt da marca"); });
+      var filhos = [
+        el("a", { "class": "voltar", href: "#o-que-tem", texto: "← Voltar para o kit" }),
+        el("div", { "class": "bloco-cab" }, [el("div", {}, [topoCard(bl), el("h2", { "class": "tit", texto: bl.titulo }), el("p", { "class": "desc", texto: bl.texto })])])
+      ];
+      if (cat) {
+        filhos.push(el("div", { "class": "lembrete" }, [el("span", { texto: "Antes do primeiro estilo, rode uma vez o prompt da marca para o Claude usar suas cores e fontes." }), marcaBtn]));
+        filhos.push(el("div", { "class": "grade" }, cat.estilos.map(function (e) { return cardEstilo(cat, e); })));
+        var fonte = FONTES[cat.fonte] || FONTES.hf;
+        var credito = el("small", {});
+        credito.innerHTML = fonte.credito;
+        filhos.push(el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: fonte.url, target: "_blank", rel: "noopener", texto: fonte.botao }), credito]));
+      }
+      if (bl.galeria === "opus") filhos.push(blocoInspiracao());
+      if (bl.audio) {
+        filhos.push(el("div", { "class": "audio" }, KIT.audio.map(function (a) {
+          return el("a", { "class": "fonte", href: a.url, target: "_blank", rel: "noopener" }, [el("b", { texto: a.nome + " ↗" }), el("span", { texto: a.texto }), el("small", { texto: a.licenca })]);
+        })));
+        var ba = el("button", { "class": "copiar", type: "button", texto: "Copiar prompt" });
+        ba.addEventListener("click", function () { copiar(KIT.promptAudio, ba, "Copiar prompt"); });
+        filhos.push(el("div", { "class": "prompt-box" }, [el("p", { texto: KIT.promptAudio }), ba]));
+      }
+      filhos.push(el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: "#o-que-tem", texto: "← Voltar para o kit" })]));
+      filhos.forEach(function (n) { detalhe.appendChild(n); });
+    }
+    function rotear() {
+      var m = /^#ver\/([a-z-]+)$/.exec(location.hash);
+      var bl = null;
+      if (m) KIT.blocos.forEach(function (b) { if (idBloco(b) === m[1]) bl = b; });
+      if (bl) {
+        montarDetalhe(bl);
+        vistaKit.hidden = true; hero.hidden = true; detalhe.hidden = false;
+        window.scrollTo(0, 0);
+      } else {
+        if (vistos) Array.prototype.forEach.call(detalhe.querySelectorAll(".previa"), function (p) { vistos.unobserve(p); });
+        detalhe.hidden = true; detalhe.textContent = ""; vistaKit.hidden = false; hero.hidden = false;
+        if (location.hash === "#o-que-tem") { var alvo = document.getElementById("partes"); if (alvo) alvo.scrollIntoView(); }
+      }
+    }
+    window.addEventListener("hashchange", rotear);
+    rotear();
+    var copiarMarca = document.getElementById("copiar-marca");
+    copiarMarca.addEventListener("click", function () { copiar(KIT.marca, copiarMarca, "Copiar prompt"); });
+
+    function copiar(texto, botao, rotulo) {
+      function ok() {
+        botao.textContent = "Copiado";
+        botao.classList.add("feito");
+        setTimeout(function () { botao.textContent = rotulo || "Copiar"; botao.classList.remove("feito"); }, 1800);
+      }
+      function reserva() {
+        var t = document.createElement("textarea");
+        t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(ok, reserva);
+      } else reserva();
+    }
+    // Prompt Motion: só link, com crédito (o prompt é do criador). Fica dentro de "Estilos de animação".
+    function blocoInspiracao() {
+      var grade = el("div", { "class": "grade grade-pm" });
+      PROMPT_MOTION.forEach(function (e) {
+        if (!linkPm(e.url)) return;
+        grade.appendChild(el("article", { "class": "estilo" }, [
+          el("div", { "class": "estilo-corpo" }, [
+            el("h3", { texto: e.nome }),
+            el("span", { "class": "autor", texto: "por @" + e.autor }),
+            el("p", { texto: e.texto }),
+            el("a", { "class": "copiar abrir", href: e.url, target: "_blank", rel: "noopener", texto: "Ver o prompt ↗" })
+          ])
+        ]));
+      });
+      var credito = el("small", {});
+      credito.innerHTML = 'Vídeos e prompts são dos criadores e ficam no <a href="https://prompt-motion.com/" target="_blank" rel="noopener">prompt-motion.com</a>. Aqui só listamos, com crédito e link.';
+      return el("section", { "class": "inspiracao", "aria-labelledby": "pm-titulo" }, [
+        el("div", { "class": "cab" }, [
+          el("h2", { id: "pm-titulo", texto: "Inspiração" }),
+          el("p", { texto: "15 vídeos que a comunidade fez só com prompt no Claude. O Prompt Motion não deixa mostrar os vídeos fora do site, então cada card abre o vídeo e o prompt lá." })
+        ]),
+        grade,
+        el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: "https://prompt-motion.com/", target: "_blank", rel: "noopener", texto: "Ver todos no Prompt Motion" }), credito])
+      ]);
+    }
+
+    // licença
+    document.getElementById("licenca").textContent = KIT.licenca;
+
+    // assinatura: título acende palavra por palavra (legenda estilo VSL) + timecode
+    var h1 = document.getElementById("titulo");
+    var palavras = h1.textContent.split(/\s+/);
+    h1.textContent = "";
+    var spans = palavras.map(function (w, i) {
+      var s = el("span", { "class": "p", "aria-hidden": "true", texto: w.replace(/ /g, " ") });
+      h1.appendChild(s);
+      if (i < palavras.length - 1) h1.appendChild(document.createTextNode(" "));
+      return s;
+    });
+    var tc = document.getElementById("tc");
+    if (calmo) {
+      spans[4].classList.add("on"); spans[5].classList.add("on");
+    } else {
+      var i = 0;
+      setInterval(function () {
+        spans.forEach(function (s) { s.classList.remove("on"); });
+        if (i < spans.length) spans[i].classList.add("on");
+        i = (i + 1) % (spans.length + 3);
+      }, 420);
+      var inicio = Date.now();
+      setInterval(function () {
+        var ms = Date.now() - inicio, s = Math.floor(ms / 1000), f = Math.floor((ms % 1000) / (1000 / 30));
+        function d(n) { return (n < 10 ? "0" : "") + n; }
+        tc.textContent = d(Math.floor(s / 3600)) + ":" + d(Math.floor(s / 60) % 60) + ":" + d(s % 60) + ":" + d(f);
+      }, 1000 / 30);
+    }
+  </script>
+</body>
+</html>

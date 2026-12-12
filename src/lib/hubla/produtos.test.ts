@@ -57,6 +57,16 @@ describe("mapaOfertasHubla — fallback oficial", () => {
         }),
         "elite",
       );
+      // F158 — Elite de R$ 997 no /upsell-2 do Edição Rápida com IA.
+      assert.equal(
+        planoDoEventoHubla({
+          productId: "VL3e0iDO3A32SyjJWr9S",
+          offerIds: ["69SxoPJMIwM52XuzvxJ3"],
+          productMap: new Map([["VL3e0iDO3A32SyjJWr9S", "pro"]]),
+          offerMap,
+        }),
+        "elite",
+      );
       assert.equal(
         planoDoEventoHubla({
           productId: "VL3e0iDO3A32SyjJWr9S",
