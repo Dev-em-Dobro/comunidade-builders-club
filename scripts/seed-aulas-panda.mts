@@ -749,7 +749,8 @@ Quer transformar este primeiro projeto em uma oferta que você consiga vender? [
     description:
       "A base para operar como profissional: CNPJ, precificação, contrato, hospedagem, domínio, primeiros clientes e agentes no GPT Maker.",
     coverImageUrl: "/4-fundamentos-builder.png",
-    sortOrder: 11,
+    // F160 — último do catálogo, a pedido do Roberto.
+    sortOrder: 32,
     lessons: [
       {
         slug: "preciso-de-cnpj",
