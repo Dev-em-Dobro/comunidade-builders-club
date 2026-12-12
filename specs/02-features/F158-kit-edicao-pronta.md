@@ -20,6 +20,14 @@ comprador passa por até três ofertas de 1 clique na Hubla:
 | /upsell-2 | Builders Club Elite | R$ 997 | oferta `69SxoPJMIwM52XuzvxJ3` no produto do Club `VL3e0iDO3A32SyjJWr9S` |
 | /downsell | Builders Club Pro | R$ 297 | oferta `vvyV7gd4OoxoekXDddVl` (já existe) |
 
+Atualização (Roberto, 2026-12-12): o kit também é vendido como **order bump
+de R$ 47** no checkout de R$ 147 do Edição Rápida (oferta do bump
+`UQvvJT7SiKwm4j4JhvAp`, oferta principal `qp5MwKkWk00PsNIB4IFB`, produto
+Edição Rápida `5eDCPxsM7NMXyGKo4rHQ`). A regra de webhook da Hubla usa a
+"integração recomendada": o bump chega dentro do mesmo aviso do produto
+principal (`products[]` da fatura, com o legacyId), como no Kit de venda do
+CRM. O mapa por produto já cobre os dois casos, sem depender da oferta.
+
 O kit é entregue como **uma página dentro do Club**, liberada para quem
 compra o produto da Hubla. O conteúdo e os vídeos do kit ainda não existem;
 a página nasce com espaços marcados para eles.
@@ -37,7 +45,7 @@ a página nasce com espaços marcados para eles.
 
 ### 2. Material só de compra (`soCompra`)
 
-O kit é um produto à parte, vendido só na página de upsell. Ele **não vem
+O kit é um produto à parte, vendido no upsell e no order bump do Edição Rápida. Ele **não vem
 com nenhum plano**:
 
 | Quem | Kit |
