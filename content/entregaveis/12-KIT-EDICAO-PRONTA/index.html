@@ -11,6 +11,9 @@
     Vazio = selo "Em montagem" e botão desabilitado.
   - pacoteCompleto: zip com o kit inteiro (botão do topo).
   - licenca: texto da licença das trilhas e fontes. Vazio = "em montagem".
+  - GALERIA: estilos do catálogo aberto do HyperFrames (HeyGen, licença Apache 2.0).
+    Prévia e capa vêm do site deles; o prompt manda o Claude instalar com
+    `npx hyperframes add <nome>`. 15 por categoria + botão para o catálogo completo.
 -->
 <html lang="pt-BR">
 <head>
@@ -121,6 +124,34 @@
     .parte .vazio .play{width:40px;height:40px}
     .parte .acoes{margin-top:2px}
 
+    /* galeria */
+    .marca-box{display:flex;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(43,213,118,.10),var(--panel) 60%);border:1px solid rgba(43,213,118,.3);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+    .marca-box b{display:block;margin-bottom:4px}
+    .marca-box p{margin:0;color:var(--muted);font-size:.93rem}
+    .marca-box code{font-family:var(--mono);font-size:.85em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--text)}
+    .abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+    .aba{font:500 .9rem Ubuntu,system-ui,sans-serif;color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 15px;cursor:pointer}
+    .aba[aria-selected="true"]{color:#06210f;background:var(--verde);border-color:var(--verde)}
+    .aba span{font-family:var(--mono);font-size:.75em;opacity:.7;margin-left:6px}
+    .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .estilo{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .estilo:hover{border-color:var(--line2)}
+    .previa{position:relative;aspect-ratio:16/9;background:#06080a;overflow:hidden;cursor:pointer}
+    .previa img,.previa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .previa video{opacity:0;transition:opacity .2s}
+    .previa.tocando video{opacity:1}
+    .previa .sem{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:.72rem}
+    .previa .dica{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:.66rem;background:rgba(0,0,0,.6);color:#fff;border-radius:5px;padding:2px 6px}
+    .estilo-corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .estilo-corpo h3{margin:0;font-size:.98rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+    .estilo-corpo h3 a{font-family:var(--mono);font-size:.68rem;font-weight:400;color:var(--muted);text-decoration:none;white-space:nowrap}
+    .estilo-corpo h3 a:hover{color:var(--verde)}
+    .estilo-corpo p{margin:0;color:var(--muted);font-size:.88rem;flex:1}
+    .estilo-corpo .copiar{align-self:flex-start}
+    .mais{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+    .mais small{color:var(--muted);font-size:.8rem}
+    .mais small a{color:var(--muted)}
+
     /* comandos */
     .comandos{display:grid;gap:10px}
     .cmd{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -144,10 +175,13 @@
     @media (max-width:860px){
       .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
       .partes,.info{grid-template-columns:1fr}
+      .grade{grid-template-columns:1fr 1fr}
+      .marca-box{flex-direction:column;align-items:flex-start}
       .passos{grid-template-columns:1fr}
       .cmd{grid-template-columns:1fr;gap:8px}
       .cmd .copiar{justify-self:start}
     }
+    @media (max-width:520px){ .grade{grid-template-columns:1fr} }
     @media (prefers-reduced-motion:reduce){
       .rec,.playhead{animation:none}
       h1 .p{transition:none}
@@ -164,14 +198,14 @@
     <div class="hero">
       <div>
         <span class="selo">Seu kit está liberado</span>
-        <h1 id="titulo" aria-label="Edite já no estilo pronto da Dev em Dobro">Edite já no estilo pronto da Dev&nbsp;em&nbsp;Dobro</h1>
-        <p class="lead">Os mesmos estilos, legendas, trilhas e comandos que a gente usa nos nossos vídeos. Você coloca na pasta do projeto e só pede para o Claude.</p>
+        <h1 id="titulo" aria-label="Edite seus vídeos com estilos prontos">Edite seus vídeos com estilos prontos</h1>
+        <p class="lead">Escolha um estilo, copie o prompt e cole no Claude. Legendas, textos, transições e fundos saem com as cores e fontes da sua marca.</p>
         <div class="acoes">
           <a class="btn pri" id="baixar-tudo" href="#" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
             <span>Baixar o kit completo</span>
           </a>
-          <a class="btn sec" href="#partes">Ver o que tem no kit</a>
+          <a class="btn sec" href="#galeria">Ver a galeria de estilos</a>
         </div>
       </div>
 
@@ -195,8 +229,28 @@
       <ol class="passos">
         <li><h3>Baixe o kit</h3><p>Baixe o kit completo ou só a parte que vai usar agora.</p></li>
         <li><h3>Coloque no projeto</h3><p>Descompacte dentro da pasta do seu projeto de edição, ao lado dos vídeos, em <code>kit-edicao-pronta/</code>.</p></li>
-        <li><h3>Peça pelo nome</h3><p>Diga ao Claude qual formato quer usar. Os comandos lá embaixo já vêm prontos para copiar.</p></li>
+        <li><h3>Escolha e peça</h3><p>Rode uma vez o prompt da sua marca. Depois escolha os estilos na galeria e cole o prompt de cada um.</p></li>
       </ol>
+    </section>
+
+    <section id="galeria" aria-labelledby="galeria-titulo">
+      <div class="cab">
+        <h2 id="galeria-titulo">Galeria de estilos</h2>
+        <p>60 estilos de animação em 4 categorias. Passe o mouse para ver rodando e copie o prompt do que gostar.</p>
+      </div>
+      <div class="marca-box">
+        <div>
+          <b>Comece por aqui: adapte à sua marca</b>
+          <p>Rode este prompt uma vez. O Claude pergunta suas cores, fontes e logo e guarda tudo em <code>marca.md</code>. Todos os estilos usam esse arquivo.</p>
+        </div>
+        <button class="copiar" type="button" id="copiar-marca">Copiar prompt</button>
+      </div>
+      <div class="abas" role="tablist" aria-label="Categorias de estilo" id="abas"></div>
+      <div class="grade" id="grade" role="tabpanel"></div>
+      <div class="mais">
+        <a class="btn sec" id="ver-mais" href="https://hyperframes.heygen.com/catalog" target="_blank" rel="noopener">Ver mais estilos no catálogo do HyperFrames</a>
+        <small>Estilos do catálogo aberto do <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> (HeyGen), licença Apache 2.0. É a mesma ferramenta de preview do curso.</small>
+      </div>
     </section>
 
     <section id="partes" aria-labelledby="o-que-tem">
@@ -242,16 +296,9 @@
       licenca: "", // licença das trilhas e fontes
       partes: [
         {
-          tag: "V1", cor: "#2bd576",
-          titulo: "Estilos de edição",
-          texto: "Animações, entradas de texto e transições no estilo dos nossos vídeos, já configurados para o Claude usar.",
-          itens: ["Modelos de animação", "Entradas de texto", "Transições"],
-          arquivo: "", video: ""
-        },
-        {
           tag: "CC", cor: "#ffd23f",
           titulo: "Legendas prontas",
-          texto: "Estilos de legenda, incluindo a de palavra por palavra das nossas VSLs.",
+          texto: "Regras de legenda prontas: tamanho, posição e quantas palavras por tela, incluindo a de palavra por palavra das VSLs.",
           itens: ["Legenda palavra por palavra", "Legenda de aula", "Legenda para reels"],
           arquivo: "", video: ""
         },
@@ -284,6 +331,7 @@
           arquivo: "", video: ""
         }
       ],
+      marca: "Quero que meus vídeos tenham a cara da minha marca. Me pergunta as cores principais, as fontes e se tenho logo, e salva tudo num arquivo marca.md nesta pasta. Daqui pra frente, usa esse arquivo em toda legenda, texto, capa e animação que fizer.",
       comandos: [
         { nome: "Reels", texto: "Edite o video.mp4 no formato reels do kit-edicao-pronta: vertical, corte seco, legenda palavra por palavra e trilha sutil." },
         { nome: "Aula", texto: "Edite a aula.mp4 no formato aula do kit-edicao-pronta: tire silêncios e erros, legenda de aula e transições do kit." },
@@ -293,6 +341,8 @@
       ]
     };
     /* ========================== */
+
+    var GALERIA = [{"id": "legendas", "nome": "Legendas", "prompt": "Usando o HyperFrames, instala o estilo de legenda {n} (npx hyperframes add {n}) e usa nas legendas do video.mp4, com as cores e fontes do meu marca.md.", "estilos": [{"id": "caption-pill-karaoke", "nome": "Pill Karaoke", "texto": "Pílula com a palavra falada acendendo, estilo karaokê", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-pill-karaoke.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-pill-karaoke/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-pill-karaoke"}, {"id": "caption-highlight", "nome": "Highlight", "texto": "Fundo colorido corre atrás de cada palavra, estilo TikTok", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-highlight.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-highlight/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-highlight"}, {"id": "caption-clip-wipe", "nome": "Clip Wipe", "texto": "Cada palavra aparece num corte da esquerda para a direita", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-clip-wipe.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-clip-wipe/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-clip-wipe"}, {"id": "caption-editorial-emphasis", "nome": "Editorial Emphasis", "texto": "Duas fontes, com as palavras-chave bem maiores", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-editorial-emphasis.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-editorial-emphasis/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-editorial-emphasis"}, {"id": "caption-weight-shift", "nome": "Weight Shift", "texto": "Minimalista, a fonte engrossa na palavra falada", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-weight-shift.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-weight-shift/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-weight-shift"}, {"id": "caption-kinetic-slam", "nome": "Kinetic Slam", "texto": "Uma palavra por vez em tela cheia, entrando de lados diferentes", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-kinetic-slam.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-kinetic-slam/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-kinetic-slam"}, {"id": "caption-emoji-pop", "nome": "Emoji Pop", "texto": "Texto com contorno e emojis que pulam na tela", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-emoji-pop.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-emoji-pop/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-emoji-pop"}, {"id": "caption-gradient-fill", "nome": "Gradient Fill", "texto": "Texto em degradê com entrada elástica", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-gradient-fill.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-gradient-fill/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-gradient-fill"}, {"id": "caption-neon-glow", "nome": "Neon Glow", "texto": "Neon ciano e magenta, com destaque nas palavras-chave", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-neon-glow.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-neon-glow/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-neon-glow"}, {"id": "caption-neon-accent", "nome": "Neon Accent", "texto": "Neon de várias cores, com um leve balanço", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-neon-accent.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-neon-accent/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-neon-accent"}, {"id": "caption-glitch-rgb", "nome": "Glitch RGB", "texto": "Falha de cor RGB com linhas de TV antiga", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-glitch-rgb.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-glitch-rgb/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-glitch-rgb"}, {"id": "caption-matrix-decode", "nome": "Matrix Decode", "texto": "Letras embaralham antes de formar a palavra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-matrix-decode.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-matrix-decode/preview-v2.mp4", "url": "https://hyperframes.heygen.com/catalog/components/caption-matrix-decode"}, {"id": "caption-particle-burst", "nome": "Particle Burst", "texto": "Palavras-chave soltam partículas coloridas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-particle-burst.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-particle-burst/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-particle-burst"}, {"id": "caption-parallax-layers", "nome": "Parallax Layers", "texto": "Texto em camadas 3D atrás da pessoa", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-parallax-layers.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-parallax-layers/preview.mp4?v=1779051692", "url": "https://hyperframes.heygen.com/catalog/components/caption-parallax-layers"}, {"id": "caption-texture", "nome": "Texture", "texto": "Letras grandes com textura em movimento por dentro", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-texture.png", "video": "https://static.heygen.ai/hyperframes-oss/registry/components/caption-texture-lava/preview.mp4?v=1779051416", "url": "https://hyperframes.heygen.com/catalog/components/caption-texture"}]}, {"id": "textos", "nome": "Textos na tela", "prompt": "Usando o HyperFrames, instala a animação de texto {n} (npx hyperframes add {n}) e usa nos textos de destaque do video.mp4, com as cores e fontes do meu marca.md.", "estilos": [{"id": "soft-blur-in", "nome": "Soft Blur In", "texto": "Surge suave, saindo do desfoque e subindo um pouco", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/soft-blur-in.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/soft-blur-in"}, {"id": "staggered-fade-up", "nome": "Staggered Fade Up", "texto": "Palavras sobem e aparecem uma depois da outra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/staggered-fade-up.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/staggered-fade-up"}, {"id": "per-word-crossfade", "nome": "Per-Word Crossfade", "texto": "Palavras surgem com calma, ritmo de palestra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/per-word-crossfade.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/per-word-crossfade"}, {"id": "typewriter", "nome": "Typewriter", "texto": "Letra por letra, com o cursor piscando", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/typewriter.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/typewriter"}, {"id": "tracking-in", "nome": "Tracking In", "texto": "As letras se aproximam até formar o título", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/tracking-in.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/tracking-in"}, {"id": "focus-blur-resolve", "nome": "Focus Blur Resolve", "texto": "Sai do desfoque forte até ficar nítido", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/focus-blur-resolve.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/focus-blur-resolve"}, {"id": "bottom-up-letters", "nome": "Bottom Up Letters", "texto": "Cada letra sobe de baixo, em sequência", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/bottom-up-letters.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/bottom-up-letters"}, {"id": "top-down-letters", "nome": "Top-Down Letters", "texto": "As letras descem em escada, sem desfoque", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/top-down-letters.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/top-down-letters"}, {"id": "line-by-line-slide", "nome": "Line-by-Line Slide", "texto": "Cada linha entra pela esquerda e sai pela direita", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/line-by-line-slide.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/line-by-line-slide"}, {"id": "inline-highlight", "nome": "Inline Highlight", "texto": "Marca-texto passando atrás das palavras", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/inline-highlight.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/inline-highlight"}, {"id": "strikethrough-replace", "nome": "Strikethrough Replace", "texto": "Risca o texto antigo e mostra o novo", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/strikethrough-replace.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/strikethrough-replace"}, {"id": "matrix-decode", "nome": "Matrix Decode", "texto": "Caracteres embaralhados viram o texto certo", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/matrix-decode.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/matrix-decode"}, {"id": "rgb-glitch-text", "nome": "RGB Glitch Text", "texto": "Falha rápida com as cores separadas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/rgb-glitch-text.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/rgb-glitch-text"}, {"id": "shimmer-sweep", "nome": "Shimmer Sweep", "texto": "Um brilho atravessa o texto", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/shimmer-sweep.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/shimmer-sweep"}, {"id": "morph-text", "nome": "Morph Text", "texto": "Uma palavra se derrete e vira a próxima", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/morph-text.mp4", "url": "https://hyperframes.heygen.com/catalog/components/morph-text"}]}, {"id": "transicoes", "nome": "Transições", "prompt": "Usando o HyperFrames, instala a transição {n} (npx hyperframes add {n}) e usa nas trocas de cena do video.mp4.", "estilos": [{"id": "transitions-dissolve", "nome": "Dissolve Transitions", "texto": "Dissolver e esmaecer entre cenas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-dissolve.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-dissolve.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-dissolve"}, {"id": "transitions-push", "nome": "Push Transitions", "texto": "Uma cena empurra a outra para fora", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-push.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-push.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-push"}, {"id": "transitions-blur", "nome": "Blur Transitions", "texto": "Troca de cena passando pelo desfoque", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-blur.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-blur.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-blur"}, {"id": "transitions-scale", "nome": "Scale Transitions", "texto": "Zoom de entrada e saída entre cenas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-scale.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-scale.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-scale"}, {"id": "transitions-cover", "nome": "Cover Transitions", "texto": "Uma cena desliza por cima da outra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-cover.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-cover.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-cover"}, {"id": "transitions-light", "nome": "Light Transitions", "texto": "Brilhos e flashes de luz na troca", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-light.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-light.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-light"}, {"id": "transitions-3d", "nome": "3D Transitions", "texto": "Giros e viradas em perspectiva 3D", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-3d.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-3d.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-3d"}, {"id": "transitions-grid", "nome": "Grid Transitions", "texto": "A tela se divide em blocos na troca", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-grid.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-grid.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-grid"}, {"id": "transitions-radial", "nome": "Radial Transitions", "texto": "Revelação em círculo a partir do centro", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-radial.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-radial.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/transitions-radial"}, {"id": "whip-pan", "nome": "Whip Pan", "texto": "Chicote de câmera rápido para o lado", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/whip-pan.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/whip-pan.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/whip-pan"}, {"id": "flash-through-white", "nome": "Flash Through White", "texto": "Flash branco entre uma cena e outra", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flash-through-white.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flash-through-white.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/flash-through-white"}, {"id": "light-leak", "nome": "Light Leak", "texto": "Vazamento de luz de filme antigo", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/light-leak.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/light-leak.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/light-leak"}, {"id": "glitch", "nome": "Glitch", "texto": "Falha digital na troca de cena", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glitch.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glitch.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/glitch"}, {"id": "cinematic-zoom", "nome": "Cinematic Zoom", "texto": "Zoom com desfoque de movimento, estilo cinema", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cinematic-zoom.png", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cinematic-zoom.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/cinematic-zoom"}, {"id": "chromatic-aberration-wipe", "nome": "Chromatic Aberration Wipe", "texto": "Corte rápido com as cores separadas", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/chromatic-aberration-wipe.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/chromatic-aberration-wipe"}]}, {"id": "fundos", "nome": "Fundos animados", "prompt": "Usando o HyperFrames, instala o fundo animado {n} (npx hyperframes add {n}) e usa nas telas de título do video.mp4, nas cores do meu marca.md.", "estilos": [{"id": "mesh-gradient", "nome": "Mesh Gradient", "texto": "Degradê suave de coral, laranja e violeta", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mesh-gradient.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/mesh-gradient"}, {"id": "flowing-gradient", "nome": "Flowing Gradient", "texto": "Faixas de cor fluindo pela tela", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flowing-gradient.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/flowing-gradient"}, {"id": "aurora", "nome": "Aurora", "texto": "Aurora boreal verde e violeta", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/aurora.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/aurora"}, {"id": "godrays", "nome": "Godrays", "texto": "Raios de luz sobre um fundo azul profundo", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/godrays.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/godrays"}, {"id": "blob", "nome": "Blob", "texto": "Forma orgânica mudando devagar sobre o preto", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/blob.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/blob"}, {"id": "swirl", "nome": "Swirl", "texto": "Cores girando e se misturando", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/swirl.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/swirl"}, {"id": "color-wheel", "nome": "Color Wheel", "texto": "Degradê passando pelas cores do arco-íris", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/color-wheel.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/color-wheel"}, {"id": "fractal-noise", "nome": "Fractal Noise", "texto": "Ruído cinza como nuvens lentas", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/fractal-noise.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/fractal-noise"}, {"id": "strands", "nome": "Strands", "texto": "Fitas de luz rosa e azul sobre o preto", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/strands.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/strands"}, {"id": "prism", "nome": "Prism", "texto": "Feixe de luz se abrindo em arco-íris", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/prism.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/prism"}, {"id": "sine-wave", "nome": "Sine Wave", "texto": "Onda de luz atravessando a tela", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/sine-wave.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/sine-wave"}, {"id": "ripples", "nome": "Ripples", "texto": "Ondas concêntricas, branco no preto", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/ripples.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/ripples"}, {"id": "dynamic-grid", "nome": "Dynamic Grid", "texto": "Grade animada, boa para tela de código", "poster": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/dynamic-grid.png", "video": "", "url": "https://hyperframes.heygen.com/catalog/components/dynamic-grid"}, {"id": "plasma", "nome": "Plasma", "texto": "Plasma violeta em movimento", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/plasma.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/plasma"}, {"id": "falling-lines", "nome": "Falling Lines", "texto": "Linhas brancas caindo com rastro", "poster": "", "video": "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/falling-lines.mp4", "url": "https://hyperframes.heygen.com/catalog/blocks/falling-lines"}]}];
 
     function el(tag, attrs, filhos) {
       var n = document.createElement(tag);
@@ -344,6 +394,8 @@
       return a;
     }
 
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     // vídeo de boas-vindas e botão do topo
     montarTela(document.getElementById("video-boas-vindas"), KIT.video, "Boas-vindas ao Kit Edição Pronta", "boas-vindas · 3 min");
     var topo = document.getElementById("baixar-tudo");
@@ -377,12 +429,54 @@
       ]));
     });
 
+    // galeria
+    var abas = document.getElementById("abas"), grade = document.getElementById("grade");
+    function linkHf(url) { return /^https:\/\/(static\.heygen\.ai|hyperframes\.heygen\.com)\//.test(url || ""); }
+    function mostrarCategoria(cat) {
+      Array.prototype.forEach.call(abas.children, function (b) { b.setAttribute("aria-selected", String(b.dataset.id === cat.id)); });
+      grade.textContent = "";
+      cat.estilos.forEach(function (e) {
+        var previa = el("div", { "class": "previa", tabindex: "0", "aria-label": "Ver " + e.nome + " rodando" });
+        if (linkHf(e.poster)) previa.appendChild(el("img", { src: e.poster, alt: "", loading: "lazy" }));
+        var video = null;
+        if (linkHf(e.video)) {
+          video = el("video", { muted: "", loop: "", playsinline: "", preload: "none" });
+          video.muted = true;
+          video.dataset.src = e.video;
+          previa.appendChild(video);
+          previa.appendChild(el("span", { "class": "dica", texto: "▶ prévia" }));
+          if (!linkHf(e.poster)) { video.setAttribute("preload", "metadata"); video.src = e.video; video.style.opacity = 1; }
+        }
+        if (!linkHf(e.poster) && !video) previa.appendChild(el("span", { "class": "sem", texto: e.id }));
+        function tocar() { if (!video || calmo) return; if (!video.src) video.src = video.dataset.src; previa.classList.add("tocando"); var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+        function parar() { if (!video) return; video.pause(); previa.classList.remove("tocando"); }
+        previa.addEventListener("mouseenter", tocar);
+        previa.addEventListener("mouseleave", parar);
+        previa.addEventListener("focus", tocar);
+        previa.addEventListener("blur", parar);
+        previa.addEventListener("click", function () { previa.classList.contains("tocando") ? parar() : tocar(); });
+        var prompt = cat.prompt.replace(/\{n\}/g, e.id);
+        var b = el("button", { "class": "copiar", type: "button", texto: "Copiar prompt", "aria-label": "Copiar prompt do estilo " + e.nome });
+        b.addEventListener("click", function () { copiar(prompt, b, "Copiar prompt"); });
+        var h3 = el("h3", {}, [document.createTextNode(e.nome)]);
+        if (linkHf(e.url)) h3.appendChild(el("a", { href: e.url, target: "_blank", rel: "noopener", texto: "ver ↗" }));
+        grade.appendChild(el("article", { "class": "estilo" }, [previa, el("div", { "class": "estilo-corpo" }, [h3, el("p", { texto: e.texto }), b])]));
+      });
+    }
+    GALERIA.forEach(function (cat, i) {
+      var b = el("button", { "class": "aba", type: "button", role: "tab", "data-id": cat.id }, [document.createTextNode(cat.nome), el("span", { texto: String(cat.estilos.length) })]);
+      b.addEventListener("click", function () { mostrarCategoria(cat); });
+      abas.appendChild(b);
+    });
+    var copiarMarca = document.getElementById("copiar-marca");
+    copiarMarca.addEventListener("click", function () { copiar(KIT.marca, copiarMarca, "Copiar prompt"); });
+
     // comandos
-    function copiar(texto, botao) {
+    function copiar(texto, botao, rotulo) {
       function ok() {
         botao.textContent = "Copiado";
         botao.classList.add("feito");
-        setTimeout(function () { botao.textContent = "Copiar"; botao.classList.remove("feito"); }, 1800);
+        setTimeout(function () { botao.textContent = rotulo || "Copiar"; botao.classList.remove("feito"); }, 1800);
       }
       function reserva() {
         var t = document.createElement("textarea");
@@ -402,12 +496,13 @@
       cmds.appendChild(el("div", { "class": "cmd" }, [el("b", { texto: c.nome }), el("p", { texto: c.texto }), b]));
     });
 
+    mostrarCategoria(GALERIA[0]);
+
     // licença
     document.getElementById("licenca").textContent = KIT.licenca ||
       "As regras de uso das trilhas e fontes entram aqui junto com os arquivos.";
 
     // assinatura: título acende palavra por palavra (legenda estilo VSL) + timecode
-    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var h1 = document.getElementById("titulo");
     var palavras = h1.textContent.split(/\s+/);
     h1.textContent = "";
@@ -419,7 +514,7 @@
     });
     var tc = document.getElementById("tc");
     if (calmo) {
-      spans[2].classList.add("on"); spans[3].classList.add("on"); spans[4].classList.add("on");
+      spans[4].classList.add("on"); spans[5].classList.add("on");
     } else {
       var i = 0;
       setInterval(function () {

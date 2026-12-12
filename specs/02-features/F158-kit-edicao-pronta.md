@@ -65,10 +65,19 @@ visual dos outros materiais (fundo escuro, verde da marca, Ubuntu):
 - Topo: nome do kit, frase de valor e o vídeo de boas-vindas.
 - "Como usar em 3 passos": baixar, colocar na pasta do projeto do Claude
   Code, pedir.
-- As seis partes do kit, cada uma com o que traz, vídeo curto e botão de
-  download: estilos de edição, legendas, trilhas e efeitos, formatos
-  prontos (reels, aula, anúncio, vídeo de vendas), um vídeo vira dez
-  (bônus) e capas.
+- **Galeria de estilos** (pedido do Roberto em 2026-12-12: o aluno aplica no
+  projeto dele, não no estilo da Dev em Dobro): 60 estilos do catálogo aberto
+  do HyperFrames (HeyGen, Apache 2.0, a mesma ferramenta de preview do
+  curso), 15 por categoria (legendas, textos na tela, transições, fundos).
+  Cada card mostra a capa e a prévia (servidas pelo site do HyperFrames),
+  uma descrição em português e o botão "Copiar prompt", que pede ao Claude
+  `npx hyperframes add <nome>` e o uso com as cores do `marca.md`. Botão
+  para o catálogo completo e crédito com a licença.
+- Prompt "Adapte à sua marca": o Claude pergunta cores, fontes e logo e
+  salva em `marca.md`, que todos os estilos usam.
+- As partes do kit, cada uma com o que traz, vídeo curto e botão de
+  download: legendas, trilhas e efeitos, formatos prontos (reels, aula,
+  anúncio, vídeo de vendas), um vídeo vira dez (bônus) e capas.
 - Comandos prontos para copiar.
 - Licença de uso das trilhas e fontes e onde tirar dúvida.
 
@@ -99,5 +108,5 @@ em `/planos`.
 - [ ] Comprador free, restrito, PRO ou Elite abre o kit; staff abre
 - [ ] PRO ou Elite sem compra não vê o card e recebe 403 nas APIs do kit
 - [ ] Os outros materiais seguem a regra de antes para todos os planos
-- [ ] Página do kit mostra as seis partes, os passos e os espaços de vídeo e arquivo
+- [ ] Página do kit mostra a galeria (4 categorias, 15 estilos cada), as partes, os passos e os espaços de vídeo e arquivo
 - [ ] Compra da oferta `69SxoPJMIwM52XuzvxJ3` dá Elite
