@@ -47,7 +47,7 @@ export function CapaCard({
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-surface">
       {capa ? (
-        <>
+        <div className={trancado ? "absolute inset-0 grayscale" : "absolute inset-0"}>
           <Image
             src={capa.imagem}
             alt=""
@@ -67,7 +67,11 @@ export function CapaCard({
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:hidden"
             />
           ) : null}
-        </>
+          {/* F159 — trancado: capa em cinza, com véu por cima. */}
+          {trancado ? (
+            <div aria-hidden className="absolute inset-0 bg-neutral-500/35" />
+          ) : null}
+        </div>
       ) : (
         <div className="flex h-full items-center justify-center bg-gradient-to-br from-surface to-card p-6 text-center font-[family-name:var(--font-outfit)] text-lg font-semibold text-muted">
           {item.titulo}

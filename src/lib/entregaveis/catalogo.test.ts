@@ -7,6 +7,7 @@ import {
   entregavelPorSlug,
   entregavelNoCrm,
   hrefEntregavel,
+  abertosPrimeiro,
 } from "./catalogo";
 
 describe("entregaveis eliteOnly — F097", () => {
@@ -100,5 +101,20 @@ describe("capas dos cards — F159", () => {
         );
       }
     }
+  });
+});
+
+describe("abertosPrimeiro — F159", () => {
+  it("liberados vêm antes dos trancados, sem mudar a ordem de cada grupo", () => {
+    const itens = [
+      { s: "a", ok: false },
+      { s: "b", ok: true },
+      { s: "c", ok: false },
+      { s: "d", ok: true },
+    ];
+    assert.deepEqual(
+      abertosPrimeiro(itens, (i) => i.ok).map((i) => i.s),
+      ["b", "d", "a", "c"],
+    );
   });
 });
