@@ -36,6 +36,12 @@ export type Entregavel = {
    * caminho em `/aulas` em vez de `/entregaveis/[slug]`.
    */
   aulaHref?: string;
+  /**
+   * F158 — produto vendido à parte: não vem com nenhum plano. Abre só para
+   * quem comprou (`material_purchase`) e para staff; quem não pode abrir nem
+   * vê o card.
+   */
+  soCompra?: boolean;
 };
 
 export const ENTREGAVEIS: Entregavel[] = [
@@ -128,6 +134,15 @@ export const ENTREGAVEIS: Entregavel[] = [
       arquivos: [],
       arquivoPronto: "kit-de-venda-do-crm.zip",
     },
+  },
+  {
+    // F158 — upsell do Edição Rápida com IA; só quem compra o kit abre.
+    slug: "kit-edicao-pronta",
+    titulo: "Kit Edição Pronta",
+    descricao:
+      "Estilos de edição, legendas, trilhas e comandos prontos para editar seus vídeos com IA no estilo da Dev em Dobro.",
+    pasta: "12-KIT-EDICAO-PRONTA",
+    soCompra: true,
   },
   {
     slug: "cms",

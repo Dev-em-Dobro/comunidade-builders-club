@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<!--
+  KIT EDIÇÃO PRONTA - Builders Club (F158)
+  Entrega do upsell do Edição Rápida com IA. Self-contained.
+  Copy sem travessão/em-dash.
+
+  COMO PREENCHER: tudo o que muda está no objeto KIT, no começo do <script>.
+  - video: link do embed do Panda (ex.: https://player-vz-77c52f03-dc6.tv.pandavideo.com.br/embed/?v=ID).
+    Vazio = quadro "Vídeo em breve".
+  - arquivo: nome do arquivo nesta mesma pasta (ex.: "estilos-de-edicao.zip").
+    Vazio = selo "Em montagem" e botão desabilitado.
+  - pacoteCompleto: zip com o kit inteiro (botão do topo).
+  - licenca: texto da licença das trilhas e fontes. Vazio = "em montagem".
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Edição Pronta | Builders Club</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; --panel:#12161c; --panel2:#171c24;
+      --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
+      --text:#f2f4f7; --muted:#8b95a3;
+      --verde:#2bd576; --legenda:#ffd23f;
+      --display:"Bricolage Grotesque",Ubuntu,system-ui,sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+      --maxw:1040px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--bg);color:var(--text);font-family:Ubuntu,system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--legenda);outline-offset:3px;border-radius:6px}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+    /* barra do topo */
+    .topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+    .marca{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .rec{width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 12px rgba(255,77,77,.8);animation:pisca 1.6s steps(2,start) infinite}
+    .marca small{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:.78rem;letter-spacing:0}
+    .tc{font-family:var(--mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 40px}
+    .selo{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--verde);border:1px solid rgba(43,213,118,.35);border-radius:999px;padding:6px 13px;margin-bottom:22px}
+    h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5.2vw,3.7rem);line-height:1.02;letter-spacing:-1.2px;margin:0 0 22px}
+    /* assinatura: título que acende palavra por palavra, como a legenda das VSLs */
+    h1 .p{display:inline-block;padding:0 .08em;margin:0 -.04em;border-radius:.12em;transition:background .18s,color .18s}
+    h1 .p.on{background:var(--legenda);color:#14110a}
+    .lead{color:var(--muted);font-size:1.08rem;max-width:46ch;margin:0 0 28px}
+    .acoes{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:9px;font:500 .95rem Ubuntu,system-ui,sans-serif;border-radius:12px;padding:12px 18px;min-height:46px;border:1px solid var(--line2);background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+    .btn svg{width:16px;height:16px;flex:none}
+    .btn.pri{background:var(--verde);border-color:var(--verde);color:#06210f}
+    .btn.pri:hover{filter:brightness(1.08)}
+    .btn.sec:hover{border-color:var(--verde)}
+    .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+    /* monitor do vídeo */
+    .monitor{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+    .tela{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#06080a}
+    .tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:16px;
+      background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px)}
+    .vazio .play{width:54px;height:54px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center}
+    .vazio .play svg{width:18px;height:18px;margin-left:3px;color:var(--text)}
+    .vazio strong{color:var(--text);font-weight:500}
+    .vazio span{font-family:var(--mono);font-size:.74rem}
+    /* cantos de área segura */
+    .tela::before,.tela::after{content:"";position:absolute;width:22px;height:22px;border:2px solid rgba(255,255,255,.22);pointer-events:none;z-index:1}
+    .tela::before{top:10px;left:10px;border-right:0;border-bottom:0}
+    .tela::after{bottom:10px;right:10px;border-left:0;border-top:0}
+    .tela.tem-video::before,.tela.tem-video::after{display:none}
+
+    /* timeline do kit */
+    .timeline{margin-top:10px;display:grid;gap:5px;position:relative;padding:6px 0 2px}
+    .faixa{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+    .faixa b{font-family:var(--mono);font-weight:600;font-size:.68rem;color:var(--muted)}
+    .trilho{position:relative;height:16px;border-radius:4px;background:rgba(255,255,255,.035)}
+    .clip{position:absolute;top:0;bottom:0;border-radius:4px}
+    .playhead{position:absolute;top:0;bottom:0;left:52px;width:2px;background:var(--legenda);box-shadow:0 0 10px var(--legenda);animation:corre 9s linear infinite}
+
+    /* seções */
+    section{padding:56px 0;border-top:1px solid var(--line)}
+    .cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+    h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem);letter-spacing:-.6px;line-height:1.1;margin:0}
+    .cab p{margin:0;color:var(--muted);max-width:52ch}
+
+    /* passos */
+    .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0;counter-reset:p}
+    .passos li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:p}
+    .passos li::before{content:"0" counter(p);display:block;font-family:var(--mono);font-size:.8rem;color:var(--verde);margin-bottom:10px}
+    .passos h3{margin:0 0 6px;font-size:1.05rem}
+    .passos p{margin:0;color:var(--muted);font-size:.95rem}
+    .passos code{font-family:var(--mono);font-size:.85em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--text)}
+
+    /* partes do kit */
+    .partes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .parte{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .parte.bonus{border-color:rgba(255,210,63,.35);background:linear-gradient(180deg,rgba(255,210,63,.06),var(--panel) 40%)}
+    .parte-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+    .tag{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:6px;color:#0b0d10}
+    .status{font-family:var(--mono);font-size:.7rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+    .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+    .status.ok{color:var(--verde)}
+    .status.ok::before{background:var(--verde)}
+    .parte-corpo{padding:12px 18px 18px;flex:1;display:flex;flex-direction:column;gap:12px}
+    .parte h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.3px}
+    .parte h3 em{font-style:normal;font-family:var(--mono);font-size:.68rem;font-weight:600;color:#14110a;background:var(--legenda);border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:middle;letter-spacing:.5px}
+    .parte p{margin:0;color:var(--muted);font-size:.95rem}
+    .parte ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.92rem}
+    .parte li{display:flex;gap:9px}
+    .parte li::before{content:"";flex:none;width:6px;height:6px;margin-top:.6em;border-radius:2px;background:var(--line2)}
+    .parte .tela{aspect-ratio:16/9;margin-top:auto}
+    .parte .vazio .play{width:40px;height:40px}
+    .parte .acoes{margin-top:2px}
+
+    /* comandos */
+    .comandos{display:grid;gap:10px}
+    .cmd{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+    .cmd b{font-family:var(--mono);font-size:.76rem;font-weight:600;color:var(--verde);text-transform:uppercase;letter-spacing:.8px}
+    .cmd p{margin:0;font-family:var(--mono);font-size:.86rem;line-height:1.55;color:var(--text)}
+    .copiar{font:500 .82rem Ubuntu,system-ui,sans-serif;color:var(--text);background:transparent;border:1px solid var(--line2);border-radius:9px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+    .copiar:hover{border-color:var(--verde)}
+    .copiar.feito{border-color:var(--verde);color:var(--verde)}
+
+    /* rodapé */
+    .info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .info div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .info h3{margin:0 0 6px;font-size:1rem}
+    .info p{margin:0;color:var(--muted);font-size:.95rem}
+    .info a{color:var(--verde)}
+    footer{padding:28px 0 48px;color:var(--muted);font-family:var(--mono);font-size:.74rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    @keyframes pisca{to{opacity:.25}}
+    @keyframes corre{from{left:52px}to{left:100%}}
+
+    @media (max-width:860px){
+      .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
+      .partes,.info{grid-template-columns:1fr}
+      .passos{grid-template-columns:1fr}
+      .cmd{grid-template-columns:1fr;gap:8px}
+      .cmd .copiar{justify-self:start}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .rec,.playhead{animation:none}
+      h1 .p{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topo">
+      <div class="marca"><span class="rec" aria-hidden="true"></span>Kit Edição Pronta <small>Builders Club</small></div>
+      <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
+    </header>
+
+    <div class="hero">
+      <div>
+        <span class="selo">Seu kit está liberado</span>
+        <h1 id="titulo" aria-label="Edite já no estilo pronto da Dev em Dobro">Edite já no estilo pronto da Dev&nbsp;em&nbsp;Dobro</h1>
+        <p class="lead">Os mesmos estilos, legendas, trilhas e comandos que a gente usa nos nossos vídeos. Você coloca na pasta do projeto e só pede para o Claude.</p>
+        <div class="acoes">
+          <a class="btn pri" id="baixar-tudo" href="#" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>Baixar o kit completo</span>
+          </a>
+          <a class="btn sec" href="#partes">Ver o que tem no kit</a>
+        </div>
+      </div>
+
+      <div class="monitor">
+        <div class="tela" id="video-boas-vindas"></div>
+        <div class="timeline" aria-hidden="true">
+          <div class="faixa"><b>V1</b><div class="trilho"><span class="clip" style="left:0;width:34%;background:rgba(43,213,118,.55)"></span><span class="clip" style="left:36%;width:40%;background:rgba(43,213,118,.55)"></span><span class="clip" style="left:78%;width:22%;background:rgba(43,213,118,.55)"></span></div></div>
+          <div class="faixa"><b>CC</b><div class="trilho"><span class="clip" style="left:2%;width:12%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:16%;width:9%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:27%;width:15%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:44%;width:11%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:58%;width:16%;background:rgba(255,210,63,.7)"></span><span class="clip" style="left:77%;width:13%;background:rgba(255,210,63,.7)"></span></div></div>
+          <div class="faixa"><b>A1</b><div class="trilho"><span class="clip" style="left:0;width:100%;background:rgba(120,160,255,.45)"></span></div></div>
+          <div class="faixa"><b>FX</b><div class="trilho"><span class="clip" style="left:33%;width:4%;background:rgba(255,255,255,.4)"></span><span class="clip" style="left:75%;width:4%;background:rgba(255,255,255,.4)"></span></div></div>
+          <span class="playhead"></span>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="como-usar">
+      <div class="cab">
+        <h2 id="como-usar">Como usar</h2>
+        <p>Você já viu no Edição Rápida com IA como pedir para o Claude editar. O kit entra nesse mesmo fluxo.</p>
+      </div>
+      <ol class="passos">
+        <li><h3>Baixe o kit</h3><p>Baixe o kit completo ou só a parte que vai usar agora.</p></li>
+        <li><h3>Coloque no projeto</h3><p>Descompacte dentro da pasta do seu projeto de edição, ao lado dos vídeos, em <code>kit-edicao-pronta/</code>.</p></li>
+        <li><h3>Peça pelo nome</h3><p>Diga ao Claude qual formato quer usar. Os comandos lá embaixo já vêm prontos para copiar.</p></li>
+      </ol>
+    </section>
+
+    <section id="partes" aria-labelledby="o-que-tem">
+      <div class="cab">
+        <h2 id="o-que-tem">O que tem no kit</h2>
+        <p>Cada parte mexe numa camada do vídeo. Use junto ou separado.</p>
+      </div>
+      <div class="partes" id="lista-partes"></div>
+    </section>
+
+    <section aria-labelledby="comandos">
+      <div class="cab">
+        <h2 id="comandos">Comandos para copiar</h2>
+        <p>Cole no Claude Code com o kit na pasta do projeto. Troque o nome do arquivo pelo seu vídeo.</p>
+      </div>
+      <div class="comandos" id="lista-comandos"></div>
+    </section>
+
+    <section aria-labelledby="uso">
+      <div class="info">
+        <div>
+          <h3 id="uso">Licença de uso</h3>
+          <p id="licenca"></p>
+        </div>
+        <div>
+          <h3>Dúvidas</h3>
+          <p>Travou em algum comando? Pergunte na <a href="/" target="_top">comunidade</a>, com o comando que usou e o que apareceu.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Kit Edição Pronta · Builders Club</span>
+      <span>Dev em Dobro</span>
+    </footer>
+  </div>
+
+  <script>
+    /* ===== PREENCHER AQUI ===== */
+    var KIT = {
+      video: "", // embed do Panda do vídeo de boas-vindas
+      pacoteCompleto: "", // ex.: "kit-edicao-pronta.zip"
+      licenca: "", // licença das trilhas e fontes
+      partes: [
+        {
+          tag: "V1", cor: "#2bd576",
+          titulo: "Estilos de edição",
+          texto: "Animações, entradas de texto e transições no estilo dos nossos vídeos, já configurados para o Claude usar.",
+          itens: ["Modelos de animação", "Entradas de texto", "Transições"],
+          arquivo: "", video: ""
+        },
+        {
+          tag: "CC", cor: "#ffd23f",
+          titulo: "Legendas prontas",
+          texto: "Estilos de legenda, incluindo a de palavra por palavra das nossas VSLs.",
+          itens: ["Legenda palavra por palavra", "Legenda de aula", "Legenda para reels"],
+          arquivo: "", video: ""
+        },
+        {
+          tag: "A1", cor: "#78a0ff",
+          titulo: "Trilhas e efeitos sonoros",
+          texto: "Trilhas de fundo e efeitos sutis para usar nos seus vídeos.",
+          itens: ["Trilhas de fundo", "Efeitos sonoros sutis"],
+          arquivo: "", video: ""
+        },
+        {
+          tag: "FMT", cor: "#c792ff",
+          titulo: "Formatos prontos",
+          texto: "Um comando para cada tipo de vídeo, com corte, ritmo e tamanho certos.",
+          itens: ["Reels", "Aula", "Anúncio", "Vídeo de vendas"],
+          arquivo: "", video: ""
+        },
+        {
+          tag: "CUT", cor: "#ffd23f", bonus: true,
+          titulo: "Um vídeo vira dez",
+          texto: "De uma gravação longa saem os cortes para reels, as legendas, a capa e o texto do post.",
+          itens: ["Cortes para reels", "Legenda de cada corte", "Capa", "Texto do post"],
+          arquivo: "", video: ""
+        },
+        {
+          tag: "IMG", cor: "#ff8f6b",
+          titulo: "Capas",
+          texto: "Modelos de capa para YouTube e reels.",
+          itens: ["Capa para YouTube", "Capa para reels"],
+          arquivo: "", video: ""
+        }
+      ],
+      comandos: [
+        { nome: "Reels", texto: "Edite o video.mp4 no formato reels do kit-edicao-pronta: vertical, corte seco, legenda palavra por palavra e trilha sutil." },
+        { nome: "Aula", texto: "Edite a aula.mp4 no formato aula do kit-edicao-pronta: tire silêncios e erros, legenda de aula e transições do kit." },
+        { nome: "Anúncio", texto: "Edite o anuncio.mp4 no formato anúncio do kit-edicao-pronta, com gancho nos 3 primeiros segundos e legenda palavra por palavra." },
+        { nome: "Vídeo de vendas", texto: "Edite o vsl.mp4 no formato vídeo de vendas do kit-edicao-pronta, com a legenda das VSLs e os estilos de texto do kit." },
+        { nome: "Um vídeo vira dez", texto: "Pegue a gravacao.mp4 e, usando o kit-edicao-pronta, tire 5 cortes para reels com legenda, uma capa e o texto do post de cada um." }
+      ]
+    };
+    /* ========================== */
+
+    function el(tag, attrs, filhos) {
+      var n = document.createElement(tag);
+      for (var k in attrs || {}) {
+        if (k === "texto") n.textContent = attrs[k];
+        else n.setAttribute(k, attrs[k]);
+      }
+      (filhos || []).forEach(function (f) { if (f) n.appendChild(f); });
+      return n;
+    }
+
+    function linkSeguro(url) {
+      return /^https:\/\/[a-z0-9.-]+\.pandavideo\.com\.br\//i.test(url || "");
+    }
+
+    var ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+    var ICONE_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
+
+    function montarTela(alvo, url, titulo, rotulo) {
+      if (linkSeguro(url)) {
+        alvo.classList.add("tem-video");
+        alvo.appendChild(el("iframe", {
+          src: url, title: titulo, loading: "lazy",
+          allow: "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen",
+          allowfullscreen: ""
+        }));
+        return;
+      }
+      var vazio = el("div", { "class": "vazio" });
+      var play = el("div", { "class": "play" });
+      play.innerHTML = ICONE_PLAY;
+      vazio.appendChild(play);
+      vazio.appendChild(el("strong", { texto: "Vídeo em breve" }));
+      vazio.appendChild(el("span", { texto: rotulo }));
+      alvo.appendChild(vazio);
+    }
+
+    function botaoBaixar(arquivo, rotulo, classe) {
+      var a = el("a", { "class": "btn " + classe });
+      a.innerHTML = ICONE_DOWN;
+      a.appendChild(el("span", { texto: arquivo ? rotulo : "Disponível em breve" }));
+      if (arquivo) {
+        a.setAttribute("href", arquivo);
+        a.setAttribute("download", "");
+      } else {
+        a.setAttribute("aria-disabled", "true");
+        a.removeAttribute("href");
+      }
+      return a;
+    }
+
+    // vídeo de boas-vindas e botão do topo
+    montarTela(document.getElementById("video-boas-vindas"), KIT.video, "Boas-vindas ao Kit Edição Pronta", "boas-vindas · 3 min");
+    var topo = document.getElementById("baixar-tudo");
+    if (!KIT.pacoteCompleto) {
+      topo.setAttribute("aria-disabled", "true");
+      topo.removeAttribute("href");
+      topo.querySelector("span").textContent = "Kit completo em montagem";
+    } else {
+      topo.setAttribute("href", KIT.pacoteCompleto);
+    }
+
+    // partes
+    var lista = document.getElementById("lista-partes");
+    KIT.partes.forEach(function (p) {
+      var tag = el("span", { "class": "tag", texto: p.tag });
+      tag.style.background = p.cor;
+      var status = el("span", { "class": "status" + (p.arquivo ? " ok" : ""), texto: p.arquivo ? "Pronto" : "Em montagem" });
+      var h3 = el("h3", { texto: p.titulo });
+      if (p.bonus) h3.appendChild(el("em", { texto: "BÔNUS" }));
+      var tela = el("div", { "class": "tela" });
+      montarTela(tela, p.video, p.titulo, "como usar · " + p.titulo.toLowerCase());
+      lista.appendChild(el("article", { "class": "parte" + (p.bonus ? " bonus" : "") }, [
+        el("div", { "class": "parte-topo" }, [tag, status]),
+        el("div", { "class": "parte-corpo" }, [
+          h3,
+          el("p", { texto: p.texto }),
+          el("ul", {}, p.itens.map(function (i) { return el("li", { texto: i }); })),
+          tela,
+          el("div", { "class": "acoes" }, [botaoBaixar(p.arquivo, "Baixar " + p.titulo.toLowerCase(), "sec")])
+        ])
+      ]));
+    });
+
+    // comandos
+    function copiar(texto, botao) {
+      function ok() {
+        botao.textContent = "Copiado";
+        botao.classList.add("feito");
+        setTimeout(function () { botao.textContent = "Copiar"; botao.classList.remove("feito"); }, 1800);
+      }
+      function reserva() {
+        var t = document.createElement("textarea");
+        t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(ok, reserva);
+      } else reserva();
+    }
+    var cmds = document.getElementById("lista-comandos");
+    KIT.comandos.forEach(function (c) {
+      var b = el("button", { "class": "copiar", type: "button", texto: "Copiar", "aria-label": "Copiar comando " + c.nome });
+      b.addEventListener("click", function () { copiar(c.texto, b); });
+      cmds.appendChild(el("div", { "class": "cmd" }, [el("b", { texto: c.nome }), el("p", { texto: c.texto }), b]));
+    });
+
+    // licença
+    document.getElementById("licenca").textContent = KIT.licenca ||
+      "As regras de uso das trilhas e fontes entram aqui junto com os arquivos.";
+
+    // assinatura: título acende palavra por palavra (legenda estilo VSL) + timecode
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var h1 = document.getElementById("titulo");
+    var palavras = h1.textContent.split(/\s+/);
+    h1.textContent = "";
+    var spans = palavras.map(function (w, i) {
+      var s = el("span", { "class": "p", "aria-hidden": "true", texto: w.replace(/ /g, " ") });
+      h1.appendChild(s);
+      if (i < palavras.length - 1) h1.appendChild(document.createTextNode(" "));
+      return s;
+    });
+    var tc = document.getElementById("tc");
+    if (calmo) {
+      spans[2].classList.add("on"); spans[3].classList.add("on"); spans[4].classList.add("on");
+    } else {
+      var i = 0;
+      setInterval(function () {
+        spans.forEach(function (s) { s.classList.remove("on"); });
+        if (i < spans.length) spans[i].classList.add("on");
+        i = (i + 1) % (spans.length + 3);
+      }, 420);
+      var inicio = Date.now();
+      setInterval(function () {
+        var ms = Date.now() - inicio, s = Math.floor(ms / 1000), f = Math.floor((ms % 1000) / (1000 / 30));
+        function d(n) { return (n < 10 ? "0" : "") + n; }
+        tc.textContent = d(Math.floor(s / 3600)) + ":" + d(Math.floor(s / 60) % 60) + ":" + d(s % 60) + ":" + d(f);
+      }, 1000 / 30);
+    }
+  </script>
+</body>
+</html>
