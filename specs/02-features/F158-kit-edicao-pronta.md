@@ -62,37 +62,51 @@ com nenhum plano**:
 Página estática servida no iframe de `/entregaveis/kit-edicao-pronta`, no
 visual dos outros materiais (fundo escuro, verde da marca, Ubuntu):
 
-- Topo: nome do kit, frase de valor e o vídeo de boas-vindas.
-- "Como usar em 3 passos": baixar, colocar na pasta do projeto do Claude
-  Code, pedir.
-- **Galeria de estilos** (pedido do Roberto em 2026-12-12: o aluno aplica no
-  projeto dele, não no estilo da Dev em Dobro): 60 estilos do catálogo aberto
-  do HyperFrames (HeyGen, Apache 2.0, a mesma ferramenta de preview do
-  curso), 15 por categoria (legendas, textos na tela, transições, fundos).
-  Cada card mostra a prévia em vídeo (servida pelo site do HyperFrames),
-  que roda sozinha, muda e em loop, quando o card aparece na tela (com
-  "reduzir movimento" ligado, só roda no clique), uma descrição em
-  português e o botão "Copiar prompt", que pede ao Claude
-  `npx hyperframes add <nome>` e o uso com as cores do `marca.md`. Botão
-  para o catálogo completo e crédito com a licença.
-- **Inspiração do Prompt Motion** (decisão do Roberto em 2026-12-12: lista
-  de links curada): 15 vídeos feitos com Claude, com título e descrição
-  nossos, crédito ao @ do criador e link para a página do vídeo. Sem copiar
-  o prompt e sem mostrar o vídeo: os termos do site não licenciam os
-  prompts e o site bloqueia o vídeo fora dele. Botão "Ver todos no Prompt
-  Motion".
-- Prompt "Adapte à sua marca": o Claude pergunta cores, fontes e logo e
-  salva em `marca.md`, que todos os estilos usam.
-- As partes do kit, cada uma com o que traz, vídeo curto e botão de
-  download: legendas, trilhas e efeitos, formatos prontos (reels, aula,
-  anúncio, vídeo de vendas), um vídeo vira dez (bônus) e capas.
-- Comandos prontos para copiar.
-- Licença de uso das trilhas e fontes e onde tirar dúvida.
+A página é o kit (decisão do Roberto em 2026-12-12): não há nada para
+baixar. Tudo o que o aluno usa está na página, com o estilo rodando e o
+botão "Copiar prompt".
 
-Os arquivos e vídeos ficam num objeto `KIT` no começo do script da página.
-Parte sem arquivo mostra "Em montagem" e o botão desabilitado; parte sem
-vídeo mostra um quadro "Vídeo em breve". Preencher é trocar o caminho do
-arquivo (na mesma pasta) e o link do embed do Panda, sem mexer no layout.
+- Topo: nome do kit, frase de valor, botão "Ver os estilos" e o vídeo de
+  boas-vindas.
+- "Como usar" em 3 passos: adaptar à marca, escolher um estilo, colar no
+  Claude. Logo abaixo, o prompt "Adapte à sua marca": o Claude pergunta
+  cores, fontes e logo e salva em `marca.md`, que todos os estilos usam.
+- **O que tem aqui**: um card por camada do vídeo, cada um com os estilos
+  dentro (6 visíveis e o botão "Ver os 15 estilos"), o botão "ver mais" da
+  biblioteca de origem e o crédito com a licença.
+  - Legendas: 15 estilos de legenda do HyperFrames e um exemplo rodando
+    grande no topo do card.
+  - Textos na tela: 15 animações de texto do HyperFrames.
+  - Transições: 15 transições do HyperFrames.
+  - Estilos de animação: 15 animações da Opus Motion Library (MIT, feita
+    com Remotion): gancho, tarja de nome, número de impacto, capítulo,
+    depoimento, chamada para se inscrever, tela final etc.
+  - Trilhas e efeitos sonoros: links para bibliotecas grátis (Biblioteca de
+    áudio do YouTube, Pixabay Música e Efeitos, Mixkit) com a licença de
+    cada uma e um prompt para colocar a trilha e os efeitos no vídeo. Só
+    link: essas licenças não permitem redistribuir os arquivos num pacote.
+  - Em breve: Formatos prontos, Um vídeo vira dez (bônus) e Capas.
+- Os fundos animados saíram (servem mais para site do que para vídeo), assim
+  como os comandos para copiar.
+- Prévias do HyperFrames: vídeo servido pelo site deles, que roda sozinho,
+  mudo e em loop, quando o card aparece (com "reduzir movimento", só no
+  clique). O prompt pede `npx hyperframes add <nome>` com o `marca.md`.
+- Prévias da Opus: a biblioteca não publica prévia por animação, então
+  foram gravadas por nós com textos em português e ficam em `opus/` como
+  WebP animado (toca em qualquer navegador sem streaming; com "reduzir
+  movimento" mostra a imagem parada). O prompt pede para clonar a biblioteca
+  e rodar `node cli/mgl.mjs render <nome>`. O crédito avisa da licença do
+  Remotion (grátis para pessoa física e empresa de até 3 pessoas).
+- **Inspiração** (decisão do Roberto em 2026-12-12: lista de links curada):
+  15 vídeos do Prompt Motion feitos com Claude, com título e descrição
+  nossos, crédito ao @ do criador e link. Sem copiar o prompt e sem mostrar
+  o vídeo: os termos do site não licenciam os prompts e o site bloqueia o
+  vídeo fora dele.
+- Créditos e licenças, e onde tirar dúvida.
+
+Os cards, os sites de áudio e o vídeo de boas-vindas ficam no objeto `KIT`
+no começo do script; os estilos ficam em `GALERIA`. Vídeo vazio mostra
+"Vídeo em breve".
 
 ### 4. Elite de R$ 997 do Edição Rápida
 
@@ -116,5 +130,5 @@ em `/planos`.
 - [ ] Comprador free, restrito, PRO ou Elite abre o kit; staff abre
 - [ ] PRO ou Elite sem compra não vê o card e recebe 403 nas APIs do kit
 - [ ] Os outros materiais seguem a regra de antes para todos os planos
-- [ ] Página do kit mostra a galeria (4 categorias, 15 estilos cada), as partes, os passos e os espaços de vídeo e arquivo
+- [ ] Página do kit mostra os cards com os estilos rodando (legendas, textos, transições, animações), as trilhas, os itens em breve e a inspiração, sem nada para baixar
 - [ ] Compra da oferta `69SxoPJMIwM52XuzvxJ3` dá Elite
