@@ -21,7 +21,7 @@ Pautas, transcrições, zip do projeto e guia no Drive do Roberto, pasta
   e Gravações das Lives Semanais vão para o fim do catálogo (`sortOrder` 30 e
   31, nessa ordem), e Fundamentos do Builder Profissional fica por último
   (`sortOrder` 32).
-- **Capa:** `/15-construa-projetos-empresa.png` (1600×900) — pendente.
+- **Capa:** `/15-construa-projetos-empresas.png` (1600×900, opção B do Higgsfield, sem título).
 - **Vídeos:** pasta “Builders Club - Criando um projeto do zero com IA” do
   Panda, library `77c52f03-dc6`, todos com legenda em português.
 

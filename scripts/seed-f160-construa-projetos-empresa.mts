@@ -187,8 +187,7 @@ const MODULO = {
   title: "Construa projetos para empresas",
   description:
     "Construa do zero um sistema de verdade para uma empresa, com login, banco de dados, integração com o Apify e uma rotina que trabalha sozinha de madrugada, sem escrever uma linha de código. Você toma as decisões e o Claude, com o Superpowers como time de desenvolvimento, analisa, planeja, constrói, testa e deixa bonito. O projeto é a Fábrica de Conteúdo, que caça os Reels mais vistos dos concorrentes e transforma em roteiro pronto para gravar. Mas o caminho serve para qualquer sistema que você quiser criar ou vender.",
-  /** F160 — capa pendente (null = card sem imagem até ela entrar em /public). */
-  coverImageUrl: null as string | null,
+  coverImageUrl: "/15-construa-projetos-empresas.png" as string | null,
   /** Antes de todo módulo 0+; os dois destaques ficam no topo por F145. */
   sortOrder: -3,
 };
