@@ -345,7 +345,8 @@ Quer transformar este primeiro projeto em uma oferta que você consiga vender? [
     description:
       "Produto-base da comunidade: criação de software com IA aplicada e automações com n8n.",
     coverImageUrl: "/3-ia-automacoes.png",
-    sortOrder: 10,
+    // F160 — fim do catálogo, a pedido do Roberto.
+    sortOrder: 30,
     lessons: [],
     children: [
   {
@@ -748,7 +749,8 @@ Quer transformar este primeiro projeto em uma oferta que você consiga vender? [
     description:
       "A base para operar como profissional: CNPJ, precificação, contrato, hospedagem, domínio, primeiros clientes e agentes no GPT Maker.",
     coverImageUrl: "/4-fundamentos-builder.png",
-    sortOrder: 11,
+    // F160 — último do catálogo, a pedido do Roberto.
+    sortOrder: 32,
     lessons: [
       {
         slug: "preciso-de-cnpj",
@@ -861,7 +863,8 @@ A tabela (site, bot, manutenção) está no material:
     description:
       "Arquivo das lives semanais do Club — só PRO e Elite. A primeira gravação é RaaS: como sair da cobrança por hora e vender pelo resultado que o cliente leva.",
     coverImageUrl: "/5-lives-semanais.png",
-    sortOrder: 12,
+    // F160 — fim do catálogo, a pedido do Roberto.
+    sortOrder: 31,
     forceLessonSort: true,
     lessons: [
       {
