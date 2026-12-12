@@ -20,6 +20,8 @@ export const HUBLA_OFFER_ID_PRO_UPSELL_CRM = "MTV8GdOgQrUxNe4F9sC1";
 export const HUBLA_OFFER_ID_PRO_BUMP_CRM = "wXRjDlyPemlWX8ddBjcO";
 /** Elite do upsell de 1 clique do funil (R$ 997). Não aparece em `/planos`. */
 export const HUBLA_OFFER_ID_ELITE_OFICIAL = "v1SsMcVXNip7Mn5A2pNH";
+/** F158 — Elite a R$ 997 no /upsell-2 do Edição Rápida com IA (produto do Club). Não aparece em `/planos`. */
+export const HUBLA_OFFER_ID_ELITE_UPSELL_EDICAO = "69SxoPJMIwM52XuzvxJ3";
 /** Checkout público Elite em `/planos` (R$ 1.497). */
 export const HUBLA_OFFER_ID_ELITE_PUBLICO = "KzZcctWwE1XeNKfb2rWe";
 /** Elite para alunos (checkout próprio, não aparece em `/planos`). */
@@ -68,6 +70,7 @@ export const HUBLA_OFFER_IDS_ELITE_OFICIAIS = [
   HUBLA_OFFER_ID_ELITE_ALUNOS_NOVO,
   HUBLA_OFFER_ID_ELITE_EUROPA_50,
   HUBLA_OFFER_ID_ELITE_EUROPA_60,
+  HUBLA_OFFER_ID_ELITE_UPSELL_EDICAO,
 ] as const;
 /** Ofertas vitalícias (Black Infinita) — tier elite + flag vitalicio. */
 export const HUBLA_OFFER_IDS_VITALICIO_OFICIAIS = [

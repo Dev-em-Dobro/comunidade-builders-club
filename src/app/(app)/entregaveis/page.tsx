@@ -6,6 +6,7 @@ import {
   isEliteMembership,
   isPaidMembership,
   isRestritoMembership,
+  isStaffMembership,
 } from "@/lib/membership/capabilities";
 import { entradaContaRestrita } from "@/lib/membership/restrito";
 import { podeVerMaterial, temAcessoAMateriais } from "@/lib/entregaveis/avulsos";
@@ -53,7 +54,9 @@ export default async function EntregaveisPage() {
   const acesso = {
     pago: isPaid,
     elite: isElite,
-    comprados: isPaid ? new Set<string>() : await materiaisComprados(member.user.email),
+    staff: isStaffMembership(member.membership),
+    // F158 — comprados também para pago (material `soCompra`).
+    comprados: await materiaisComprados(member.user.email),
   };
   if (!temAcessoAMateriais(acesso)) {
     redirect(
@@ -67,8 +70,11 @@ export default async function EntregaveisPage() {
     email: member.user.email,
     membership: member.membership,
   });
-  const disponiveis = ENTREGAVEIS.filter((e) => !e.emBreve);
-  const emBreve = ENTREGAVEIS.filter((e) => e.emBreve);
+  // F158 — material só de compra some para quem não comprou.
+  const disponiveis = ENTREGAVEIS.filter(
+    (e) => !e.emBreve && (!e.soCompra || podeVerMaterial(e, acesso)),
+  );
+  const emBreve = ENTREGAVEIS.filter((e) => e.emBreve && !e.soCompra);
   const upgradePro = hrefPlanos({ motivo: "materiais" });
   const upgradeElite = hrefPlanos({
     motivo: "materiais-elite",

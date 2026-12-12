@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import {
   isEliteMembership,
   isPaidMembership,
+  isStaffMembership,
 } from "@/lib/membership/capabilities";
 import type { AcessoMateriais } from "@/lib/entregaveis/avulsos";
 import { materiaisComprados } from "@/lib/entregaveis/compras";
@@ -39,10 +40,11 @@ export async function acessoMateriaisDaSessao(): Promise<AcessoMateriais | null>
     where: { userId: session.user.id },
   });
   if (!m || m.status !== "active") return null;
-  const pago = isPaidMembership(m);
+  // F158 — comprados também para pago (material `soCompra`).
   return {
-    pago,
+    pago: isPaidMembership(m),
     elite: isEliteMembership(m),
-    comprados: pago ? new Set() : await materiaisComprados(session.user.email),
+    staff: isStaffMembership(m),
+    comprados: await materiaisComprados(session.user.email),
   };
 }

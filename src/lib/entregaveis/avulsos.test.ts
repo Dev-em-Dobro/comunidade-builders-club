@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import {
+  HUBLA_PRODUCT_ID_KIT_EDICAO_PRONTA,
   HUBLA_PRODUCT_ID_KIT_VENDA_CRM,
   HUBLA_PRODUCT_ID_SITES_PRONTOS,
   MATERIAIS_POR_PRODUTO_HUBLA,
@@ -136,5 +137,52 @@ describe("F156 — Kit de venda do CRM no catálogo", () => {
     for (const f of ["index.html", "kit-de-venda-do-crm.pdf", "kit-de-venda-do-crm.zip"]) {
       assert.ok(fs.existsSync(path.join(pasta, f)), f);
     }
+  });
+});
+
+describe("F158 — Kit Edição Pronta (material só de compra)", () => {
+  const kitEdicao = entregavelPorSlug("kit-edicao-pronta")!;
+  const arsenal = entregavelPorSlug("arsenal-sites")!;
+  const compradorKit: AcessoMateriais = {
+    pago: false,
+    elite: false,
+    comprados: new Set(["kit-edicao-pronta"]),
+  };
+  const eliteComKit: AcessoMateriais = { ...elite, comprados: new Set(["kit-edicao-pronta"]) };
+  const staff: AcessoMateriais = { ...elite, staff: true };
+
+  it("produto (id e legacyId) libera kit-edicao-pronta", () => {
+    assert.equal(HUBLA_PRODUCT_ID_KIT_EDICAO_PRONTA, "32phpKJhiF0H6e8A0b40");
+    assert.deepEqual(materiaisDoProdutoHubla("32phpKJhiF0H6e8A0b40"), ["kit-edicao-pronta"]);
+    assert.deepEqual(materiaisDoProdutoHubla("vct67rtQMgO8LIUQXzOD"), ["kit-edicao-pronta"]);
+    assert.equal(produtoDeMaterialHubla("vct67rtQMgO8LIUQXzOD"), HUBLA_PRODUCT_ID_KIT_EDICAO_PRONTA);
+  });
+
+  it("catálogo: pasta própria e só de compra", () => {
+    assert.equal(kitEdicao.pasta, "12-KIT-EDICAO-PRONTA");
+    assert.equal(kitEdicao.soCompra, true);
+    assert.ok(
+      fs.existsSync(path.join(process.cwd(), "content", "entregaveis", kitEdicao.pasta, "index.html")),
+    );
+  });
+
+  it("PRO e Elite sem compra não abrem; free sem compra também não", () => {
+    assert.equal(podeVerMaterial(kitEdicao, pro), false);
+    assert.equal(podeVerMaterial(kitEdicao, elite), false);
+    assert.equal(podeVerMaterial(kitEdicao, free), false);
+    assert.equal(podeServirPasta(kitEdicao, kitEdicao.pasta, elite), false);
+  });
+
+  it("quem comprou abre em qualquer plano; staff abre sem comprar", () => {
+    assert.equal(podeVerMaterial(kitEdicao, compradorKit), true);
+    assert.equal(podeVerMaterial(kitEdicao, eliteComKit), true);
+    assert.equal(podeVerMaterial(kitEdicao, staff), true);
+    assert.equal(podeServirPasta(kitEdicao, kitEdicao.pasta, compradorKit), true);
+  });
+
+  it("comprar o kit não abre os outros materiais para free; pago segue igual", () => {
+    assert.equal(podeVerMaterial(arsenal, compradorKit), false);
+    assert.equal(temAcessoAMateriais(compradorKit), true);
+    assert.equal(podeVerMaterial(arsenal, eliteComKit), true);
   });
 });

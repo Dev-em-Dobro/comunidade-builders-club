@@ -9,10 +9,13 @@ import { ENTREGAVEIS, type Entregavel } from "./catalogo";
 export const HUBLA_PRODUCT_ID_SITES_PRONTOS = "vtG9Fo7VV6o4JfXqwelc";
 /** Hubla "Kit de venda do CRM" (bump dos dois checkouts do CRM). */
 export const HUBLA_PRODUCT_ID_KIT_VENDA_CRM = "o9plKzKawYpuCU4VE66w";
+/** F158 — Hubla "Kit Edição Pronta" (upsell do Edição Rápida com IA). */
+export const HUBLA_PRODUCT_ID_KIT_EDICAO_PRONTA = "32phpKJhiF0H6e8A0b40";
 
 export const MATERIAIS_POR_PRODUTO_HUBLA: Readonly<Record<string, readonly string[]>> = {
   [HUBLA_PRODUCT_ID_SITES_PRONTOS]: ["arsenal-sites", "portfolio"],
   [HUBLA_PRODUCT_ID_KIT_VENDA_CRM]: ["kit-venda-crm"],
+  [HUBLA_PRODUCT_ID_KIT_EDICAO_PRONTA]: ["kit-edicao-pronta"],
 };
 
 /**
@@ -24,6 +27,7 @@ export const MATERIAIS_POR_PRODUTO_HUBLA: Readonly<Record<string, readonly strin
 const PRODUTO_POR_LEGACY_ID: Readonly<Record<string, string>> = {
   "7Z6kd8dWtrESTmtK6m1F": HUBLA_PRODUCT_ID_SITES_PRONTOS,
   IGJMjFL1JsEtwyyrxgKs: HUBLA_PRODUCT_ID_KIT_VENDA_CRM,
+  vct67rtQMgO8LIUQXzOD: HUBLA_PRODUCT_ID_KIT_EDICAO_PRONTA,
 };
 
 function temChave(obj: object, chave: string): boolean {
@@ -58,18 +62,22 @@ export type AcessoMateriais = {
   pago: boolean;
   /** Elite / staff (`isEliteMembership`). */
   elite: boolean;
-  /** Slugs comprados avulso pelo e-mail do membro. */
+  /** Slugs comprados avulso pelo e-mail do membro (também para quem é pago). */
   comprados: ReadonlySet<string>;
+  /** F158 — admin / instructor: abre material `soCompra` sem comprar. */
+  staff?: boolean;
 };
 
 /**
- * Pago segue a regra de sempre (Elite-only exige Elite). Quem não é pago só
- * vê o que comprou.
+ * F158 — material `soCompra` não vem com plano: só quem comprou (ou staff).
+ * Os demais: pago segue a regra de sempre (Elite-only exige Elite); quem não
+ * é pago só vê o que comprou.
  */
 export function podeVerMaterial(
-  item: Pick<Entregavel, "slug" | "eliteOnly">,
+  item: Pick<Entregavel, "slug" | "eliteOnly" | "soCompra">,
   acesso: AcessoMateriais,
 ): boolean {
+  if (item.soCompra) return acesso.staff === true || acesso.comprados.has(item.slug);
   if (acesso.pago) return !item.eliteOnly || acesso.elite;
   return acesso.comprados.has(item.slug);
 }
@@ -90,7 +98,7 @@ function pastaCompartilhada(pasta: string): boolean {
  * vê algum material. Qualquer outra → só pago (comportamento anterior).
  */
 export function podeServirPasta(
-  item: Pick<Entregavel, "slug" | "eliteOnly"> | undefined,
+  item: Pick<Entregavel, "slug" | "eliteOnly" | "soCompra"> | undefined,
   pastaRaiz: string | undefined,
   acesso: AcessoMateriais,
 ): boolean {

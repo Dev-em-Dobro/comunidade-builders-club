@@ -65,6 +65,13 @@ export function isEliteMembership(
   return m.tier === "elite";
 }
 
+/** F158 — admin ou instructor ativo (abre material `soCompra`). */
+export function isStaffMembership(
+  m: Pick<Membership, "role" | "status">,
+): boolean {
+  return m.status === "active" && (m.role === "admin" || m.role === "instructor");
+}
+
 /** F120 — Black Infinita / acesso permanente. */
 export function isVitalicioMembership(
   m: Pick<Membership, "vitalicio" | "status">,
