@@ -152,6 +152,7 @@
     .estilo .autor{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
     .estilo .abrir{align-self:flex-start;text-decoration:none}
     .grade-pm .estilo{border-left:3px solid var(--verde)}
+    .inspiracao{margin-top:56px}
 
     [hidden]{display:none!important}
     /* blocos de O que tem aqui */
@@ -288,17 +289,6 @@
       <div class="cards" id="lista-cards"></div>
     </section>
 
-    <section aria-labelledby="pm-titulo">
-      <div class="cab">
-        <h2 id="pm-titulo">Inspiração</h2>
-        <p>15 vídeos que a comunidade fez só com prompt no Claude. O Prompt Motion não deixa mostrar os vídeos fora do site, então cada card abre o vídeo e o prompt lá.</p>
-      </div>
-      <div class="grade grade-pm" id="grade-pm"></div>
-      <div class="mais">
-        <a class="btn sec" href="https://prompt-motion.com/" target="_blank" rel="noopener">Ver todos no Prompt Motion</a>
-        <small>Vídeos e prompts são dos criadores e ficam no <a href="https://prompt-motion.com/" target="_blank" rel="noopener">prompt-motion.com</a>. Aqui só listamos, com crédito e link.</small>
-      </div>
-    </section>
 
     </div>
 
@@ -517,6 +507,7 @@
         credito.innerHTML = fonte.credito;
         filhos.push(el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: fonte.url, target: "_blank", rel: "noopener", texto: fonte.botao }), credito]));
       }
+      if (bl.galeria === "opus") filhos.push(blocoInspiracao());
       if (bl.audio) {
         filhos.push(el("div", { "class": "audio" }, KIT.audio.map(function (a) {
           return el("a", { "class": "fonte", href: a.url, target: "_blank", rel: "noopener" }, [el("b", { texto: a.nome + " ↗" }), el("span", { texto: a.texto }), el("small", { texto: a.licenca })]);
@@ -564,20 +555,31 @@
         navigator.clipboard.writeText(texto).then(ok, reserva);
       } else reserva();
     }
-    // Prompt Motion: só link e prévia, com crédito (o prompt é do criador)
-    var gradePm = document.getElementById("grade-pm");
-    PROMPT_MOTION.forEach(function (e) {
-      if (!linkPm(e.url)) return;
-      var abrir = el("a", { "class": "copiar abrir", href: e.url, target: "_blank", rel: "noopener", texto: "Ver o prompt ↗" });
-      gradePm.appendChild(el("article", { "class": "estilo" }, [
-        el("div", { "class": "estilo-corpo" }, [
-          el("h3", { texto: e.nome }),
-          el("span", { "class": "autor", texto: "por @" + e.autor }),
-          el("p", { texto: e.texto }),
-          abrir
-        ])
-      ]));
-    });
+    // Prompt Motion: só link, com crédito (o prompt é do criador). Fica dentro de "Estilos de animação".
+    function blocoInspiracao() {
+      var grade = el("div", { "class": "grade grade-pm" });
+      PROMPT_MOTION.forEach(function (e) {
+        if (!linkPm(e.url)) return;
+        grade.appendChild(el("article", { "class": "estilo" }, [
+          el("div", { "class": "estilo-corpo" }, [
+            el("h3", { texto: e.nome }),
+            el("span", { "class": "autor", texto: "por @" + e.autor }),
+            el("p", { texto: e.texto }),
+            el("a", { "class": "copiar abrir", href: e.url, target: "_blank", rel: "noopener", texto: "Ver o prompt ↗" })
+          ])
+        ]));
+      });
+      var credito = el("small", {});
+      credito.innerHTML = 'Vídeos e prompts são dos criadores e ficam no <a href="https://prompt-motion.com/" target="_blank" rel="noopener">prompt-motion.com</a>. Aqui só listamos, com crédito e link.';
+      return el("section", { "class": "inspiracao", "aria-labelledby": "pm-titulo" }, [
+        el("div", { "class": "cab" }, [
+          el("h2", { id: "pm-titulo", texto: "Inspiração" }),
+          el("p", { texto: "15 vídeos que a comunidade fez só com prompt no Claude. O Prompt Motion não deixa mostrar os vídeos fora do site, então cada card abre o vídeo e o prompt lá." })
+        ]),
+        grade,
+        el("div", { "class": "mais" }, [el("a", { "class": "btn sec", href: "https://prompt-motion.com/", target: "_blank", rel: "noopener", texto: "Ver todos no Prompt Motion" }), credito])
+      ]);
+    }
 
     // licença
     document.getElementById("licenca").textContent = KIT.licenca;
