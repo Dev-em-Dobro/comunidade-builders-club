@@ -1,0 +1,312 @@
+<!doctype html>
+<!--
+  F159 — capas dos cards de /entregaveis. Cada .capa tem 1280x720 e vira um
+  arquivo em public/capas-materiais/ via `gerar.mjs`. Visual do Club:
+  fundo escuro, brilho na cor do material, ilustração do que ele entrega.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: "DM Sans", sans-serif; color: #e8eeec; }
+  .capa {
+    --c: #14b8a6;
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background:
+      radial-gradient(60% 70% at 50% 58%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
+      radial-gradient(40% 40% at 85% 10%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%),
+      linear-gradient(160deg, #0f1918 0%, #0b1211 55%, #080d0c 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .capa::before { /* grade sutil */
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 80%);
+  }
+  .capa::after { /* base iluminada, como nas capas das aulas */
+    content: ""; position: absolute; left: 50%; bottom: 70px; width: 820px; height: 120px;
+    transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--c) 45%, transparent), transparent 70%);
+    filter: blur(20px); opacity: .55;
+  }
+  .stage { position: relative; z-index: 1; }
+  .glass {
+    background: linear-gradient(180deg, rgba(30,42,40,.96), rgba(18,26,25,.96));
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .accent { color: var(--c); }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .outfit { font-family: "Outfit", sans-serif; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  }
+  .line { height: 12px; border-radius: 6px; background: rgba(255,255,255,.12); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px;
+    background: var(--c); color: #04110f; font-weight: 700; font-size: 18px;
+  }
+
+  /* janela de navegador */
+  .browser { width: 1000px; border-radius: 18px; overflow: hidden; }
+  .browser .bar { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #1b2523; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .browser .dot { width: 13px; height: 13px; border-radius: 50%; background: #3a4a47; }
+  .browser .dot:nth-child(1) { background: #f87171; } .browser .dot:nth-child(2) { background: #fbbf24; } .browser .dot:nth-child(3) { background: #34d399; }
+  .browser .url { margin-left: 18px; flex: 1; height: 26px; border-radius: 8px; background: #111917; color: #8b9a96; font-size: 14px; display: flex; align-items: center; padding: 0 12px; }
+  .browser img { display: block; width: 100%; }
+
+  /* ---------- prompts ---------- */
+  #prompts { --c: #4ade80; }
+  #prompts .card { position: absolute; width: 560px; padding: 26px 28px; }
+  #prompts .back1 { transform: translate(-150px, -70px) rotate(-7deg); opacity: .55; }
+  #prompts .back2 { transform: translate(150px, -50px) rotate(6deg); opacity: .7; }
+  #prompts .front { position: relative; transform: translateY(30px); }
+  #prompts .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  #prompts .title { font-family: "Outfit"; font-size: 26px; font-weight: 700; }
+  #prompts pre { font-family: "JetBrains Mono"; font-size: 18px; line-height: 1.6; color: #cfe3dc; white-space: pre-wrap; }
+  #prompts .var { color: #04110f; background: var(--c); border-radius: 5px; padding: 0 5px; }
+
+  /* ---------- contrato ---------- */
+  #contrato { --c: #3b82f6; }
+  #contrato .doc {
+    width: 470px; height: 580px; background: #f8fafc; border-radius: 14px; padding: 46px 44px; color: #0f172a;
+    transform: rotate(-4deg) translateY(10px); box-shadow: 0 40px 90px rgba(0,0,0,.6);
+  }
+  #contrato .doc h3 { font-family: "Outfit"; font-size: 30px; line-height: 1.1; margin-bottom: 8px; }
+  #contrato .doc .sub { font-size: 15px; color: #64748b; margin-bottom: 26px; }
+  #contrato .doc .line { background: #e2e8f0; margin-bottom: 12px; }
+  #contrato .doc .cl { font-weight: 700; font-size: 17px; margin: 20px 0 10px; color: #1e3a8a; }
+  #contrato .sign { position: absolute; left: 44px; right: 44px; bottom: 54px; border-top: 2px solid #94a3b8; padding-top: 8px; font-size: 14px; color: #64748b; }
+  #contrato .sign b { position: absolute; top: -54px; left: 6px; font-family: "Caveat"; font-size: 52px; color: #1d4ed8; font-weight: 600; }
+  #contrato .seal {
+    position: absolute; right: -60px; top: 110px; width: 190px; height: 190px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 70%); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #fff; box-shadow: 0 0 60px rgba(59,130,246,.6), 0 20px 40px rgba(0,0,0,.5);
+    transform: rotate(8deg); font-family: "Outfit";
+  }
+  #contrato .seal svg { width: 70px; height: 70px; }
+  #contrato .seal span { font-size: 19px; font-weight: 700; letter-spacing: .04em; margin-top: 4px; }
+
+  /* ---------- chat (scripts e whatsapp) ---------- */
+  .phone {
+    width: 380px; height: 640px; border-radius: 48px; padding: 14px; background: #0a0f0e;
+    border: 2px solid rgba(255,255,255,.14); box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 8px #151d1c;
+    transform: translateY(40px);
+  }
+  .phone .screen { height: 100%; border-radius: 36px; overflow: hidden; background: #0e1614; display: flex; flex-direction: column; }
+  .phone .top { display: flex; align-items: center; gap: 12px; padding: 34px 18px 14px; background: #16211f; }
+  .phone .av { width: 42px; height: 42px; border-radius: 50%; background: var(--c); display: flex; align-items: center; justify-content: center; color: #04110f; font-weight: 800; font-family: "Outfit"; font-size: 18px; }
+  .phone .nm { font-weight: 700; font-size: 17px; } .phone .st { font-size: 13px; color: #8b9a96; }
+  .phone .msgs { flex: 1; padding: 18px 14px; display: flex; flex-direction: column; gap: 12px; }
+  .b { max-width: 80%; padding: 11px 14px; border-radius: 16px; font-size: 16px; line-height: 1.4; }
+  .b.in { background: #1f2b29; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .b.out { background: color-mix(in srgb, var(--c) 32%, #10201d); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .b small { display: block; text-align: right; font-size: 11px; color: rgba(255,255,255,.45); margin-top: 3px; }
+  #scripts { --c: #f97316; }
+  #scripts .tag { position: absolute; padding: 14px 20px; font-family: "Outfit"; font-weight: 700; font-size: 22px; }
+  #scripts .tag i { font-style: normal; display: block; font-family: "DM Sans"; font-weight: 500; font-size: 14px; color: #8b9a96; margin-bottom: 2px; letter-spacing: .05em; text-transform: uppercase; }
+  #whatsapp { --c: #25d366; }
+  #whatsapp .hook { position: absolute; width: 420px; padding: 20px 22px; }
+  #whatsapp .hook .k { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #8b9a96; margin-bottom: 8px; }
+  #whatsapp .hook .v { font-family: "JetBrains Mono"; font-size: 17px; color: #d6f5e3; }
+  #whatsapp .ok { display: inline-flex; align-items: center; gap: 6px; color: var(--c); font-weight: 700; font-size: 15px; margin-top: 10px; }
+
+  /* ---------- briefing ---------- */
+  #briefing { --c: #ec4899; }
+  #briefing .form { width: 620px; padding: 34px 36px; transform: translateY(24px); }
+  #briefing .form h3 { font-family: "Outfit"; font-size: 30px; margin-bottom: 4px; }
+  #briefing .form .sub { color: #8b9a96; font-size: 16px; margin-bottom: 24px; }
+  #briefing .f { margin-bottom: 16px; }
+  #briefing .f label { display: block; font-size: 14px; font-weight: 700; color: #b9c6c2; margin-bottom: 7px; letter-spacing: .02em; }
+  #briefing .f .in { height: 46px; border-radius: 11px; background: #0f1716; border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; padding: 0 14px; font-size: 17px; }
+  #briefing .f .in.focus { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+  #briefing .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  #briefing .chip { padding: 8px 14px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(255,255,255,.14); color: #b9c6c2; }
+  #briefing .chip.on { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); color: #fff; }
+  #briefing .side { position: absolute; right: -150px; top: 40px; width: 230px; padding: 18px 20px; }
+  #briefing .side p { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 9px 0; }
+  #briefing .ck { width: 22px; height: 22px; border-radius: 7px; background: var(--c); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 800; }
+  #briefing .ck.off { background: transparent; border: 2px solid rgba(255,255,255,.25); }
+
+  /* ---------- precificação ---------- */
+  #precificacao { --c: #a3e635; }
+  #precificacao .row { display: flex; gap: 22px; align-items: flex-end; transform: translateY(30px); }
+  #precificacao .tier { width: 300px; padding: 28px 26px; }
+  #precificacao .tier .k { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #8b9a96; font-weight: 700; }
+  #precificacao .tier .n { font-family: "Outfit"; font-size: 25px; font-weight: 700; margin: 6px 0 14px; }
+  #precificacao .tier .p { font-family: "Outfit"; font-size: 34px; font-weight: 800; color: #fff; line-height: 1.05; }
+  #precificacao .tier .p small { display: block; font-size: 15px; font-weight: 500; color: #8b9a96; font-family: "DM Sans"; margin-top: 6px; }
+  #precificacao .tier.hi { border: 2px solid var(--c); box-shadow: 0 0 70px color-mix(in srgb, var(--c) 30%, transparent), 0 30px 80px rgba(0,0,0,.55); padding: 40px 28px; }
+  #precificacao .tier.hi .p { color: var(--c); }
+  #precificacao .tier .line { margin-top: 14px; }
+
+  /* ---------- CMS ---------- */
+  #cms { --c: #22c55e; }
+  #cms .app { width: 1000px; height: 520px; display: flex; overflow: hidden; transform: translateY(30px); }
+  #cms .nav { width: 210px; background: #121a19; border-right: 1px solid rgba(255,255,255,.07); padding: 24px 16px; }
+  #cms .nav .logo { font-family: "Outfit"; font-weight: 700; font-size: 19px; margin-bottom: 22px; display: flex; gap: 8px; align-items: center; }
+  #cms .nav .logo::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+  #cms .nav p { padding: 10px 12px; border-radius: 10px; font-size: 16px; color: #8b9a96; margin-bottom: 4px; }
+  #cms .nav p.on { background: color-mix(in srgb, var(--c) 16%, transparent); color: #fff; font-weight: 700; }
+  #cms .edit { flex: 1; padding: 28px 30px; }
+  #cms .edit h4 { font-family: "Outfit"; font-size: 24px; margin-bottom: 20px; }
+  #cms .edit label { display: block; font-size: 14px; font-weight: 700; color: #b9c6c2; margin: 14px 0 7px; }
+  #cms .edit .in { height: 44px; border-radius: 10px; background: #0f1716; border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; padding: 0 14px; font-size: 16px; }
+  #cms .edit .in.focus { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent); }
+  #cms .edit .img { height: 92px; border-radius: 10px; border: 2px dashed rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; color: #8b9a96; font-size: 15px; }
+  #cms .prev { width: 330px; margin: 22px; border-radius: 14px; background: #f8fafc; color: #0f172a; overflow: hidden; }
+  #cms .prev .hero { height: 150px; background: linear-gradient(135deg, #14532d, #22c55e); padding: 20px; color: #fff; font-family: "Outfit"; font-weight: 800; font-size: 24px; line-height: 1.1; display: flex; align-items: flex-end; }
+  #cms .prev .bd { padding: 18px; }
+  #cms .prev .line { background: #e2e8f0; margin-bottom: 10px; }
+  #cms .prev .live { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 700; color: #15803d; margin-top: 8px; }
+
+  /* ---------- portfólio, kit de venda e arsenal (imagens externas) ---------- */
+  #portfolio { --c: #14b8a6; }
+  #portfolio .browser { transform: translateY(40px); }
+  #kit-venda-crm { --c: #22c55e; }
+  #kit-venda-crm .pg { position: absolute; width: 330px; border-radius: 10px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+  #arsenal { --c: #22c55e; }
+  #arsenal .browser { transform: translateY(40px); }
+
+  /* zoom: o card mostra a capa pequena, então a ilustração ocupa mais o quadro */
+  #prompts .stage { transform: scale(1.3); }
+  #briefing .stage { transform: scale(1.12) translateX(-50px); }
+  #precificacao .stage { transform: scale(1.25); }
+  #contrato .stage { transform: scale(1.08); }
+</style>
+</head>
+<body>
+
+<!-- Biblioteca de prompts -->
+<div class="capa" id="prompts"><div class="stage">
+  <div class="card glass back1"><div class="head"><span class="title">Copy do site</span></div><div class="line" style="width:90%"></div><div class="line" style="width:70%;margin-top:12px"></div><div class="line" style="width:80%;margin-top:12px"></div></div>
+  <div class="card glass back2"><div class="head"><span class="title">Performance</span></div><div class="line" style="width:85%"></div><div class="line" style="width:60%;margin-top:12px"></div><div class="line" style="width:75%;margin-top:12px"></div></div>
+  <div class="card glass front">
+    <div class="head"><span class="title">Prompt-mestre</span><span class="btn">⧉ Copiar</span></div>
+<pre>Crie um site para <span class="var">[NICHO]</span>
+em <span class="var">[CIDADE]</span>, com WhatsApp
+<span class="var">[NÚMERO]</span> e as seções:
+hero, serviços, depoimentos…</pre>
+  </div>
+</div></div>
+
+<!-- Modelo de contrato -->
+<div class="capa" id="contrato"><div class="stage">
+  <div class="doc">
+    <h3>Contrato de<br />Desenvolvimento</h3>
+    <div class="sub">Site institucional · prestação de serviço</div>
+    <div class="cl">1. Pagamento</div>
+    <div class="line" style="width:95%"></div><div class="line" style="width:80%"></div>
+    <div class="cl">2. Garantia</div>
+    <div class="line" style="width:90%"></div><div class="line" style="width:60%"></div>
+    <div class="cl">3. Escopo</div>
+    <div class="line" style="width:85%"></div>
+    <div class="sign"><b>Ana Souza</b>Contratante</div>
+  </div>
+  <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>ASSINADO</span></div>
+</div></div>
+
+<!-- Scripts de venda -->
+<div class="capa" id="scripts"><div class="stage" style="display:flex;align-items:center">
+  <div class="tag glass" style="left:-300px;top:130px"><i>Abertura</i>Primeiro “oi”</div>
+  <div class="tag glass" style="left:-270px;top:330px"><i>Objeção</i>“Tá caro…”</div>
+  <div class="tag glass" style="right:-290px;top:220px"><i>Fechamento</i>Contrato enviado ✓</div>
+  <div class="phone"><div class="screen">
+    <div class="top"><div class="av">C</div><div><div class="nm">Carlos · Barbearia</div><div class="st">online</div></div></div>
+    <div class="msgs">
+      <div class="b out">Oi, Carlos! Vi que a barbearia ainda não aparece no Google. Posso te mostrar uma ideia?<small>10:02</small></div>
+      <div class="b in">Pode sim. Quanto fica?<small>10:05</small></div>
+      <div class="b out">Te mando uma amostra no ar hoje, sem compromisso 👇<small>10:06</small></div>
+      <div class="b in">Ficou top! Bora fechar 🙌<small>16:40</small></div>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- Briefing do cliente -->
+<div class="capa" id="briefing"><div class="stage">
+  <div class="form glass">
+    <h3>Briefing do cliente</h3>
+    <div class="sub">Tudo o que você precisa antes de codar</div>
+    <div class="f"><label>Nome do negócio</label><div class="in">Studio Bela Pele</div></div>
+    <div class="f"><label>Quem é o público?</label><div class="in focus">Mulheres de 25 a 45 anos no centro|</div></div>
+    <div class="f"><label>Seções do site</label><div class="chips"><span class="chip on">Serviços</span><span class="chip on">Agendamento</span><span class="chip">Blog</span><span class="chip on">Depoimentos</span></div></div>
+  </div>
+  <div class="side glass">
+    <p><span class="ck">✓</span>Objetivo</p>
+    <p><span class="ck">✓</span>Público</p>
+    <p><span class="ck">✓</span>Conteúdo</p>
+    <p><span class="ck off"></span>Visual</p>
+    <p><span class="ck off"></span>Prazo</p>
+  </div>
+</div></div>
+
+<!-- Precificação (faixas da tabela-precificacao.md) -->
+<div class="capa" id="precificacao"><div class="stage">
+  <div class="row">
+    <div class="tier glass"><div class="k">1 página</div><div class="n">Landing page</div><div class="p">R$ 500<small>a R$ 1.500</small></div><div class="line" style="width:80%"></div></div>
+    <div class="tier glass hi"><div class="k">Mais pedido</div><div class="n">Site institucional</div><div class="p">R$ 800<small>a R$ 2.500</small></div><div class="line" style="width:85%"></div><div class="line" style="width:60%"></div></div>
+    <div class="tier glass"><div class="k">Com painel</div><div class="n">Site + admin</div><div class="p">R$ 2.500<small>a R$ 6.000</small></div><div class="line" style="width:75%"></div></div>
+  </div>
+</div></div>
+
+<!-- Modelo de CMS -->
+<div class="capa" id="cms"><div class="stage">
+  <div class="app glass">
+    <div class="nav"><div class="logo">Painel</div><p class="on">Página inicial</p><p>Serviços</p><p>Galeria</p><p>Depoimentos</p><p>Contato</p></div>
+    <div class="edit">
+      <h4>Página inicial</h4>
+      <label>Título</label><div class="in focus">Sua padaria do bairro|</div>
+      <label>Subtítulo</label><div class="in">Pão quentinho às 6h, todo dia</div>
+      <label>Foto de capa</label><div class="img">Arraste a imagem aqui</div>
+    </div>
+    <div class="prev"><div class="hero">Sua padaria<br />do bairro</div><div class="bd"><div class="line" style="width:90%"></div><div class="line" style="width:70%"></div><div class="line" style="width:80%"></div><div class="live">● Publicado no site</div></div></div>
+  </div>
+</div></div>
+
+<!-- Agentes no WhatsApp -->
+<div class="capa" id="whatsapp"><div class="stage" style="display:flex;align-items:center">
+  <div class="hook glass" style="left:-410px;top:150px;width:380px"><div class="k">Webhook da Meta</div><div class="v">seudominio.com.br/webhook</div><div class="ok">🔒 HTTPS ativo · verificado</div></div>
+  <div class="hook glass" style="right:-390px;top:340px;width:350px"><div class="k">Agente</div><div class="v">respondendo 24h</div><div class="ok">● online em produção</div></div>
+  <div class="phone"><div class="screen">
+    <div class="top"><div class="av">IA</div><div><div class="nm">Clínica Sorriso</div><div class="st">agente · online</div></div></div>
+    <div class="msgs">
+      <div class="b in">Oi! Tem horário pra limpeza amanhã?<small>21:14</small></div>
+      <div class="b out">Oi! Tenho às 9h, 14h ou 16h30. Qual fica melhor pra você? 😊<small>21:14</small></div>
+      <div class="b in">14h!<small>21:15</small></div>
+      <div class="b out">Pronto, agendado para amanhã às 14h. Te mando um lembrete de manhã ✅<small>21:15</small></div>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- Seu portfólio pronto (screenshot da página real) -->
+<div class="capa" id="portfolio"><div class="stage">
+  <div class="browser glass"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">seunome.github.io</span></div><img data-tmp="portfolio.png" alt="" /></div>
+</div></div>
+
+<!-- Kit de venda do CRM (páginas do PDF) -->
+<div class="capa" id="kit-venda-crm"><div class="stage" style="width:900px;height:620px">
+  <img class="pg" data-tmp="kit-p3.png" alt="" style="left:560px;top:120px;transform:rotate(9deg)" />
+  <img class="pg" data-tmp="kit-p2.png" alt="" style="left:30px;top:120px;transform:rotate(-9deg)" />
+  <img class="pg" data-tmp="kit-p1.png" alt="" style="left:285px;top:60px;width:340px;transform:none" />
+</div></div>
+
+<!-- Arsenal de sites: um quadro por template (vira vídeo no gerar.mjs) -->
+<div class="capa" id="arsenal"><div class="stage">
+  <div class="browser glass"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url" id="arsenal-url">barbearia.com.br</span></div><img id="arsenal-img" alt="" style="height:625px;object-fit:cover;object-position:top" /></div>
+</div></div>
+
+<script>
+  const tmp = new URLSearchParams(location.search).get("tmp");
+  if (tmp) document.querySelectorAll("img[data-tmp]").forEach((i) => (i.src = `file://${tmp}/${i.dataset.tmp}`));
+</script>
+</body>
+</html>
