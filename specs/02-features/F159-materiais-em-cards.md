@@ -39,7 +39,9 @@ perto do catálogo de aulas, que já usa cards com capa.
    - trava de 7 dias do CRM (F132) → o aviso curto;
    - falta PRO (F156) → cadeado na capa + "Incluso no plano PRO · Ver planos";
    - falta Elite (F097) → cadeado na capa + "Incluso no plano Elite · Ver Elite".
-   Quando liberado, a capa e o título também abrem o material.
+   Quando liberado, a capa e o título também abrem o material. Trancado
+   (PRO, Elite ou trava do CRM), a capa fica em cinza, com um véu cinza por
+   cima, e o vídeo também.
 6. Selo **Elite** passa para cima da capa. "Em breve" (se voltar a existir)
    usa o mesmo card, tracejado e apagado, sem ação.
 7. Item sem `capa` continua funcionando: o card mostra um fundo neutro com o
