@@ -232,3 +232,11 @@ export function entregavelPorPasta(pasta: string): Entregavel | undefined {
 export function entregavelExigeElite(item: Pick<Entregavel, "eliteOnly">): boolean {
   return Boolean(item.eliteOnly);
 }
+
+/**
+ * F159 — o que o membro já pode abrir vem antes do que está trancado,
+ * mantendo a ordem do catálogo dentro de cada grupo.
+ */
+export function abertosPrimeiro<T>(itens: T[], abre: (item: T) => boolean): T[] {
+  return [...itens.filter(abre), ...itens.filter((i) => !abre(i))];
+}
