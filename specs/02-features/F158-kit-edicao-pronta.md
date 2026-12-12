@@ -107,7 +107,7 @@ botão "Copiar prompt".
   movimento" mostra a imagem parada). O prompt pede para clonar a biblioteca
   e rodar `node cli/mgl.mjs render <nome>`. O crédito avisa da licença do
   Remotion (grátis para pessoa física e empresa de até 3 pessoas).
-- **Inspiração** (decisão do Roberto em 2026-12-12: lista de links curada):
+- **Inspiração** (decisão do Roberto em 2026-12-12: lista de links curada; desde 12/12 18h37 fica dentro da página do card "Estilos de animação", abaixo dos 15 estilos, e não mais na página principal):
   15 vídeos do Prompt Motion feitos com Claude, com título e descrição
   nossos, crédito ao @ do criador e link. Sem copiar o prompt e sem mostrar
   o vídeo: os termos do site não licenciam os prompts e o site bloqueia o
@@ -140,5 +140,5 @@ em `/planos`.
 - [ ] Comprador free, restrito, PRO ou Elite abre o kit; staff abre
 - [ ] PRO ou Elite sem compra não vê o card e recebe 403 nas APIs do kit
 - [ ] Os outros materiais seguem a regra de antes para todos os planos
-- [ ] Página do kit mostra os cards com os estilos rodando (legendas, textos, transições, animações), as trilhas, os itens em breve e a inspiração, sem nada para baixar
+- [ ] Página do kit mostra os cards com os estilos rodando (legendas, textos, transições, animações), as trilhas, os itens em breve (a inspiração fica dentro de "Estilos de animação"), sem nada para baixar
 - [ ] Compra da oferta `69SxoPJMIwM52XuzvxJ3` dá Elite
