@@ -1,4 +1,4 @@
-# F160 — Módulo Construa projetos pra empresa com o Claude (sem programar)
+# F160 — Módulo Construa projetos para empresas
 
 ## Status
 Em implementação — 2026-12-12
@@ -26,7 +26,7 @@ Pautas, transcrições, zip do projeto e guia no Drive do Roberto, pasta
 | Campo | Valor |
 |-------|-------|
 | Módulo | `construa-projetos-pra-empresa-com-o-claude` |
-| Título | Construa projetos pra empresa com o Claude (sem programar) |
+| Título | Construa projetos para empresas |
 | `sortOrder` | -3 |
 | `freeAccess` | `false` |
 
