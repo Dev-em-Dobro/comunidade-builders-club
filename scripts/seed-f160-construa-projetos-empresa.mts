@@ -1,5 +1,5 @@
 /**
- * F160 — módulo "Construa projetos para empresas":
+ * F160 — módulo "Construa projetos para empresas com Claude (sem programar)":
  * 11 aulas gravadas (projeto Fábrica de Conteúdo), PRO e Elite, logo depois
  * de Fundamentos e Prepare seu ambiente. Vídeos na pasta Panda "Builders Club
  * - Criando um projeto do zero com IA" (b8419deb-1f80-43b0-8450-601a37c61ef8),
@@ -184,7 +184,7 @@ Você acha que precisa ser bom em matemática pra programar? Errado. Olha só: e
 
 const MODULO = {
   slug: "construa-projetos-pra-empresa-com-o-claude",
-  title: "Construa projetos para empresas",
+  title: "Construa projetos para empresas com Claude (sem programar)",
   description:
     "Construa do zero um sistema de verdade para uma empresa, com login, banco de dados, integração com o Apify e uma rotina que trabalha sozinha de madrugada, sem escrever uma linha de código. Você toma as decisões e o Claude, com o Superpowers como time de desenvolvimento, analisa, planeja, constrói, testa e deixa bonito. O projeto é a Fábrica de Conteúdo, que caça os Reels mais vistos dos concorrentes e transforma em roteiro pronto para gravar. Mas o caminho serve para qualquer sistema que você quiser criar ou vender.",
   coverImageUrl: "/15-construa-projetos-empresas.png" as string | null,
