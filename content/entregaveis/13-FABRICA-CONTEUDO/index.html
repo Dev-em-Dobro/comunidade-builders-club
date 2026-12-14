@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!--
+  FABRICA DE CONTEUDO - Builders Club (F161)
+  Pagina do material: codigo pronto do projeto do modulo Construa projetos para empresas.
+  Fonte de verdade do passo a passo: _GUIA-fabrica-de-conteudo.md (tambem dentro do zip).
+-->
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fábrica de Conteúdo | Builders Club</title>
+  <meta name="description" content="Código pronto da Fábrica de Conteúdo: Reels de referência, roteiros com IA e teleprompter. Guia de instalação passo a passo.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232bd576'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#0b0d10; --bg2:#0f1216;
+      --card:#14181e; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+      --text:#f3f5f8; --muted:#9aa4b0; --muted2:#6f7883;
+      --accent:#2bd576; --accent-esc:#1fae5f;
+      --c:#ff9a4d;                 /* laranja da capa do modulo */
+      --box-bg:#0e1620;
+      --maxw:960px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:Ubuntu,system-ui,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    svg{display:block}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+    .glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 520px at 78% -8%, rgba(255,154,77,.14), transparent 60%),radial-gradient(900px 500px at 8% -12%, rgba(20,170,140,.12), transparent 55%)}
+    .page{position:relative;z-index:1}
+
+    header.top{padding:26px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+    .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+    .brand small{color:var(--muted);font-weight:400;letter-spacing:.3px}
+    .voltar{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 15px;transition:border-color .25s,color .25s}
+    .voltar:hover{border-color:var(--line2);color:var(--text)}
+    .voltar svg{width:15px;height:15px}
+
+    .hero{padding:46px 0 14px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--c);border:1px solid var(--line2);border-radius:999px;padding:7px 15px;margin-bottom:22px}
+    .eyebrow .pin{width:6px;height:6px;border-radius:50%;background:var(--c)}
+    h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:0 0 18px;font-weight:700;letter-spacing:-.5px;max-width:22ch}
+    h1 .hl{color:var(--c)}
+    .lead{font-size:clamp(1.02rem,1.7vw,1.18rem);color:var(--muted);max-width:64ch;margin:0}
+    .lead b{color:var(--text);font-weight:500}
+
+    .callout{margin:30px 0 4px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,154,77,.09),rgba(255,154,77,.015))}
+    .callout h4{margin:0 0 12px;font-size:1.05rem;font-weight:500;display:flex;align-items:center;gap:10px}
+    .callout h4 .sq{width:9px;height:9px;border-radius:2px;background:var(--c)}
+    .callout ul{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:8px}
+    .callout li{font-size:.95rem}
+    .callout li b{color:var(--text);font-weight:500}
+    .callout .fecho{margin:14px 0 0;font-size:.95rem;color:var(--text);border-left:3px solid var(--c);padding-left:14px}
+    .callout pre{margin:12px 0 0;padding:14px 16px;border-radius:10px;background:#0a0c0f;border:1px solid var(--line);overflow:auto;font-size:.85rem;color:#ffd2ad;font-family:ui-monospace,Consolas,monospace;line-height:1.45}
+
+    .acoes{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 6px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:500;border-radius:12px;padding:11px 16px;min-height:44px;text-decoration:none;transition:transform .15s,background .25s,border-color .25s,color .25s,box-shadow .25s}
+    .btn svg{width:16px;height:16px;flex:0 0 auto}
+    .btn:active{transform:translateY(1px)}
+    .btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+    .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line2)}
+    .btn-ghost:hover{border-color:var(--c)}
+    .btn-solid{background:var(--c);color:#2a1200;border:1px solid var(--c);font-weight:700}
+    .btn-solid:hover{box-shadow:0 12px 30px -12px rgba(255,154,77,.7)}
+    .btn-ghost[disabled]{opacity:.7;cursor:progress}
+
+    .sec-titulo{display:flex;align-items:center;gap:12px;margin:48px 0 8px}
+    .sec-titulo h2{font-size:1.4rem;margin:0;font-weight:500;letter-spacing:-.2px}
+    .sec-titulo .sq{width:10px;height:10px;border-radius:3px;background:var(--c)}
+    .passos{display:grid;gap:14px;margin:22px 0 0;counter-reset:p}
+    .passo{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .3s,box-shadow .3s}
+    .passo::before{counter-increment:p;content:counter(p);display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);font-weight:700;font-size:1.1rem}
+    .passo:hover{border-color:var(--line2);box-shadow:0 16px 40px -24px rgba(0,0,0,.7)}
+    .passo h3{margin:0 0 5px;font-size:1.05rem;font-weight:500}
+    .passo p{margin:0;color:var(--muted);font-size:.95rem}
+    .passo p b{color:var(--text);font-weight:500}
+    .passo a.lnk{color:var(--c);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+    .passo code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:color-mix(in srgb,var(--c) 16%,transparent);padding:.12em .42em;border-radius:5px;color:#ffd2ad}
+    .passo pre{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#0a0c0f;border:1px solid var(--line);overflow:auto;font-size:.82rem;color:#ffd2ad;font-family:ui-monospace,Consolas,monospace;line-height:1.45}
+    .passo .nota{margin-top:9px;font-size:.88rem;color:var(--muted2);border-left:3px solid var(--line2);padding-left:12px}
+
+    .contas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:22px 0 0}
+    .conta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .conta h3{margin:0 0 6px;font-size:.98rem;font-weight:500}
+    .conta p{margin:0;color:var(--muted);font-size:.88rem}
+    .conta .tag{display:inline-block;margin-top:10px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:999px;padding:3px 9px}
+
+    .erros{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0 0}
+    .erro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px;position:relative;overflow:hidden}
+    .erro::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#ef4444;opacity:.7}
+    .erro h3{margin:0 0 8px;font-size:.98rem;font-weight:500;color:#fca5a5;display:flex;gap:8px;align-items:flex-start}
+    .erro h3 svg{width:16px;height:16px;flex:0 0 auto;margin-top:3px}
+    .erro p{margin:0;color:var(--muted);font-size:.92rem}
+    .erro p b{color:var(--text);font-weight:500}
+
+    footer.rod{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 44px;color:var(--muted2);font-size:.86rem}
+    footer.rod strong{color:var(--muted);font-weight:500}
+    footer.rod a{color:var(--c);text-decoration:underline;text-underline-offset:2px}
+
+    html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(0.16,1,0.3,1),transform .55s cubic-bezier(0.16,1,0.3,1);transition-delay:calc(var(--i,0) * 45ms)}
+    html.js .reveal.visivel{opacity:1;transform:none}
+    html.js .hero .anima{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(0.16,1,0.3,1),transform .6s cubic-bezier(0.16,1,0.3,1);transition-delay:calc(var(--i,0) * 85ms)}
+    html.js body.carregado .hero .anima{opacity:1;transform:none}
+    @media (prefers-reduced-motion: reduce){
+      html.js .reveal,html.js .hero .anima{opacity:1 !important;transform:none !important;transition:none !important}
+      html{scroll-behavior:auto}
+    }
+    @media (max-width:620px){
+      .hero{padding:34px 0 12px}
+      .passo{grid-template-columns:1fr}
+      .passo::before{margin-bottom:2px}
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="page">
+    <div class="wrap">
+      <header class="top">
+        <div class="brand"><span class="dot"></span> BUILDERS CLUB <small>&nbsp;/ Materiais</small></div>
+        <a class="voltar" href="/entregaveis" target="_top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Voltar aos materiais
+        </a>
+      </header>
+      <section class="hero">
+        <span class="eyebrow anima" style="--i:0"><span class="pin"></span> Fábrica de Conteúdo</span>
+        <h1 class="anima" style="--i:1">O sistema do módulo, <span class="hl">pronto para rodar</span>.</h1>
+        <p class="lead anima" style="--i:2">É o projeto que você viu ser construído no módulo <b>Construa projetos para empresas com Claude (sem programar)</b>. Baixe o código, siga o guia e tenha o sistema funcionando no seu PC, com as suas contas.</p>
+        <div class="callout anima" style="--i:3">
+          <h4><span class="sq"></span> O que ele faz</h4>
+          <ul>
+            <li><b>Reels do dia:</b> toda madrugada busca os Reels mais vistos de até 5 perfis de referência e transcreve o que é falado.</li>
+            <li><b>Roteiros:</b> com um clique, a IA transforma um Reels num roteiro em português, no seu jeito de falar, em 30, 45 ou 60 segundos.</li>
+            <li><b>Teleprompter:</b> você grava lendo o roteiro no celular, aberto por um QR code no Wi-Fi de casa.</li>
+          </ul>
+          <p class="fecho">Cada pessoa usa as <b>próprias contas</b>: a sua assinatura do Claude, o seu Supabase e o seu Apify. Não usa chave de API da Anthropic.</p>
+        </div>
+        <div class="acoes anima" style="--i:4">
+          <a class="btn btn-solid" href="/api/entregaveis/download/fabrica-de-conteudo" target="_top" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Baixar o projeto em .zip
+          </a>
+        </div>
+      </section>
+
+      <div class="sec-titulo reveal"><span class="sq"></span><h2>Do que você precisa</h2></div>
+      <div class="contas">
+        <div class="conta reveal" style="--i:0">
+          <h3>Windows 10 ou 11</h3>
+          <p>O sistema roda no seu PC.</p>
+          <span class="tag">Obrigatório</span>
+        </div>
+        <div class="conta reveal" style="--i:1">
+          <h3>Python 3.13</h3>
+          <p>Grátis, em python.org.</p>
+          <span class="tag">Obrigatório</span>
+        </div>
+        <div class="conta reveal" style="--i:2">
+          <h3>Claude Code</h3>
+          <p>Logado na sua assinatura do Claude (Pro ou Max).</p>
+          <span class="tag">Obrigatório</span>
+        </div>
+        <div class="conta reveal" style="--i:3">
+          <h3>Supabase</h3>
+          <p>Banco e login. O plano grátis dá conta.</p>
+          <span class="tag">Grátis</span>
+        </div>
+        <div class="conta reveal" style="--i:4">
+          <h3>Apify</h3>
+          <p>Busca dos Reels. Grátis, sem cartão.</p>
+          <span class="tag">Grátis</span>
+        </div>
+      </div>
+
+      <div class="sec-titulo reveal"><span class="sq"></span><h2>Passo a passo</h2></div>
+      <p class="lead reveal" style="max-width:66ch;font-size:1rem">Resumo do guia. O guia completo, com onde achar cada chave, vem dentro do zip no arquivo <b>GUIA.md</b>.</p>
+      <div class="passos">
+        <div class="passo reveal" style="--i:0">
+          <div>
+            <h3>Instale o Python e o Claude Code</h3>
+            <p>Instale o <a class="lnk" href="https://www.python.org/downloads/" rel="noopener">Python 3.13</a> marcando <b>"Add Python to PATH"</b> na primeira tela. Depois instale o <a class="lnk" href="https://claude.com/claude-code" rel="noopener">Claude Code</a>, abra o PowerShell, digite <code>claude</code> e faça login. Feche com <code>/exit</code>.</p>
+          </div>
+        </div>
+        <div class="passo reveal" style="--i:1">
+          <div>
+            <h3>Descompacte o projeto numa pasta fixa</h3>
+            <p>Baixe o zip e descompacte em <code>Documentos\fabrica-de-conteudo</code> (fora de Downloads: a busca da madrugada depende da pasta ficar no mesmo lugar). Na barra de endereço do Explorer, digite <code>powershell</code> e rode, um de cada vez:</p>
+<pre>py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt</pre>
+          </div>
+        </div>
+        <div class="passo reveal" style="--i:2">
+          <div>
+            <h3>Crie o banco no Supabase</h3>
+            <p>Crie um projeto em <a class="lnk" href="https://supabase.com" rel="noopener">supabase.com</a>. No <b>SQL Editor</b>, cole o conteúdo de <code>supabase/schema.sql</code> e clique em <b>Run</b> (se pedir, <b>Run and enable RLS</b>). Em <b>Authentication → URL Configuration</b>, use <code>http://localhost:8000</code> como Site URL e adicione <code>http://localhost:8000/nova-senha</code> nas Redirect URLs.</p>
+            <p class="nota">Opcional: em Authentication → Sign In / Providers → Email, desligue "Confirm email" para entrar direto.</p>
+          </div>
+        </div>
+        <div class="passo reveal" style="--i:3">
+          <div>
+            <h3>Pegue o token do Apify</h3>
+            <p>No <a class="lnk" href="https://apify.com" rel="noopener">apify.com</a>, abra <b>Settings → API &amp; Integrations</b> e copie o <b>Personal API token</b>. O sistema confere o saldo antes de cada busca e nunca passa do limite grátis.</p>
+          </div>
+        </div>
+        <div class="passo reveal" style="--i:4">
+          <div>
+            <h3>Coloque as chaves no .env</h3>
+            <p>Copie o <code>.env.example</code>, renomeie a cópia para <code>.env</code> e preencha <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code> e <code>APIFY_TOKEN</code>. O guia dentro do zip mostra onde achar cada uma.</p>
+            <p class="nota"><b>Não envie o .env para ninguém.</b> A chave secret/service_role dá acesso total ao seu banco.</p>
+          </div>
+        </div>
+        <div class="passo reveal" style="--i:5">
+          <div>
+            <h3>Abra o sistema</h3>
+            <p>Dois cliques em <code>iniciar.bat</code>. O sistema abre em <code>http://localhost:8000</code>. Se o Firewall perguntar, libere <b>Redes privadas</b> (é o que deixa o celular abrir o teleprompter). Crie sua conta e entre. Deixe a janela preta aberta enquanto usa.</p>
+            <p class="nota">Depois de criar a sua conta, desligue "Allow new users to sign up" no Supabase, para ninguém no seu Wi-Fi criar conta e gastar suas assinaturas.</p>
+          </div>
+        </div>
+        <div class="passo reveal" style="--i:6">
+          <div>
+            <h3>Ligue a busca da madrugada</h3>
+            <p>Dois cliques em <code>agendar_busca.bat</code>, uma vez só. A busca roda todo dia às 03:00 com o PC ligado e seu usuário logado. Se o PC estiver desligado, use o botão <b>Buscar agora</b>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-titulo reveal"><span class="sq"></span><h2>Deu erro? Os mais comuns</h2></div>
+      <div class="erros">
+        <div class="erro reveal" style="--i:0">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> Falta a variável ... no arquivo .env</h3>
+          <p>O arquivo precisa se chamar exatamente <b>.env</b> e ter as 4 linhas preenchidas.</p>
+        </div>
+        <div class="erro reveal" style="--i:1">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> Claude Code não encontrado</h3>
+          <p>Abra o PowerShell, rode <b>claude</b> e faça login de novo.</p>
+        </div>
+        <div class="erro reveal" style="--i:2">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> Token do Apify inválido</h3>
+          <p>Copie o token de novo, cole no .env, feche a janela preta e abra o <b>iniciar.bat</b> de novo.</p>
+        </div>
+        <div class="erro reveal" style="--i:3">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> O celular não abre o teleprompter</h3>
+          <p>Confira se o celular está no mesmo Wi-Fi do PC e se o Firewall foi liberado para redes privadas.</p>
+        </div>
+      </div>
+      <p class="lead reveal" style="max-width:66ch;font-size:1rem;margin-top:26px">Ainda travou? Manda um print do erro no grupo. A gente destrava rápido.</p>
+
+      <footer class="rod">
+        <strong>Fábrica de Conteúdo &middot; Builders Club.</strong> Quer entender cada decisão do projeto? Assista ao módulo <a href="/aulas/construa-projetos-pra-empresa-com-o-claude" target="_top">Construa projetos para empresas</a>.
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var alvos = document.querySelectorAll('.reveal');
+      function mostrarTodos(){ for(var i=0;i<alvos.length;i++) alvos[i].classList.add('visivel'); }
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('carregado'); }); });
+      if(reduz || !('IntersectionObserver' in window)){
+        mostrarTodos();
+      }else{
+        var obs = new IntersectionObserver(function(entradas){
+          entradas.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visivel'); obs.unobserve(e.target); } });
+        }, {threshold:0.08, rootMargin:'0px 0px -4% 0px'});
+        for(var j=0;j<alvos.length;j++) obs.observe(alvos[j]);
+      }
+    })();
+  </script>
+</body>
+</html>
