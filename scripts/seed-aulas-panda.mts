@@ -885,7 +885,7 @@ Nesta live a gente abre o modelo: o que entra no pacote, como explicar o valor s
       {
         // F103 — live de 2026-12-08, sem o trecho do Desafio 45 dias (0:00–28:37).
         slug: "do-codigo-a-producao",
-        title: "Do código à produção",
+        title: "Do código à produção: as 3 etapas de um software",
         description: `Nesta live a gente leva um projeto do seu PC até o cliente usar, do jeito que uma empresa trabalha: local, GitHub, preview e só então produção.
 
 Você vê criar o projeto, entender Git (repositório, commit, branch), subir o código no GitHub, colocar no ar na Vercel em três cliques e guardar senha e chave fora do repositório. Depois, o fluxo de branches que protege o site do cliente: feature → feature/preview (HML) → main, sempre por Pull Request, com um caso real da comunidade passando por esse caminho.

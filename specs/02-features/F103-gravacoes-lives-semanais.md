@@ -34,7 +34,7 @@ Gravações das Lives Semanais          ← raiz, pago
 ├── Estratégias de prospecção para vender mais   ← cadastrada no admin
 ├── Skills — como usar para vender mais          ← cadastrada no admin
 ├── RaaS — Como cobrar pelo resultado do cliente
-└── Do código à produção                         ← live 2026-12-08
+└── Do código à produção: as 3 etapas de um software  ← live 2026-12-08
 ```
 
 Próximas lives entram como novas aulas neste módulo (seed + publish),
@@ -60,7 +60,7 @@ Descrição no seed e em `aulas-descricoes-data.mts`.
 |-------|--------|
 | Módulo | `gravacoes-das-lives-semanais` |
 | Slug | `do-codigo-a-producao` |
-| Título | Do código à produção |
+| Título | Do código à produção: as 3 etapas de um software (renomeada em 2026-12-15 a pedido do Roberto; slug mantido) |
 | Gravação | live de 2026-12-08 |
 | Corte | sem o fechamento da semana 1 do Desafio 45 dias (0:00–28:37 da gravação original); a aula começa na abertura dos slides "Do código à produção" (47:28) |
 | Panda `video_external_id` | `9fdbb3b7-51c5-466d-8f01-cb322884424a` |
