@@ -242,6 +242,16 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
   .page{margin:0;box-shadow:none;page-break-after:always;break-after:page}
   @page{size:A4;margin:0}
 }
+
+/* F162: fundo verde e luz passando em volta da página (só no computador) */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes borda{to{--a:360deg}}
+@media screen and (min-width:821px){
+  html{background:linear-gradient(180deg,#1b352e 0%,#122520 45%,#0b1613 100%) fixed}
+  .page{box-shadow:0 0 0 1px rgba(45,212,191,.16),0 24px 70px rgba(0,0,0,.55)}
+  .page:after{content:"";position:absolute;inset:0;padding:1.5px;z-index:20;pointer-events:none;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(45,212,191,.85) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:borda 6s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.page:after{animation:none}}
 </style>
 </head>
 <body>
