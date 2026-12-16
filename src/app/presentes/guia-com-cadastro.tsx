@@ -50,11 +50,32 @@ export async function GuiaComCadastro({
       </header>
 
       {liberado ? (
-        <iframe
-          src={`/api/guias/${guia.slug}/index.html`}
-          title={guia.titulo}
-          className="min-h-0 w-full flex-1 border-0 bg-[#1a1f1e]"
-        />
+        <>
+          <iframe
+            src={`/api/guias/${guia.slug}/index.html`}
+            title={guia.titulo}
+            className="min-h-0 w-full flex-1 border-0 bg-[#1a1f1e]"
+          />
+          <div className="shrink-0 border-t-2 border-[#2DD4BF] bg-[#0A100F] px-3 py-2.5 sm:px-4">
+            <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs">
+                  {guia.cta.produto}
+                </p>
+                <p className="truncate text-xs text-[#A3AEAC] sm:text-sm">{guia.cta.detalhe}</p>
+              </div>
+              <a
+                href={guia.cta.href}
+                target="_blank"
+                rel="noopener"
+                className="flex shrink-0 items-center gap-2 rounded-md bg-[#2DD4BF] px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#04211E] transition hover:bg-[#5EEAD4] sm:px-5 sm:text-sm"
+              >
+                <span aria-hidden className="text-base leading-none">*</span>
+                {guia.cta.botao}
+              </a>
+            </div>
+          </div>
+        </>
       ) : (
         <div className="relative min-h-0 flex-1 overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}

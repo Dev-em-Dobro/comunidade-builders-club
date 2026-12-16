@@ -15,6 +15,10 @@ export type Guia = {
   promessa: string;
   /** Capa borrada atrás da pop-up (arquivo em `public/`). */
   capa: string;
+  /** Endereço próprio da página (sem /presentes), ex.: "guia-edicao-com-ia". */
+  rota: string;
+  /** Barra fixa embaixo do guia, levando ao produto pago. */
+  cta: { produto: string; detalhe: string; botao: string; href: string };
 };
 
 export const GUIAS: Record<string, Guia> = {
@@ -24,6 +28,13 @@ export const GUIAS: Record<string, Guia> = {
     promessa:
       "Como a IA corta as pausas, coloca a legenda e faz as animações do teu vídeo, sem abrir programa de edição. E onde está o dinheiro nisso.",
     capa: "/guias/edicao-com-ia-capa.jpg",
+    rota: "guia-edicao-com-ia",
+    cta: {
+      produto: "Edição Rápida com IA",
+      detalhe: "R$ 147 · 7 dias de garantia",
+      botao: "Quero editar com IA",
+      href: "https://edicaorapida.devemdobro.com/?utm_source=builders&utm_medium=guia&utm_campaign=vidia01",
+    },
   },
 };
 

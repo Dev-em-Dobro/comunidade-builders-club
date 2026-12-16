@@ -64,6 +64,12 @@ conta nos dois.
   O PDF sai com `Content-Disposition: attachment`.
 - A página do guia: barra fina com a marca e o botão "Baixar PDF", e o guia em
   iframe ocupando a tela. Nada de menu do Club.
+- Barra fixa embaixo (depois do cadastro), no modelo da página do Manual de
+  Donos: nome do produto, preço e garantia, e o botão de compra (`cta` no
+  catálogo). Para o Edição com IA: Edição Rápida com IA, R$ 147.
+- Endereço próprio, fora de `/presentes` (Roberto, 16/12): o Edição com IA
+  abre também em `/guia-edicao-com-ia`, com a visita gravada em `gift_visit`
+  com `gift_slug` = `guia-edicao-com-ia`.
 
 ### 5. Lista no admin
 
@@ -81,3 +87,5 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] A visita entra em `gift_visit` com `gift_slug` = `vidia01`
 - [ ] A página não mostra menu nem link interno do Club
 - [ ] `/admin/guias` lista os cadastros e exporta CSV
+- [ ] `/guia-edicao-com-ia` abre a mesma página, com cadastro e sem menu
+- [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
