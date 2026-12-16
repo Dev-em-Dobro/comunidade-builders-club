@@ -96,7 +96,10 @@ export function challengeProgress<T extends Lesson>({
       const response = history.find((event) => event.type === "respondeu");
       if (!response) return false;
       if (week.number === 2) {
-        return !history.some((event) => event.type === "retorno" && event.at >= response.at);
+        // Avançar no funil (ou perder) também atende quem respondeu, como no alerta "Responder hoje".
+        return !history.some((event) =>
+          ["retorno", "briefing", "proposta", "fechado", "perdido"].includes(event.type) && event.at >= response.at,
+        );
       }
       return !history.some((event) =>
         ["briefing", "proposta", "fechado", "perdido", "agendamento"].includes(event.type) && event.at >= response.at,

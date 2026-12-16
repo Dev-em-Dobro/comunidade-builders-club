@@ -151,6 +151,32 @@ describe("contatos e progresso", () => {
     assert.equal(challengeProgress({ ...args, checkins: [checkin(1, "2026-12-07T10:00:00", "https://x.dev")] }).weeks[0]!.achieved, true);
   });
 
+  describe("marco S2: retorno a quem respondeu", () => {
+    const s2 = (events: Parameters<typeof contact>[0], now = "2026-12-14T20:00:00") => {
+      const p = challengeProgress({
+        enrollment: enrollment(), contacts: [contact(events)], checkins: [checkin(2, "2026-12-14T19:00:00")],
+        lessons: [], completions: [], now: sp(now),
+      });
+      return { achieved: p.weeks[1]!.achieved, pending: p.weeks[1]!.pendingFollowUps, waiting: p.waitingReply.length };
+    };
+    const replied: Parameters<typeof contact>[0] = [["abordado", "2026-12-03T10:00:00"], ["respondeu", "2026-12-09T10:00:00"]];
+
+    it("sem retorno nem avanço, o marco não bate e o painel avisa", () => {
+      assert.deepEqual(s2(replied), { achieved: false, pending: 1, waiting: 1 });
+      assert.deepEqual(s2([...replied, ["agendamento", "2026-12-10T10:00:00"]]), { achieved: false, pending: 1, waiting: 1 });
+    });
+
+    it("retorno registrado ou avanço no funil depois da resposta bate o marco", () => {
+      for (const type of ["retorno", "briefing", "proposta", "fechado", "perdido"] as const) {
+        assert.deepEqual(s2([...replied, [type, "2026-12-10T10:00:00"]]), { achieved: true, pending: 0, waiting: 0 }, type);
+      }
+    });
+
+    it("avanço só depois do fim da semana não conta", () => {
+      assert.equal(s2([...replied, ["briefing", "2026-12-15T10:00:00"]], "2026-12-15T12:00:00").achieved, false);
+    });
+  });
+
   it("aulas contam no marco da própria semana", () => {
     const lessons = [{ lessonId: "s1", week: 1 }, { lessonId: "s3", week: 3 }];
     const p = challengeProgress({
