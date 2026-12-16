@@ -195,6 +195,22 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
   .capa .sub2{top:auto;bottom:10vw;left:6vw;right:6vw;font-size:4vw}
 }
 
+
+/* notas no visual da casa (mono, sem manuscrito) */
+.note{font:400 8.4pt/1.6 'Martian Mono',monospace;color:var(--teal2);border-left:2px solid var(--teal2);padding:1mm 0 1mm 3.5mm}
+.note:before{content:"// ";opacity:.6}
+.dark .note{color:var(--teal);border-color:var(--teal)}
+.chip{font:600 7.5pt 'Martian Mono';letter-spacing:.08em;color:var(--teal);border:1px solid rgba(45,212,191,.5);border-radius:2mm;padding:2mm 3mm;white-space:nowrap}
+.div .q{position:absolute;top:84mm;left:16mm;right:16mm;text-align:left}
+.term{max-width:130mm;border:1px solid #1F2B29;border-radius:3mm;background:#0A100F;overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:1.6mm;padding:2.4mm 3.5mm;border-bottom:1px solid #1F2B29;font:400 7pt 'Martian Mono';letter-spacing:.14em;color:var(--mut)}
+.term .bar i{width:2.2mm;height:2.2mm;border-radius:50%;background:#2a3634}
+.term .bar span{margin-left:2mm}
+.term .ln{padding:5mm 5mm 6mm;font:400 13pt/1.5 'Martian Mono';color:var(--ink)}
+.term .ln b{color:var(--teal);font-weight:600}
+.term .ln u{display:inline-block;width:.6em;height:1.05em;background:var(--teal);vertical-align:-.15em;margin-left:1.5mm;text-decoration:none}
+@media screen and (max-width:820px){.term .ln{font-size:4.4vw}.note{font-size:3.2vw}.div .q{position:static;margin-top:8vw}}
+
 @media print{
   html,body{background:none}
   .page{margin:0;box-shadow:none;page-break-after:always;break-after:page}
@@ -274,7 +290,7 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
     <tr><td class="num">04 Limites</td><td><strong>A IA não salva vídeo mal gravado.</strong> Áudio, luz e o que fica continuam sendo decisão sua.</td><td class="num">09</td></tr>
     <tr><td class="num">05 Dinheiro</td><td><strong>Um vídeo editado custa uns R$ 150 com editor.</strong> Esse é o preço que você economiza, ou que você cobra.</td><td class="num">11</td></tr>
   </table>
-  <p class="hand" style="margin-top:7mm;transform:rotate(-2deg)">a gente grava, a IA edita, a gente só aprova cada etapa ↓</p>
+  <p class="note" style="margin-top:7mm">a gente grava, a IA edita, a gente só aprova cada etapa</p>
   <div class="foot"><span>Guia da Edição com IA</span><span>03 / 13</span></div>
 </section>
 
@@ -282,7 +298,7 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
 <section class="page dark div">
   <div class="run"><span>Guia da Edição com IA*</span><span>Parte 1 de 4</span></div>
   <div class="parte">PARTE 1 DE 4</div>
-  <div class="q"><span class="hand">como a IA edita um vídeo<br>que ela nunca assistiu?</span><span class="arrow">↓</span></div>
+  <div class="q"><div class="term"><div class="bar"><i></i><i></i><i></i><span>PERGUNTA</span></div><div class="ln"><b>&gt;</b> como a IA edita um vídeo que ela nunca assistiu?<u></u></div></div></div>
   <h1>A IA não assiste.<br>Ela lê<span class="ast">*</span></h1>
   <div class="sub">Toda edição com IA começa do mesmo jeito: a tua fala vira texto, com o tempo exato de cada palavra.</div>
 </section>
@@ -325,7 +341,7 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
 <section class="page dark div">
   <div class="run"><span>Guia da Edição com IA*</span><span>Parte 2 de 4</span></div>
   <div class="parte">PARTE 2 DE 4</div>
-  <div class="q"><span class="hand">se a IA edita,<br>o que sobra pra mim?</span><span class="arrow">↓</span></div>
+  <div class="q"><div class="term"><div class="bar"><i></i><i></i><i></i><span>PERGUNTA</span></div><div class="ln"><b>&gt;</b> se a IA edita, o que sobra pra mim?<u></u></div></div></div>
   <h1>Você vira<br>o diretor<span class="ast">*</span></h1>
   <div class="sub">O trabalho muda de lugar. Em vez de arrastar clipe na timeline, você decide e aprova. Em 4 etapas.</div>
 </section>
@@ -383,7 +399,7 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
         <li><strong>Áreas proibidas.</strong> Em cima, embaixo e na lateral direita entram botões e textos da plataforma. Nada importante ali.</li>
         <li><strong>Cada segundo conta.</strong> No vertical, o corte de pausas pesa ainda mais na retenção.</li>
       </ul>
-      <p class="hand" style="margin-top:5mm;transform:rotate(-2deg)">gostou de uma correção? peça pra IA guardar como regra, e o próximo vídeo já sai assim</p>
+      <p class="note" style="margin-top:5mm">gostou de uma correção? peça pra IA guardar como regra, e o próximo vídeo já sai assim</p>
     </div>
     <div>
       <div class="safe">
@@ -404,7 +420,7 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
 <section class="page dark div">
   <div class="run"><span>Guia da Edição com IA*</span><span>Parte 3 de 4</span></div>
   <div class="parte">PARTE 3 DE 4</div>
-  <div class="q"><span class="hand">então a IA resolve tudo?</span><span class="arrow">↓</span></div>
+  <div class="q"><div class="term"><div class="bar"><i></i><i></i><i></i><span>PERGUNTA</span></div><div class="ln"><b>&gt;</b> então a IA resolve tudo?<u></u></div></div></div>
   <h1>O que a IA não<br>faz por você<span class="ast">*</span></h1>
   <div class="sub">A parte honesta. Quem entende isso entrega vídeo melhor que quem só aperta o botão.</div>
 </section>
@@ -500,7 +516,7 @@ table.m td.v{font-family:'Instrument Serif';font-size:14pt;color:var(--teal2);wh
   </div>
   <div class="box d" style="margin-top:6mm;display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center">
     <p class="quote" style="color:var(--ink);font-size:15pt;margin:0">A IA escreve o corte. Ela não fecha cliente. Quem oferece, mostra a amostra e cobra é você.</p>
-    <span class="hand" style="font-size:16pt;transform:rotate(-4deg)">método &gt; ferramenta</span>
+    <span class="chip">MÉTODO &gt; FERRAMENTA</span>
   </div>
   <div class="foot"><span>Guia da Edição com IA</span><span>11 / 13</span></div>
 </section>
