@@ -55,6 +55,7 @@ export const PERFIS = [
   { id: "freela", label: "Quero fazer freela de edição" },
   { id: "empresa", label: "Tenho empresa" },
   { id: "criador", label: "Crio conteúdo pro meu perfil" },
+  { id: "nenhuma", label: "Nenhuma das opções" },
 ] as const;
 
 export type PerfilId = (typeof PERFIS)[number]["id"];
@@ -117,7 +118,7 @@ export const cadastroGuiaSchema = z.object({
       }
       return n;
     }),
-  perfil: z.enum(["freela", "empresa", "criador"], {
+  perfil: z.enum(["freela", "empresa", "criador", "nenhuma"], {
     errorMap: () => ({ message: "Escolhe uma opção" }),
   }),
 });

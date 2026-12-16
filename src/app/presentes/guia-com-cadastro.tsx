@@ -36,9 +36,7 @@ export async function GuiaComCadastro({
   return (
     <div className="flex h-dvh flex-col bg-[#050807] text-[#ECEFEE]">
       <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[#1F2B29] px-4">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
-          Builders Club <span className="text-[#2DD4BF]">·</span> {guia.titulo}
-        </span>
+        <span aria-hidden />
         {liberado ? (
           <a
             href={`/api/guias/${guia.slug}/guia.pdf`}
