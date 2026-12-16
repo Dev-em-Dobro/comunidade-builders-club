@@ -35,7 +35,7 @@ export function GuiaCadastroPopup({
   function enviar(e: React.FormEvent) {
     e.preventDefault();
     const locais: Erros = {};
-    if (nome.trim().length < 2) locais.nome = "Escreve teu nome";
+    if (nome.trim().length < 2) locais.nome = "Escreva seu nome";
     if (telefone.replace(/\D/g, "").length < 10)
       locais.telefone = "Telefone com DDD, ex.: (11) 91234-5678";
     if (!perfil) locais.perfil = "Escolhe uma opção";
@@ -74,20 +74,20 @@ export function GuiaCadastroPopup({
 
         <form onSubmit={enviar} noValidate className="mt-4 space-y-3">
           <label className="block text-sm font-medium">
-            Teu nome
+            Seu nome
             <input
               className={campo}
               value={nome}
               onChange={(e) => setNome(e.target.value)}
               autoComplete="name"
-              placeholder="Como a gente te chama"
+              placeholder="Como podemos te chamar"
               maxLength={80}
             />
             {erros.nome ? <span className="mt-1 block text-sm text-red-400">{erros.nome}</span> : null}
           </label>
 
           <label className="block text-sm font-medium">
-            Teu WhatsApp
+            Seu WhatsApp
             <input
               className={campo}
               value={telefone}

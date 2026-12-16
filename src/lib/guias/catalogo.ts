@@ -26,7 +26,7 @@ export const GUIAS: Record<string, Guia> = {
     slug: "edicao-com-ia",
     titulo: "Guia da Edição com IA",
     promessa:
-      "Como a IA corta as pausas, coloca a legenda e faz as animações do teu vídeo, sem abrir programa de edição. E onde está o dinheiro nisso.",
+      "Como a IA corta as pausas, coloca a legenda e faz as animações do seu vídeo, sem abrir programa de edição. E onde está o dinheiro nisso.",
     capa: "/guias/edicao-com-ia-capa.jpg",
     rota: "guia-edicao-com-ia",
     cta: {
@@ -103,7 +103,7 @@ export const cadastroGuiaSchema = z.object({
   nome: z
     .string()
     .trim()
-    .min(2, "Escreve teu nome")
+    .min(2, "Escreva seu nome")
     .max(80, "Nome muito longo"),
   telefone: z
     .string()
