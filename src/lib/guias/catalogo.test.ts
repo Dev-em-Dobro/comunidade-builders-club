@@ -1,0 +1,57 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  cadastroGuiaSchema,
+  cookieDoGuia,
+  guiaDoPresente,
+  isArquivoGuia,
+  normalizarTelefone,
+} from "./catalogo";
+
+test("F162 — vidia01 abre o Guia da Edição com IA", () => {
+  assert.equal(guiaDoPresente("vidia01")?.slug, "edicao-com-ia");
+  assert.equal(guiaDoPresente("VIDIA01")?.slug, "edicao-com-ia");
+  assert.equal(guiaDoPresente("setup"), null);
+});
+
+test("F162 — telefone brasileiro vira 55 + DDD + número", () => {
+  assert.equal(normalizarTelefone("(11) 91234-5678"), "5511912345678");
+  assert.equal(normalizarTelefone("+55 11 91234-5678"), "5511912345678");
+  assert.equal(normalizarTelefone("1132345678"), "551132345678");
+  assert.equal(normalizarTelefone("912345678"), null);
+  assert.equal(normalizarTelefone("11812345678"), null);
+  assert.equal(normalizarTelefone("4411912345678"), null);
+});
+
+test("F162 — cadastro exige nome, telefone e perfil", () => {
+  const ok = cadastroGuiaSchema.safeParse({
+    guia: "edicao-com-ia",
+    giftSlug: "vidia01",
+    utmContent: "vidia01-2026-12-16",
+    nome: "  Ana  ",
+    telefone: "11 91234-5678",
+    perfil: "freela",
+  });
+  assert.ok(ok.success);
+  if (ok.success) {
+    assert.equal(ok.data.nome, "Ana");
+    assert.equal(ok.data.telefone, "5511912345678");
+  }
+  const semPerfil = cadastroGuiaSchema.safeParse({
+    guia: "edicao-com-ia",
+    giftSlug: "vidia01",
+    utmContent: null,
+    nome: "Ana",
+    telefone: "11912345678",
+    perfil: "",
+  });
+  assert.equal(semPerfil.success, false);
+});
+
+test("F162 — só index.html e guia.pdf são servidos", () => {
+  assert.ok(isArquivoGuia("index.html"));
+  assert.ok(isArquivoGuia("guia.pdf"));
+  assert.equal(isArquivoGuia("../.env"), false);
+  assert.equal(isArquivoGuia("toString"), false);
+  assert.equal(cookieDoGuia("edicao-com-ia"), "bc_guia_edicao_com_ia");
+});
