@@ -57,7 +57,7 @@ export function GuiaCadastroPopup({
     "mt-1.5 w-full rounded-xl border border-[#1F2B29] bg-[#0A100F] px-4 py-2.5 text-base text-[#ECEFEE] outline-none placeholder:text-[#5E6B69] focus:border-[#2DD4BF]";
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center overflow-y-auto bg-black/55 md:items-center md:p-4">
+    <div className="fixed inset-0 z-[60] flex items-end justify-center overflow-y-auto bg-black/80 md:items-center md:p-4">
       <div
         role="dialog"
         aria-modal="true"
