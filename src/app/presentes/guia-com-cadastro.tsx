@@ -82,7 +82,7 @@ export async function GuiaComCadastro({
           <img
             src={guia.capa}
             alt=""
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-70 blur-[6px]"
+            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-25 blur-[10px]"
           />
           <GuiaCadastroPopup
             guia={guia.slug}
