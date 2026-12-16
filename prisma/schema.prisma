@@ -849,3 +849,24 @@ model SearchDocument {
 
   @@map("search_document")
 }
+
+/// F162 — cadastro de quem abre um guia com cadastro (ex.: presente VIDIA01).
+/// Lista separada: não cria User nem Membership.
+model GuiaLead {
+  id         String   @id @default(cuid())
+  guia       String
+  giftSlug   String   @map("gift_slug")
+  /// Post de origem, vindo do caminho do presente (ex.: `vidia01-2026-12-16`).
+  utmContent String?  @map("utm_content")
+  nome       String
+  /// Só dígitos, com 55 na frente.
+  telefone   String
+  /// `freela` | `empresa` | `criador` (src/lib/guias/catalogo.ts)
+  perfil     String
+  userAgent  String?  @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([guia, createdAt])
+  @@index([utmContent])
+  @@map("guia_lead")
+}
