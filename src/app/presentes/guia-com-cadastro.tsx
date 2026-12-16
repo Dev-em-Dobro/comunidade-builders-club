@@ -62,7 +62,9 @@ export async function GuiaComCadastro({
                 <p className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs">
                   {guia.cta.produto}
                 </p>
-                <p className="truncate text-xs text-[#A3AEAC] sm:text-sm">{guia.cta.detalhe}</p>
+                {guia.cta.detalhe ? (
+                  <p className="truncate text-xs text-[#A3AEAC] sm:text-sm">{guia.cta.detalhe}</p>
+                ) : null}
               </div>
               <a
                 href={guia.cta.href}

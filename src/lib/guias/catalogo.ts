@@ -18,7 +18,7 @@ export type Guia = {
   /** Endereço próprio da página (sem /presentes), ex.: "guia-edicao-com-ia". */
   rota: string;
   /** Barra fixa embaixo do guia, levando ao produto pago. */
-  cta: { produto: string; detalhe: string; botao: string; href: string };
+  cta: { produto: string; detalhe?: string; botao: string; href: string };
 };
 
 export const GUIAS: Record<string, Guia> = {
@@ -31,8 +31,7 @@ export const GUIAS: Record<string, Guia> = {
     rota: "guia-edicao-com-ia",
     cta: {
       produto: "Edição Rápida com IA",
-      detalhe: "R$ 147 · 7 dias de garantia",
-      botao: "Quero editar com IA",
+      botao: "Quero Editar Com IA Hoje",
       href: "https://edicaorapida.devemdobro.com/?utm_source=builders&utm_medium=guia&utm_campaign=vidia01",
     },
   },
