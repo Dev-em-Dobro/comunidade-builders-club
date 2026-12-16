@@ -91,7 +91,7 @@ export default async function ChallengePage({ searchParams }: {
     getParticipantProgress(enrollment, member.user.email, now.toISOString()),
     getRankingSources(now.toISOString()),
   ]);
-  const { today, waitingReply, phaseOne } = progress;
+  const { today, waitingReply, nextStep, phaseOne } = progress;
   // F157 — na fase 1 (recuperando ou cadastro novo) o Hoje foca na meta da semana 1.
   const calendarWeek = progress.current;
   const current = phaseOne.active ? phaseOne.week : calendarWeek;
@@ -121,6 +121,7 @@ export default async function ChallengePage({ searchParams }: {
 
   const tasks = [
     ...(waitingReply.length ? [{ label: `Responder ${waitingReply.length === 1 ? "o contato quente que retornou" : `os ${waitingReply.length} contatos quentes que retornaram`}`, done: false, href: "/desafio/contatos" }] : []),
+    ...(nextStep.pending.length ? [{ label: `Definir o próximo passo de ${plural(nextStep.pending.length, "interessado", "interessados")}`, done: false, href: "/desafio/contatos" }] : []),
     ...(warmMissing > 0 && moment.stage !== "depois" ? [{ label: `Abordar mais ${plural(warmMissing, "contato quente", "contatos quentes")} ${phaseOne.active ? "para a fase 1" : "nesta semana"} (mínimo ${current.warm})`, done: false, href: "/desafio/contatos" }] : []),
     ...(current.warm > 0 && warmMissing === 0 ? [{ label: `Meta de ${current.warm} quentes da semana batida`, done: true, href: undefined }] : []),
     ...(pendingLessons[0] ? [{ label: `Assistir “${pendingLessons[0].lesson.title}”`, done: false, href: `/aulas/${pendingLessons[0].lesson.module.slug}/${pendingLessons[0].lesson.slug}` }] : []),
@@ -198,6 +199,10 @@ export default async function ChallengePage({ searchParams }: {
             <GoalBar label="Retornos feitos" value={current.returns + current.coldReturns} total={current.returns + current.coldReturns + waitingReply.length || 1}
               hint={waitingReply.length ? `${waitingReply.length} ${waitingReply.length === 1 ? "contato respondeu e espera" : "contatos responderam e esperam"} seu retorno` : "Ninguém esperando retorno agora"} />
           )}
+          {current.number === 3 && nextStep.total > 0 && (
+            <GoalBar label="Interessados com próximo passo" value={nextStep.total - nextStep.pending.length} total={nextStep.total}
+              hint={nextStep.pending.length ? `${nextStep.pending.length === 1 ? "Falta 1" : `Faltam ${nextStep.pending.length}`}: marque briefing ou agende um retorno` : "Todos com próximo passo definido"} />
+          )}
           {current.required > 0 && <GoalBar label={`Aulas da semana ${current.number}`} value={current.completed} total={current.required} hint={phaseOne.active ? "Conclua para fechar a fase 1" : `Prazo: ${longDay(current.end)}`} />}
           <GoalBar label={current.number === 7 ? "Resultado final" : "Check-in"} value={current.checkin ? 1 : 0} total={1}
             hint={phaseOne.active ? `Com o link do portfólio publicado. ${phaseOne.mode === "recuperando" ? "Aberto até você enviar o check-in da semana 2." : "Aberto até você concluir a fase 1."}` : `${deadlines.weekText}. ${current.number === 7 ? deadlines.checkinText : `Check-in abre ${windowLabel.format(window.opens)} e fica aberto até ${deadlines.checkinCloses}`} (horário de Brasília).`} />
@@ -216,6 +221,15 @@ export default async function ChallengePage({ searchParams }: {
       {waitingReply.length > 0 && (
         <p role="status" className="rounded-xl border border-[#fcd34d] bg-[#fef3c7] px-4 py-3 text-sm text-[#92400e]">
           <strong>Responder hoje:</strong> {waitingReply.map((contact) => contact.name).join(", ")}.{" "}
+          <Link href="/desafio/contatos" className="font-semibold underline">Abrir contatos</Link>
+        </p>
+      )}
+
+      {nextStep.pending.length > 0 && (
+        <p role="status" className="rounded-xl border border-[#fcd34d] bg-[#fef3c7] px-4 py-3 text-sm text-[#92400e]">
+          <strong>Sem próximo passo:</strong> {nextStep.pending.map((contact) => contact.name).join(", ")}.{" "}
+          Para bater o marco da semana 3, marque briefing ou agende um retorno até {weekDeadlines(calendarWeek).weekCloses} (horário
+          de Brasília). Se a conversa acabou, marque como perdido.{" "}
           <Link href="/desafio/contatos" className="font-semibold underline">Abrir contatos</Link>
         </p>
       )}

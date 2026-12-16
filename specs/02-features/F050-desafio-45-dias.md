@@ -316,6 +316,12 @@ Detalhes de tela:
   `agendamento`) e conta como próximo passo na S3. Alertas no quadro:
   "Responder hoje" (respondeu e ainda sem retorno) e "Sem resposta há N dias"
   (abordado ou proposta parados há 3+ dias).
+- Hoje, na semana 3: enquanto houver interessado (contato quente que respondeu)
+  sem próximo passo, aparecem uma tarefa, a barra "Interessados com próximo
+  passo" (X de N) e um aviso com os nomes, o prazo e o que fazer (marcar
+  briefing, agendar retorno ou marcar perdido). Só registrar um retorno não
+  basta. A lista é a mesma que decide o marco da S3. Sem interessados, nada
+  aparece; na fase 1 obrigatória (F157) o aviso espera a fase 1 ser concluída.
 - QA: admin/instructor podem simular a data com `?agora=AAAA-MM-DD` fora de
   produção (`VERCEL_ENV != production`); só muda a leitura, nunca as gravações.
 
@@ -390,6 +396,7 @@ aula concluída ou check-in.
 - [ ] Marco da S2: contato que respondeu e já foi para briefing, proposta, fechado ou perdido não exige retorno registrado
 - [ ] Aulas obrigatórias: X de N, atrasadas ao fim da semana
 - [ ] Check-in: um por semana, números pré-preenchidos, link de portfólio obrigatório na S1
+- [ ] Hoje avisa, na semana 3, os interessados sem próximo passo, com a mesma lista que decide o marco
 - [ ] Painel da equipe com farol e filtro de atrasados
 - [ ] (B) Frias do Orion por e-mail, retroativas, com cache; e-mail sem conta Orion sinalizado
 - [ ] (C) Pontos conforme tabela, limite de 40 quentes pontuadas por semana, selos e rankings (semanal zera na terça)
