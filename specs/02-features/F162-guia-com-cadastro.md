@@ -44,7 +44,8 @@ gravada em `gift_visit` (F059), com o `utm_content` do caminho.
 ### 2. Perfis (o select)
 
 `freela` — Quero fazer freela de edição · `empresa` — Tenho empresa ·
-`criador` — Crio conteúdo pro meu perfil. Obrigatório, um clique.
+`criador` — Crio conteúdo pro meu perfil · `nenhuma` — Nenhuma das opções
+(Roberto, 16/12). Obrigatório, um clique.
 
 ### 3. Tabela `guia_lead`
 
