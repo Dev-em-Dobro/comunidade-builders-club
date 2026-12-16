@@ -26,7 +26,7 @@ export const GUIAS: Record<string, Guia> = {
     slug: "edicao-com-ia",
     titulo: "Guia da Edição com IA",
     promessa:
-      "Como a IA corta as pausas, coloca a legenda e faz as animações do seu vídeo, sem abrir programa de edição. E onde está o dinheiro nisso.",
+      "Seus vídeos prontos em minutos, sem saber editar e sem pagar editor. E ainda dá pra ganhar dinheiro com isso.",
     capa: "/guias/edicao-com-ia-capa.jpg",
     rota: "guia-edicao-com-ia",
     cta: {
