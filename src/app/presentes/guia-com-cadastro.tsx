@@ -62,7 +62,9 @@ export async function GuiaComCadastro({
                 <p className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs">
                   {guia.cta.produto}
                 </p>
-                <p className="truncate text-xs text-[#A3AEAC] sm:text-sm">{guia.cta.detalhe}</p>
+                {guia.cta.detalhe ? (
+                  <p className="truncate text-xs text-[#A3AEAC] sm:text-sm">{guia.cta.detalhe}</p>
+                ) : null}
               </div>
               <a
                 href={guia.cta.href}
@@ -82,7 +84,7 @@ export async function GuiaComCadastro({
           <img
             src={guia.capa}
             alt=""
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-70 blur-[6px]"
+            className="absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-25 blur-[10px]"
           />
           <GuiaCadastroPopup
             guia={guia.slug}

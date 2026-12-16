@@ -65,8 +65,9 @@ conta nos dois.
 - A página do guia: barra fina com a marca e o botão "Baixar PDF", e o guia em
   iframe ocupando a tela. Nada de menu do Club.
 - Barra fixa embaixo (depois do cadastro), no modelo da página do Manual de
-  Donos: nome do produto, preço e garantia, e o botão de compra (`cta` no
-  catálogo). Para o Edição com IA: Edição Rápida com IA, R$ 147.
+  Donos: nome do produto, uma linha opcional (`detalhe`) e o botão de compra
+  (`cta` no catálogo). Para o Edição com IA: Edição Rápida com IA, sem preço
+  (Roberto, 16/12), botão "Quero Editar Com IA Hoje".
 - Endereço próprio, fora de `/presentes` (Roberto, 16/12): o Edição com IA
   abre também em `/guia-edicao-com-ia`, com a visita gravada em `gift_visit`
   com `gift_slug` = `guia-edicao-com-ia`.
