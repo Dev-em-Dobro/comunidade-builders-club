@@ -64,10 +64,7 @@ export function GuiaCadastroPopup({
         aria-labelledby="guia-titulo"
         className="w-full max-w-md rounded-t-2xl border border-[#1F2B29] bg-[#0E1514] p-5 shadow-2xl md:rounded-2xl sm:p-7"
       >
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2DD4BF]">
-          Presente liberado
-        </p>
-        <h1 id="guia-titulo" className="mt-1.5 text-xl font-bold leading-tight sm:text-2xl">
+        <h1 id="guia-titulo" className="text-xl font-bold leading-tight sm:text-2xl">
           {titulo}
         </h1>
         <p className="mt-1.5 text-sm leading-snug text-[#A3AEAC] sm:text-[15px] sm:leading-relaxed">{promessa}</p>
