@@ -77,7 +77,7 @@ Regras:
 | Semana | Quentes | Frias (Orion) | Outros requisitos |
 |--------|---------|---------------|-------------------|
 | S1 (1–7/12) | **30 (mínimo)** | 40 | Link do portfólio no check-in; aulas da semana 1 |
-| S2 (8–14/12) | — | 30 | Aulas da semana 2; todo contato que respondeu com retorno feito |
+| S2 (8–14/12) | — | 30 | Aulas da semana 2; todo contato que respondeu com retorno feito (ver abaixo) |
 | S3 (15–21/12) | — | 30 | Aulas da semana 3; interessados com próximo passo (briefing/proposta/retorno agendado) |
 | S4 (22–28/12) | — | — | Aulas da semana 4; check-in |
 | S5 (29/12–4/1) | — | 10 | Check-in |
@@ -88,6 +88,13 @@ Acumulado esperado: 30 quentes + 140 frias (mínimos). Check-in semanal é obrig
 todas as semanas e faz parte do marco.
 
 **Marco da semana** = todas as metas da linha + check-in enviado.
+
+**Retorno na S2:** o contato que respondeu está atendido quando, depois da
+resposta e até o fim da semana, teve um retorno registrado **ou** avançou no funil
+(`briefing`, `proposta`, `fechado`) ou foi para `perdido`: mudar de etapa já mostra
+que a conversa continuou ou terminou. Só agendar um retorno não basta. É a mesma
+leitura do alerta "Responder hoje": sem ninguém esperando retorno no painel até o
+fim da semana, essa meta está cumprida.
 
 ### O que conta como abordagem
 - **Abordagem**: primeira mensagem individual enviada a um contato e registrada.
@@ -309,6 +316,12 @@ Detalhes de tela:
   `agendamento`) e conta como próximo passo na S3. Alertas no quadro:
   "Responder hoje" (respondeu e ainda sem retorno) e "Sem resposta há N dias"
   (abordado ou proposta parados há 3+ dias).
+- Hoje, na semana 3: enquanto houver interessado (contato quente que respondeu)
+  sem próximo passo, aparecem uma tarefa, a barra "Interessados com próximo
+  passo" (X de N) e um aviso com os nomes, o prazo e o que fazer (marcar
+  briefing, agendar retorno ou marcar perdido). Só registrar um retorno não
+  basta. A lista é a mesma que decide o marco da S3. Sem interessados, nada
+  aparece; na fase 1 obrigatória (F157) o aviso espera a fase 1 ser concluída.
 - QA: admin/instructor podem simular a data com `?agora=AAAA-MM-DD` fora de
   produção (`VERCEL_ENV != production`); só muda a leitura, nunca as gravações.
 
@@ -380,8 +393,10 @@ aula concluída ou check-in.
 - [ ] `/desafio` mostra dia, fase, missão e meta da semana corretos no fuso de SP
 - [ ] Contato quente: criar, mudar status, registrar retorno; `abordado` conta para a meta
 - [ ] Contato quente: "Voltar etapa" desfaz a última mudança (inclusive `fechado`/`perdido`) e tira os pontos e o selo dela
+- [ ] Marco da S2: contato que respondeu e já foi para briefing, proposta, fechado ou perdido não exige retorno registrado
 - [ ] Aulas obrigatórias: X de N, atrasadas ao fim da semana
 - [ ] Check-in: um por semana, números pré-preenchidos, link de portfólio obrigatório na S1
+- [ ] Hoje avisa, na semana 3, os interessados sem próximo passo, com a mesma lista que decide o marco
 - [ ] Painel da equipe com farol e filtro de atrasados
 - [ ] (B) Frias do Orion por e-mail, retroativas, com cache; e-mail sem conta Orion sinalizado
 - [ ] (C) Pontos conforme tabela, limite de 40 quentes pontuadas por semana, selos e rankings (semanal zera na terça)

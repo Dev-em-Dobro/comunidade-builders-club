@@ -96,7 +96,10 @@ export function challengeProgress<T extends Lesson>({
       const response = history.find((event) => event.type === "respondeu");
       if (!response) return false;
       if (week.number === 2) {
-        return !history.some((event) => event.type === "retorno" && event.at >= response.at);
+        // Avançar no funil (ou perder) também atende quem respondeu, como no alerta "Responder hoje".
+        return !history.some((event) =>
+          ["retorno", "briefing", "proposta", "fechado", "perdido"].includes(event.type) && event.at >= response.at,
+        );
       }
       return !history.some((event) =>
         ["briefing", "proposta", "fechado", "perdido", "agendamento"].includes(event.type) && event.at >= response.at,
@@ -112,7 +115,7 @@ export function challengeProgress<T extends Lesson>({
       && (week.number !== 1 || Boolean(checkin?.portfolioUrl))
       && (![2, 3].includes(week.number) || contactsToFollow.length === 0);
     const expired = now >= checkinWindow(week).closes;
-    return { ...week, checkin, warmCount: warm, coldCount, coldReturns, returns, responded, pendingFollowUps: contactsToFollow.length, required, completed, achieved, expired, eligible };
+    return { ...week, checkin, warmCount: warm, coldCount, coldReturns, returns, responded, pendingFollowUps: contactsToFollow.length, contactsToFollow, required, completed, achieved, expired, eligible };
   });
 
   // F157 — situação da fase 1 (ver specs/02-features/F157-recuperar-fase-1.md).
@@ -187,6 +190,13 @@ export function challengeProgress<T extends Lesson>({
   const coldStatus = !cold ? "indisponivel" as const : cold.encontrado ? "ok" as const : "nao-encontrado" as const;
   const waitingReply = contacts.filter((contact) => contact.status === "respondeu" && awaitingReply(contact));
 
+  // S3: interessados sem próximo passo, pela mesma lista que decide o marco.
+  const nextStep = current.number === 3 && current.eligible && phaseOneMode !== "obrigatoria" ? {
+    pending: current.contactsToFollow,
+    total: contacts.filter((contact) => contact.events.some((event) =>
+      event.type === "respondeu" && dayInSaoPaulo(event.at) <= current.end)).length,
+  } : { pending: [], total: 0 };
+
   const score = scoreChallenge({
     contacts, coldDays, coldFunnel: cold?.encontrado ? cold.funil : null,
     lessons: lessonsWithProgress, checkins, weeks, through,
@@ -199,7 +209,7 @@ export function challengeProgress<T extends Lesson>({
 
   return {
     score, streak, badges,
-    funnel, waitingReply, totalContacts: contacts.length,
+    funnel, waitingReply, nextStep, totalContacts: contacts.length,
     coldStatus, coldTotal, coldReturnsTotal: coldDays.reduce((sum, day) => sum + day.retornos, 0),
     lastRecordDay, coldSales: cold?.funil.ganho ?? 0, coldProposals: cold?.funil.proposta ?? 0,
     today, current, weeks, lessons: lessonsWithProgress, lastRecord,

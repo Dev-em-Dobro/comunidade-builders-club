@@ -197,6 +197,21 @@ export const ENTREGAVEIS: Entregavel[] = [
     aulaHref:
       "/aulas/crm-com-ia/configurar-dominio-https-e-migrar-callbacks-da-meta",
   },
+  {
+    // F161 — código e guia do projeto do módulo Construa projetos para empresas.
+    slug: "fabrica-de-conteudo",
+    capa: capa("fabrica-de-conteudo"),
+    titulo: "Fábrica de Conteúdo",
+    descricao:
+      "O sistema pronto do módulo Construa projetos para empresas: Reels de referência, roteiros com IA e teleprompter. Código e guia de instalação.",
+    pasta: "13-FABRICA-CONTEUDO",
+    kitZip: {
+      nomeArquivo: "fabrica-de-conteudo.zip",
+      pastaInterna: "fabrica-de-conteudo",
+      arquivos: [],
+      arquivoPronto: "fabrica-de-conteudo.zip",
+    },
+  },
 ];
 
 export const ENTREGAVEIS_MENU = ENTREGAVEIS.filter((e) => !e.emBreve);
