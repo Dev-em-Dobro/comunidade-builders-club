@@ -1,0 +1,35 @@
+// F162 — serve o guia (HTML e PDF) só para quem se cadastrou.
+
+import { NextRequest, NextResponse } from "next/server";
+import { cookieDoGuia, isArquivoGuia } from "@/lib/guias/catalogo";
+import { lerArquivoGuia } from "@/lib/guias/arquivos";
+import { leadLiberaGuia } from "@/lib/guias/leads";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+type Params = { params: Promise<{ guia: string; arquivo: string }> };
+
+export async function GET(request: NextRequest, { params }: Params) {
+  const { guia, arquivo } = await params;
+  if (!isArquivoGuia(arquivo)) {
+    return NextResponse.json({ erro: "Não encontrado" }, { status: 404 });
+  }
+  const leadId = request.cookies.get(cookieDoGuia(guia))?.value;
+  if (!(await leadLiberaGuia(leadId, guia))) {
+    return NextResponse.json({ erro: "Cadastro necessário" }, { status: 403 });
+  }
+  const lido = await lerArquivoGuia(guia, arquivo);
+  if (!lido) {
+    return NextResponse.json({ erro: "Não encontrado" }, { status: 404 });
+  }
+  const headersOut: Record<string, string> = {
+    "Content-Type": lido.contentType,
+    "Cache-Control": "private, no-store",
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (arquivo === "guia.pdf") {
+    headersOut["Content-Disposition"] = `attachment; filename="${guia}.pdf"`;
+  }
+  return new NextResponse(new Uint8Array(lido.body), { status: 200, headers: headersOut });
+}
