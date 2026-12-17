@@ -6,7 +6,7 @@ import {
 } from "./calendario";
 import { filterRows, teamRow, teamTotals, toCsv } from "./equipe";
 import { awaitingReply, challengeProgress } from "./progresso";
-import { checkinSchema, enrollmentSchema, nextStatuses, undoStep } from "./regras";
+import { checkinSchema, contactChangeSchema, enrollmentSchema, nextStatuses, undoStep } from "./regras";
 
 const sp = (local: string) => new Date(`${local}-03:00`);
 
@@ -340,5 +340,20 @@ describe("painel da equipe", () => {
     assert.equal(row("member").isAdmin, false);
     assert.equal(row().isAdmin, false);
     assert.equal(teamRow({ enrollment: enrollment(), user, progress: null }).isAdmin, false);
+  });
+});
+
+describe("fechamento de contato quente", () => {
+  const base = { id: "c1", previous: "proposta", status: "fechado" };
+  it("exige valor maior que zero ao marcar fechado", () => {
+    assert.equal(contactChangeSchema.safeParse(base).success, false);
+    assert.equal(contactChangeSchema.safeParse({ ...base, closedValue: "" }).success, false);
+    assert.equal(contactChangeSchema.safeParse({ ...base, closedValue: "0" }).success, false);
+    const ok = contactChangeSchema.safeParse({ ...base, closedValue: "1200,50" });
+    assert.equal(ok.success && ok.data.closedValue, "1200.50");
+  });
+  it("outras etapas seguem sem valor", () => {
+    assert.equal(contactChangeSchema.safeParse({ ...base, status: "perdido" }).success, true);
+    assert.equal(contactChangeSchema.safeParse({ id: "c1", previous: "listado", status: "abordado" }).success, true);
   });
 });

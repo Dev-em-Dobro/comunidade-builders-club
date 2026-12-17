@@ -177,7 +177,8 @@ function ContactCard({ contact, today, ended }: { contact: Contact; today: strin
                 <input type="hidden" name="id" value={contact.id} />
                 <input type="hidden" name="previous" value={contact.status} />
                 <input type="hidden" name="status" value="fechado" />
-                <Field label="Valor (opcional)"><input name="closedValue" inputMode="decimal" className={field} placeholder="1200,00" maxLength={14} /></Field>
+                <Field label="Valor fechado (R$)"><input name="closedValue" inputMode="decimal" className={field} placeholder="1200,00" maxLength={14}
+                  required pattern="\s*\d{1,10}([.,]\d{1,2})?\s*" title="Valor em reais, ex.: 1200,00" /></Field>
               </ChallengeForm>
             </details>
           )}

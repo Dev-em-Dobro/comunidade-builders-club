@@ -79,6 +79,9 @@ export async function createWarmContact(_: Result, form: FormData): Promise<Resu
 export async function changeWarmContact(_: Result, form: FormData): Promise<Result> {
   const { member } = await requireChallengeParticipant();
   const data = contactChangeSchema.safeParse(Object.fromEntries(form));
+  if (!data.success && data.error.issues.some((issue) => issue.path[0] === "closedValue")) {
+    return { message: "Informe o valor do fechamento (ex.: 1200,00)." };
+  }
   if (!data.success || !nextStatuses(data.data.previous).some((status) => status === data.data.status)) {
     return { message: "Selecione um próximo status válido e confira o valor." };
   }

@@ -57,6 +57,8 @@ export const contactChangeSchema = z.object({
   previous: z.enum(CONTACT_STATUSES),
   status: z.enum(CONTACT_STATUSES),
   closedValue: amount,
+}).refine((data) => data.status !== "fechado" || Number(data.closedValue) > 0, {
+  path: ["closedValue"], message: "Informe o valor do fechamento.",
 });
 
 export const checkinSchema = z.object({
