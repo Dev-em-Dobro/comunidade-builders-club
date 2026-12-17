@@ -59,7 +59,9 @@ Libera no Club (qualquer uma das ofertas PRO):
 - Busca
 - Ingresso da **Imersão 2 a 5k com IA** — próximo evento **online** da Imersão
   (benefício da oferta; não é rota no MVP). Não é evento presencial.
-- **Orion no plano Free** (teto Free do app; [F058](F058-pro-orion-free.md))
+- **Orion no plano Free** (teto Free do app; [F058](F058-pro-orion-free.md)).
+  Desde 2026-12-08, compras novas ganham antes **90 dias de Orion Pro**
+  ([F149](F149-pro-orion-pro-90-dias.md))
 
 **Promessa (card):** formação e comunidade pra fechar o 1º cliente.
 **Não** inclui garantia de resultado em 90 dias (só 7 dias CDC).

@@ -3,6 +3,9 @@
 ## Status
 Em implementação — 2026-08-25
 
+> **Emenda 2026-12-08 ([F149](F149-pro-orion-pro-90-dias.md)):** compras PRO
+> novas ganham 90 dias de Orion Pro antes de cair no Free.
+
 ## Objetivo
 Quem compra o **PRO** do Club (R$ 297 / Mentoria TMB) passa a ter **acesso
 ao Orion no plano Free** (teto de 40 Leads/mês). O card em `/planos` diz
