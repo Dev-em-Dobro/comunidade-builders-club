@@ -112,7 +112,9 @@ Pessoas próximas e negócios locais. Cadastro simples:
 - datas gravadas: `abordadoEm` (ao entrar em `abordado`) e data de cada mudança
   de status
 - botão **"Registrei um retorno"** (incrementa retornos, grava data)
-- valor do fechamento (opcional) ao marcar `fechado`
+- valor do fechamento **obrigatório** (maior que zero) ao marcar `fechado`:
+  sem valor, o contato não muda de etapa e não ganha os pontos (17/12). Leads
+  "Ganho" no Orion seguem sem essa exigência.
 - botão **"Voltar etapa"** (com confirmação) em qualquer contato fora de `listado`,
   inclusive `fechado` e `perdido`: corrige um clique errado. O contato volta para
   a etapa anterior registrada e a mudança desfeita é **apagada** (não conta como
@@ -392,6 +394,7 @@ aula concluída ou check-in.
 - [ ] Inscrição fecha após 14/12; quem entra depois começa na fase 1 (F157)
 - [ ] `/desafio` mostra dia, fase, missão e meta da semana corretos no fuso de SP
 - [ ] Contato quente: criar, mudar status, registrar retorno; `abordado` conta para a meta
+- [ ] Contato quente: "Fechado" só confirma com valor maior que zero; sem valor, nada muda
 - [ ] Contato quente: "Voltar etapa" desfaz a última mudança (inclusive `fechado`/`perdido`) e tira os pontos e o selo dela
 - [ ] Marco da S2: contato que respondeu e já foi para briefing, proposta, fechado ou perdido não exige retorno registrado
 - [ ] Aulas obrigatórias: X de N, atrasadas ao fim da semana

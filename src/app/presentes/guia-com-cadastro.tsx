@@ -55,23 +55,23 @@ export async function GuiaComCadastro({
             className="h-full w-full border-0 bg-[#1a1f1e]"
           />
           {/* Balão flutuante do produto (no celular, só o botão). */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center sm:bottom-6">
-            <div className="pointer-events-auto flex w-full items-center justify-between gap-4 sm:w-auto sm:min-w-[560px] sm:rounded-xl sm:border sm:border-[#1F2B29] sm:border-t-2 sm:border-t-[#2DD4BF] sm:bg-[#0A100F]/95 sm:px-5 sm:py-3 sm:shadow-[0_18px_50px_rgba(0,0,0,.6)] sm:backdrop-blur">
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center sm:bottom-4">
+            <div className="pointer-events-auto flex items-center justify-between gap-3 sm:rounded-lg sm:border sm:border-[#1F2B29] sm:border-t-2 sm:border-t-[#2DD4BF] sm:bg-[#0A100F]/95 sm:py-1.5 sm:pl-4 sm:pr-1.5 sm:shadow-[0_18px_50px_rgba(0,0,0,.6)] sm:backdrop-blur">
               <div className="hidden min-w-0 sm:block">
-                <p className="truncate font-mono text-xs font-semibold uppercase tracking-[0.12em]">
+                <p className="truncate font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
                   {guia.cta.produto}
                 </p>
                 {guia.cta.detalhe ? (
-                  <p className="truncate text-sm text-[#A3AEAC]">{guia.cta.detalhe}</p>
+                  <p className="truncate text-xs text-[#A3AEAC]">{guia.cta.detalhe}</p>
                 ) : null}
               </div>
               <a
                 href={guia.cta.href}
                 target="_blank"
                 rel="noopener"
-                className="flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-[#2DD4BF] px-4 py-3.5 text-sm shadow-[0_12px_32px_rgba(0,0,0,.55)] sm:shadow-none font-bold uppercase tracking-wide text-[#04211E] transition hover:bg-[#5EEAD4] sm:w-auto sm:px-5 sm:py-2.5"
+                className="flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[#2DD4BF] px-4 py-2.5 text-xs shadow-[0_10px_28px_rgba(0,0,0,.55)] sm:shadow-none font-bold uppercase tracking-wide text-[#04211E] transition hover:bg-[#5EEAD4] sm:py-2"
               >
-                <span aria-hidden className="text-base leading-none">*</span>
+                <span aria-hidden className="text-sm leading-none">*</span>
                 {guia.cta.botao}
               </a>
             </div>
