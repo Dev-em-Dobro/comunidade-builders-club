@@ -76,3 +76,17 @@ test("F162 — segredos01 abre o Segredos do Claude, com perfis próprios", () =
   assert.equal(labelPerfil("freela", "segredos-do-claude"), "Quero vender sistemas pra empresas");
   assert.equal(labelPerfil("freela"), "Quero fazer freela de edição");
 });
+
+test("F162 — caverna01 abre o Guia do Modo Caverna, com perfis próprios", () => {
+  assert.equal(guiaDoPresente("caverna01")?.slug, "modo-caverna-2027");
+  const base = {
+    guia: "modo-caverna-2027",
+    giftSlug: "caverna01",
+    utmContent: null,
+    nome: "Ana",
+    telefone: "11912345678",
+  };
+  assert.ok(cadastroGuiaSchema.safeParse({ ...base, perfil: "freela" }).success);
+  assert.equal(cadastroGuiaSchema.safeParse({ ...base, perfil: "criador" }).success, false);
+  assert.equal(labelPerfil("freela", "modo-caverna-2027"), "Quero ganhar dinheiro com IA em 2027");
+});
