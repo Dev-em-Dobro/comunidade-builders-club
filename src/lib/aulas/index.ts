@@ -103,6 +103,9 @@ export const moduleSchema = z.object({
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
   published: z.boolean().default(false),
   freeAccess: z.boolean().default(false),
+  /** F163 — curso extra (vendido à parte). Ausente no update = não mexe. */
+  extra: z.boolean().optional(),
+  checkoutUrl: z.string().trim().url().max(2000).optional().nullable().or(z.literal("")),
   parentId: z
     .string()
     .trim()
@@ -201,6 +204,8 @@ export async function createModule(raw: z.infer<typeof moduleSchema>) {
       sortOrder: data.sortOrder,
       published: data.published,
       freeAccess: data.freeAccess,
+      extra: data.extra ?? false,
+      checkoutUrl: data.checkoutUrl || null,
       parentId: parentIdFrom(data),
     },
   });
@@ -221,6 +226,10 @@ export async function updateModule(
       sortOrder: data.sortOrder,
       published: data.published,
       freeAccess: data.freeAccess,
+      ...(data.extra === undefined ? {} : { extra: data.extra }),
+      ...(data.checkoutUrl === undefined
+        ? {}
+        : { checkoutUrl: data.checkoutUrl || null }),
       parentId: parentIdFrom(data),
     },
   });
@@ -358,6 +367,10 @@ export async function setLessonCompleted(
     isPaid: boolean;
     purchased?: ReadonlySet<string>;
     restrito?: boolean;
+    /** F163 — compras avulsas mesmo de PRO/Elite; liberam curso extra. */
+    comprados?: ReadonlySet<string>;
+    /** F163 — admin conclui aula de curso extra sem comprar. */
+    verTudo?: boolean;
     /** F130 — recusa concluir enquanto a garantia do CRM estiver valendo. */
     recusarSe?: (mod: {
       slug?: string | null;
@@ -376,7 +389,17 @@ export async function setLessonCompleted(
     if (!ancestor.published) throw new Error("Aula não encontrada.");
     ancestor = ancestor.parent ?? null;
   }
-  if (!canWatchLesson(opts.isPaid, lesson.module, opts.purchased, opts.restrito)) {
+  const purchased = opts.purchased ?? new Set<string>();
+  if (
+    !canWatchLesson(
+      opts.isPaid,
+      lesson.module,
+      purchased,
+      opts.restrito,
+      opts.comprados ?? purchased,
+      opts.verTudo,
+    )
+  ) {
     throw new ForbiddenError(UPGRADE_REQUIRED);
   }
   if (opts.recusarSe?.(lesson.module)) {
