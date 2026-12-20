@@ -70,7 +70,7 @@ export const GUIAS: Record<string, Guia> = {
       produto: "CRM que vende",
       detalhe: "De R$ 147 por 12x R$ 9,86 ou R$ 97 à vista",
       botao: "Quero o CRM que vende",
-      href: "https://pay.hub.la/Ali7VONm2EoVB5aYYsrd?utm_source=organico&utm_medium=guia-segredos-do-claude&utm_campaign=segredos01&utm_content=crm-barra",
+      href: "https://crmquevende.devemdobro.com/?utm_source=organico&utm_medium=guia-segredos-do-claude&utm_campaign=segredos01&utm_content=crm-barra",
     },
     perfis: PERFIS_SEGREDOS,
   },
