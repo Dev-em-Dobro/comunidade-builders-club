@@ -51,7 +51,7 @@ export async function queryPublishedModules() {
 
 const listPublishedModulesCached = unstable_cache(
   queryPublishedModules,
-  ["published-modules", "free-access-v1", "f140-ocultos", "f143-compradores"],
+  ["published-modules", "free-access-v1", "f140-ocultos", "f143-compradores", "f163-extras"],
   { revalidate: 120, tags: ["aulas"] },
 );
 
