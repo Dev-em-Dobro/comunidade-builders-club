@@ -19,7 +19,30 @@ export type Guia = {
   rota: string;
   /** Barra fixa embaixo do guia, levando ao produto pago. */
   cta: { produto: string; detalhe?: string; botao: string; href: string };
+  /** Opções do "você é" da pop-up, próprias de cada guia. */
+  perfis: readonly { id: PerfilId; label: string }[];
 };
+
+/** Todos os valores aceitos na coluna `guia_lead.perfil`. */
+export const PERFIL_IDS = ["freela", "empresa", "criador", "dev", "nenhuma"] as const;
+
+export type PerfilId = (typeof PERFIL_IDS)[number];
+
+/** Perfis do Guia da Edição com IA (Roberto, 16/12). */
+export const PERFIS = [
+  { id: "freela", label: "Quero fazer freela de edição" },
+  { id: "empresa", label: "Tenho empresa" },
+  { id: "criador", label: "Crio conteúdo pro meu perfil" },
+  { id: "nenhuma", label: "Nenhuma das opções" },
+] as const satisfies readonly { id: PerfilId; label: string }[];
+
+/** Perfis do Segredos do Claude. */
+export const PERFIS_SEGREDOS = [
+  { id: "freela", label: "Quero vender sistemas pra empresas" },
+  { id: "empresa", label: "Tenho empresa" },
+  { id: "dev", label: "Já trabalho com tecnologia" },
+  { id: "nenhuma", label: "Nenhuma das opções" },
+] as const satisfies readonly { id: PerfilId; label: string }[];
 
 export const GUIAS: Record<string, Guia> = {
   "edicao-com-ia": {
@@ -34,12 +57,29 @@ export const GUIAS: Record<string, Guia> = {
       botao: "Quero Editar Com IA Hoje",
       href: "https://edicaorapida.devemdobro.com/?utm_source=builders&utm_medium=guia&utm_campaign=vidia01",
     },
+    perfis: PERFIS,
+  },
+  "segredos-do-claude": {
+    slug: "segredos-do-claude",
+    titulo: "Segredos do Claude",
+    promessa:
+      "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por até R$ 5.000 pras empresas.",
+    capa: "/guias/segredos-do-claude-capa.jpg",
+    rota: "guia-segredos-do-claude",
+    cta: {
+      produto: "CRM que vende",
+      detalhe: "De R$ 147 por 12x R$ 9,86 ou R$ 97 à vista",
+      botao: "Quero o CRM que vende",
+      href: "https://crmquevende.devemdobro.com/?utm_source=organico&utm_medium=guia-segredos-do-claude&utm_campaign=segredos01&utm_content=crm-barra",
+    },
+    perfis: PERFIS_SEGREDOS,
   },
 };
 
 /** Slug do presente → slug do guia. */
 const PRESENTE_PARA_GUIA: Record<string, string> = {
   vidia01: "edicao-com-ia",
+  segredos01: "segredos-do-claude",
 };
 
 export function guiaDoPresente(giftSlug: string): Guia | null {
@@ -51,17 +91,10 @@ export function guiaPorSlug(slug: string): Guia | null {
   return GUIAS[slug] ?? null;
 }
 
-export const PERFIS = [
-  { id: "freela", label: "Quero fazer freela de edição" },
-  { id: "empresa", label: "Tenho empresa" },
-  { id: "criador", label: "Crio conteúdo pro meu perfil" },
-  { id: "nenhuma", label: "Nenhuma das opções" },
-] as const;
-
-export type PerfilId = (typeof PERFIS)[number]["id"];
-
-export function labelPerfil(id: string): string {
-  return PERFIS.find((p) => p.id === id)?.label ?? id;
+/** Nome do perfil como o guia mostrou na pop-up. */
+export function labelPerfil(id: string, guia?: string): string {
+  const lista = (guia ? GUIAS[guia]?.perfis : undefined) ?? PERFIS;
+  return lista.find((p) => p.id === id)?.label ?? id;
 }
 
 /** Arquivos que a rota do guia serve, e só eles. */
@@ -96,7 +129,8 @@ export function normalizarTelefone(raw: string): string | null {
   return `55${d}`;
 }
 
-export const cadastroGuiaSchema = z.object({
+export const cadastroGuiaSchema = z
+  .object({
   guia: z.string().refine((s) => s in GUIAS, "Guia inválido"),
   giftSlug: z.string().min(1).max(80),
   utmContent: z.string().max(80).nullable(),
@@ -118,9 +152,13 @@ export const cadastroGuiaSchema = z.object({
       }
       return n;
     }),
-  perfil: z.enum(["freela", "empresa", "criador", "nenhuma"], {
+  perfil: z.enum(PERFIL_IDS, {
     errorMap: () => ({ message: "Escolhe uma opção" }),
   }),
-});
+  })
+  .refine((d) => GUIAS[d.guia]?.perfis.some((p) => p.id === d.perfil) ?? false, {
+    message: "Escolhe uma opção",
+    path: ["perfil"],
+  });
 
 export type CadastroGuia = z.infer<typeof cadastroGuiaSchema>;

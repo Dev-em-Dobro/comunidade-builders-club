@@ -32,6 +32,7 @@ Um guia é ligado a um slug de presente. Começa com um:
 | Presente | Guia | Pasta | Título |
 |---|---|---|---|
 | `vidia01` | `edicao-com-ia` | `content/guias/edicao-com-ia/` | Guia da Edição com IA |
+| `segredos01` | `segredos-do-claude` | `content/guias/segredos-do-claude/` | Segredos do Claude |
 
 Arquivos do guia: `index.html` (leitura, responsivo) e `guia.pdf` (download).
 A capa borrada atrás da pop-up é pública: `public/guias/<guia>-capa.jpg`.
@@ -43,9 +44,18 @@ gravada em `gift_visit` (F059), com o `utm_content` do caminho.
 
 ### 2. Perfis (o select)
 
-`freela` — Quero fazer freela de edição · `empresa` — Tenho empresa ·
-`criador` — Crio conteúdo pro meu perfil · `nenhuma` — Nenhuma das opções
-(Roberto, 16/12). Obrigatório, um clique.
+Cada guia tem a sua lista (`perfis` no catálogo). Obrigatório, um clique, e só
+vale um perfil da lista daquele guia. Valores possíveis na coluna:
+`freela`, `empresa`, `criador`, `dev`, `nenhuma`.
+
+- Edição com IA (Roberto, 16/12): `freela` — Quero fazer freela de edição ·
+  `empresa` — Tenho empresa · `criador` — Crio conteúdo pro meu perfil ·
+  `nenhuma` — Nenhuma das opções.
+- Segredos do Claude (20/12): `freela` — Quero vender sistemas pra empresas ·
+  `empresa` — Tenho empresa · `dev` — Já trabalho com tecnologia ·
+  `nenhuma` — Nenhuma das opções.
+
+No admin e no CSV o perfil aparece com o texto que o guia mostrou.
 
 ### 3. Tabela `guia_lead`
 
@@ -73,6 +83,17 @@ conta nos dois.
   abre também em `/guia-edicao-com-ia`, com a visita gravada em `gift_visit`
   com `gift_slug` = `guia-edicao-com-ia`.
 
+### 4b. Segredos do Claude (Roberto, 20/12)
+
+Segundo guia, no mesmo molde. Endereço próprio `/guia-segredos-do-claude`
+(visita com `gift_slug` = `guia-segredos-do-claude`) e presente `segredos01`
+para os links da DM. Barra fixa: CRM que vende, "De R$ 147 por 12x R$ 9,86 ou
+R$ 97 à vista", botão "Quero o CRM que vende", levando à página de vendas
+`crmquevende.devemdobro.com` (Roberto, 20/12; checkout de R$ 97 da Hubla) com
+`utm_source=organico`, `utm_medium=guia-segredos-do-claude`,
+`utm_campaign=segredos01` e `utm_content=crm-barra` (os 3 botões de dentro do
+guia usam `crm-inicio`, `crm-meio` e `crm-fim`).
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -91,3 +112,6 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] `/admin/guias` lista os cadastros e exporta CSV
 - [ ] `/guia-edicao-com-ia` abre a mesma página, com cadastro e sem menu
 - [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
+- [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
+- [ ] Um perfil de outro guia (ex.: `criador` no Segredos do Claude) é recusado
+- [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com com os UTMs de orgânico

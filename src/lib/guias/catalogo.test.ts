@@ -5,6 +5,7 @@ import {
   cookieDoGuia,
   guiaDoPresente,
   isArquivoGuia,
+  labelPerfil,
   normalizarTelefone,
 } from "./catalogo";
 
@@ -54,4 +55,24 @@ test("F162 — só index.html e guia.pdf são servidos", () => {
   assert.equal(isArquivoGuia("../.env"), false);
   assert.equal(isArquivoGuia("toString"), false);
   assert.equal(cookieDoGuia("edicao-com-ia"), "bc_guia_edicao_com_ia");
+});
+
+test("F162 — segredos01 abre o Segredos do Claude, com perfis próprios", () => {
+  assert.equal(guiaDoPresente("segredos01")?.slug, "segredos-do-claude");
+  const base = {
+    guia: "segredos-do-claude",
+    giftSlug: "segredos01",
+    utmContent: null,
+    nome: "Ana",
+    telefone: "11912345678",
+  };
+  assert.ok(cadastroGuiaSchema.safeParse({ ...base, perfil: "dev" }).success);
+  // "criador" é só do Guia da Edição com IA
+  assert.equal(cadastroGuiaSchema.safeParse({ ...base, perfil: "criador" }).success, false);
+  assert.equal(
+    cadastroGuiaSchema.safeParse({ ...base, guia: "edicao-com-ia", giftSlug: "vidia01", perfil: "dev" }).success,
+    false,
+  );
+  assert.equal(labelPerfil("freela", "segredos-do-claude"), "Quero vender sistemas pra empresas");
+  assert.equal(labelPerfil("freela"), "Quero fazer freela de edição");
 });
