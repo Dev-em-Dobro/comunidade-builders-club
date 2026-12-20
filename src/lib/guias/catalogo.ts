@@ -44,6 +44,14 @@ export const PERFIS_SEGREDOS = [
   { id: "nenhuma", label: "Nenhuma das opções" },
 ] as const satisfies readonly { id: PerfilId; label: string }[];
 
+/** Perfis do Guia do Modo Caverna. */
+export const PERFIS_CAVERNA = [
+  { id: "freela", label: "Quero ganhar dinheiro com IA em 2027" },
+  { id: "empresa", label: "Tenho empresa" },
+  { id: "dev", label: "Já trabalho com tecnologia" },
+  { id: "nenhuma", label: "Nenhuma das opções" },
+] as const satisfies readonly { id: PerfilId; label: string }[];
+
 export const GUIAS: Record<string, Guia> = {
   "edicao-com-ia": {
     slug: "edicao-com-ia",
@@ -74,12 +82,28 @@ export const GUIAS: Record<string, Guia> = {
     },
     perfis: PERFIS_SEGREDOS,
   },
+  "modo-caverna-2027": {
+    slug: "modo-caverna-2027",
+    titulo: "Guia do Modo Caverna com o Claude",
+    promessa:
+      "90 dias pra aprender a criar e vender qualquer coisa usando IA em 2027, mês a mês, com o plano na mão.",
+    capa: "/guias/modo-caverna-2027-capa.jpg",
+    rota: "guia-modo-caverna-2027",
+    cta: {
+      produto: "Builders Club Pro",
+      detalhe: "12x R$ 30,18 ou R$ 297 à vista · 1 ano de acesso",
+      botao: "Quero entrar no Pro",
+      href: "https://pay.hub.la/XaY8QNfZlOO1XBgjzMfY?utm_source=builders&utm_medium=guia&utm_campaign=caverna01&utm_content=pro-barra",
+    },
+    perfis: PERFIS_CAVERNA,
+  },
 };
 
 /** Slug do presente → slug do guia. */
 const PRESENTE_PARA_GUIA: Record<string, string> = {
   vidia01: "edicao-com-ia",
   segredos01: "segredos-do-claude",
+  caverna01: "modo-caverna-2027",
 };
 
 export function guiaDoPresente(giftSlug: string): Guia | null {
