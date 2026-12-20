@@ -76,7 +76,15 @@ export default async function LessonPage({ params }: Props) {
 
   const bloqueadoCrm = garantia.bloqueado(lesson.module);
   const canWatch =
-    canWatchLesson(isPaid, lesson.module, purchased, restrito) && !bloqueadoCrm;
+    canWatchLesson(
+      isPaid,
+      lesson.module,
+      purchased,
+      restrito,
+      // F163 — curso extra: só a compra libera, mesmo para PRO/Elite.
+      comprados,
+      isAdmin,
+    ) && !bloqueadoCrm;
   if (!canWatch && !bloqueadoCrm) {
     // F154 — aula travada abre a página que explica o curso dela.
     redirect(`/aulas/${moduleSlug}?bloqueado=1`);

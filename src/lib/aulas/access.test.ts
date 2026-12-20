@@ -267,3 +267,37 @@ describe("versão para quem não comprou — F143", () => {
     );
   });
 });
+
+describe("curso extra — F163", () => {
+  const extra = { id: "empresa", freeAccess: false, extra: true };
+  const filho = { id: "m1", freeAccess: false, parent: extra };
+
+  it("PRO/Elite não assiste sem comprar", () => {
+    assert.equal(canWatchLesson(true, extra, new Set(), false, new Set()), false);
+    assert.equal(canWatchLesson(true, filho, new Set(), false, new Set()), false);
+  });
+
+  it("PRO/Elite que comprou assiste", () => {
+    assert.equal(
+      canWatchLesson(true, filho, new Set(), false, new Set(["empresa"])),
+      true,
+    );
+  });
+
+  it("gratuita e restrita só com a compra", () => {
+    assert.equal(canWatchLesson(false, filho, new Set()), false);
+    assert.equal(canWatchLesson(false, filho, new Set(["empresa"])), true);
+    assert.equal(canWatchLesson(false, filho, new Set(["empresa"]), true), true);
+  });
+
+  it("admin vê sem comprar", () => {
+    assert.equal(canWatchLesson(true, filho, new Set(), false, new Set(), true), true);
+  });
+
+  it("módulo comum segue igual para o PRO", () => {
+    assert.equal(
+      canWatchLesson(true, { id: "x", freeAccess: false }, new Set(), false, new Set()),
+      true,
+    );
+  });
+});

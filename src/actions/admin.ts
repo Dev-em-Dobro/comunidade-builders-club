@@ -157,6 +157,8 @@ export async function createModuleAction(formData: FormData) {
     sortOrder: Number(formData.get("sortOrder") ?? 0),
     published: formData.get("published") === "on",
     freeAccess: formData.get("freeAccess") === "on",
+    extra: formData.get("extra") === "on",
+    checkoutUrl: String(formData.get("checkoutUrl") ?? "") || null,
     parentId: String(formData.get("parentId") ?? "") || null,
   };
   moduleSchema.parse(raw);

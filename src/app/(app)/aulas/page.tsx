@@ -47,15 +47,41 @@ export default async function AulasPage() {
   const temCompra = (mod: AulaModuleCard): boolean =>
     purchased.has(mod.id) || (mod.children ?? []).some(temCompra);
   const catalog = ordenarCatalogo(
-    modules.map((mod) =>
-      mapModule(mod, completed, false, purchased, restrito, garantia.curto),
-    ),
+    modules
+      .filter((mod) => !mod.extra)
+      .map((mod) =>
+        mapModule(mod, completed, false, purchased, restrito, garantia.curto),
+      ),
     temCompra,
   );
+  // F163 — cursos extras: vitrine à parte, embaixo. O plano não libera; só a
+  // compra (mesmo de PRO/Elite). Mapeados como conta restrita: o card abre
+  // só se o curso foi comprado. Admin vê todos abertos.
+  const isAdmin = member.membership.role === "admin";
+  const extrasTodos = modules
+    .filter((mod) => mod.extra)
+    .map((mod) =>
+      mapModule(
+        mod,
+        completed,
+        isAdmin,
+        comprados,
+        true,
+        null,
+      ),
+    );
+  const extraComprado = (mod: AulaModuleCard): boolean =>
+    isAdmin || comprados.has(mod.id);
   // F154 — conta restrita: "Seus cursos" (comprados) em cima e "Outros
   // treinamentos" embaixo, com Fundamentos e Prepare seu ambiente lado a lado.
-  const seus = restrito ? catalog.filter(temCompra) : [];
+  // F163 — extra comprado pela conta restrita sobe para "Seus cursos".
+  const seus = restrito
+    ? [...catalog.filter(temCompra), ...extrasTodos.filter(extraComprado)]
+    : [];
   const outros = seus.length > 0 ? catalog.filter((m) => !temCompra(m)) : catalog;
+  const extras = restrito
+    ? extrasTodos.filter((m) => !extraComprado(m))
+    : extrasTodos;
 
   return (
     <div className="feed-wrap-wide">
@@ -105,6 +131,25 @@ export default async function AulasPage() {
       ) : (
         <AulasCatalog modules={catalog} isPaid={isPaid} />
       )}
+
+      {extras.length > 0 ? (
+        <section aria-labelledby="cursos-extras" className="mt-14">
+          <h2
+            id="cursos-extras"
+            className="font-[family-name:var(--font-outfit)] text-xl font-semibold"
+          >
+            Cursos extras
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Cursos à parte da formação, fora do PRO e do Elite. Comprou uma vez,
+            fica liberado na sua conta.
+          </p>
+          <div className="-mt-4">
+            {/* F163 — o card só abre quando o curso foi comprado. */}
+            <AulasCatalog modules={extras} isPaid={false} />
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
