@@ -36,7 +36,7 @@ export async function GET() {
         cel(l.utmContent),
         cel(l.nome),
         cel(l.telefone),
-        cel(labelPerfil(l.perfil)),
+        cel(labelPerfil(l.perfil, l.guia)),
       ].join(","),
     ),
   ];

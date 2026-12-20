@@ -1,6 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
-import { cookieDoGuia, PERFIS, type Guia } from "@/lib/guias/catalogo";
+import { cookieDoGuia, type Guia } from "@/lib/guias/catalogo";
 import { leadLiberaGuia } from "@/lib/guias/leads";
 import type { GiftUtm } from "@/app/presentes/presente-publico";
 import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
@@ -91,7 +91,7 @@ export async function GuiaComCadastro({
             promessa={guia.promessa}
             giftSlug={giftSlug}
             utmContent={utm.content}
-            perfis={PERFIS.map((p) => ({ id: p.id, label: p.label }))}
+            perfis={guia.perfis.map((p) => ({ id: p.id, label: p.label }))}
           />
         </div>
       )}
