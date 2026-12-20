@@ -33,6 +33,7 @@ Um guia é ligado a um slug de presente. Começa com um:
 |---|---|---|---|
 | `vidia01` | `edicao-com-ia` | `content/guias/edicao-com-ia/` | Guia da Edição com IA |
 | `segredos01` | `segredos-do-claude` | `content/guias/segredos-do-claude/` | Segredos do Claude |
+| `caverna01` | `modo-caverna-2027` | `content/guias/modo-caverna-2027/` | Guia do Modo Caverna com o Claude |
 
 Arquivos do guia: `index.html` (leitura, responsivo) e `guia.pdf` (download).
 A capa borrada atrás da pop-up é pública: `public/guias/<guia>-capa.jpg`.
@@ -52,6 +53,10 @@ vale um perfil da lista daquele guia. Valores possíveis na coluna:
   `empresa` — Tenho empresa · `criador` — Crio conteúdo pro meu perfil ·
   `nenhuma` — Nenhuma das opções.
 - Segredos do Claude (20/12): `freela` — Quero vender sistemas pra empresas ·
+  `empresa` — Tenho empresa · `dev` — Já trabalho com tecnologia ·
+  `nenhuma` — Nenhuma das opções.
+
+- Modo Caverna (20/12): `freela` — Quero ganhar dinheiro com IA em 2027 ·
   `empresa` — Tenho empresa · `dev` — Já trabalho com tecnologia ·
   `nenhuma` — Nenhuma das opções.
 
@@ -94,6 +99,17 @@ R$ 97 à vista", botão "Quero o CRM que vende", levando à página de vendas
 `utm_campaign=segredos01` e `utm_content=crm-barra` (os 3 botões de dentro do
 guia usam `crm-inicio`, `crm-meio` e `crm-fim`).
 
+### 4c. Guia do Modo Caverna com o Claude (Roberto, 20/12)
+
+Terceiro guia: "90 dias pra aprender a criar e vender qualquer coisa usando IA
+em 2027" (19 páginas). Endereço próprio `/guia-modo-caverna-2027` e presente
+`caverna01`. Barra fixa: Builders Club Pro, "12x R$ 30,18 ou R$ 297 à vista · 1
+ano de acesso" (Roberto confirmou o "1 ano", 20/12), botão "Quero entrar no Pro"
+(`utm_source=builders&utm_medium=guia&utm_campaign=caverna01&utm_content=pro-barra`).
+O link grátis (primeiro módulo) fica dentro do guia. Os 3 botões do CRM de dentro
+do guia levam a `crmquevende.devemdobro.com` com `utm_source=organico`. O guia
+**não** cita o resultado do Desafio 45 dias (Roberto, 20/12: R$ 5.000 é pouco).
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -114,4 +130,6 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
 - [ ] Um perfil de outro guia (ex.: `criador` no Segredos do Claude) é recusado
+- [ ] `/guia-modo-caverna-2027` e `/presentes/caverna01` abrem o Guia do Modo Caverna com os perfis dele
+- [ ] A barra do Modo Caverna leva ao checkout do Pro com `utm_campaign=caverna01`
 - [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com com os UTMs de orgânico
