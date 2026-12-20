@@ -88,8 +88,9 @@ conta nos dois.
 Segundo guia, no mesmo molde. Endereço próprio `/guia-segredos-do-claude`
 (visita com `gift_slug` = `guia-segredos-do-claude`) e presente `segredos01`
 para os links da DM. Barra fixa: CRM que vende, "De R$ 147 por 12x R$ 9,86 ou
-R$ 97 à vista", botão "Quero o CRM que vende", checkout da oferta de R$ 97 da
-Hubla com `utm_source=organico`, `utm_medium=guia-segredos-do-claude`,
+R$ 97 à vista", botão "Quero o CRM que vende", levando à página de vendas
+`crmquevende.devemdobro.com` (Roberto, 20/12; checkout de R$ 97 da Hubla) com
+`utm_source=organico`, `utm_medium=guia-segredos-do-claude`,
 `utm_campaign=segredos01` e `utm_content=crm-barra` (os 3 botões de dentro do
 guia usam `crm-inicio`, `crm-meio` e `crm-fim`).
 
@@ -113,4 +114,4 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
 - [ ] Um perfil de outro guia (ex.: `criador` no Segredos do Claude) é recusado
-- [ ] A barra do Segredos do Claude leva à oferta de R$ 97 com os UTMs de orgânico
+- [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com com os UTMs de orgânico
