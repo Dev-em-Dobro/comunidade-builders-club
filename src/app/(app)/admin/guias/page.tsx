@@ -41,7 +41,7 @@ export default async function AdminGuiasPage() {
                 <ul className="mt-1 text-sm">
                   {perfis.map((p) => (
                     <li key={p.perfil}>
-                      {labelPerfil(p.perfil)}: <strong>{p._count._all}</strong>
+                      {labelPerfil(p.perfil, g.slug)}: <strong>{p._count._all}</strong>
                     </li>
                   ))}
                 </ul>
@@ -82,7 +82,7 @@ export default async function AdminGuiasPage() {
                     +{l.telefone}
                   </a>
                 </td>
-                <td className="py-2 pr-3">{labelPerfil(l.perfil)}</td>
+                <td className="py-2 pr-3">{labelPerfil(l.perfil, l.guia)}</td>
                 <td className="py-2 pr-3">{l.utmContent ?? "—"}</td>
               </tr>
             ))}

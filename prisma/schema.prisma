@@ -865,7 +865,7 @@ model GuiaLead {
   nome       String
   /// Só dígitos, com 55 na frente.
   telefone   String
-  /// `freela` | `empresa` | `criador` (src/lib/guias/catalogo.ts)
+  /// `freela` | `empresa` | `criador` | `dev` | `nenhuma` (PERFIL_IDS em src/lib/guias/catalogo.ts)
   perfil     String
   userAgent  String?  @map("user_agent")
   createdAt  DateTime @default(now()) @map("created_at")
