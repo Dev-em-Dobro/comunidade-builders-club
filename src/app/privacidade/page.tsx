@@ -75,6 +75,13 @@ export default function PrivacidadePage() {
             referrer, <strong>sem IP</strong>), só para medir o funil da
             divulgação.
           </li>
+          <li>
+            <strong className="font-medium text-foreground">
+              Cadastro nos guias gratuitos (F162):
+            </strong>{" "}
+            nome, WhatsApp e e-mail, o post de origem e a data do aceite.
+            Esse cadastro não cria conta no Club.
+          </li>
         </ul>
       </section>
 
@@ -93,6 +100,12 @@ export default function PrivacidadePage() {
             comentário ou te menciona (no máximo um e-mail a cada 2 horas
             por post; reações não geram e-mail). Você desliga em
             Configurações ou no link do próprio e-mail;
+          </li>
+          <li>
+            para quem pediu um guia gratuito e marcou o aceite: enviar
+            materiais, conteúdos e ofertas da Dev em Dobro por e-mail e
+            WhatsApp (base: consentimento, art. 7º, I). Você cancela quando
+            quiser respondendo à mensagem ou pelo contato abaixo;
           </li>
           <li>gerenciar quem tem acesso (allowlist / Hubla / admin);</li>
           <li>segurança, prevenção a abuso e suporte;</li>

@@ -2,8 +2,8 @@
  * F162 — guias com cadastro. Sem Prisma e sem Next: dá para testar puro.
  *
  * Um guia é ligado ao slug de um presente. Quando o slug está aqui, a página
- * do presente vira a página do guia: pop-up de cadastro (nome, telefone,
- * perfil) e depois a leitura, sem conta no Club.
+ * do presente vira a página do guia: pop-up de cadastro (nome, WhatsApp,
+ * e-mail e consentimento) e depois a leitura, sem conta no Club.
  */
 import { z } from "zod";
 
@@ -19,7 +19,10 @@ export type Guia = {
   rota: string;
   /** Barra fixa embaixo do guia, levando ao produto pago. */
   cta: { produto: string; detalhe?: string; botao: string; href: string };
-  /** Opções do "você é" da pop-up, próprias de cada guia. */
+  /**
+   * Opções do antigo "você é" (a pop-up deixou de perguntar em 21/12). Ficam
+   * só para mostrar o perfil dos cadastros antigos no admin e no CSV.
+   */
   perfis: readonly { id: PerfilId; label: string }[];
 };
 
@@ -69,9 +72,9 @@ export const GUIAS: Record<string, Guia> = {
   },
   "segredos-do-claude": {
     slug: "segredos-do-claude",
-    titulo: "Segredos do Claude",
+    titulo: "Guia Segredos do Claude",
     promessa:
-      "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por até R$ 5.000 pras empresas.",
+      "Preencha seus dados para ter acesso gratuito ao guia de como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por até R$ 5.000 pras empresas.",
     capa: "/guias/segredos-do-claude-capa.jpg",
     rota: "guia-segredos-do-claude",
     cta: {
@@ -115,8 +118,9 @@ export function guiaPorSlug(slug: string): Guia | null {
   return GUIAS[slug] ?? null;
 }
 
-/** Nome do perfil como o guia mostrou na pop-up. */
-export function labelPerfil(id: string, guia?: string): string {
+/** Nome do perfil como o guia mostrou na pop-up ("—" se não houve pergunta). */
+export function labelPerfil(id: string | null, guia?: string): string {
+  if (!id) return "—";
   const lista = (guia ? GUIAS[guia]?.perfis : undefined) ?? PERFIS;
   return lista.find((p) => p.id === id)?.label ?? id;
 }
@@ -153,8 +157,7 @@ export function normalizarTelefone(raw: string): string | null {
   return `55${d}`;
 }
 
-export const cadastroGuiaSchema = z
-  .object({
+export const cadastroGuiaSchema = z.object({
   guia: z.string().refine((s) => s in GUIAS, "Guia inválido"),
   giftSlug: z.string().min(1).max(80),
   utmContent: z.string().max(80).nullable(),
@@ -176,13 +179,16 @@ export const cadastroGuiaSchema = z
       }
       return n;
     }),
-  perfil: z.enum(PERFIL_IDS, {
-    errorMap: () => ({ message: "Escolhe uma opção" }),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(120, "E-mail muito longo")
+    .email("Confere o e-mail, ex.: voce@gmail.com"),
+  /** Consentimento da pop-up (F162 4e): obrigatório. */
+  aceite: z.literal(true, {
+    errorMap: () => ({ message: "Marque a caixa pra receber o guia" }),
   }),
-  })
-  .refine((d) => GUIAS[d.guia]?.perfis.some((p) => p.id === d.perfil) ?? false, {
-    message: "Escolhe uma opção",
-    path: ["perfil"],
-  });
+});
 
 export type CadastroGuia = z.infer<typeof cadastroGuiaSchema>;

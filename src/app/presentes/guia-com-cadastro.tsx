@@ -98,7 +98,6 @@ export async function GuiaComCadastro({
             promessa={guia.promessa}
             giftSlug={giftSlug}
             utmContent={utm.content}
-            perfis={guia.perfis.map((p) => ({ id: p.id, label: p.label }))}
           />
         </div>
       )}
