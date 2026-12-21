@@ -152,10 +152,13 @@ export function GiftSignupForm({
         );
         return;
       }
+      // Sessão já criada pelo código. Se gravar o nome falhar (cookie novo
+      // ainda não foi no navegador do Instagram), segue pro destino em vez de
+      // mostrar erro com a conta já criada (F162, 21/12).
       const result = await completarCadastroPresenteAction(
         pedirNome ? { firstName, lastName } : {},
-      );
-      if (result.alreadyHadAccount) {
+      ).catch(() => null);
+      if (result?.alreadyHadAccount) {
         setAlreadyHadAccount(true);
         window.setTimeout(() => router.refresh(), 2200);
         return;
