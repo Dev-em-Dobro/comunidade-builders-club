@@ -2,6 +2,7 @@ import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
 import { cookieDoGuia, type Guia } from "@/lib/guias/catalogo";
 import { leadLiberaGuia } from "@/lib/guias/leads";
+import { isAdminLogado } from "@/lib/membership/require-member";
 import type { GiftUtm } from "@/app/presentes/presente-publico";
 import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
 
@@ -9,6 +10,9 @@ import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
  * F162 — presente que é um guia com cadastro. Página sozinha: sem menu, sem
  * conta e sem link interno do Club. Antes do cadastro, a capa borrada com a
  * pop-up; depois, o guia em tela cheia e o botão do PDF.
+ *
+ * Admin logado no Club lê direto, sem pop-up e sem virar lead, e a visita dele
+ * não entra em `gift_visit` (para não inflar as aberturas).
  */
 export async function GuiaComCadastro({
   guia,
@@ -19,19 +23,22 @@ export async function GuiaComCadastro({
   giftSlug: string;
   utm: GiftUtm;
 }) {
+  const admin = await isAdminLogado();
   const h = await headers();
-  await recordGiftVisit({
-    giftSlug,
-    userAgent: h.get("user-agent"),
-    referrer: h.get("referer"),
-    utmSource: utm.source,
-    utmMedium: utm.medium,
-    utmCampaign: utm.campaign,
-    utmContent: utm.content,
-  });
+  if (!admin) {
+    await recordGiftVisit({
+      giftSlug,
+      userAgent: h.get("user-agent"),
+      referrer: h.get("referer"),
+      utmSource: utm.source,
+      utmMedium: utm.medium,
+      utmCampaign: utm.campaign,
+      utmContent: utm.content,
+    });
+  }
 
   const leadId = (await cookies()).get(cookieDoGuia(guia.slug))?.value;
-  const liberado = await leadLiberaGuia(leadId, guia.slug);
+  const liberado = admin || (await leadLiberaGuia(leadId, guia.slug));
 
   return (
     <div className="flex h-dvh flex-col bg-[#050807] text-[#ECEFEE]">
