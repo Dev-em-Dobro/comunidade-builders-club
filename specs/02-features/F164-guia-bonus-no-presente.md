@@ -76,3 +76,17 @@ A pop-up das aulas (F078) não muda.
 - [ ] Membro logado vê "Abrir o guia" e o guia abre sem pop-up
 - [ ] Presentes sem bônus continuam iguais (promessa, cadastro levando à primeira aula)
 - [ ] `/presentes/treino/segredo04` grava a visita do presente com `utm_content=segredo04`
+
+## Pop-up do presente com guia de bônus (Roberto, 21/12)
+
+No presente anônimo, a pop-up da F078 ("Aulas liberadas") competia com o card
+do guia e levava o cadastro para a primeira aula. Quando o presente tem guia de
+bônus, a mesma pop-up (mesmo momento, mesmo "Agora não", mesmo formulário com
+código) passa a oferecer o guia:
+
+- capa do guia, "Bônus grátis", título **Pegue grátis o guia <título>** e a
+  promessa do card do bônus;
+- formulário "Quero o guia"; depois do código, vai direto ao guia
+  (`hrefGuiaBonus`, com a origem do presente).
+
+Presente sem guia de bônus: a pop-up da F078 continua igual.
