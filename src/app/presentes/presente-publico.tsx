@@ -290,6 +290,16 @@ export async function PresentePublico({
           totalAulas={aulasGratuitas}
           giftSlug={gift.slug ?? slug}
           giftTitle={title}
+          guiaBonus={
+            guiaBonus && guiaBonusHref
+              ? {
+                  titulo: guiaBonus.titulo,
+                  promessa: guiaBonus.promessa,
+                  capa: guiaBonus.capa,
+                  href: guiaBonusHref,
+                }
+              : null
+          }
         />
       ) : (
         <PresentePosCadastroPopup />
