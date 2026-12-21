@@ -115,6 +115,7 @@ export async function GuiaComCadastro({
           />
           <GuiaCadastroPopup
             guia={guia.slug}
+            tituloGuia={guia.titulo}
             giftSlug={giftSlug}
             utmContent={utm.content}
           />

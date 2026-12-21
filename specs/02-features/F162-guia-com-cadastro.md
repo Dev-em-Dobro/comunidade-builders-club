@@ -169,9 +169,14 @@ até R$ 5.000 pras empresas."
 Substitui o título, a frase e os campos do 4e, **iguais nos 3 guias** (o
 título e a promessa de cada guia não aparecem mais na pop-up):
 
-- Título: **Cadastre-se para liberar o acesso**
-- Frase: "Conteúdo gratuito pra te ensinar a construir e vender soluções com
-  IA, mesmo sem saber programar."
+- No topo, a marca: quadrado verde-água com "B" e "Builders Club" (Roberto,
+  21/12; não há arquivo de logo no repo).
+- Título: **Crie sua conta grátis para liberar o acesso**
+- Texto (Roberto, 21/12): "Você solicitou o **<título do guia>**. Para ter
+  acesso a ele, acesse a comunidade Builders Club." Embaixo, caixa verde-água:
+  "**Na comunidade** você acompanha as maiores atualizações de IA do mercado e
+  como a gente aplica IA nas nossas próprias empresas pra faturar mais de 5
+  dígitos por mês, sem programação." Depois, "Preencha seus dados abaixo."
 - Campos, todos obrigatórios e com asterisco vermelho:
   - **Digite seu nome \*** (exemplo "Ex.: João Silva")
   - **Digite seu melhor e-mail \*** (exemplo "Ex.: joao.silva@email.com")
@@ -184,11 +189,9 @@ título e a promessa de cada guia não aparecem mais na pop-up):
     profissão · `migrar` — Quero migrar para a área de tecnologia. Só esses
     valores são aceitos; grava em `guia_lead.perfil`. As listas antigas por
     guia ficam só para dar nome aos cadastros anteriores.
-- Caixa de destaque verde-água logo abaixo da frase (Roberto, 21/12): "**Na
-  comunidade** você acompanha as maiores atualizações de IA do mercado e vê
-  como a gente aplica IA na nossa própria empresa pra faturar mais de 5
-  dígitos por mês." A mesma caixa aparece na janela "Pegar os outros
-  presentes" (4g).
+- Caixa "**Na comunidade** você acompanha as maiores atualizações de IA do
+  mercado e vê como a gente aplica IA na nossa própria empresa pra faturar
+  mais de 5 dígitos por mês." só na janela "Pegar os outros presentes" (4g).
 - O checkbox de consentimento do 4e, igual.
 - Botão **LIBERAR AGORA**.
 
