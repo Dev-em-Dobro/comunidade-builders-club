@@ -86,18 +86,22 @@ export function GuiaCadastroPopup({
         className="w-full max-w-md rounded-t-2xl border border-[#1F2B29] bg-[#0E1514] p-5 shadow-2xl md:rounded-2xl sm:p-7"
       >
         <div className="flex items-center gap-2.5">
-          <span
-            aria-hidden
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2DD4BF] font-[family-name:var(--font-outfit)] text-lg font-extrabold text-[#04211E]"
-          >
-            B
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/guias/builders-club-logo.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-lg"
+          />
           <span className="font-[family-name:var(--font-outfit)] text-xl font-bold tracking-tight">
             Builders Club
           </span>
         </div>
         <h1 id="guia-titulo" className="mt-4 text-2xl font-bold leading-tight sm:text-[28px]">
-          Crie sua conta grátis para liberar o acesso
+          Crie sua conta grátis
+          <br />
+          para liberar o acesso
         </h1>
         <p className="mt-2 text-sm leading-snug text-[#A3AEAC] sm:text-[15px] sm:leading-relaxed">
           Você solicitou o <strong className="text-[#ECEFEE]">{tituloGuia}</strong>. Para ter
