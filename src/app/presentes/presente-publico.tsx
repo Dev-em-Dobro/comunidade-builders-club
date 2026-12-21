@@ -21,6 +21,8 @@ import { PresenteAulaPopup } from "@/app/presentes/presente-aula-popup";
 import { PresentePosCadastroPopup } from "@/components/presente-pos-cadastro-popup";
 import { contarAulasGratuitas } from "@/lib/aulas";
 import { AULA_ABERTURA_HREF } from "@/lib/presentes/popup-aula";
+import { guiaBonusDoPresente, hrefGuiaBonus } from "@/lib/guias/catalogo";
+import { PresenteGuiaBonus } from "@/app/presentes/presente-guia-bonus";
 
 /** Âncora do CTA "Criar conta grátis" do bloco de promessa (F063). */
 const FORM_ANCHOR_ID = "criar-conta";
@@ -130,6 +132,14 @@ export async function PresentePublico({
    */
   const showBody = link ? link.showBody : gift.body.trim().length > 0;
 
+  /**
+   * F164 — presente com guia de bônus: card no fim da leitura e o cadastro
+   * do rodapé leva ao guia em vez da primeira aula.
+   */
+  const giftSlug = gift.slug ?? slug;
+  const guiaBonus = guiaBonusDoPresente(giftSlug);
+  const guiaBonusHref = guiaBonus ? hrefGuiaBonus(guiaBonus, giftSlug) : null;
+
   return (
     <div className="relative min-h-dvh">
       <div className="relative px-4 py-10">
@@ -218,7 +228,17 @@ export async function PresentePublico({
          * F063 — a promessa fecha a leitura e abre a oferta. Depois do
          * <article>, antes do formulário; some para quem já é pago.
          */}
-        {!isPaid ? (
+        {guiaBonus && guiaBonusHref ? (
+          <PresenteGuiaBonus
+            guia={guiaBonus}
+            href={guiaBonusHref}
+            variante={user ? "membro" : "anonima"}
+            formAnchorId={FORM_ANCHOR_ID}
+          />
+        ) : null}
+
+        {/* F164 — com bônus, o anônimo já tem o "criar conta" no card acima. */}
+        {!isPaid && !(guiaBonus && !user) ? (
           <PresentePromessa
             variante={user ? "free" : "anonima"}
             formAnchorId={FORM_ANCHOR_ID}
@@ -229,7 +249,14 @@ export async function PresentePublico({
           <div id={FORM_ANCHOR_ID} className="mx-auto mt-8 w-full max-w-xl">
             {/* F083 — mesmo destino da pop-up: primeira aula, não Boas-vindas. */}
             <GiftSignupForm
-              redirectTo={AULA_ABERTURA_HREF}
+              redirectTo={guiaBonusHref ?? AULA_ABERTURA_HREF}
+              {...(guiaBonus
+                ? {
+                    headline: `Crie sua conta grátis e receba o guia ${guiaBonus.titulo}`,
+                    subhead:
+                      "Depois do código no seu e-mail, o guia abre na hora. E a conta fica: você entra na comunidade e vê quem está fechando cliente.",
+                  }
+                : {})}
               giftSlug={gift.slug ?? slug}
               giftTitle={title}
             />

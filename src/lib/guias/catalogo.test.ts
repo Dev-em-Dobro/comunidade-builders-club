@@ -5,11 +5,14 @@ import {
   cookieDoGuia,
   digitosWhatsapp,
   formatarWhatsapp,
+  guiaBonusDoPresente,
   guiaDoPresente,
+  hrefGuiaBonus,
   isArquivoGuia,
   labelPerfil,
   normalizarTelefone,
 } from "./catalogo";
+import { safeCallbackPath } from "../security/urls";
 
 test("F162 — vidia01 abre o Guia da Edição com IA", () => {
   assert.equal(guiaDoPresente("vidia01")?.slug, "edicao-com-ia");
@@ -125,4 +128,24 @@ test("F162 4f — WhatsApp mostra +55 DDD número, sem parênteses", () => {
   assert.equal(digitosWhatsapp("5551983548727"), "51983548727");
   assert.equal(digitosWhatsapp("(51) 98354-8727"), "51983548727");
   assert.equal(digitosWhatsapp("55983548727"), "55983548727");
+});
+
+test("F164 — o presente treino traz o Segredos do Claude de bônus", () => {
+  assert.equal(guiaBonusDoPresente("treino")?.slug, "segredos-do-claude");
+  assert.equal(guiaBonusDoPresente("TREINO")?.slug, "segredos-do-claude");
+  assert.equal(guiaBonusDoPresente("setup"), null);
+  assert.equal(guiaBonusDoPresente(null), null);
+  // Bônus não transforma o presente em guia com cadastro.
+  assert.equal(guiaDoPresente("treino"), null);
+});
+
+test("F164 — link do bônus marca a origem e passa no callback do cadastro", () => {
+  const guia = guiaBonusDoPresente("treino")!;
+  const href = hrefGuiaBonus(guia, "treino");
+  assert.equal(
+    href,
+    "/guia-segredos-do-claude?utm_source=builders&utm_medium=presente&utm_campaign=treino&utm_content=bonus-treino",
+  );
+  // O cadastro do presente usa o link como callbackURL do Better Auth.
+  assert.equal(safeCallbackPath(href), href);
 });
