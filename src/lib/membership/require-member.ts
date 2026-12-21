@@ -92,6 +92,20 @@ export async function isAdminLogado(): Promise<boolean> {
 }
 
 /**
+ * F162 4g — quem está logado no Club e com quais poderes, sem lançar erro.
+ * `null` = visitante (sem sessão, ou conta pendente/revogada).
+ */
+export async function membroLogado(): Promise<{ admin: boolean } | null> {
+  try {
+    const m = await requireActiveMember();
+    return { admin: m.membership.role === "admin" };
+  } catch (e) {
+    if (e instanceof AuthError || e instanceof ForbiddenError) return null;
+    throw e;
+  }
+}
+
+/**
  * F128 — ação do servidor aberta ao gratuito, mas fechada para conta restrita
  * (publicar, comentar, menções, notificações).
  */

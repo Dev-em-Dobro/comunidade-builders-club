@@ -22,6 +22,19 @@ export async function criarLeadGuia(
   return lead.id;
 }
 
+/** F162 4g — nome e e-mail do cadastro, para entrar na comunidade sem redigitar. */
+export async function dadosLeadGuia(
+  leadId: string | undefined,
+  guia: string,
+): Promise<{ nome: string; email: string | null } | null> {
+  if (!leadId || leadId.length > 40) return null;
+  const lead = await prisma.guiaLead.findUnique({
+    where: { id: leadId },
+    select: { guia: true, nome: true, email: true },
+  });
+  return lead?.guia === guia ? { nome: lead.nome, email: lead.email } : null;
+}
+
 /** O cookie só abre o guia se aponta para um cadastro desse guia. */
 export async function leadLiberaGuia(
   leadId: string | undefined,
