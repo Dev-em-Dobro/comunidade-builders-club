@@ -110,6 +110,15 @@ O link grátis (primeiro módulo) fica dentro do guia. Os 3 botões do CRM de de
 do guia levam a `crmquevende.devemdobro.com` com `utm_source=organico`. O guia
 **não** cita o resultado do Desafio 45 dias (Roberto, 20/12: R$ 5.000 é pouco).
 
+### 4d. Admin lê sem pop-up (Roberto, 21/12)
+
+Admin logado no Club (`membership.role = admin`) abre qualquer guia direto,
+sem pop-up, nas mesmas URLs (com ou sem UTM, ex.
+`/guia-segredos-do-claude?utm_source=...`). Não vira lead, não grava cookie e a
+visita dele **não** entra em `gift_visit`, para não inflar as aberturas.
+`/api/guias/<guia>/*` também libera para admin. Visitante sem sessão, ou logado
+sem papel admin, continua vendo a pop-up.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -133,3 +142,5 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] `/guia-modo-caverna-2027` e `/presentes/caverna01` abrem o Guia do Modo Caverna com os perfis dele
 - [ ] A barra do Modo Caverna leva ao checkout do Pro com `utm_campaign=caverna01`
 - [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com com os UTMs de orgânico
+- [ ] Admin logado abre `/guia-segredos-do-claude?utm_source=...` sem pop-up e sem linha nova em `gift_visit`
+- [ ] Visitante anônimo e membro não admin continuam vendo a pop-up
