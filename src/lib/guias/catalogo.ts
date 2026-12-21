@@ -173,7 +173,7 @@ export const cadastroGuiaSchema = z.object({
       if (!n) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Telefone com DDD, ex.: (11) 91234-5678",
+          message: "Só números, com DDD. Ex.: 11912345678",
         });
         return z.NEVER;
       }

@@ -36,7 +36,7 @@ export function GuiaCadastroPopup({
     const locais: Erros = {};
     if (nome.trim().length < 2) locais.nome = "Escreva seu nome";
     if (telefone.replace(/\D/g, "").length < 10)
-      locais.telefone = "Telefone com DDD, ex.: (11) 91234-5678";
+      locais.telefone = "Só números, com DDD. Ex.: 11912345678";
     if (!/^\S+@\S+\.\S+$/.test(email.trim()))
       locais.email = "Confere o e-mail, ex.: voce@gmail.com";
     if (!aceite) locais.aceite = "Marque a caixa pra receber o guia";
@@ -89,11 +89,11 @@ export function GuiaCadastroPopup({
             <input
               className={campo}
               value={telefone}
-              onChange={(e) => setTelefone(e.target.value)}
-              inputMode="tel"
+              onChange={(e) => setTelefone(e.target.value.replace(/\D/g, "").slice(0, 13))}
+              inputMode="numeric"
               autoComplete="tel-national"
-              placeholder="(11) 91234-5678"
-              maxLength={20}
+              placeholder="11912345678"
+              maxLength={13}
             />
             {erros.telefone ? (
               <span className="mt-1 block text-sm text-red-400">{erros.telefone}</span>
