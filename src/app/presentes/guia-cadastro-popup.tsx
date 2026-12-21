@@ -89,6 +89,11 @@ export function GuiaCadastroPopup({
           Conteúdo gratuito pra te ensinar a construir e vender soluções com IA, mesmo sem saber
           programar.
         </p>
+        <p className="mt-3 rounded-xl border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-4 py-3 text-sm leading-snug text-[#C9D1CF]">
+          <strong className="text-[#2DD4BF]">Na comunidade</strong> você acompanha as maiores
+          atualizações de IA do mercado e vê como a gente aplica IA na nossa própria empresa pra
+          faturar mais de 5 dígitos por mês.
+        </p>
 
         <form onSubmit={enviar} noValidate className="mt-4 space-y-3">
           <label className="block text-sm font-medium">

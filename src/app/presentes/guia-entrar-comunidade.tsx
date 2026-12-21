@@ -94,7 +94,12 @@ export function GuiaEntrarComunidade({ nome, email }: { nome: string; email: str
             <h2 id="entrar-titulo" className="text-xl font-bold leading-tight">
               Sua conta grátis no Builders Club
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#A3AEAC]">
+            <p className="mt-3 rounded-xl border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-4 py-3 text-sm leading-snug text-[#C9D1CF]">
+              <strong className="text-[#2DD4BF]">Na comunidade</strong> você acompanha as maiores
+              atualizações de IA do mercado e vê como a gente aplica IA na nossa própria empresa pra
+              faturar mais de 5 dígitos por mês.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[#A3AEAC]">
               {enviado ? (
                 <>
                   Enviamos um código de 6 dígitos para{" "}

@@ -184,6 +184,11 @@ título e a promessa de cada guia não aparecem mais na pop-up):
     profissão · `migrar` — Quero migrar para a área de tecnologia. Só esses
     valores são aceitos; grava em `guia_lead.perfil`. As listas antigas por
     guia ficam só para dar nome aos cadastros anteriores.
+- Caixa de destaque verde-água logo abaixo da frase (Roberto, 21/12): "**Na
+  comunidade** você acompanha as maiores atualizações de IA do mercado e vê
+  como a gente aplica IA na nossa própria empresa pra faturar mais de 5
+  dígitos por mês." A mesma caixa aparece na janela "Pegar os outros
+  presentes" (4g).
 - O checkbox de consentimento do 4e, igual.
 - Botão **LIBERAR AGORA**.
 
