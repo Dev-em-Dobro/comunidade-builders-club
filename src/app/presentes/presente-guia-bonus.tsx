@@ -1,0 +1,59 @@
+import type { Guia } from "@/lib/guias/catalogo";
+
+/**
+ * F164 — card do guia bônus no fim de um presente comum.
+ *
+ * O presente entrega o que o post prometeu; o card oferece um segundo
+ * material, o guia, para quem cria a conta grátis no Club. Fica depois do
+ * <article> (F063: nada de oferta antes do conteúdo) e, para o anônimo,
+ * ocupa o lugar do bloco da promessa, que também pedia "Criar conta grátis".
+ *
+ *   anônimo → "Criar conta e pegar o guia" (âncora do formulário, que leva
+ *             direto ao guia depois do código)
+ *   membro  → "Abrir o guia" (membro logado lê o guia sem pop-up, F162 4g)
+ */
+export function PresenteGuiaBonus({
+  guia,
+  href,
+  variante,
+  formAnchorId,
+}: {
+  guia: Guia;
+  href: string;
+  variante: "anonima" | "membro";
+  formAnchorId: string;
+}) {
+  return (
+    <aside className="mt-12 overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-accent/[0.12] to-accent/[0.04]">
+      <div className="flex flex-col sm:flex-row">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={guia.capa}
+          alt={`Capa do guia ${guia.titulo}`}
+          className="h-40 w-full object-cover object-top sm:h-auto sm:w-44 sm:shrink-0"
+        />
+        <div className="min-w-0 px-5 py-5 sm:px-6 sm:py-6">
+          <p className="flex items-center gap-2 font-[family-name:var(--font-outfit)] text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+            <span aria-hidden className="inline-block size-1.5 rounded-full bg-accent" />
+            Bônus grátis
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-outfit)] text-xl font-bold leading-snug tracking-tight sm:text-2xl">
+            Leve também o guia {guia.titulo}
+          </h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">{guia.promessa}</p>
+          <p className="mt-3 text-sm font-medium">
+            {variante === "anonima"
+              ? "Crie sua conta grátis no Builders Club e o guia abre na hora."
+              : "Você já tem conta no Builders Club: o guia é seu."}
+          </p>
+          <a
+            href={variante === "anonima" ? `#${formAnchorId}` : href}
+            className="btn-primary mt-4 sm:w-auto"
+          >
+            {variante === "anonima" ? "Criar conta e pegar o guia" : "Abrir o guia"}
+          </a>
+        </div>
+      </div>
+    </aside>
+  );
+}

@@ -1,0 +1,71 @@
+# F164 — Guia bônus dentro de um presente
+
+## Status
+Em implementação — 2026-12-21
+
+Depende de: [F059](F059-presentes-publicos-atribuicao.md) (presente público),
+[F063](F063-funil-presente-conta-free.md) (promessa e cadastro no fim do presente),
+[F162](F162-guia-com-cadastro.md) (guias; 4g: membro logado lê o guia sem
+pop-up).
+
+## Contexto
+
+Pedido do Roberto em 2026-12-21, no carrossel do treino (palavra SEGREDO04,
+"O Claude agora dá nota pra cada repetição num vídeo de academia"). O post
+promete **os 7 prompts prontos pra colar**, que já estão no presente
+`treino`. Ele quer que, **dentro desse presente**, um card ofereça também o
+guia **Segredos do Claude** para quem criar a conta grátis na comunidade.
+
+O presente continua sendo o presente (leitura pública, sem cadastro). O guia é
+um bônus, não troca a página pelo guia com cadastro da F162.
+
+## Regra
+
+### 1. Catálogo de bônus (`src/lib/guias/catalogo.ts`)
+
+`guiaBonusDoPresente(slug)` liga o slug de um presente comum a um guia da
+F162:
+
+| Presente | Guia bônus |
+|---|---|
+| `treino` | `segredos-do-claude` |
+
+Presente com bônus **não** entra em `guiaDoPresente`: `/presentes/treino`
+continua mostrando o presente.
+
+### 2. O card
+
+Depois do `<article>` (nunca antes do conteúdo, F063), um card com a capa do
+guia, o selo "Bônus grátis", o título "Leve também o guia <título>" e a
+promessa do guia.
+
+- **Anônimo:** "Crie sua conta grátis no Builders Club e o guia abre na hora."
+  Botão **Criar conta e pegar o guia**, âncora do formulário do rodapé. O
+  bloco da promessa (F063) não aparece para ele nesse presente, porque também
+  pedia "Criar conta grátis".
+- **Membro logado** (Free ou pago): "Você já tem conta no Builders Club: o
+  guia é seu." Botão **Abrir o guia**. Para membro Free, a promessa compacta
+  da F063 continua embaixo.
+
+### 3. Cadastro leva ao guia
+
+O formulário do rodapé desse presente troca o título para "Crie sua conta
+grátis e receba o guia <título>" e, depois do código (conta **nova**), leva
+para o guia em vez da primeira aula. Quem já tinha conta entra nela e a
+página recarrega com o botão "Abrir o guia".
+
+Link do guia:
+`/<rota do guia>?utm_source=builders&utm_medium=presente&utm_campaign=<presente>&utm_content=bonus-<presente>`,
+para a visita do guia em `gift_visit` mostrar que veio do bônus. A conta
+continua atribuída ao presente (cookie de origem F059, first-touch).
+
+A pop-up das aulas (F078) não muda.
+
+## Critérios
+
+- [ ] `/presentes/treino` mostra o presente inteiro e, depois dele, o card do Segredos do Claude
+- [ ] Anônimo vê "Criar conta e pegar o guia" e o botão desce até o formulário; o bloco "Isto é uma amostra do que a gente faz" não aparece
+- [ ] Conta nova criada pelo formulário do rodapé abre `/guia-segredos-do-claude?...utm_content=bonus-treino` sem pop-up do guia
+- [ ] Membro logado vê "Abrir o guia" e o guia abre sem pop-up
+- [ ] Presentes sem bônus continuam iguais (promessa, cadastro levando à primeira aula)
+- [ ] `/presentes/treino/segredo04` grava a visita do presente com `utm_content=segredo04`

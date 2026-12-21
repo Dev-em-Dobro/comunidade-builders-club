@@ -134,6 +134,35 @@ export function guiaDoPresente(giftSlug: string): Guia | null {
   return g ? GUIAS[g] ?? null : null;
 }
 
+/**
+ * F164 — guia que vem de BÔNUS dentro de um presente comum (o presente
+ * continua sendo o presente; o guia aparece num card no fim da leitura e
+ * abre para quem cria a conta grátis no Club).
+ */
+const GUIA_BONUS_DO_PRESENTE: Record<string, string> = {
+  treino: "segredos-do-claude",
+};
+
+export function guiaBonusDoPresente(giftSlug: string | null | undefined): Guia | null {
+  const g = giftSlug ? GUIA_BONUS_DO_PRESENTE[giftSlug.trim().toLowerCase()] : undefined;
+  return g ? GUIAS[g] ?? null : null;
+}
+
+/**
+ * F164 — link do guia bônus, com a origem marcada: a visita entra em
+ * `gift_visit` do guia com `utm_content=bonus-<presente>`.
+ */
+export function hrefGuiaBonus(guia: Guia, giftSlug: string): string {
+  const origem = giftSlug.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+  const qs = new URLSearchParams({
+    utm_source: "builders",
+    utm_medium: "presente",
+    utm_campaign: origem,
+    utm_content: `bonus-${origem}`,
+  });
+  return `/${guia.rota}?${qs.toString()}`;
+}
+
 export function guiaPorSlug(slug: string): Guia | null {
   return GUIAS[slug] ?? null;
 }
