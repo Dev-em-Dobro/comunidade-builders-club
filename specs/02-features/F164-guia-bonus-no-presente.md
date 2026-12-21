@@ -40,8 +40,11 @@ O mesmo card aparece **duas vezes**: no topo, antes do título do presente
 depois do `<article>` (Roberto, 21/12, depois de ver a página no ar). O do topo
 é exceção à F063 (oferta nunca antes do conteúdo): é um bônus grátis, não
 venda. O card tem a capa do
-guia, o selo "Bônus grátis", o título "Leve também o guia <título>" e a
-promessa do guia.
+guia, o selo "Bônus grátis", o título "Leve também o guia Segredos do
+Claude" e a frase "Como usar o Claude pra criar sistemas sem saber programar,
+e vender um CRM por R$ 5.000 ou mais para as empresas." (Roberto, 21/12). O
+título e a frase são do card, guardados no mapa do bônus: o `titulo` e a
+`promessa` do catálogo de guias são os da pop-up (F162 4f) e não servem aqui.
 
 - **Anônimo:** "Crie sua conta grátis no Builders Club e o guia abre na hora."
   Botão **Criar conta e pegar o guia**, âncora do formulário do rodapé. O

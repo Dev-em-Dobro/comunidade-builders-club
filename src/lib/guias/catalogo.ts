@@ -139,13 +139,25 @@ export function guiaDoPresente(giftSlug: string): Guia | null {
  * continua sendo o presente; o guia aparece num card no fim da leitura e
  * abre para quem cria a conta grátis no Club).
  */
-const GUIA_BONUS_DO_PRESENTE: Record<string, string> = {
-  treino: "segredos-do-claude",
+const GUIA_BONUS_DO_PRESENTE: Record<
+  string,
+  { guia: string; titulo: string; promessa: string }
+> = {
+  // Texto próprio do card (Roberto, 21/12): o `titulo` e a `promessa` do
+  // catálogo são os da pop-up do guia e mudam com ela.
+  treino: {
+    guia: "segredos-do-claude",
+    titulo: "Segredos do Claude",
+    promessa:
+      "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais para as empresas.",
+  },
 };
 
+/** Guia do bônus, com o título e a frase do card no lugar dos da pop-up. */
 export function guiaBonusDoPresente(giftSlug: string | null | undefined): Guia | null {
-  const g = giftSlug ? GUIA_BONUS_DO_PRESENTE[giftSlug.trim().toLowerCase()] : undefined;
-  return g ? GUIAS[g] ?? null : null;
+  const b = giftSlug ? GUIA_BONUS_DO_PRESENTE[giftSlug.trim().toLowerCase()] : undefined;
+  const guia = b ? GUIAS[b.guia] : undefined;
+  return b && guia ? { ...guia, titulo: b.titulo, promessa: b.promessa } : null;
 }
 
 /**
