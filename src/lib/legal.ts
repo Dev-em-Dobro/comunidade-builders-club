@@ -5,8 +5,12 @@ import { NOME_PRODUTO } from "@/lib/produto";
 export const OPERADOR_LEGAL = {
   /** Nome do operador responsável pelo tratamento. */
   nome: "Dev em Dobro",
+  /** CNPJ do controlador (Roberto, 21/12). */
+  cnpj: "30.396.587/0001-60",
   /** Contato do titular de dados / DPO operacional. */
   emailPrivacidade: "suportedevquest@gmail.com",
+  /** Encarregado pelo tratamento de dados (LGPD, art. 41). Roberto, 21/12. */
+  encarregado: "Ricardo Dias",
   produto: NOME_PRODUTO,
 } as const;
 
@@ -18,7 +22,7 @@ export const OPERADOR_LEGAL = {
  * O texto legal mora no código, então o histórico do git prova o que cada
  * versão dizia — não é preciso guardar cópia do texto para comprovar o aceite.
  */
-export const VERSAO_LEGAL = "2026-08-31";
+export const VERSAO_LEGAL = "2026-12-21";
 
 const MESES = [
   "janeiro",

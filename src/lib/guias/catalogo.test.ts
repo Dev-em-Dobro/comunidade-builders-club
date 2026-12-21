@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   cadastroGuiaSchema,
   cookieDoGuia,
+  TEXTO_ACEITE_GUIA,
   digitosWhatsapp,
   formatarWhatsapp,
   guiaBonusDoPresente,
@@ -154,4 +155,9 @@ test("F164 — link do bônus marca a origem e passa no callback do cadastro", (
   );
   // O cadastro do presente usa o link como callbackURL do Better Auth.
   assert.equal(safeCallbackPath(href), href);
+});
+
+test("F162 4h — texto do aceite gravado é o da caixa", () => {
+  assert.match(TEXTO_ACEITE_GUIA, /^Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp\./);
+  assert.match(TEXTO_ACEITE_GUIA, /Posso cancelar quando quiser\.$/);
 });

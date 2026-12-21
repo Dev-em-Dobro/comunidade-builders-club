@@ -239,12 +239,28 @@ Builders Club. Como fica:
   publicado pelo admin com o link do guia (ex. `/guia-segredos-do-claude`),
   que abre sem pop-up para membro.
 
+### 4h. Prova do aceite e Política atualizada (Roberto, 21/12)
+
+- `guia_lead` guarda `aceite_em` (data e hora do cadastro com a caixa marcada) e
+  `aceite_texto` (o texto exato da caixa, `TEXTO_ACEITE_GUIA` em
+  `src/lib/guias/catalogo.ts`). A pop-up mostra esse mesmo texto. Cadastros
+  anteriores ficam com os dois nulos.
+- `/privacidade` (versão 2026-12-21): controlador e encarregado (Ricardo Dias,
+  e-mail de suporte), dados do guia (inclui a opção que descreve a pessoa e a
+  conta Free pelo código), cookie que libera o guia (até 1 ano), provedor de
+  envio de WhatsApp, transferência internacional (art. 33) e retenção dos
+  leads sem conta: até 2 anos depois do último contato, ou até pedir exclusão
+  ou cancelar o recebimento.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
 lista dos últimos cadastros e o botão de exportar CSV.
 
 ## Critérios
+
+- [ ] Cadastro novo do guia grava `aceite_em` e `aceite_texto` igual ao texto da caixa
+- [ ] `/privacidade` mostra "Última atualização" de 21 de dezembro de 2026 e o encarregado
 
 - [ ] `/presentes/vidia01/vidia01-2026-12-16` abre a capa borrada com a pop-up
 - [ ] Sem nome ou telefone válido, a pop-up não envia
