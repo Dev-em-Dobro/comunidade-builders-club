@@ -139,12 +139,14 @@ export function GiftSignupForm({
         ...(name ? { name } : {}),
       });
       if (err) {
+        // Better Auth devolve o motivo em `code` (INVALID_OTP) e a frase em inglês em `message`.
+        const motivo = err.code ?? err.message;
         setError(
-          err.message === "OTP_EXPIRED"
+          motivo === "OTP_EXPIRED"
             ? "Código expirado. Solicite um novo."
-            : err.message === "INVALID_OTP"
+            : motivo === "INVALID_OTP"
               ? "Código inválido. Tente de novo."
-              : err.message === "TOO_MANY_ATTEMPTS"
+              : motivo === "TOO_MANY_ATTEMPTS"
                 ? "Muitas tentativas. Solicite um novo código."
                 : (err.message ?? "Não foi possível entrar."),
         );
