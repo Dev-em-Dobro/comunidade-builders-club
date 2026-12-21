@@ -127,7 +127,9 @@ campos do item 4: a pop-up **não pergunta mais o "você é"** e passa a ter
 três campos, todos obrigatórios:
 
 - **Seu nome** (2–80 caracteres)
-- **Seu WhatsApp com DDD** (mesma regra do telefone)
+- **Seu WhatsApp com DDD** (mesma regra do telefone). O campo só aceita
+  números (Roberto, 21/12): parênteses, traço e espaço somem ao digitar;
+  exemplo `11912345678`. Gravado só com dígitos e 55 na frente.
 - **Seu melhor e-mail** (e-mail válido, até 120 caracteres, gravado em
   minúsculas na coluna nova `guia_lead.email`)
 
