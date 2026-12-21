@@ -13,7 +13,7 @@ export async function criarLeadGuia(
       utmContent: dados.utmContent,
       nome: dados.nome,
       telefone: dados.telefone,
-      perfil: dados.perfil,
+      email: dados.email,
       userAgent: userAgent?.slice(0, 300) || null,
     },
     select: { id: true },
@@ -45,7 +45,11 @@ export async function listarLeadsGuia(opts: { guia?: string; limite?: number }) 
 export async function resumoLeadsGuia() {
   const [porGuia, porPerfil, porOrigem] = await Promise.all([
     prisma.guiaLead.groupBy({ by: ["guia"], _count: { _all: true } }),
-    prisma.guiaLead.groupBy({ by: ["guia", "perfil"], _count: { _all: true } }),
+    prisma.guiaLead.groupBy({
+      by: ["guia", "perfil"],
+      where: { perfil: { not: null } },
+      _count: { _all: true },
+    }),
     prisma.guiaLead.groupBy({
       by: ["guia", "utmContent"],
       _count: { _all: true },

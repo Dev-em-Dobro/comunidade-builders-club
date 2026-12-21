@@ -8,7 +8,7 @@ type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
 
 /**
  * F162 — pop-up do guia. Não fecha: sem cadastro não há leitura (pedido do
- * dono). Nome, telefone e o "você é" de um clique.
+ * dono). Nome, WhatsApp, e-mail e o consentimento obrigatório (F162 4e).
  */
 export function GuiaCadastroPopup({
   guia,
@@ -16,19 +16,18 @@ export function GuiaCadastroPopup({
   promessa,
   giftSlug,
   utmContent,
-  perfis,
 }: {
   guia: string;
   titulo: string;
   promessa: string;
   giftSlug: string;
   utmContent: string | null;
-  perfis: { id: string; label: string }[];
 }) {
   const router = useRouter();
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
-  const [perfil, setPerfil] = useState("");
+  const [email, setEmail] = useState("");
+  const [aceite, setAceite] = useState(false);
   const [erros, setErros] = useState<Erros>({});
   const [enviando, startTransition] = useTransition();
 
@@ -38,13 +37,15 @@ export function GuiaCadastroPopup({
     if (nome.trim().length < 2) locais.nome = "Escreva seu nome";
     if (telefone.replace(/\D/g, "").length < 10)
       locais.telefone = "Telefone com DDD, ex.: (11) 91234-5678";
-    if (!perfil) locais.perfil = "Escolhe uma opção";
+    if (!/^\S+@\S+\.\S+$/.test(email.trim()))
+      locais.email = "Confere o e-mail, ex.: voce@gmail.com";
+    if (!aceite) locais.aceite = "Marque a caixa pra receber o guia";
     setErros(locais);
     if (Object.keys(locais).length) return;
 
     startTransition(async () => {
       try {
-        const r = await cadastrarGuiaAction({ guia, giftSlug, utmContent, nome, telefone, perfil });
+        const r = await cadastrarGuiaAction({ guia, giftSlug, utmContent, nome, telefone, email, aceite });
         if (r.ok) router.refresh();
         else setErros(r.erros);
       } catch {
@@ -84,7 +85,7 @@ export function GuiaCadastroPopup({
           </label>
 
           <label className="block text-sm font-medium">
-            Seu WhatsApp
+            Seu WhatsApp com DDD
             <input
               className={campo}
               value={telefone}
@@ -99,27 +100,44 @@ export function GuiaCadastroPopup({
             ) : null}
           </label>
 
-          <fieldset>
-            <legend className="text-sm font-medium">Você é</legend>
-            <div className="mt-1.5 grid gap-1.5">
-              {perfis.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  aria-pressed={perfil === p.id}
-                  onClick={() => setPerfil(p.id)}
-                  className={`min-h-11 rounded-xl border px-4 py-2 text-left text-[15px] transition ${
-                    perfil === p.id
-                      ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#ECEFEE]"
-                      : "border-[#1F2B29] bg-[#0A100F] text-[#C9D1CF] hover:border-[#2DD4BF]/60"
-                  }`}
+          <label className="block text-sm font-medium">
+            Seu melhor e-mail
+            <input
+              className={campo}
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              inputMode="email"
+              autoComplete="email"
+              placeholder="voce@gmail.com"
+              maxLength={120}
+            />
+            {erros.email ? <span className="mt-1 block text-sm text-red-400">{erros.email}</span> : null}
+          </label>
+
+          <div>
+            <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-snug text-[#A3AEAC]">
+              <input
+                type="checkbox"
+                checked={aceite}
+                onChange={(e) => setAceite(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#2DD4BF]"
+              />
+              <span>
+                Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e
+                WhatsApp. Posso cancelar quando quiser.{" "}
+                <a
+                  href="/privacidade"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-[#ECEFEE] underline"
                 >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-            {erros.perfil ? <span className="mt-1 block text-sm text-red-400">{erros.perfil}</span> : null}
-          </fieldset>
+                  Política de Privacidade
+                </a>
+              </span>
+            </label>
+            {erros.aceite ? <span className="mt-1 block text-sm text-red-400">{erros.aceite}</span> : null}
+          </div>
 
           {erros.geral ? <p className="text-sm text-red-400">{erros.geral}</p> : null}
 
@@ -130,12 +148,6 @@ export function GuiaCadastroPopup({
           >
             {enviando ? "Liberando..." : "Ler o guia agora"}
           </button>
-          <p className="text-center text-xs leading-relaxed text-[#5E6B69]">
-            A Dev em Dobro pode te mandar novidades no WhatsApp. Sem spam.{" "}
-            <a href="/privacidade" className="underline">
-              Privacidade
-            </a>
-          </p>
         </form>
       </div>
     </div>

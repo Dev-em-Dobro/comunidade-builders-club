@@ -7,7 +7,7 @@ import { sanitizeGiftSlug, sanitizeUtmValue } from "@/lib/gifts/origem";
 
 export type CadastroGuiaResultado =
   | { ok: true }
-  | { ok: false; erros: Partial<Record<"nome" | "telefone" | "perfil" | "geral", string>> };
+  | { ok: false; erros: Partial<Record<"nome" | "telefone" | "email" | "aceite" | "geral", string>> };
 
 /**
  * F162 — cadastro do guia. Grava na lista separada (`guia_lead`) e põe o
@@ -19,7 +19,8 @@ export async function cadastrarGuiaAction(raw: {
   utmContent: string | null;
   nome: string;
   telefone: string;
-  perfil: string;
+  email: string;
+  aceite: boolean;
 }): Promise<CadastroGuiaResultado> {
   const parsed = cadastroGuiaSchema.safeParse({
     ...raw,
@@ -27,10 +28,10 @@ export async function cadastrarGuiaAction(raw: {
     utmContent: sanitizeUtmValue(raw.utmContent),
   });
   if (!parsed.success) {
-    const erros: Partial<Record<"nome" | "telefone" | "perfil" | "geral", string>> = {};
+    const erros: Partial<Record<"nome" | "telefone" | "email" | "aceite" | "geral", string>> = {};
     for (const issue of parsed.error.issues) {
       const campo = issue.path[0];
-      if (campo === "nome" || campo === "telefone" || campo === "perfil") {
+      if (campo === "nome" || campo === "telefone" || campo === "email" || campo === "aceite") {
         erros[campo] ??= issue.message;
       } else {
         erros.geral ??= "Não deu pra salvar. Recarrega a página e tenta de novo.";

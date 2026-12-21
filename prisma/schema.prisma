@@ -865,8 +865,11 @@ model GuiaLead {
   nome       String
   /// Só dígitos, com 55 na frente.
   telefone   String
-  /// `freela` | `empresa` | `criador` | `dev` | `nenhuma` (PERFIL_IDS em src/lib/guias/catalogo.ts)
-  perfil     String
+  /// Minúsculo. Obrigatório na pop-up desde 21/12; nulo nos cadastros antigos.
+  email      String?
+  /// `freela` | `empresa` | `criador` | `dev` | `nenhuma` (PERFIL_IDS em src/lib/guias/catalogo.ts).
+  /// Só nos cadastros até 21/12: a pop-up não pergunta mais o perfil.
+  perfil     String?
   userAgent  String?  @map("user_agent")
   createdAt  DateTime @default(now()) @map("created_at")
 
