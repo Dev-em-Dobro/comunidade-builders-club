@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { PilhaDeBlocos } from "@/components/pilha-de-blocos";
 
 /**
  * F086 — shell das telas de entrada (`/login` e `/cadastro`).
@@ -81,50 +82,6 @@ const PROVAS = [
   "Acompanhe a comunidade fechando clientes",
   "Skills prontas e presentes pra usar hoje",
 ];
-
-/**
- * Três blocos empilhados, do mais largo ao mais estreito: a operação que a
- * pessoa monta camada por camada. Cada bloco são três faces — topo iluminado,
- * lateral esquerda neutra, lateral direita na sombra.
- *
- * Só a arte, sem `<svg>` em volta: o desktop e a faixa mobile emolduram a
- * mesma pilha em caixas diferentes. O `viewBox` (`100 110 240 385`) mora em
- * quem monta o `<svg>`, porque é ele que decide o enquadramento.
- */
-function PilhaDeBlocos() {
-  return (
-    <>
-      {/* Empilha de baixo para cima: é a ordem de quem constrói. */}
-      <g
-        className="auth-bloco [animation-delay:160ms]"
-        stroke="rgba(94,234,212,0.32)"
-        strokeWidth="1.4"
-      >
-        <path d="M220 430l108-62-108-62-108 62z" fill="rgba(45,212,191,0.13)" />
-        <path d="M112 368v54l108 62v-54z" fill="rgba(255,255,255,0.04)" />
-        <path d="M328 368v54l-108 62v-54z" fill="rgba(0,0,0,0.28)" />
-      </g>
-      <g
-        className="auth-bloco [animation-delay:400ms]"
-        stroke="rgba(94,234,212,0.32)"
-        strokeWidth="1.4"
-      >
-        <path d="M220 300l84-48-84-49-84 49z" fill="rgba(45,212,191,0.17)" />
-        <path d="M136 252v50l84 49v-50z" fill="rgba(255,255,255,0.05)" />
-        <path d="M304 252v50l-84 49v-50z" fill="rgba(0,0,0,0.28)" />
-      </g>
-      <g
-        className="auth-bloco [animation-delay:640ms]"
-        stroke="rgba(94,234,212,0.32)"
-        strokeWidth="1.4"
-      >
-        <path d="M220 188l58-34-58-33-58 33z" fill="rgba(94,234,212,0.24)" />
-        <path d="M162 154v40l58 33v-40z" fill="rgba(255,255,255,0.06)" />
-        <path d="M278 154v40l-58 33v-40z" fill="rgba(0,0,0,0.28)" />
-      </g>
-    </>
-  );
-}
 
 /**
  * Desktop: a pilha fica **no fluxo** (`flex-1`), não posicionada por cima. Com

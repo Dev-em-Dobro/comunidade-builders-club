@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { cadastrarGuiaAction, type CadastroGuiaResultado } from "@/actions/guias";
+import { MarcaBuildersClub } from "@/components/pilha-de-blocos";
 import { PERFIS_CADASTRO, formatarWhatsapp, digitosWhatsapp } from "@/lib/guias/catalogo";
 
 type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
@@ -86,14 +87,7 @@ export function GuiaCadastroPopup({
         className="w-full max-w-md rounded-t-2xl border border-[#1F2B29] bg-[#0E1514] p-5 shadow-2xl md:rounded-2xl sm:p-7"
       >
         <div className="flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/guias/builders-club-logo.png"
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-lg"
-          />
+          <MarcaBuildersClub />
           <span className="font-[family-name:var(--font-outfit)] text-xl font-bold tracking-tight">
             Builders Club
           </span>
