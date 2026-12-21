@@ -12,6 +12,7 @@ import {
   PERFIS_CADASTRO,
   formatarWhatsapp,
   digitosWhatsapp,
+  TEXTO_ACEITE_GUIA,
 } from "@/lib/guias/catalogo";
 
 type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
@@ -233,8 +234,7 @@ export function GuiaCadastroPopup({
                   className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#2DD4BF]"
                 />
                 <span>
-                  Aceito receber os materiais, conteúdos e ofertas da Dev em
-                  Dobro por e-mail e WhatsApp. Posso cancelar quando quiser.{" "}
+                  {TEXTO_ACEITE_GUIA}{" "}
                   <a
                     href="/privacidade"
                     target="_blank"

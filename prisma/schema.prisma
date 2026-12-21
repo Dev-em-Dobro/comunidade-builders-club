@@ -866,6 +866,9 @@ model GuiaLead {
   /// `freela` | `empresa` | `criador` | `dev` | `nenhuma` (PERFIL_IDS em src/lib/guias/catalogo.ts).
   /// Só nos cadastros até 21/12: a pop-up não pergunta mais o perfil.
   perfil     String?
+  /// F162 4h — prova do consentimento: quando e com qual texto a caixa foi marcada.
+  aceiteEm    DateTime? @map("aceite_em")
+  aceiteTexto String?   @map("aceite_texto")
   userAgent  String?  @map("user_agent")
   createdAt  DateTime @default(now()) @map("created_at")
 

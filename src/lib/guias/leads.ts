@@ -1,6 +1,6 @@
 /** F162 — lista separada de quem se cadastra num guia. */
 import { prisma } from "@/lib/db";
-import type { CadastroGuia } from "./catalogo";
+import { TEXTO_ACEITE_GUIA, type CadastroGuia } from "./catalogo";
 
 export async function criarLeadGuia(
   dados: CadastroGuia,
@@ -15,6 +15,9 @@ export async function criarLeadGuia(
       telefone: dados.telefone,
       email: dados.email,
       perfil: dados.perfil,
+      // Só chega aqui com a caixa marcada (schema exige aceite: true).
+      aceiteEm: new Date(),
+      aceiteTexto: TEXTO_ACEITE_GUIA,
       userAgent: userAgent?.slice(0, 300) || null,
     },
     select: { id: true },

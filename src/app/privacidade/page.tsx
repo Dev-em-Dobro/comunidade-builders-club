@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacidadePage() {
-  const { nome, produto, emailPrivacidade } = OPERADOR_LEGAL;
+  const { nome, cnpj, produto, emailPrivacidade, encarregado } = OPERADOR_LEGAL;
 
   return (
     <PaginaLegal titulo="Política de Privacidade">
@@ -20,8 +20,9 @@ export default function PrivacidadePage() {
           1. Quem controla os dados
         </h2>
         <p>
-          O controlador dos dados tratados no {produto} é {nome}. Contato
-          para titulares:{" "}
+          O controlador dos dados tratados no {produto} é {nome}, CNPJ {cnpj}. Encarregado
+          pelo tratamento de dados pessoais (LGPD, art. 41): {encarregado}.
+          Contato para titulares e para o encarregado:{" "}
           <a
             href={`mailto:${emailPrivacidade}`}
             className="font-medium text-accent hover:underline"
@@ -79,8 +80,11 @@ export default function PrivacidadePage() {
             <strong className="font-medium text-foreground">
               Cadastro nos guias gratuitos (F162):
             </strong>{" "}
-            nome, WhatsApp e e-mail, o post de origem e a data do aceite.
-            Esse cadastro não cria conta no Club.
+            nome, e-mail, WhatsApp, a opção que melhor te descreve, o post de
+            origem e o registro do aceite (data, hora e texto da caixa
+            marcada). Ao tocar em &ldquo;Pegar os outros presentes&rdquo; e
+            confirmar o código enviado ao seu e-mail, criamos sua conta grátis
+            no Builders Club.
           </li>
         </ul>
       </section>
@@ -135,6 +139,14 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong className="font-medium text-foreground">
+              Liberação do guia (necessário):
+            </strong>{" "}
+            depois do cadastro num guia gratuito, um cookie guarda que você já
+            se cadastrou, para não pedir os dados de novo naquele navegador.
+            Dura até 1 ano.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">
               Preferência de tema:
             </strong>{" "}
             claro ou escuro, guardado no seu navegador (armazenamento local, não
@@ -167,9 +179,17 @@ export default function PrivacidadePage() {
           transacional (magic link e código OTP, ex.: Resend), provedor de
           vídeo das aulas (ex.: Panda Video), Microsoft Clarity (mapa de calor
           e sessão, só com aceite de medição) e, quando aplicável, a Hubla
-          para sincronizar elegibilidade de acesso. Conteúdo que você publica
-          na comunidade fica visível aos demais membros ativos. Não vendemos
-          dados pessoais.
+          para sincronizar elegibilidade de acesso, e o provedor de envio de
+          mensagens de WhatsApp, para quem pediu um guia e marcou o aceite.
+          Conteúdo que você publica na comunidade fica visível aos demais
+          membros ativos. Não vendemos dados pessoais.
+        </p>
+        <p>
+          Alguns desses fornecedores (por exemplo, Vercel, Resend e Microsoft
+          Clarity) armazenam ou processam dados fora do Brasil, principalmente
+          nos Estados Unidos. Essa transferência internacional segue o art. 33
+          da LGPD, com as cláusulas contratuais de proteção de dados dos
+          próprios fornecedores.
         </p>
       </section>
 
@@ -185,6 +205,12 @@ export default function PrivacidadePage() {
           também as conversas afetaria quem respondeu a elas. Para qualquer
           outro pedido, use o contato abaixo; atenderemos no prazo legal,
           ressalvadas retenções obrigatórias.
+        </p>
+        <p>
+          Cadastro nos guias gratuitos sem conta no Club: guardamos os dados
+          por até 2 anos depois do último contato, ou até você pedir a
+          exclusão ou cancelar o recebimento das mensagens, o que vier
+          primeiro.
         </p>
       </section>
 
