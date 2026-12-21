@@ -99,9 +99,15 @@ export function GuiaCadastroPopup({
         </h1>
         <p className="mt-2 text-sm leading-snug text-[#A3AEAC] sm:text-[15px] sm:leading-relaxed">
           Você solicitou o <strong className="text-[#ECEFEE]">{tituloGuia}</strong>. Para ter
-          acesso a ele, além de acompanhar as maiores atualizações de IA do mercado e ver como a
-          gente aplica IA nas nossas próprias empresas pra faturar mais de 5 dígitos por mês,
-          preencha seus dados abaixo.
+          acesso a ele, acesse a comunidade Builders Club.
+        </p>
+        <p className="mt-3 rounded-xl border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-4 py-3 text-sm leading-snug text-[#C9D1CF]">
+          <strong className="text-[#2DD4BF]">Na comunidade</strong> você acompanha as maiores
+          atualizações de IA do mercado e como a gente aplica IA nas nossas próprias empresas pra
+          faturar mais de 5 dígitos por mês, sem programação.
+        </p>
+        <p className="mt-3 text-sm font-medium text-[#ECEFEE] sm:text-[15px]">
+          Preencha seus dados abaixo.
         </p>
 
         <form onSubmit={enviar} noValidate className="mt-4 space-y-3">

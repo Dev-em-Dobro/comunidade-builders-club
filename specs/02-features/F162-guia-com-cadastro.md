@@ -172,11 +172,11 @@ título e a promessa de cada guia não aparecem mais na pop-up):
 - No topo, a marca: quadrado verde-água com "B" e "Builders Club" (Roberto,
   21/12; não há arquivo de logo no repo).
 - Título: **Crie sua conta grátis para liberar o acesso**
-- Texto: "Você solicitou o **<título do guia>**. Para ter acesso a ele, além
-  de acompanhar as maiores atualizações de IA do mercado e ver como a gente
-  aplica IA nas nossas próprias empresas pra faturar mais de 5 dígitos por
-  mês, preencha seus dados abaixo." (substitui a frase e a caixa "Na
-  comunidade" da pop-up; a caixa continua só na janela de 4g)
+- Texto (Roberto, 21/12): "Você solicitou o **<título do guia>**. Para ter
+  acesso a ele, acesse a comunidade Builders Club." Embaixo, caixa verde-água:
+  "**Na comunidade** você acompanha as maiores atualizações de IA do mercado e
+  como a gente aplica IA nas nossas próprias empresas pra faturar mais de 5
+  dígitos por mês, sem programação." Depois, "Preencha seus dados abaixo."
 - Campos, todos obrigatórios e com asterisco vermelho:
   - **Digite seu nome \*** (exemplo "Ex.: João Silva")
   - **Digite seu melhor e-mail \*** (exemplo "Ex.: joao.silva@email.com")
