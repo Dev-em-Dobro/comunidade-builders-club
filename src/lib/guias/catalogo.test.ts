@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   cadastroGuiaSchema,
   cookieDoGuia,
+  digitosWhatsapp,
+  formatarWhatsapp,
   guiaDoPresente,
   isArquivoGuia,
   labelPerfil,
@@ -32,6 +34,7 @@ test("F162 — cadastro exige nome, telefone e perfil", () => {
     nome: "  Ana  ",
     telefone: "11 91234-5678",
     email: "Ana@Gmail.com ",
+    perfil: "migrar",
     aceite: true,
   });
   assert.ok(ok.success);
@@ -47,6 +50,7 @@ test("F162 — cadastro exige nome, telefone e perfil", () => {
     nome: "Ana",
     telefone: "11912345678",
     email: "ana@",
+    perfil: "migrar",
     aceite: true,
   });
   assert.equal(semEmail.success, false);
@@ -61,6 +65,7 @@ test("F162 4e — sem o aceite do consentimento o cadastro é recusado", () => {
     nome: "Ana",
     telefone: "11912345678",
     email: "ana@gmail.com",
+    perfil: "empresa",
   };
   assert.ok(cadastroGuiaSchema.safeParse({ ...base, aceite: true }).success);
   for (const aceite of [false, undefined, "true"]) {
@@ -88,9 +93,14 @@ test("F162 — segredos01 e caverna01 abrem os guias deles; perfil antigo ainda 
     nome: "Ana",
     telefone: "11912345678",
     email: "ana@gmail.com",
+    perfil: "primeira_profissao",
     aceite: true,
   };
   assert.ok(cadastroGuiaSchema.safeParse(base).success);
+  // Só a lista nova da pop-up vale; perfis antigos e vazio são recusados.
+  for (const perfil of ["freela", "criador", "nenhuma", ""]) {
+    assert.equal(cadastroGuiaSchema.safeParse({ ...base, perfil }).success, false);
+  }
   assert.ok(cadastroGuiaSchema.safeParse({ ...base, guia: "modo-caverna-2027", giftSlug: "caverna01" }).success);
   assert.equal(cadastroGuiaSchema.safeParse({ ...base, guia: "outro" }).success, false);
   // A pop-up não pergunta mais o perfil (21/12); cadastros antigos seguem com o nome dele.
@@ -98,4 +108,21 @@ test("F162 — segredos01 e caverna01 abrem os guias deles; perfil antigo ainda 
   assert.equal(labelPerfil("freela", "modo-caverna-2027"), "Quero ganhar dinheiro com IA em 2027");
   assert.equal(labelPerfil("freela"), "Quero fazer freela de edição");
   assert.equal(labelPerfil(null, "segredos-do-claude"), "—");
+  assert.equal(labelPerfil("migrar"), "Quero migrar para a área de tecnologia");
+  assert.equal(labelPerfil("empresa", "edicao-com-ia"), "Sou dono de empresa");
+});
+
+test("F162 4f — WhatsApp mostra +55 DDD número, sem parênteses", () => {
+  assert.equal(formatarWhatsapp(""), "");
+  assert.equal(formatarWhatsapp("5"), "+55 5");
+  assert.equal(formatarWhatsapp("51983"), "+55 51 983");
+  assert.equal(formatarWhatsapp("51983548727"), "+55 51 98354-8727");
+  assert.equal(formatarWhatsapp("5132345678"), "+55 51 3234-5678");
+  // Digitando dentro do campo já formatado, o +55 não entra nos dígitos.
+  assert.equal(digitosWhatsapp("+55 51 98354-8727"), "51983548727");
+  assert.equal(digitosWhatsapp("+55 55"), "55");
+  // Colado com ou sem o 55 do país, ou com parênteses.
+  assert.equal(digitosWhatsapp("5551983548727"), "51983548727");
+  assert.equal(digitosWhatsapp("(51) 98354-8727"), "51983548727");
+  assert.equal(digitosWhatsapp("55983548727"), "55983548727");
 });

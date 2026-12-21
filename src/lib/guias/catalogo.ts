@@ -27,9 +27,29 @@ export type Guia = {
 };
 
 /** Todos os valores aceitos na coluna `guia_lead.perfil`. */
-export const PERFIL_IDS = ["freela", "empresa", "criador", "dev", "nenhuma"] as const;
+export const PERFIL_IDS = [
+  "freela",
+  "empresa",
+  "criador",
+  "dev",
+  "nenhuma",
+  "primeira_profissao",
+  "migrar",
+] as const;
 
 export type PerfilId = (typeof PERFIL_IDS)[number];
+
+/**
+ * "Qual dessas te descreve melhor?" da pop-up (Roberto, 21/12, F162 4f).
+ * Mesma lista nos 3 guias. As listas por guia abaixo ficam só para dar nome
+ * ao perfil dos cadastros antigos.
+ */
+export const PERFIS_CADASTRO = [
+  { id: "empresa", label: "Sou dono de empresa" },
+  { id: "dev", label: "Trabalho como programador" },
+  { id: "primeira_profissao", label: "Estou buscando minha primeira profissão" },
+  { id: "migrar", label: "Quero migrar para a área de tecnologia" },
+] as const satisfies readonly { id: PerfilId; label: string }[];
 
 /** Perfis do Guia da Edição com IA (Roberto, 16/12). */
 export const PERFIS = [
@@ -118,11 +138,38 @@ export function guiaPorSlug(slug: string): Guia | null {
   return GUIAS[slug] ?? null;
 }
 
-/** Nome do perfil como o guia mostrou na pop-up ("—" se não houve pergunta). */
+/** Nome do perfil como a pop-up mostrou ("—" se não houve pergunta). */
 export function labelPerfil(id: string | null, guia?: string): string {
   if (!id) return "—";
+  // `empresa` e `dev` existiam antes com outro texto ("Tenho empresa", "Já
+  // trabalho com tecnologia"): o admin mostra o texto atual, de sentido igual.
+  const atual = PERFIS_CADASTRO.find((p) => p.id === id);
+  if (atual) return atual.label;
   const lista = (guia ? GUIAS[guia]?.perfis : undefined) ?? PERFIS;
   return lista.find((p) => p.id === id)?.label ?? id;
+}
+
+/**
+ * WhatsApp da pop-up: guarda só DDD + número (sem o 55) e mostra
+ * "+55 51 98354-8727". Sem parênteses (Roberto, 21/12).
+ */
+export function digitosWhatsapp(valor: string): string {
+  let d = valor.replace(/\D/g, "");
+  if (valor.trim().startsWith("+55") || d.length > 11) {
+    if (d.startsWith("55")) d = d.slice(2);
+  }
+  return d.slice(0, 11);
+}
+
+export function formatarWhatsapp(digitos: string): string {
+  const d = digitos.replace(/\D/g, "").slice(0, 11);
+  if (!d) return "";
+  const ddd = d.slice(0, 2);
+  const resto = d.slice(2);
+  if (!resto) return `+55 ${ddd}`;
+  const corte = resto.length > 4 ? resto.length - 4 : resto.length;
+  const numero = resto.length > 4 ? `${resto.slice(0, corte)}-${resto.slice(corte)}` : resto;
+  return `+55 ${ddd} ${numero}`;
 }
 
 /** Arquivos que a rota do guia serve, e só eles. */
@@ -173,12 +220,15 @@ export const cadastroGuiaSchema = z.object({
       if (!n) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Só números, com DDD. Ex.: 11912345678",
+          message: "Só números, com DDD. Ex.: 51983548727",
         });
         return z.NEVER;
       }
       return n;
     }),
+  perfil: z.enum(PERFIS_CADASTRO.map((p) => p.id) as [PerfilId, ...PerfilId[]], {
+    errorMap: () => ({ message: "Selecione uma opção" }),
+  }),
   email: z
     .string()
     .trim()
@@ -187,7 +237,7 @@ export const cadastroGuiaSchema = z.object({
     .email("Confere o e-mail, ex.: voce@gmail.com"),
   /** Consentimento da pop-up (F162 4e): obrigatório. */
   aceite: z.literal(true, {
-    errorMap: () => ({ message: "Marque a caixa pra receber o guia" }),
+    errorMap: () => ({ message: "Marque a caixa pra liberar o acesso" }),
   }),
 });
 

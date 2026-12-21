@@ -14,6 +14,7 @@ export async function criarLeadGuia(
       nome: dados.nome,
       telefone: dados.telefone,
       email: dados.email,
+      perfil: dados.perfil,
       userAgent: userAgent?.slice(0, 300) || null,
     },
     select: { id: true },
