@@ -164,6 +164,29 @@ do Claude" e frase "Preencha seus dados para ter acesso gratuito ao guia de
 como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por
 até R$ 5.000 pras empresas."
 
+### 4f. Pop-up "Cadastre-se para liberar o acesso" (Roberto, 21/12)
+
+Substitui o título, a frase e os campos do 4e, **iguais nos 3 guias** (o
+título e a promessa de cada guia não aparecem mais na pop-up):
+
+- Título: **Cadastre-se para liberar o acesso**
+- Frase: "Conteúdo gratuito pra te ensinar a construir e vender soluções com
+  IA, mesmo sem saber programar."
+- Campos, todos obrigatórios e com asterisco vermelho:
+  - **Digite seu nome \*** (exemplo "Ex.: João Silva")
+  - **Digite seu melhor e-mail \*** (exemplo "Ex.: joao.silva@email.com")
+  - **Digite seu WhatsApp \***: bandeira do Brasil à esquerda; a pessoa
+    digita só números e o campo mostra `+55 51 98354-8727` (sem parênteses).
+    Colar com ou sem o 55 funciona.
+  - **Qual dessas te descreve melhor? \***: select com "Selecione uma
+    opção" e `empresa` — Sou dono de empresa · `dev` — Trabalho como
+    programador · `primeira_profissao` — Estou buscando minha primeira
+    profissão · `migrar` — Quero migrar para a área de tecnologia. Só esses
+    valores são aceitos; grava em `guia_lead.perfil`. As listas antigas por
+    guia ficam só para dar nome aos cadastros anteriores.
+- O checkbox de consentimento do 4e, igual.
+- Botão **LIBERAR AGORA**.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -194,4 +217,7 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] A pop-up de todos os guias pede só nome, "Seu WhatsApp com DDD" e "Seu melhor e-mail", sem o "Você é"
 - [ ] Sem e-mail válido a pop-up não envia; o e-mail entra em `guia_lead.email` e no CSV
 - [ ] Cadastros antigos continuam no admin com o perfil que tinham
+- [ ] A pop-up dos 3 guias mostra "Cadastre-se para liberar o acesso", os 4 campos com asterisco e o botão "Liberar agora"
+- [ ] O WhatsApp aparece como `+55 51 98354-8727` e grava `5551983548727`
+- [ ] Sem escolher uma opção do select a pop-up não envia; um perfil fora da lista é recusado
 - [ ] A pop-up do Segredos do Claude mostra "Guia Segredos do Claude" e a frase nova
