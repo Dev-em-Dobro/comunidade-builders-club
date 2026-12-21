@@ -39,7 +39,7 @@ O mesmo card aparece **duas vezes**: no topo, antes do título do presente
 (logo abaixo da barra "Olá, … Ver todos os presentes" de quem está logado), e
 depois do `<article>` (Roberto, 21/12, depois de ver a página no ar). O do topo
 é exceção à F063 (oferta nunca antes do conteúdo): é um bônus grátis, não
-venda. Card com a capa do
+venda. O card tem a capa do
 guia, o selo "Bônus grátis", o título "Leve também o guia <título>" e a
 promessa do guia.
 
