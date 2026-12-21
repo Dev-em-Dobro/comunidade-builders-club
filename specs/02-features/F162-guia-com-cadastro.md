@@ -187,6 +187,36 @@ título e a promessa de cada guia não aparecem mais na pop-up):
 - O checkbox de consentimento do 4e, igual.
 - Botão **LIBERAR AGORA**.
 
+### 4g. Do guia para a conta Free no Club (Roberto, 21/12)
+
+Roberto escolheu (card, 21/12) que o cadastro do guia leve à conta grátis no
+Builders Club. Como fica:
+
+- O guia continua abrindo **na hora**, sem código, só com o cadastro da
+  pop-up (lead em `guia_lead`, cookie do guia).
+- O cadastro grava também o cookie de origem `bc_origem` (F059, first-touch,
+  só se ainda não houver) com o `gift_slug` e o `utm_content` do guia. Assim a
+  conta criada depois nasce atribuída ao guia, inclusive vindo de
+  `/guia-<slug>` (fora de `/presentes`).
+- Na barra de cima, ao lado de **Baixar PDF**, o botão **Pegar os outros
+  presentes**:
+  - Cadastro do guia com e-mail: abre uma janelinha que **já envia o código**
+    de 6 dígitos para o e-mail do cadastro. A pessoa digita o código e
+    "Entrar na comunidade" cria a conta Free (Better Auth email OTP, mesmo
+    fluxo do cadastro de presentes), com o nome do cadastro, e leva para
+    `/spaces/presentes`. Texto dos Termos de Uso e da Política de Privacidade
+    embaixo. "Reenviar código" e "Voltar pro guia".
+  - Cadastro antigo sem e-mail: link para `/cadastro`.
+  - Membro logado: link direto para `/spaces/presentes`.
+- A conta só existe depois do código: nunca entramos numa conta só porque
+  alguém digitou um e-mail. Quem já era membro entra na própria conta.
+- **Membro logado** (Free ou pago, `membership.status = active`) lê qualquer
+  guia sem pop-up e sem virar lead, inclusive `/api/guias/<guia>/*`. A visita
+  dele conta em `gift_visit` (só a do admin não conta, 4d).
+- O guia como post na tela de presentes (`/spaces/presentes`) é conteúdo,
+  publicado pelo admin com o link do guia (ex. `/guia-segredos-do-claude`),
+  que abre sem pop-up para membro.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -220,4 +250,7 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] A pop-up dos 3 guias mostra "Cadastre-se para liberar o acesso", os 4 campos com asterisco e o botão "Liberar agora"
 - [ ] O WhatsApp aparece como `+55 51 98354-8727` e grava `5551983548727`
 - [ ] Sem escolher uma opção do select a pop-up não envia; um perfil fora da lista é recusado
+- [ ] Depois do cadastro, "Pegar os outros presentes" envia o código ao e-mail do cadastro e, com o código certo, cria a conta Free e abre `/spaces/presentes`
+- [ ] A conta nova tem `origin_gift_slug` do guia (ex. `guia-segredos-do-claude` ou `segredos01`)
+- [ ] Membro Free logado abre o guia sem pop-up e baixa o PDF; o botão leva direto aos presentes
 - [ ] A pop-up do Segredos do Claude mostra "Guia Segredos do Claude" e a frase nova
