@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { cadastrarGuiaAction, type CadastroGuiaResultado } from "@/actions/guias";
 import { MarcaBuildersClub } from "@/components/pilha-de-blocos";
+import { marcarCodigoAposCadastro } from "@/app/presentes/guia-entrar-comunidade";
 import { PERFIS_CADASTRO, formatarWhatsapp, digitosWhatsapp } from "@/lib/guias/catalogo";
 
 type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
@@ -59,10 +60,15 @@ export function GuiaCadastroPopup({
           perfil,
           aceite,
         });
-        if (r.ok) router.refresh();
-        else setErros(r.erros);
+        if (r.ok) {
+          // F162 4g (Roberto 21/12): depois do cadastro, a tela do código.
+          marcarCodigoAposCadastro(guia);
+          router.refresh();
+        } else setErros(r.erros);
       } catch {
-        setErros({ geral: "Não deu pra salvar. Confere a conexão e tenta de novo." });
+        setErros({
+          geral: "Não deu pra salvar. Confere a conexão e tenta de novo.",
+        });
       }
     });
   }
@@ -98,8 +104,8 @@ export function GuiaCadastroPopup({
           para liberar o acesso
         </h1>
         <p className="mt-2 text-sm leading-snug text-[#A3AEAC] sm:text-[15px] sm:leading-relaxed">
-          Você solicitou o <strong className="text-[#ECEFEE]">{tituloGuia}</strong>. Para ter
-          acesso a ele, acesse a comunidade Builders Club.
+          Você solicitou o <strong className="text-[#ECEFEE]">{tituloGuia}</strong>. Para ter acesso
+          a ele, acesse a comunidade Builders Club.
         </p>
         <p className="mt-3 rounded-xl border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-4 py-3 text-sm leading-snug text-[#C9D1CF]">
           <strong className="text-[#2DD4BF]">Na comunidade</strong> você acompanha as maiores
