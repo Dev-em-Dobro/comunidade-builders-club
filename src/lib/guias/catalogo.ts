@@ -276,10 +276,17 @@ export const cadastroGuiaSchema = z.object({
     .toLowerCase()
     .max(120, "E-mail muito longo")
     .email("Confere o e-mail, ex.: voce@gmail.com"),
-  /** Consentimento da pop-up (F162 4e): obrigatório. */
+  /** Consentimento da pop-up (F162 4e): obrigatório. Texto em TEXTO_ACEITE_GUIA. */
   aceite: z.literal(true, {
     errorMap: () => ({ message: "Marque a caixa pra liberar o acesso" }),
   }),
 });
 
 export type CadastroGuia = z.infer<typeof cadastroGuiaSchema>;
+
+/**
+ * F162 4h — texto exato da caixa de consentimento da pop-up. Vai para a tela e
+ * para `guia_lead.aceite_texto`: mudou aqui, muda nos dois e a prova acompanha.
+ */
+export const TEXTO_ACEITE_GUIA =
+  "Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp. Posso cancelar quando quiser.";
