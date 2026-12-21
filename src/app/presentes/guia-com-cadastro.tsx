@@ -6,7 +6,7 @@ import { membroLogado } from "@/lib/membership/require-member";
 import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
 import type { GiftUtm } from "@/app/presentes/presente-publico";
 import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
-import { GuiaEntrarComunidade } from "@/app/presentes/guia-entrar-comunidade";
+import { CodigoAposCadastro, GuiaEntrarComunidade } from "@/app/presentes/guia-entrar-comunidade";
 
 /**
  * F162 — presente que é um guia com cadastro. Página sozinha: sem menu, sem
@@ -75,6 +75,10 @@ export async function GuiaComCadastro({
         ) : null}
       </header>
 
+      {lead?.email ? (
+        <CodigoAposCadastro guia={guia.slug} nome={lead.nome} email={lead.email} />
+      ) : null}
+
       {liberado ? (
         <div className="relative min-h-0 flex-1">
           <iframe
@@ -99,7 +103,9 @@ export async function GuiaComCadastro({
                 rel="noopener"
                 className="flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[#2DD4BF] px-4 py-2.5 text-xs shadow-[0_10px_28px_rgba(0,0,0,.55)] sm:shadow-none font-bold uppercase tracking-wide text-[#04211E] transition hover:bg-[#5EEAD4] sm:py-2"
               >
-                <span aria-hidden className="text-sm leading-none">*</span>
+                <span aria-hidden className="text-sm leading-none">
+                  *
+                </span>
                 {guia.cta.botao}
               </a>
             </div>

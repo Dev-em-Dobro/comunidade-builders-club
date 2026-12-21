@@ -221,6 +221,13 @@ Builders Club. Como fica:
     minutos. Não chegou? Olhe o spam e a aba Promoções.", botão **Confirmar e
     entrar**, "Reenviar código" e "Voltar pro guia". Depois do código a pessoa
     fica logada: nas próximas vezes o botão vai direto aos presentes.
+  - **Logo depois do cadastro do guia** (Roberto, 21/12, card): a mesma tela
+    aparece no lugar da pop-up e já envia o código. "Confirmar e entrar" cria a
+    conta e reabre o guia logado; **"Ler o guia primeiro"** abre o guia sem
+    código (lead, como antes). Quem fecha sem o código e volta vê o guia, e o
+    código vem de novo (novo, o anterior deixa de valer) pelo botão "Pegar os
+    outros presentes"; ou entra por `/login` com o link do e-mail, que cria a
+    conta Free do mesmo jeito.
   - Cadastro antigo sem e-mail: link para `/cadastro`.
   - Membro logado: link direto para `/spaces/presentes`.
 - A conta só existe depois do código: nunca entramos numa conta só porque
