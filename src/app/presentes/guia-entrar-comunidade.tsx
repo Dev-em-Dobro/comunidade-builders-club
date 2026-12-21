@@ -175,9 +175,13 @@ export function ConfirmarEmailCodigo({
         );
         return;
       }
+      // O código já entrou (sessão criada). Gravar o nome é extra: no navegador
+      // do Instagram o cookie novo às vezes ainda não vai nessa chamada e ela
+      // falha; antes isso mostrava "Não deu pra entrar" com a conta já criada
+      // (Beto, 21/12). Falhou, segue: o nome já foi no cadastro do código.
       await completarCadastroPresenteAction(
         nomeConta ? { firstName: nomeConta } : {},
-      );
+      ).catch(() => null);
       antesDeEntrar?.();
       if (destino) window.location.assign(destino);
       else window.location.reload();
