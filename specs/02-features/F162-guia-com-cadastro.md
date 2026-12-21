@@ -210,10 +210,17 @@ Builders Club. Como fica:
   presentes**:
   - Cadastro do guia com e-mail: abre uma janelinha que **já envia o código**
     de 6 dígitos para o e-mail do cadastro. A pessoa digita o código e
-    "Entrar na comunidade" cria a conta Free (Better Auth email OTP, mesmo
+    "Confirmar e entrar" cria a conta Free (Better Auth email OTP, mesmo
     fluxo do cadastro de presentes), com o nome do cadastro, e leva para
     `/spaces/presentes`. Texto dos Termos de Uso e da Política de Privacidade
     embaixo. "Reenviar código" e "Voltar pro guia".
+    Tela do código (Roberto, 21/12, modelo na tela "Confirme seu e-mail" da
+    Dinastia): tela cheia no tema do Club, título **Confirme seu e-mail**,
+    texto "**Falta 1 passo:** cole o código que mandamos pro seu e-mail e sua
+    conta grátis fica pronta.", campo grande de 6 dígitos, aviso "Vale por 10
+    minutos. Não chegou? Olhe o spam e a aba Promoções.", botão **Confirmar e
+    entrar**, "Reenviar código" e "Voltar pro guia". Depois do código a pessoa
+    fica logada: nas próximas vezes o botão vai direto aos presentes.
   - Cadastro antigo sem e-mail: link para `/cadastro`.
   - Membro logado: link direto para `/spaces/presentes`.
 - A conta só existe depois do código: nunca entramos numa conta só porque
