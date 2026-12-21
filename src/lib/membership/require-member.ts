@@ -78,6 +78,20 @@ export async function requireAdmin(): Promise<ActiveMember> {
 }
 
 /**
+ * F162 — admin logado? Não lança nem redireciona: visitante sem sessão (ou sem
+ * papel admin) só recebe `false`. Usado para o admin ler os guias sem pop-up.
+ */
+export async function isAdminLogado(): Promise<boolean> {
+  try {
+    await requireAdmin();
+    return true;
+  } catch (e) {
+    if (e instanceof AuthError || e instanceof ForbiddenError) return false;
+    throw e;
+  }
+}
+
+/**
  * F128 — ação do servidor aberta ao gratuito, mas fechada para conta restrita
  * (publicar, comentar, menções, notificações).
  */
