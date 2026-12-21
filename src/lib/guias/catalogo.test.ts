@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   cadastroGuiaSchema,
   cookieDoGuia,
+  digitosWhatsapp,
+  formatarWhatsapp,
   guiaBonusDoPresente,
   guiaDoPresente,
   hrefGuiaBonus,
@@ -34,22 +36,46 @@ test("F162 — cadastro exige nome, telefone e perfil", () => {
     utmContent: "vidia01-2026-12-16",
     nome: "  Ana  ",
     telefone: "11 91234-5678",
-    perfil: "freela",
+    email: "Ana@Gmail.com ",
+    perfil: "migrar",
+    aceite: true,
   });
   assert.ok(ok.success);
   if (ok.success) {
     assert.equal(ok.data.nome, "Ana");
     assert.equal(ok.data.telefone, "5511912345678");
+    assert.equal(ok.data.email, "ana@gmail.com");
   }
-  const semPerfil = cadastroGuiaSchema.safeParse({
+  const semEmail = cadastroGuiaSchema.safeParse({
     guia: "edicao-com-ia",
     giftSlug: "vidia01",
     utmContent: null,
     nome: "Ana",
     telefone: "11912345678",
-    perfil: "",
+    email: "ana@",
+    perfil: "migrar",
+    aceite: true,
   });
-  assert.equal(semPerfil.success, false);
+  assert.equal(semEmail.success, false);
+  if (!semEmail.success) assert.equal(semEmail.error.issues[0]?.path[0], "email");
+});
+
+test("F162 4e — sem o aceite do consentimento o cadastro é recusado", () => {
+  const base = {
+    guia: "segredos-do-claude",
+    giftSlug: "segredos01",
+    utmContent: null,
+    nome: "Ana",
+    telefone: "11912345678",
+    email: "ana@gmail.com",
+    perfil: "empresa",
+  };
+  assert.ok(cadastroGuiaSchema.safeParse({ ...base, aceite: true }).success);
+  for (const aceite of [false, undefined, "true"]) {
+    const r = cadastroGuiaSchema.safeParse({ ...base, aceite });
+    assert.equal(r.success, false);
+    if (!r.success) assert.equal(r.error.issues[0]?.path[0], "aceite");
+  }
 });
 
 test("F162 — só index.html e guia.pdf são servidos", () => {
@@ -60,38 +86,48 @@ test("F162 — só index.html e guia.pdf são servidos", () => {
   assert.equal(cookieDoGuia("edicao-com-ia"), "bc_guia_edicao_com_ia");
 });
 
-test("F162 — segredos01 abre o Segredos do Claude, com perfis próprios", () => {
+test("F162 — segredos01 e caverna01 abrem os guias deles; perfil antigo ainda tem nome", () => {
   assert.equal(guiaDoPresente("segredos01")?.slug, "segredos-do-claude");
+  assert.equal(guiaDoPresente("caverna01")?.slug, "modo-caverna-2027");
   const base = {
     guia: "segredos-do-claude",
     giftSlug: "segredos01",
     utmContent: null,
     nome: "Ana",
     telefone: "11912345678",
+    email: "ana@gmail.com",
+    perfil: "primeira_profissao",
+    aceite: true,
   };
-  assert.ok(cadastroGuiaSchema.safeParse({ ...base, perfil: "dev" }).success);
-  // "criador" é só do Guia da Edição com IA
-  assert.equal(cadastroGuiaSchema.safeParse({ ...base, perfil: "criador" }).success, false);
-  assert.equal(
-    cadastroGuiaSchema.safeParse({ ...base, guia: "edicao-com-ia", giftSlug: "vidia01", perfil: "dev" }).success,
-    false,
-  );
+  assert.ok(cadastroGuiaSchema.safeParse(base).success);
+  // Só a lista nova da pop-up vale; perfis antigos e vazio são recusados.
+  for (const perfil of ["freela", "criador", "nenhuma", ""]) {
+    assert.equal(cadastroGuiaSchema.safeParse({ ...base, perfil }).success, false);
+  }
+  assert.ok(cadastroGuiaSchema.safeParse({ ...base, guia: "modo-caverna-2027", giftSlug: "caverna01" }).success);
+  assert.equal(cadastroGuiaSchema.safeParse({ ...base, guia: "outro" }).success, false);
+  // A pop-up não pergunta mais o perfil (21/12); cadastros antigos seguem com o nome dele.
   assert.equal(labelPerfil("freela", "segredos-do-claude"), "Quero vender sistemas pra empresas");
+  assert.equal(labelPerfil("freela", "modo-caverna-2027"), "Quero ganhar dinheiro com IA em 2027");
   assert.equal(labelPerfil("freela"), "Quero fazer freela de edição");
+  assert.equal(labelPerfil(null, "segredos-do-claude"), "—");
+  assert.equal(labelPerfil("migrar"), "Quero migrar para a área de tecnologia");
+  assert.equal(labelPerfil("empresa", "edicao-com-ia"), "Sou dono de empresa");
 });
 
-test("F162 — caverna01 abre o Guia do Modo Caverna, com perfis próprios", () => {
-  assert.equal(guiaDoPresente("caverna01")?.slug, "modo-caverna-2027");
-  const base = {
-    guia: "modo-caverna-2027",
-    giftSlug: "caverna01",
-    utmContent: null,
-    nome: "Ana",
-    telefone: "11912345678",
-  };
-  assert.ok(cadastroGuiaSchema.safeParse({ ...base, perfil: "freela" }).success);
-  assert.equal(cadastroGuiaSchema.safeParse({ ...base, perfil: "criador" }).success, false);
-  assert.equal(labelPerfil("freela", "modo-caverna-2027"), "Quero ganhar dinheiro com IA em 2027");
+test("F162 4f — WhatsApp mostra +55 DDD número, sem parênteses", () => {
+  assert.equal(formatarWhatsapp(""), "");
+  assert.equal(formatarWhatsapp("5"), "+55 5");
+  assert.equal(formatarWhatsapp("51983"), "+55 51 983");
+  assert.equal(formatarWhatsapp("51983548727"), "+55 51 98354-8727");
+  assert.equal(formatarWhatsapp("5132345678"), "+55 51 3234-5678");
+  // Digitando dentro do campo já formatado, o +55 não entra nos dígitos.
+  assert.equal(digitosWhatsapp("+55 51 98354-8727"), "51983548727");
+  assert.equal(digitosWhatsapp("+55 55"), "55");
+  // Colado com ou sem o 55 do país, ou com parênteses.
+  assert.equal(digitosWhatsapp("5551983548727"), "51983548727");
+  assert.equal(digitosWhatsapp("(51) 98354-8727"), "51983548727");
+  assert.equal(digitosWhatsapp("55983548727"), "55983548727");
 });
 
 test("F164 — o presente treino traz o Segredos do Claude de bônus", () => {

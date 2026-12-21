@@ -3,11 +3,17 @@
 import { cookies, headers } from "next/headers";
 import { cadastroGuiaSchema, cookieDoGuia } from "@/lib/guias/catalogo";
 import { criarLeadGuia } from "@/lib/guias/leads";
-import { sanitizeGiftSlug, sanitizeUtmValue } from "@/lib/gifts/origem";
+import {
+  ORIGEM_COOKIE,
+  encodeOrigemCookie,
+  origemCookieOptions,
+  sanitizeGiftSlug,
+  sanitizeUtmValue,
+} from "@/lib/gifts/origem";
 
 export type CadastroGuiaResultado =
   | { ok: true }
-  | { ok: false; erros: Partial<Record<"nome" | "telefone" | "perfil" | "geral", string>> };
+  | { ok: false; erros: Partial<Record<"nome" | "telefone" | "email" | "perfil" | "aceite" | "geral", string>> };
 
 /**
  * F162 — cadastro do guia. Grava na lista separada (`guia_lead`) e põe o
@@ -19,7 +25,9 @@ export async function cadastrarGuiaAction(raw: {
   utmContent: string | null;
   nome: string;
   telefone: string;
+  email: string;
   perfil: string;
+  aceite: boolean;
 }): Promise<CadastroGuiaResultado> {
   const parsed = cadastroGuiaSchema.safeParse({
     ...raw,
@@ -27,10 +35,10 @@ export async function cadastrarGuiaAction(raw: {
     utmContent: sanitizeUtmValue(raw.utmContent),
   });
   if (!parsed.success) {
-    const erros: Partial<Record<"nome" | "telefone" | "perfil" | "geral", string>> = {};
+    const erros: Partial<Record<"nome" | "telefone" | "email" | "perfil" | "aceite" | "geral", string>> = {};
     for (const issue of parsed.error.issues) {
       const campo = issue.path[0];
-      if (campo === "nome" || campo === "telefone" || campo === "perfil") {
+      if (campo === "nome" || campo === "telefone" || campo === "email" || campo === "perfil" || campo === "aceite") {
         erros[campo] ??= issue.message;
       } else {
         erros.geral ??= "Não deu pra salvar. Recarrega a página e tenta de novo.";
@@ -41,7 +49,20 @@ export async function cadastrarGuiaAction(raw: {
 
   const h = await headers();
   const id = await criarLeadGuia(parsed.data, h.get("user-agent"));
-  (await cookies()).set(cookieDoGuia(parsed.data.guia), id, {
+  const jar = await cookies();
+  /**
+   * F162 4g — quem pega os outros presentes cria a conta depois, com o código
+   * do e-mail. A origem (first-touch, F059) fica gravada já aqui, para a conta
+   * nascer atribuída ao guia mesmo vindo de /guia-<slug> (fora de /presentes).
+   */
+  if (!jar.get(ORIGEM_COOKIE)) {
+    jar.set(
+      ORIGEM_COOKIE,
+      encodeOrigemCookie({ giftSlug: parsed.data.giftSlug, utmContent: parsed.data.utmContent }),
+      origemCookieOptions(process.env.NODE_ENV === "production"),
+    );
+  }
+  jar.set(cookieDoGuia(parsed.data.guia), id, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

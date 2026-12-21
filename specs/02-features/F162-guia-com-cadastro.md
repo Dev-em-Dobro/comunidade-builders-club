@@ -32,7 +32,7 @@ Um guia é ligado a um slug de presente. Começa com um:
 | Presente | Guia | Pasta | Título |
 |---|---|---|---|
 | `vidia01` | `edicao-com-ia` | `content/guias/edicao-com-ia/` | Guia da Edição com IA |
-| `segredos01` | `segredos-do-claude` | `content/guias/segredos-do-claude/` | Segredos do Claude |
+| `segredos01` | `segredos-do-claude` | `content/guias/segredos-do-claude/` | Guia Segredos do Claude |
 | `caverna01` | `modo-caverna-2027` | `content/guias/modo-caverna-2027/` | Guia do Modo Caverna com o Claude |
 
 Arquivos do guia: `index.html` (leitura, responsivo) e `guia.pdf` (download).
@@ -72,7 +72,8 @@ conta nos dois.
 ### 4. Cadastro e acesso
 
 - Server action valida com Zod: nome 2–80 caracteres, telefone brasileiro
-  (10 ou 11 dígitos com DDD, aceita +55), perfil da lista.
+  (10 ou 11 dígitos com DDD, aceita +55), e-mail e consentimento marcado
+  (ver 4e; o perfil saiu em 21/12).
 - Grava a linha e põe o cookie httpOnly `bc_guia_<guia>` = id do lead
   (365 dias). Quem volta com o cookie não vê a pop-up.
 - `GET /api/guias/<guia>/index.html` e `/api/guias/<guia>/guia.pdf` só
@@ -119,6 +120,111 @@ visita dele **não** entra em `gift_visit`, para não inflar as aberturas.
 `/api/guias/<guia>/*` também libera para admin. Visitante sem sessão, ou logado
 sem papel admin, continua vendo a pop-up.
 
+### 4e. Pop-up nova: nome, WhatsApp, e-mail e consentimento (Roberto, 21/12)
+
+Vale para **todos** os guias (a pop-up é uma só). Substitui o item 2 e os
+campos do item 4: a pop-up **não pergunta mais o "você é"** e passa a ter
+três campos, todos obrigatórios:
+
+- **Seu nome** (2–80 caracteres)
+- **Seu WhatsApp com DDD** (mesma regra do telefone). O campo só aceita
+  números (Roberto, 21/12): parênteses, traço e espaço somem ao digitar;
+  exemplo `11912345678`. Gravado só com dígitos e 55 na frente.
+- **Seu melhor e-mail** (e-mail válido, até 120 caracteres, gravado em
+  minúsculas na coluna nova `guia_lead.email`)
+
+`guia_lead.perfil` passa a aceitar nulo: os cadastros até 21/12 mantêm o
+perfil (o admin e o CSV ainda mostram o texto), os novos ficam sem. O CSV
+ganha a coluna `email`. Migration aditiva `20261221140000_f162_guia_lead_email`.
+
+Logo abaixo dos campos, antes do botão, um checkbox **obrigatório**,
+desmarcado por padrão:
+
+> Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail
+> e WhatsApp. Posso cancelar quando quiser. Política de Privacidade
+
+"Política de Privacidade" é link para `/privacidade`, abrindo em outra aba
+(para não perder o que já foi digitado). Sem o checkbox a pop-up não envia
+("Marque a caixa pra receber o guia") e a server action recusa (`aceite`
+precisa ser `true`). O texto pequeno de antes ("A Dev em Dobro pode te mandar
+novidades no WhatsApp. Sem spam. Privacidade") sai.
+
+Registro do aceite: como o cadastro só é gravado com o checkbox marcado, toda
+linha de `guia_lead` criada a partir de 21/12 é um aceite, com data em
+`created_at` e o texto acima como versão vigente. Sem coluna nova (sem
+migration); se um dia o texto mudar, cria-se a coluna de versão.
+
+A Política de Privacidade (`/privacidade`) cita o cadastro dos guias (nome,
+WhatsApp, e-mail, origem, data do aceite) e a finalidade de envio de
+materiais, conteúdos e ofertas por e-mail e WhatsApp, com base no
+consentimento e cancelamento a qualquer momento.
+
+Textos da pop-up do Segredos do Claude (Roberto, 21/12): título "Guia Segredos
+do Claude" e frase "Preencha seus dados para ter acesso gratuito ao guia de
+como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por
+até R$ 5.000 pras empresas."
+
+### 4f. Pop-up "Cadastre-se para liberar o acesso" (Roberto, 21/12)
+
+Substitui o título, a frase e os campos do 4e, **iguais nos 3 guias** (o
+título e a promessa de cada guia não aparecem mais na pop-up):
+
+- No topo, a marca: quadrado verde-água com "B" e "Builders Club" (Roberto,
+  21/12; não há arquivo de logo no repo).
+- Título: **Crie sua conta grátis para liberar o acesso**
+- Texto (Roberto, 21/12): "Você solicitou o **<título do guia>**. Para ter
+  acesso a ele, acesse a comunidade Builders Club." Embaixo, caixa verde-água:
+  "**Na comunidade** você acompanha as maiores atualizações de IA do mercado e
+  como a gente aplica IA nas nossas próprias empresas pra faturar mais de 5
+  dígitos por mês, sem programação." Depois, "Preencha seus dados abaixo."
+- Campos, todos obrigatórios e com asterisco vermelho:
+  - **Digite seu nome \*** (exemplo "Ex.: João Silva")
+  - **Digite seu melhor e-mail \*** (exemplo "Ex.: joao.silva@email.com")
+  - **Digite seu WhatsApp \***: bandeira do Brasil à esquerda; a pessoa
+    digita só números e o campo mostra `+55 51 98354-8727` (sem parênteses).
+    Colar com ou sem o 55 funciona.
+  - **Qual dessas te descreve melhor? \***: select com "Selecione uma
+    opção" e `empresa` — Sou dono de empresa · `dev` — Trabalho como
+    programador · `primeira_profissao` — Estou buscando minha primeira
+    profissão · `migrar` — Quero migrar para a área de tecnologia. Só esses
+    valores são aceitos; grava em `guia_lead.perfil`. As listas antigas por
+    guia ficam só para dar nome aos cadastros anteriores.
+- Caixa "**Na comunidade** você acompanha as maiores atualizações de IA do
+  mercado e vê como a gente aplica IA na nossa própria empresa pra faturar
+  mais de 5 dígitos por mês." só na janela "Pegar os outros presentes" (4g).
+- O checkbox de consentimento do 4e, igual.
+- Botão **LIBERAR AGORA**.
+
+### 4g. Do guia para a conta Free no Club (Roberto, 21/12)
+
+Roberto escolheu (card, 21/12) que o cadastro do guia leve à conta grátis no
+Builders Club. Como fica:
+
+- O guia continua abrindo **na hora**, sem código, só com o cadastro da
+  pop-up (lead em `guia_lead`, cookie do guia).
+- O cadastro grava também o cookie de origem `bc_origem` (F059, first-touch,
+  só se ainda não houver) com o `gift_slug` e o `utm_content` do guia. Assim a
+  conta criada depois nasce atribuída ao guia, inclusive vindo de
+  `/guia-<slug>` (fora de `/presentes`).
+- Na barra de cima, ao lado de **Baixar PDF**, o botão **Pegar os outros
+  presentes**:
+  - Cadastro do guia com e-mail: abre uma janelinha que **já envia o código**
+    de 6 dígitos para o e-mail do cadastro. A pessoa digita o código e
+    "Entrar na comunidade" cria a conta Free (Better Auth email OTP, mesmo
+    fluxo do cadastro de presentes), com o nome do cadastro, e leva para
+    `/spaces/presentes`. Texto dos Termos de Uso e da Política de Privacidade
+    embaixo. "Reenviar código" e "Voltar pro guia".
+  - Cadastro antigo sem e-mail: link para `/cadastro`.
+  - Membro logado: link direto para `/spaces/presentes`.
+- A conta só existe depois do código: nunca entramos numa conta só porque
+  alguém digitou um e-mail. Quem já era membro entra na própria conta.
+- **Membro logado** (Free ou pago, `membership.status = active`) lê qualquer
+  guia sem pop-up e sem virar lead, inclusive `/api/guias/<guia>/*`. A visita
+  dele conta em `gift_visit` (só a do admin não conta, 4d).
+- O guia como post na tela de presentes (`/spaces/presentes`) é conteúdo,
+  publicado pelo admin com o link do guia (ex. `/guia-segredos-do-claude`),
+  que abre sem pop-up para membro.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -127,7 +233,7 @@ lista dos últimos cadastros e o botão de exportar CSV.
 ## Critérios
 
 - [ ] `/presentes/vidia01/vidia01-2026-12-16` abre a capa borrada com a pop-up
-- [ ] Sem nome, telefone válido ou perfil, a pop-up não envia
+- [ ] Sem nome ou telefone válido, a pop-up não envia
 - [ ] Depois do cadastro o guia aparece na hora e o PDF baixa
 - [ ] Recarregar a página não mostra a pop-up de novo
 - [ ] Abrir `/api/guias/edicao-com-ia/index.html` sem cadastro devolve 403
@@ -138,9 +244,21 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] `/guia-edicao-com-ia` abre a mesma página, com cadastro e sem menu
 - [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
-- [ ] Um perfil de outro guia (ex.: `criador` no Segredos do Claude) é recusado
 - [ ] `/guia-modo-caverna-2027` e `/presentes/caverna01` abrem o Guia do Modo Caverna com os perfis dele
 - [ ] A barra do Modo Caverna leva ao checkout do Pro com `utm_campaign=caverna01`
 - [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com com os UTMs de orgânico
 - [ ] Admin logado abre `/guia-segredos-do-claude?utm_source=...` sem pop-up e sem linha nova em `gift_visit`
 - [ ] Visitante anônimo e membro não admin continuam vendo a pop-up
+- [ ] A pop-up de todos os guias mostra o checkbox de consentimento desmarcado, com link para a Política de Privacidade em nova aba
+- [ ] Sem o checkbox a pop-up não envia, e a action recusa `aceite` diferente de `true`
+- [ ] O texto "A Dev em Dobro pode te mandar novidades no WhatsApp. Sem spam." não aparece mais
+- [ ] A pop-up de todos os guias pede só nome, "Seu WhatsApp com DDD" e "Seu melhor e-mail", sem o "Você é"
+- [ ] Sem e-mail válido a pop-up não envia; o e-mail entra em `guia_lead.email` e no CSV
+- [ ] Cadastros antigos continuam no admin com o perfil que tinham
+- [ ] A pop-up dos 3 guias mostra "Cadastre-se para liberar o acesso", os 4 campos com asterisco e o botão "Liberar agora"
+- [ ] O WhatsApp aparece como `+55 51 98354-8727` e grava `5551983548727`
+- [ ] Sem escolher uma opção do select a pop-up não envia; um perfil fora da lista é recusado
+- [ ] Depois do cadastro, "Pegar os outros presentes" envia o código ao e-mail do cadastro e, com o código certo, cria a conta Free e abre `/spaces/presentes`
+- [ ] A conta nova tem `origin_gift_slug` do guia (ex. `guia-segredos-do-claude` ou `segredos01`)
+- [ ] Membro Free logado abre o guia sem pop-up e baixa o PDF; o botão leva direto aos presentes
+- [ ] A pop-up do Segredos do Claude mostra "Guia Segredos do Claude" e a frase nova

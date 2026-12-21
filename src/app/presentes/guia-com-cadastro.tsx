@@ -1,10 +1,12 @@
 import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
 import { cookieDoGuia, type Guia } from "@/lib/guias/catalogo";
-import { leadLiberaGuia } from "@/lib/guias/leads";
-import { isAdminLogado } from "@/lib/membership/require-member";
+import { dadosLeadGuia } from "@/lib/guias/leads";
+import { membroLogado } from "@/lib/membership/require-member";
+import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
 import type { GiftUtm } from "@/app/presentes/presente-publico";
 import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
+import { GuiaEntrarComunidade } from "@/app/presentes/guia-entrar-comunidade";
 
 /**
  * F162 — presente que é um guia com cadastro. Página sozinha: sem menu, sem
@@ -12,7 +14,12 @@ import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
  * pop-up; depois, o guia em tela cheia e o botão do PDF.
  *
  * Admin logado no Club lê direto, sem pop-up e sem virar lead, e a visita dele
- * não entra em `gift_visit` (para não inflar as aberturas).
+ * não entra em `gift_visit` (para não inflar as aberturas). F162 4g: membro
+ * logado (Free ou pago) também lê sem pop-up; a visita dele conta.
+ *
+ * Depois de liberado, ao lado do PDF: "Pegar os outros presentes". Membro vai
+ * direto aos presentes; quem só tem o cadastro do guia cria a conta Free com o
+ * código do e-mail que já informou.
  */
 export async function GuiaComCadastro({
   guia,
@@ -23,7 +30,8 @@ export async function GuiaComCadastro({
   giftSlug: string;
   utm: GiftUtm;
 }) {
-  const admin = await isAdminLogado();
+  const membro = await membroLogado();
+  const admin = membro?.admin ?? false;
   const h = await headers();
   if (!admin) {
     await recordGiftVisit({
@@ -38,19 +46,32 @@ export async function GuiaComCadastro({
   }
 
   const leadId = (await cookies()).get(cookieDoGuia(guia.slug))?.value;
-  const liberado = admin || (await leadLiberaGuia(leadId, guia.slug));
+  const lead = membro ? null : await dadosLeadGuia(leadId, guia.slug);
+  const liberado = Boolean(membro || lead);
 
   return (
     <div className="flex h-dvh flex-col bg-[#050807] text-[#ECEFEE]">
       <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[#1F2B29] px-4">
         <span aria-hidden />
         {liberado ? (
-          <a
-            href={`/api/guias/${guia.slug}/guia.pdf`}
-            className="shrink-0 rounded-full bg-[#2DD4BF] px-4 py-1.5 text-sm font-bold text-[#04211E] transition hover:bg-[#5EEAD4]"
-          >
-            Baixar PDF
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href={`/api/guias/${guia.slug}/guia.pdf`}
+              className="shrink-0 rounded-full bg-[#2DD4BF] px-4 py-1.5 text-sm font-bold text-[#04211E] transition hover:bg-[#5EEAD4]"
+            >
+              Baixar PDF
+            </a>
+            {lead?.email ? (
+              <GuiaEntrarComunidade nome={lead.nome} email={lead.email} />
+            ) : (
+              <a
+                href={membro ? `/spaces/${PRESENTES_SPACE_SLUG}` : "/cadastro"}
+                className="shrink-0 rounded-full border border-[#2DD4BF] px-4 py-1.5 text-sm font-bold text-[#2DD4BF] transition hover:bg-[#2DD4BF]/10"
+              >
+                Pegar os outros presentes
+              </a>
+            )}
+          </div>
         ) : null}
       </header>
 
@@ -94,11 +115,9 @@ export async function GuiaComCadastro({
           />
           <GuiaCadastroPopup
             guia={guia.slug}
-            titulo={guia.titulo}
-            promessa={guia.promessa}
+            tituloGuia={guia.titulo}
             giftSlug={giftSlug}
             utmContent={utm.content}
-            perfis={guia.perfis.map((p) => ({ id: p.id, label: p.label }))}
           />
         </div>
       )}

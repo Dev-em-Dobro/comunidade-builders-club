@@ -28,7 +28,7 @@ export async function GET() {
   }
   const leads = await listarLeadsGuia({});
   const linhas = [
-    "data,guia,origem,nome,telefone,perfil",
+    "data,guia,origem,nome,telefone,email,perfil",
     ...leads.map((l) =>
       [
         cel(l.createdAt.toISOString()),
@@ -36,6 +36,7 @@ export async function GET() {
         cel(l.utmContent),
         cel(l.nome),
         cel(l.telefone),
+        cel(l.email),
         cel(labelPerfil(l.perfil, l.guia)),
       ].join(","),
     ),
