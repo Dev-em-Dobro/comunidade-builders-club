@@ -14,10 +14,13 @@ type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
  */
 export function GuiaCadastroPopup({
   guia,
+  tituloGuia,
   giftSlug,
   utmContent,
 }: {
   guia: string;
+  /** Nome do guia como aparece no texto: "Você solicitou o <tituloGuia>". */
+  tituloGuia: string;
   giftSlug: string;
   utmContent: string | null;
 }) {
@@ -82,17 +85,25 @@ export function GuiaCadastroPopup({
         aria-labelledby="guia-titulo"
         className="w-full max-w-md rounded-t-2xl border border-[#1F2B29] bg-[#0E1514] p-5 shadow-2xl md:rounded-2xl sm:p-7"
       >
-        <h1 id="guia-titulo" className="text-2xl font-bold leading-tight sm:text-[28px]">
-          Cadastre-se para liberar o acesso
+        <div className="flex items-center gap-2.5">
+          <span
+            aria-hidden
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2DD4BF] font-[family-name:var(--font-outfit)] text-lg font-extrabold text-[#04211E]"
+          >
+            B
+          </span>
+          <span className="font-[family-name:var(--font-outfit)] text-xl font-bold tracking-tight">
+            Builders Club
+          </span>
+        </div>
+        <h1 id="guia-titulo" className="mt-4 text-2xl font-bold leading-tight sm:text-[28px]">
+          Crie sua conta grátis para liberar o acesso
         </h1>
-        <p className="mt-1.5 text-sm leading-snug text-[#A3AEAC] sm:text-[15px] sm:leading-relaxed">
-          Conteúdo gratuito pra te ensinar a construir e vender soluções com IA, mesmo sem saber
-          programar.
-        </p>
-        <p className="mt-3 rounded-xl border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-4 py-3 text-sm leading-snug text-[#C9D1CF]">
-          <strong className="text-[#2DD4BF]">Na comunidade</strong> você acompanha as maiores
-          atualizações de IA do mercado e vê como a gente aplica IA na nossa própria empresa pra
-          faturar mais de 5 dígitos por mês.
+        <p className="mt-2 text-sm leading-snug text-[#A3AEAC] sm:text-[15px] sm:leading-relaxed">
+          Você solicitou o <strong className="text-[#ECEFEE]">{tituloGuia}</strong>. Para ter
+          acesso a ele, além de acompanhar as maiores atualizações de IA do mercado e ver como a
+          gente aplica IA nas nossas próprias empresas pra faturar mais de 5 dígitos por mês,
+          preencha seus dados abaixo.
         </p>
 
         <form onSubmit={enviar} noValidate className="mt-4 space-y-3">
@@ -154,7 +165,7 @@ export function GuiaCadastroPopup({
             Qual dessas te descreve melhor?{obrigatorio}
             <span className="relative block">
               <select
-                className={`${campo} appearance-none pr-10 ${perfil ? "" : "text-[#5E6B69]"}`}
+                className={`${campo.replace("text-[#ECEFEE]", perfil ? "text-[#ECEFEE]" : "text-[#5E6B69]")} appearance-none pr-10`}
                 value={perfil}
                 onChange={(e) => setPerfil(e.target.value)}
                 required
