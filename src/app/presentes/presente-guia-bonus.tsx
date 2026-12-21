@@ -1,7 +1,7 @@
 import type { Guia } from "@/lib/guias/catalogo";
 
 /**
- * F164 — card do guia bônus no fim de um presente comum.
+ * F164 — card do guia bônus num presente comum: antes do título e no fim.
  *
  * O presente entrega o que o post prometeu; o card oferece um segundo
  * material, o guia, para quem cria a conta grátis no Club. Fica depois do
@@ -17,14 +17,17 @@ export function PresenteGuiaBonus({
   href,
   variante,
   formAnchorId,
+  posicao = "fim",
 }: {
   guia: Guia;
   href: string;
   variante: "anonima" | "membro";
   formAnchorId: string;
+  /** F164 — o mesmo card abre (antes do título) e fecha a leitura. */
+  posicao?: "topo" | "fim";
 }) {
   return (
-    <aside className="mt-12 overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-accent/[0.12] to-accent/[0.04]">
+    <aside className={`${posicao === "topo" ? "mt-6" : "mt-12"} overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-accent/[0.12] to-accent/[0.04]`}>
       <div className="flex flex-col sm:flex-row">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

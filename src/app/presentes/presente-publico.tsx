@@ -182,6 +182,20 @@ export async function PresentePublico({
          */}
         <PresenteImersaoCta utmContent={utm.content} />
 
+        {/*
+         * F164 — o card do guia bônus também abre a página (Roberto, 21/12),
+         * antes do título. É o mesmo card do fim, nas mesmas variantes.
+         */}
+        {guiaBonus && guiaBonusHref ? (
+          <PresenteGuiaBonus
+            guia={guiaBonus}
+            href={guiaBonusHref}
+            variante={user ? "membro" : "anonima"}
+            formAnchorId={FORM_ANCHOR_ID}
+            posicao="topo"
+          />
+        ) : null}
+
         <article className="mt-8">
           {/*
            * F076 — a capa abre o artigo. Antes, `imageUrl` só saía no PostMedia
