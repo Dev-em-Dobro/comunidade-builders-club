@@ -95,7 +95,7 @@ Segundo guia, no mesmo molde. Endereço próprio `/guia-segredos-do-claude`
 (visita com `gift_slug` = `guia-segredos-do-claude`) e presente `segredos01`
 para os links da DM. Barra fixa: CRM que vende, "De R$ 147 por 12x R$ 9,86 ou
 R$ 97 à vista", botão "Quero o CRM que vende", levando à página de vendas
-`crmquevende.devemdobro.com` (Roberto, 20/12; checkout de R$ 97 da Hubla) com
+`crmquevende.devemdobro.com/v-p1` (Roberto, 21/12: versão da página com os botões de compra direto; checkout de R$ 97 da Hubla) com
 `utm_source=organico`, `utm_medium=guia-segredos-do-claude`,
 `utm_campaign=segredos01` e `utm_content=crm-barra` (os 3 botões de dentro do
 guia usam `crm-inicio`, `crm-meio` e `crm-fim`).
@@ -108,7 +108,7 @@ em 2027" (19 páginas). Endereço próprio `/guia-modo-caverna-2027` e presente
 ano de acesso" (Roberto confirmou o "1 ano", 20/12), botão "Quero entrar no Pro"
 (`utm_source=builders&utm_medium=guia&utm_campaign=caverna01&utm_content=pro-barra`).
 O link grátis (primeiro módulo) fica dentro do guia. Os 3 botões do CRM de dentro
-do guia levam a `crmquevende.devemdobro.com` com `utm_source=organico`. O guia
+do guia levam a `crmquevende.devemdobro.com/v-p1` com `utm_source=organico`. O guia
 **não** cita o resultado do Desafio 45 dias (Roberto, 20/12: R$ 5.000 é pouco).
 
 ### 4d. Admin lê sem pop-up (Roberto, 21/12)
@@ -246,7 +246,7 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
 - [ ] `/guia-modo-caverna-2027` e `/presentes/caverna01` abrem o Guia do Modo Caverna com os perfis dele
 - [ ] A barra do Modo Caverna leva ao checkout do Pro com `utm_campaign=caverna01`
-- [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com com os UTMs de orgânico
+- [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com/v-p1 com os UTMs de orgânico
 - [ ] Admin logado abre `/guia-segredos-do-claude?utm_source=...` sem pop-up e sem linha nova em `gift_visit`
 - [ ] Visitante anônimo e membro não admin continuam vendo a pop-up
 - [ ] A pop-up de todos os guias mostra o checkbox de consentimento desmarcado, com link para a Política de Privacidade em nova aba
