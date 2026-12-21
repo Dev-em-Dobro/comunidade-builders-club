@@ -32,6 +32,10 @@ export type AulaModuleCard = {
   children?: AulaModuleCard[];
   /** F130 — aviso da garantia, no card do CRM e nos descendentes. */
   travaGarantia?: string | null;
+  /** F163 — curso extra (vendido à parte, fora do PRO e do Elite). */
+  extra?: boolean;
+  /** F163 — link de compra do curso extra. */
+  checkoutUrl?: string | null;
 };
 
 type ModuleNode = {
@@ -41,6 +45,8 @@ type ModuleNode = {
   description: string | null;
   coverImageUrl: string | null;
   freeAccess: boolean;
+  extra?: boolean;
+  checkoutUrl?: string | null;
   lessons: Array<{
     id: string;
     slug: string;
@@ -97,6 +103,8 @@ export function mapModule(
     coverImageUrl: mod.coverImageUrl,
     freeAccess,
     travaGarantia: aviso,
+    extra: Boolean(mod.extra),
+    checkoutUrl: mod.checkoutUrl ?? null,
     lessons: mod.lessons.map((l) => ({
       id: l.id,
       slug: l.slug,
