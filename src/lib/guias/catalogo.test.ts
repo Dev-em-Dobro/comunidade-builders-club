@@ -135,6 +135,12 @@ test("F164 — o presente treino traz o Segredos do Claude de bônus", () => {
   assert.equal(guiaBonusDoPresente("TREINO")?.slug, "segredos-do-claude");
   assert.equal(guiaBonusDoPresente("setup"), null);
   assert.equal(guiaBonusDoPresente(null), null);
+  // O card tem texto próprio, não o da pop-up do guia.
+  assert.equal(guiaBonusDoPresente("treino")?.titulo, "Segredos do Claude");
+  assert.equal(
+    guiaBonusDoPresente("treino")?.promessa,
+    "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais para as empresas.",
+  );
   // Bônus não transforma o presente em guia com cadastro.
   assert.equal(guiaDoPresente("treino"), null);
 });

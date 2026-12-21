@@ -35,9 +35,16 @@ continua mostrando o presente.
 
 ### 2. O card
 
-Depois do `<article>` (nunca antes do conteúdo, F063), um card com a capa do
-guia, o selo "Bônus grátis", o título "Leve também o guia <título>" e a
-promessa do guia.
+O mesmo card aparece **duas vezes**: no topo, antes do título do presente
+(logo abaixo da barra "Olá, … Ver todos os presentes" de quem está logado), e
+depois do `<article>` (Roberto, 21/12, depois de ver a página no ar). O do topo
+é exceção à F063 (oferta nunca antes do conteúdo): é um bônus grátis, não
+venda. O card tem a capa do
+guia, o selo "Bônus grátis", o título "Leve também o guia Segredos do
+Claude" e a frase "Como usar o Claude pra criar sistemas sem saber programar,
+e vender um CRM por R$ 5.000 ou mais para as empresas." (Roberto, 21/12). O
+título e a frase são do card, guardados no mapa do bônus: o `titulo` e a
+`promessa` do catálogo de guias são os da pop-up (F162 4f) e não servem aqui.
 
 - **Anônimo:** "Crie sua conta grátis no Builders Club e o guia abre na hora."
   Botão **Criar conta e pegar o guia**, âncora do formulário do rodapé. O
@@ -63,7 +70,7 @@ A pop-up das aulas (F078) não muda.
 
 ## Critérios
 
-- [ ] `/presentes/treino` mostra o presente inteiro e, depois dele, o card do Segredos do Claude
+- [ ] `/presentes/treino` mostra o card do Segredos do Claude antes do título e de novo depois do presente
 - [ ] Anônimo vê "Criar conta e pegar o guia" e o botão desce até o formulário; o bloco "Isto é uma amostra do que a gente faz" não aparece
 - [ ] Conta nova criada pelo formulário do rodapé abre `/guia-segredos-do-claude?...utm_content=bonus-treino` sem pop-up do guia
 - [ ] Membro logado vê "Abrir o guia" e o guia abre sem pop-up
