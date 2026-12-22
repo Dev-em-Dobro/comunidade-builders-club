@@ -25,7 +25,6 @@ import {
   guiaBonusDoPresente,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
-  cadastroPelaPopupDoGuia,
   cookieDoGuia,
 } from "@/lib/guias/catalogo";
 import { dadosLeadGuia } from "@/lib/guias/leads";
@@ -141,17 +140,19 @@ export async function PresentePublico({
   const showBody = link ? link.showBody : gift.body.trim().length > 0;
 
   /**
-   * F164 — presente com guia de bônus: card no fim da leitura e o cadastro
-   * do rodapé leva ao guia em vez da primeira aula.
+   * F164 — presente com guia de bônus: card antes do título e no fim
+   * da leitura. Todo presente criado desde 22/12/2026 tem.
    */
   const giftSlug = gift.slug ?? slug;
-  const guiaBonus = guiaBonusDoPresente(giftSlug);
+  const guiaBonus = guiaBonusDoPresente(giftSlug, gift.createdAt);
   const guiaBonusHref = guiaBonus ? hrefGuiaBonus(guiaBonus, giftSlug) : null;
   const ofertaCrm = ofertaCrmDoPresente(giftSlug);
-  /** F164 — o cadastro deste presente é a pop-up do guia, aberta pelo card. */
-  const cadastroNaPopup = Boolean(guiaBonus) && cadastroPelaPopupDoGuia(giftSlug);
+  /**
+   * F164 — com guia de bônus, o cadastro é a pop-up do guia, aberta pelo card:
+   * nada abre sozinho e não há formulário no rodapé.
+   */
   const leadDoGuia =
-    !user && guiaBonus && cadastroNaPopup
+    !user && guiaBonus
       ? await dadosLeadGuia(
           (await cookies()).get(cookieDoGuia(guiaBonus.slug))?.value,
           guiaBonus.slug,
@@ -210,8 +211,6 @@ export async function PresentePublico({
             guia={guiaBonus}
             href={guiaBonusHref}
             variante={varianteGuia}
-            formAnchorId={FORM_ANCHOR_ID}
-            naPopup={cadastroNaPopup}
             posicao="topo"
           />
         ) : null}
@@ -267,8 +266,6 @@ export async function PresentePublico({
             guia={guiaBonus}
             href={guiaBonusHref}
             variante={varianteGuia}
-            formAnchorId={FORM_ANCHOR_ID}
-            naPopup={cadastroNaPopup}
           />
         ) : null}
 
@@ -282,18 +279,11 @@ export async function PresentePublico({
           />
         ) : null}
 
-        {!user && !cadastroNaPopup ? (
+        {!user && !guiaBonus ? (
           <div id={FORM_ANCHOR_ID} className="mx-auto mt-8 w-full max-w-xl">
             {/* F083 — mesmo destino da pop-up: primeira aula, não Boas-vindas. */}
             <GiftSignupForm
-              redirectTo={guiaBonusHref ?? AULA_ABERTURA_HREF}
-              {...(guiaBonus
-                ? {
-                    headline: `Crie sua conta grátis e receba o guia ${guiaBonus.titulo}`,
-                    subhead:
-                      "Depois do código no seu e-mail, o guia abre na hora. E a conta fica: você entra na comunidade e vê quem está fechando cliente.",
-                  }
-                : {})}
+              redirectTo={AULA_ABERTURA_HREF}
               giftSlug={gift.slug ?? slug}
               giftTitle={title}
             />
@@ -310,21 +300,11 @@ export async function PresentePublico({
        */}
       {user ? (
         <PresentePosCadastroPopup />
-      ) : cadastroNaPopup ? null : (
+      ) : guiaBonus ? null : (
         <PresenteAulaPopup
           totalAulas={aulasGratuitas}
           giftSlug={gift.slug ?? slug}
           giftTitle={title}
-          guiaBonus={
-            guiaBonus && guiaBonusHref
-              ? {
-                  titulo: guiaBonus.titulo,
-                  promessa: guiaBonus.promessa,
-                  capa: guiaBonus.capa,
-                  href: guiaBonusHref,
-                }
-              : null
-          }
         />
       )}
     </div>
