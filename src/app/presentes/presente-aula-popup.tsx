@@ -44,16 +44,10 @@ export function PresenteAulaPopup({
   totalAulas,
   giftSlug,
   giftTitle,
-  guiaBonus,
 }: {
   totalAulas: number;
   giftSlug: string;
   giftTitle: string;
-  /**
-   * F164 (Roberto 21/12): presente com guia de bônus. A pop-up oferece o guia
-   * em vez das aulas, e o cadastro leva direto a ele.
-   */
-  guiaBonus?: { titulo: string; promessa: string; capa: string; href: string } | null;
 }) {
   const [aberta, setAberta] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -125,41 +119,27 @@ export function PresenteAulaPopup({
         </button>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
-          {guiaBonus ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={guiaBonus.capa}
-              alt=""
-              className="mb-4 hidden h-28 w-full rounded-xl object-cover md:block"
-            />
-          ) : null}
           <p className="font-[family-name:var(--font-outfit)] text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-            {guiaBonus ? "Bônus grátis" : POPUP_AULA.eyebrow}
+            {POPUP_AULA.eyebrow}
           </p>
           <h2
             id="popup-aula-titulo"
             className="mt-2 pr-12 font-[family-name:var(--font-outfit)] text-xl font-bold leading-snug tracking-tight sm:text-2xl"
           >
-            {guiaBonus ? `Pegue grátis o guia ${guiaBonus.titulo}` : tituloPopup(totalAulas)}
+            {tituloPopup(totalAulas)}
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
-            {guiaBonus ? guiaBonus.promessa : subheadPopup(totalAulas)}
+            {subheadPopup(totalAulas)}
           </p>
-          {guiaBonus ? null : (
-            <p className="mt-3 font-[family-name:var(--font-outfit)] text-base font-semibold">
-              {POPUP_AULA.promessa}
-            </p>
-          )}
+          <p className="mt-3 font-[family-name:var(--font-outfit)] text-base font-semibold">
+            {POPUP_AULA.promessa}
+          </p>
 
           <div className="mt-5">
             <GiftSignupForm
-              headline={guiaBonus ? "Quero o guia" : POPUP_AULA.cta}
-              subhead={
-                guiaBonus
-                  ? "Seu e-mail recebe um código de 6 dígitos. Você digita aqui mesmo e o guia abre na hora, com sua conta grátis no Builders Club."
-                  : "Seu e-mail recebe um código de 6 dígitos. Você digita aqui mesmo e cai direto na primeira aula."
-              }
-              redirectTo={guiaBonus ? guiaBonus.href : AULA_ABERTURA_HREF}
+              headline={POPUP_AULA.cta}
+              subhead="Seu e-mail recebe um código de 6 dígitos. Você digita aqui mesmo e cai direto na primeira aula."
+              redirectTo={AULA_ABERTURA_HREF}
               formId="cadastro-presente-popup"
               pedirNome={false}
               giftSlug={giftSlug}

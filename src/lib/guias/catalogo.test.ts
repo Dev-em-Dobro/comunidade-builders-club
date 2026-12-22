@@ -10,7 +10,6 @@ import {
   guiaDoPresente,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
-  cadastroPelaPopupDoGuia,
   isArquivoGuia,
   labelPerfil,
   normalizarTelefone,
@@ -175,8 +174,8 @@ test("F164 — claude222 traz o guia de bônus e o card do CRM", () => {
   assert.equal(ofertaCrmDoPresente(null), null);
 });
 
-test("F164 — só o claude222 usa o cadastro na pop-up do guia", () => {
-  assert.equal(cadastroPelaPopupDoGuia("CLAUDE222"), true);
-  assert.equal(cadastroPelaPopupDoGuia("treino"), false);
-  assert.equal(cadastroPelaPopupDoGuia(null), false);
+test("F164 — presente novo nasce com o guia de bônus; antigo sem mapa, não", () => {
+  assert.equal(guiaBonusDoPresente("qualquer", new Date("2026-12-23T12:00:00Z"))?.slug, "segredos-do-claude");
+  assert.equal(guiaBonusDoPresente("qualquer", new Date("2026-12-21T12:00:00Z")), null);
+  assert.equal(guiaBonusDoPresente("sites-agencia", new Date("2026-12-20T12:00:00Z"))?.slug, "segredos-do-claude");
 });

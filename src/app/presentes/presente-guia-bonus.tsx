@@ -9,9 +9,7 @@ import { GUIAS, type Guia } from "@/lib/guias/catalogo";
  * <article> (F063: nada de oferta antes do conteúdo) e, para o anônimo,
  * ocupa o lugar do bloco da promessa, que também pedia "Criar conta grátis".
  *
- *   anônimo → "Criar conta e pegar o guia" (âncora do formulário, que leva
- *             direto ao guia depois do código)
- *   anônimo com `naPopup` → o mesmo botão abre a pop-up do guia (F162)
+ *   anônimo → "Criar conta e pegar o guia" abre a pop-up do guia (F162)
  *   cadastrado → já deixou os dados do guia: "Abrir o guia"
  *   membro  → "Abrir o guia" (membro logado lê o guia sem pop-up, F162 4g)
  */
@@ -19,17 +17,13 @@ export function PresenteGuiaBonus({
   guia,
   href,
   variante,
-  formAnchorId,
   posicao = "fim",
-  naPopup = false,
 }: {
   guia: Guia;
   href: string;
   variante: "anonima" | "cadastrado" | "membro";
-  formAnchorId: string;
   /** F164 — o mesmo card abre (antes do título) e fecha a leitura. */
   posicao?: "topo" | "fim";
-  naPopup?: boolean;
 }) {
   return (
     <aside className={`${posicao === "topo" ? "mt-6" : "mt-12"} overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-accent/[0.12] to-accent/[0.04]`}>
@@ -56,7 +50,7 @@ export function PresenteGuiaBonus({
                 ? "Seu cadastro já está feito: o guia é seu."
                 : "Você já tem conta no Builders Club: o guia é seu."}
           </p>
-          {variante === "anonima" && naPopup ? (
+          {variante === "anonima" ? (
             <GuiaBonusBotao
               guia={guia.slug}
               tituloGuia={GUIAS[guia.slug]?.titulo ?? guia.titulo}
@@ -65,11 +59,8 @@ export function PresenteGuiaBonus({
               destino={href}
             />
           ) : (
-            <a
-              href={variante === "anonima" ? `#${formAnchorId}` : href}
-              className="btn-primary mt-4 sm:w-auto"
-            >
-              {variante === "anonima" ? "Criar conta e pegar o guia" : "Abrir o guia"}
+            <a href={href} className="btn-primary mt-4 sm:w-auto">
+              Abrir o guia
             </a>
           )}
         </div>

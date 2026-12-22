@@ -157,11 +157,29 @@ const GUIA_BONUS_DO_PRESENTE: Record<
     promessa:
       "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
   },
+  // Criado em 20/12, mas o post sai em 23/12.
+  "sites-agencia": {
+    guia: "segredos-do-claude",
+    titulo: "Segredos do Claude",
+    promessa:
+      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+  },
 };
 
+/** F164 (Roberto, 22/12) — todo presente criado a partir daqui nasce com o bônus. */
+const BONUS_PADRAO_DESDE = new Date("2026-12-22T00:00:00-03:00");
+const BONUS_PADRAO = GUIA_BONUS_DO_PRESENTE.claude222!;
+
 /** Guia do bônus, com o título e a frase do card no lugar dos da pop-up. */
-export function guiaBonusDoPresente(giftSlug: string | null | undefined): Guia | null {
-  const b = giftSlug ? GUIA_BONUS_DO_PRESENTE[giftSlug.trim().toLowerCase()] : undefined;
+export function guiaBonusDoPresente(
+  giftSlug: string | null | undefined,
+  criadoEm?: Date,
+): Guia | null {
+  const slug = giftSlug?.trim().toLowerCase();
+  if (!slug) return null;
+  const b =
+    GUIA_BONUS_DO_PRESENTE[slug] ??
+    (criadoEm && criadoEm >= BONUS_PADRAO_DESDE ? BONUS_PADRAO : undefined);
   const guia = b ? GUIAS[b.guia] : undefined;
   return b && guia ? { ...guia, titulo: b.titulo, promessa: b.promessa } : null;
 }
@@ -296,15 +314,6 @@ export type CadastroGuia = z.infer<typeof cadastroGuiaSchema>;
  */
 export const TEXTO_ACEITE_GUIA =
   "Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp. Posso cancelar quando quiser.";
-
-/** F164 — presentes em que o anônimo se cadastra só pela pop-up do guia (F162),
- * aberta pelo botão do card: sem a pop-up automática (F078) e sem o formulário
- * do rodapé. */
-const PRESENTES_COM_POPUP_DO_GUIA: ReadonlySet<string> = new Set(["claude222"]);
-
-export function cadastroPelaPopupDoGuia(giftSlug: string | null | undefined): boolean {
-  return PRESENTES_COM_POPUP_DO_GUIA.has(giftSlug?.trim().toLowerCase() ?? "");
-}
 
 /** F164 — presentes que fecham com o card do CRM que vende. */
 const PRESENTES_COM_CRM: ReadonlySet<string> = new Set(["claude222"]);
