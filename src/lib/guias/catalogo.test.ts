@@ -9,6 +9,7 @@ import {
   guiaBonusDoPresente,
   guiaDoPresente,
   hrefGuiaBonus,
+  ofertaCrmDoPresente,
   isArquivoGuia,
   labelPerfil,
   normalizarTelefone,
@@ -160,4 +161,15 @@ test("F164 — link do bônus marca a origem e passa no callback do cadastro", (
 test("F162 4h — texto do aceite gravado é o da caixa", () => {
   assert.match(TEXTO_ACEITE_GUIA, /^Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp\./);
   assert.match(TEXTO_ACEITE_GUIA, /Posso cancelar quando quiser\.$/);
+});
+
+test("F164 — claude222 traz o guia de bônus e o card do CRM", () => {
+  assert.equal(guiaBonusDoPresente("claude222")?.slug, "segredos-do-claude");
+  assert.equal(guiaDoPresente("claude222"), null);
+  assert.equal(
+    ofertaCrmDoPresente("CLAUDE222")?.href,
+    "https://crmquevende.devemdobro.com/v-p1?utm_source=builders&utm_medium=presente&utm_campaign=claude222&utm_content=crm-claude222",
+  );
+  assert.equal(ofertaCrmDoPresente("treino"), null);
+  assert.equal(ofertaCrmDoPresente(null), null);
 });

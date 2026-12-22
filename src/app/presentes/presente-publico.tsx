@@ -21,8 +21,13 @@ import { PresenteAulaPopup } from "@/app/presentes/presente-aula-popup";
 import { PresentePosCadastroPopup } from "@/components/presente-pos-cadastro-popup";
 import { contarAulasGratuitas } from "@/lib/aulas";
 import { AULA_ABERTURA_HREF } from "@/lib/presentes/popup-aula";
-import { guiaBonusDoPresente, hrefGuiaBonus } from "@/lib/guias/catalogo";
+import {
+  guiaBonusDoPresente,
+  hrefGuiaBonus,
+  ofertaCrmDoPresente,
+} from "@/lib/guias/catalogo";
 import { PresenteGuiaBonus } from "@/app/presentes/presente-guia-bonus";
+import { PresenteOfertaCrm } from "@/app/presentes/presente-oferta-crm";
 
 /** Âncora do CTA "Criar conta grátis" do bloco de promessa (F063). */
 const FORM_ANCHOR_ID = "criar-conta";
@@ -139,6 +144,7 @@ export async function PresentePublico({
   const giftSlug = gift.slug ?? slug;
   const guiaBonus = guiaBonusDoPresente(giftSlug);
   const guiaBonusHref = guiaBonus ? hrefGuiaBonus(guiaBonus, giftSlug) : null;
+  const ofertaCrm = ofertaCrmDoPresente(giftSlug);
 
   return (
     <div className="relative min-h-dvh">
@@ -250,6 +256,8 @@ export async function PresentePublico({
             formAnchorId={FORM_ANCHOR_ID}
           />
         ) : null}
+
+        {ofertaCrm ? <PresenteOfertaCrm oferta={ofertaCrm} /> : null}
 
         {/* F164 — com bônus, o anônimo já tem o "criar conta" no card acima. */}
         {!isPaid && !(guiaBonus && !user) ? (

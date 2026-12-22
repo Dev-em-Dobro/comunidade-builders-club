@@ -151,6 +151,12 @@ const GUIA_BONUS_DO_PRESENTE: Record<
     promessa:
       "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais para as empresas.",
   },
+  claude222: {
+    guia: "segredos-do-claude",
+    titulo: "Segredos do Claude",
+    promessa:
+      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+  },
 };
 
 /** Guia do bônus, com o título e a frase do card no lugar dos da pop-up. */
@@ -290,3 +296,23 @@ export type CadastroGuia = z.infer<typeof cadastroGuiaSchema>;
  */
 export const TEXTO_ACEITE_GUIA =
   "Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp. Posso cancelar quando quiser.";
+
+/** F164 — presentes que fecham com o card do CRM que vende. */
+const PRESENTES_COM_CRM: ReadonlySet<string> = new Set(["claude222"]);
+
+export type OfertaCrm = { detalhe?: string; botao: string; href: string };
+
+/** Card do CRM do presente, com a origem marcada em `utm_content=crm-<presente>`. */
+export function ofertaCrmDoPresente(giftSlug: string | null | undefined): OfertaCrm | null {
+  const slug = giftSlug?.trim().toLowerCase();
+  if (!slug || !PRESENTES_COM_CRM.has(slug)) return null;
+  const { detalhe, botao, href } = GUIAS["segredos-do-claude"]!.cta;
+  const url = new URL(href);
+  url.search = new URLSearchParams({
+    utm_source: "builders",
+    utm_medium: "presente",
+    utm_campaign: slug,
+    utm_content: `crm-${slug}`,
+  }).toString();
+  return { detalhe, botao, href: url.toString() };
+}
