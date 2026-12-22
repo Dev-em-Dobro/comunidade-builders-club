@@ -317,11 +317,17 @@ export function PostCard({
             reactionCount={post.reactionCount}
             isPaid={isPaid}
           />
-          <PostStat
-            icon={<CommentIcon />}
-            count={post.commentCount}
-            label={post.commentCount === 1 ? "comentário" : "comentários"}
-          />
+          {/* F061 — o rodapé fica fora do link do card; o balão tem o seu. */}
+          <Link
+            href={`${href}#comentarios`}
+            className="-m-2 inline-flex cursor-pointer rounded-lg p-2 transition-colors hover:text-accent"
+          >
+            <PostStat
+              icon={<CommentIcon />}
+              count={post.commentCount}
+              label={post.commentCount === 1 ? "comentário" : "comentários"}
+            />
+          </Link>
           <PostStat
             icon={<EyeIcon />}
             count={post.viewCount}

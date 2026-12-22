@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import {
   CommentCard,
   CommentForm,
@@ -102,6 +103,17 @@ export function PostDetailContent({
     post.title?.trim() || previewFromBody(post.body, 90) || "Publicação";
   const commentsDisabled = isCommentsDisabledSpace(post.space.slug);
   const canComment = isPaid || isFreeCommentSpace(post.space.slug);
+  const commentsRef = useRef<HTMLElement>(null);
+
+  /**
+   * F061 — quem chega pelo balão do card cai nos comentários. O Next resolve a
+   * âncora ainda no `loading.tsx`, quando a seção não existe; daí rolar aqui.
+   */
+  useEffect(() => {
+    if (window.location.hash === "#comentarios") {
+      commentsRef.current?.scrollIntoView();
+    }
+  }, []);
 
   return (
     <div>
@@ -200,7 +212,11 @@ export function PostDetailContent({
       </article>
 
       {commentsDisabled ? null : (
-        <section className="mt-10">
+        <section
+          id="comentarios"
+          ref={commentsRef}
+          className="mt-10 scroll-mt-20"
+        >
           <h3 className="font-[family-name:var(--font-outfit)] text-lg font-semibold">
             Comentários ({post.commentCount})
           </h3>
