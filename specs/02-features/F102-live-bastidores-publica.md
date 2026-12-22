@@ -16,6 +16,8 @@ live semanal sai do topo) e [F082](F082-whatsapp-avisos-live.md) (FAB de
 WhatsApp sai).
 Divide o slot do topo com: [F088](F088-banner-imersao-free.md) (faixa da
 Imersão, com prazo até 24/09 — já vencido).
+Exceção à regra de uma faixa por vez: a [F166](F166-faixa-de-natal.md) fica em
+cima desta até 25/12/2026.
 
 ## Contexto
 
