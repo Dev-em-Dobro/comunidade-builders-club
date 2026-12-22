@@ -29,6 +29,7 @@ F162:
 | Presente | Guia bônus |
 |---|---|
 | `treino` | `segredos-do-claude` |
+| `claude222` | `segredos-do-claude` (Roberto, 22/12) |
 
 Presente com bônus **não** entra em `guiaDoPresente`: `/presentes/treino`
 continua mostrando o presente.
@@ -90,3 +91,24 @@ código) passa a oferecer o guia:
   (`hrefGuiaBonus`, com a origem do presente).
 
 Presente sem guia de bônus: a pop-up da F078 continua igual.
+
+## Card do CRM no fim do presente (Roberto, 22/12)
+
+Pedido no post dos 100 comandos (palavra CLAUDE222): além do guia, o presente
+oferece o **CRM que vende**. `ofertaCrmDoPresente(slug)` diz quais presentes
+têm o card e devolve o link com a origem:
+
+| Presente | Card do CRM |
+|---|---|
+| `claude222` | sim |
+
+- Aparece **uma vez**, depois do `<article>` e do card do guia. É produto pago,
+  então vale a regra da F063: oferta nunca antes do conteúdo.
+- Selo "Pra vender pras empresas", título "CRM que vende", a frase da página de
+  vendas (WhatsApp do cliente com agente de IA 24h, você instala e cobra todo
+  mês), o preço do catálogo (`cta.detalhe`) e o botão **Quero o CRM que vende**.
+- Anônimo e membro veem o mesmo card. O link abre em outra aba:
+  `crmquevende.devemdobro.com/v-p1?utm_source=builders&utm_medium=presente&utm_campaign=<presente>&utm_content=crm-<presente>`.
+
+- [ ] `/presentes/claude222` mostra o guia no topo e no fim, e o CRM só no fim
+- [ ] `/presentes/treino` continua sem o card do CRM
