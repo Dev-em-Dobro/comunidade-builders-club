@@ -1,6 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
-import { cookieDoGuia, type Guia } from "@/lib/guias/catalogo";
+import { cookieDoGuia, hrefCliqueGuia, type Guia } from "@/lib/guias/catalogo";
 import { dadosLeadGuia } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
 import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
@@ -98,7 +98,7 @@ export async function GuiaComCadastro({
                 ) : null}
               </div>
               <a
-                href={guia.cta.href}
+                href={hrefCliqueGuia(guia.slug)}
                 target="_blank"
                 rel="noopener"
                 className="flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[#2DD4BF] px-4 py-2.5 text-xs shadow-[0_10px_28px_rgba(0,0,0,.55)] sm:shadow-none font-bold uppercase tracking-wide text-[#04211E] transition hover:bg-[#5EEAD4] sm:py-2"
