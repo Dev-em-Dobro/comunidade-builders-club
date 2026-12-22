@@ -151,11 +151,35 @@ const GUIA_BONUS_DO_PRESENTE: Record<
     promessa:
       "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais para as empresas.",
   },
+  claude222: {
+    guia: "segredos-do-claude",
+    titulo: "Segredos do Claude",
+    promessa:
+      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+  },
+  // Criado em 20/12, mas o post sai em 23/12.
+  "sites-agencia": {
+    guia: "segredos-do-claude",
+    titulo: "Segredos do Claude",
+    promessa:
+      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+  },
 };
 
+/** F164 (Roberto, 22/12) — todo presente criado a partir daqui nasce com o bônus. */
+const BONUS_PADRAO_DESDE = new Date("2026-12-22T00:00:00-03:00");
+const BONUS_PADRAO = GUIA_BONUS_DO_PRESENTE.claude222!;
+
 /** Guia do bônus, com o título e a frase do card no lugar dos da pop-up. */
-export function guiaBonusDoPresente(giftSlug: string | null | undefined): Guia | null {
-  const b = giftSlug ? GUIA_BONUS_DO_PRESENTE[giftSlug.trim().toLowerCase()] : undefined;
+export function guiaBonusDoPresente(
+  giftSlug: string | null | undefined,
+  criadoEm?: Date,
+): Guia | null {
+  const slug = giftSlug?.trim().toLowerCase();
+  if (!slug) return null;
+  const b =
+    GUIA_BONUS_DO_PRESENTE[slug] ??
+    (criadoEm && criadoEm >= BONUS_PADRAO_DESDE ? BONUS_PADRAO : undefined);
   const guia = b ? GUIAS[b.guia] : undefined;
   return b && guia ? { ...guia, titulo: b.titulo, promessa: b.promessa } : null;
 }
@@ -176,7 +200,7 @@ export function hrefGuiaBonus(guia: Guia, giftSlug: string): string {
 }
 
 export function guiaPorSlug(slug: string): Guia | null {
-  return GUIAS[slug] ?? null;
+  return Object.prototype.hasOwnProperty.call(GUIAS, slug) ? GUIAS[slug]! : null;
 }
 
 /** Nome do perfil como a pop-up mostrou ("—" se não houve pergunta). */
@@ -290,3 +314,96 @@ export type CadastroGuia = z.infer<typeof cadastroGuiaSchema>;
  */
 export const TEXTO_ACEITE_GUIA =
   "Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp. Posso cancelar quando quiser.";
+
+/** F164 — presentes que fecham com o card do CRM que vende. */
+const PRESENTES_COM_CRM: ReadonlySet<string> = new Set(["claude222"]);
+
+export type OfertaCrm = {
+  detalhe?: string;
+  botao: string;
+  /** Destino final (página do CRM com as UTMs). */
+  href: string;
+  /** F162 4i — link do botão: passa pela rota que grava o clique. */
+  clique: string;
+};
+
+/** Card do CRM do presente, com a origem marcada em `utm_content=crm-<presente>`. */
+export function ofertaCrmDoPresente(giftSlug: string | null | undefined): OfertaCrm | null {
+  const slug = giftSlug?.trim().toLowerCase();
+  if (!slug || !PRESENTES_COM_CRM.has(slug)) return null;
+  const { detalhe, botao, href } = GUIAS["segredos-do-claude"]!.cta;
+  const url = new URL(href);
+  url.search = new URLSearchParams({
+    utm_source: "builders",
+    utm_medium: "presente",
+    utm_campaign: slug,
+    utm_content: `crm-${slug}`,
+  }).toString();
+  return { detalhe, botao, href: url.toString(), clique: hrefCliqueGuia("segredos-do-claude", slug) };
+}
+
+/** F162 4i — link do botão do produto, pela rota que grava o clique. */
+export function hrefCliqueGuia(guiaSlug: string, presente?: string): string {
+  const base = `/r/guia/${encodeURIComponent(guiaSlug)}`;
+  return presente ? `${base}?presente=${encodeURIComponent(presente)}` : base;
+}
+
+export type DestinoClique = { href: string; giftSlug: string | null; utmContent: string | null };
+
+/** F162 4i — sites de produto para onde os links de dentro do guia podem levar. */
+const HOSTS_PRODUTO: ReadonlySet<string> = new Set([
+  "crmquevende.devemdobro.com",
+  "edicaorapida.devemdobro.com",
+  "pay.hub.la",
+]);
+
+/** Link de produto aceito pela rota do clique: https e host da lista. */
+export function linkDeProduto(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== "https:" || !HOSTS_PRODUTO.has(u.hostname) || u.username || u.port) {
+      return null;
+    }
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * F162 4i — no HTML servido do guia, os links de produto passam pela rota do
+ * clique (`/r/guia/<guia>?para=<link>`). O arquivo em disco não muda.
+ */
+export function rastrearLinksDoGuia(html: string, guiaSlug: string): string {
+  return html.replace(/href="(https:\/\/[^"]+)"/g, (todo, bruto: string) => {
+    const link = linkDeProduto(bruto.replace(/&amp;/g, "&"));
+    return link ? `href="${hrefCliqueGuia(guiaSlug)}?para=${encodeURIComponent(link)}"` : todo;
+  });
+}
+
+/**
+ * F162 4i — para onde o clique vai. Sem nada: a barra do guia (catálogo).
+ * `presente`: o card do CRM daquele presente (catálogo). `para`: link de
+ * dentro do guia, só se for de um site de produto da lista.
+ */
+export function destinoDoClique(
+  guiaSlug: string,
+  opts: { presente?: string | null; para?: string | null } = {},
+): DestinoClique | null {
+  const guia = guiaPorSlug(guiaSlug);
+  if (!guia) return null;
+  let href = guia.cta.href;
+  let giftSlug: string | null = null;
+  if (opts.presente) {
+    const oferta = ofertaCrmDoPresente(opts.presente);
+    if (!oferta || guia.slug !== "segredos-do-claude") return null;
+    href = oferta.href;
+    giftSlug = opts.presente.trim().toLowerCase();
+  } else if (opts.para) {
+    const link = linkDeProduto(opts.para);
+    if (!link) return null;
+    href = link;
+  }
+  return { href, giftSlug, utmContent: new URL(href).searchParams.get("utm_content") };
+}

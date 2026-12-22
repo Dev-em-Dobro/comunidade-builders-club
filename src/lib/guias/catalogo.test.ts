@@ -4,11 +4,15 @@ import {
   cadastroGuiaSchema,
   cookieDoGuia,
   TEXTO_ACEITE_GUIA,
+  destinoDoClique,
   digitosWhatsapp,
+  hrefCliqueGuia,
+  rastrearLinksDoGuia,
   formatarWhatsapp,
   guiaBonusDoPresente,
   guiaDoPresente,
   hrefGuiaBonus,
+  ofertaCrmDoPresente,
   isArquivoGuia,
   labelPerfil,
   normalizarTelefone,
@@ -160,4 +164,63 @@ test("F164 — link do bônus marca a origem e passa no callback do cadastro", (
 test("F162 4h — texto do aceite gravado é o da caixa", () => {
   assert.match(TEXTO_ACEITE_GUIA, /^Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp\./);
   assert.match(TEXTO_ACEITE_GUIA, /Posso cancelar quando quiser\.$/);
+});
+
+test("F164 — claude222 traz o guia de bônus e o card do CRM", () => {
+  assert.equal(guiaBonusDoPresente("claude222")?.slug, "segredos-do-claude");
+  assert.equal(guiaDoPresente("claude222"), null);
+  assert.equal(
+    ofertaCrmDoPresente("CLAUDE222")?.href,
+    "https://crmquevende.devemdobro.com/v-p1?utm_source=builders&utm_medium=presente&utm_campaign=claude222&utm_content=crm-claude222",
+  );
+  assert.equal(ofertaCrmDoPresente("treino"), null);
+  assert.equal(ofertaCrmDoPresente(null), null);
+});
+
+test("F164 — presente novo nasce com o guia de bônus; antigo sem mapa, não", () => {
+  assert.equal(guiaBonusDoPresente("qualquer", new Date("2026-12-23T12:00:00Z"))?.slug, "segredos-do-claude");
+  assert.equal(guiaBonusDoPresente("qualquer", new Date("2026-12-21T12:00:00Z")), null);
+  assert.equal(guiaBonusDoPresente("sites-agencia", new Date("2026-12-20T12:00:00Z"))?.slug, "segredos-do-claude");
+});
+
+test("F162 4i — clique da barra e do card do CRM sai do catálogo", () => {
+  assert.equal(hrefCliqueGuia("segredos-do-claude"), "/r/guia/segredos-do-claude");
+  assert.equal(ofertaCrmDoPresente("CLAUDE222")?.clique, "/r/guia/segredos-do-claude?presente=claude222");
+
+  const barra = destinoDoClique("segredos-do-claude");
+  assert.equal(barra?.utmContent, "crm-barra");
+  assert.equal(barra?.giftSlug, null);
+  assert.match(barra?.href ?? "", /^https:\/\/crmquevende\.devemdobro\.com\/v-p1\?/);
+
+  assert.equal(destinoDoClique("modo-caverna-2027")?.utmContent, "pro-barra");
+
+  const card = destinoDoClique("segredos-do-claude", { presente: "Claude222" });
+  assert.equal(card?.giftSlug, "claude222");
+  assert.equal(card?.utmContent, "crm-claude222");
+
+  assert.equal(destinoDoClique("nao-existe"), null);
+  assert.equal(destinoDoClique("segredos-do-claude", { presente: "treino" }), null);
+  assert.equal(destinoDoClique("modo-caverna-2027", { presente: "claude222" }), null);
+  assert.equal(destinoDoClique("__proto__"), null);
+});
+
+test("F162 4i — links de produto dentro do guia passam pela rota do clique", () => {
+  const html =
+    '<a class="cta" href="https://crmquevende.devemdobro.com/v-p1?utm_source=organico&amp;utm_content=crm-inicio" target="_blank">x</a>' +
+    '<a href="https://www.youtube.com/watch?v=1">y</a><a href="https://pay.hub.la.evil.com/x">z</a>';
+  const out = rastrearLinksDoGuia(html, "segredos-do-claude");
+  assert.match(
+    out,
+    /href="\/r\/guia\/segredos-do-claude\?para=https%3A%2F%2Fcrmquevende\.devemdobro\.com%2Fv-p1%3Futm_source%3Dorganico%26utm_content%3Dcrm-inicio"/,
+  );
+  assert.match(out, /href="https:\/\/www\.youtube\.com\/watch\?v=1"/);
+  assert.match(out, /href="https:\/\/pay\.hub\.la\.evil\.com\/x"/);
+
+  const meio = destinoDoClique("segredos-do-claude", {
+    para: "https://crmquevende.devemdobro.com/v-p1?utm_content=crm-meio",
+  });
+  assert.equal(meio?.utmContent, "crm-meio");
+  assert.equal(destinoDoClique("segredos-do-claude", { para: "https://evil.com/?utm_content=x" }), null);
+  assert.equal(destinoDoClique("segredos-do-claude", { para: "http://pay.hub.la/x" }), null);
+  assert.equal(destinoDoClique("segredos-do-claude", { para: "javascript:alert(1)" }), null);
 });

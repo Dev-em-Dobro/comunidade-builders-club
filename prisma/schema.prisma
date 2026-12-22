@@ -880,3 +880,23 @@ model GuiaLead {
   @@index([utmContent])
   @@map("guia_lead")
 }
+
+/// F162 4i — clique no botão do produto (barra do guia ou card do CRM do presente).
+/// Uma linha por clique, sem dedupe.
+model GuiaCtaClick {
+  id         String   @id @default(cuid())
+  guia       String
+  /// Presente do card do CRM (F164); nulo quando veio da barra do guia.
+  giftSlug   String?  @map("gift_slug")
+  /// utm_content do destino (ex.: `crm-barra`, `crm-claude222`, `pro-barra`).
+  utmContent String?  @map("utm_content")
+  /// Cookie do guia (`guia_lead.id`), quando a pessoa tem cadastro.
+  leadId     String?  @map("lead_id")
+  /// Membro logado, quando houver.
+  userId     String?  @map("user_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([guia, createdAt])
+  @@index([createdAt])
+  @@map("guia_cta_click")
+}

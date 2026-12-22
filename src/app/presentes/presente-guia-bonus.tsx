@@ -1,4 +1,5 @@
-import type { Guia } from "@/lib/guias/catalogo";
+import { GuiaBonusBotao } from "@/app/presentes/guia-bonus-botao";
+import { GUIAS, type Guia } from "@/lib/guias/catalogo";
 
 /**
  * F164 — card do guia bônus num presente comum: antes do título e no fim.
@@ -8,21 +9,19 @@ import type { Guia } from "@/lib/guias/catalogo";
  * <article> (F063: nada de oferta antes do conteúdo) e, para o anônimo,
  * ocupa o lugar do bloco da promessa, que também pedia "Criar conta grátis".
  *
- *   anônimo → "Criar conta e pegar o guia" (âncora do formulário, que leva
- *             direto ao guia depois do código)
+ *   anônimo → "Criar conta e pegar o guia" abre a pop-up do guia (F162)
+ *   cadastrado → já deixou os dados do guia: "Abrir o guia"
  *   membro  → "Abrir o guia" (membro logado lê o guia sem pop-up, F162 4g)
  */
 export function PresenteGuiaBonus({
   guia,
   href,
   variante,
-  formAnchorId,
   posicao = "fim",
 }: {
   guia: Guia;
   href: string;
-  variante: "anonima" | "membro";
-  formAnchorId: string;
+  variante: "anonima" | "cadastrado" | "membro";
   /** F164 — o mesmo card abre (antes do título) e fecha a leitura. */
   posicao?: "topo" | "fim";
 }) {
@@ -33,7 +32,7 @@ export function PresenteGuiaBonus({
         <img
           src={guia.capa}
           alt={`Capa do guia ${guia.titulo}`}
-          className="h-40 w-full object-cover object-top sm:h-auto sm:w-44 sm:shrink-0"
+          className="mx-auto mt-5 h-auto w-52 rounded-xl border border-border/60 sm:mx-0 sm:mt-0 sm:w-44 sm:shrink-0 sm:rounded-none sm:border-0 sm:object-cover sm:object-top"
         />
         <div className="min-w-0 px-5 py-5 sm:px-6 sm:py-6">
           <p className="flex items-center gap-2 font-[family-name:var(--font-outfit)] text-xs font-semibold uppercase tracking-[0.12em] text-accent">
@@ -47,14 +46,23 @@ export function PresenteGuiaBonus({
           <p className="mt-3 text-sm font-medium">
             {variante === "anonima"
               ? "Crie sua conta grátis no Builders Club e o guia abre na hora."
-              : "Você já tem conta no Builders Club: o guia é seu."}
+              : variante === "cadastrado"
+                ? "Seu cadastro já está feito: o guia é seu."
+                : "Você já tem conta no Builders Club: o guia é seu."}
           </p>
-          <a
-            href={variante === "anonima" ? `#${formAnchorId}` : href}
-            className="btn-primary mt-4 sm:w-auto"
-          >
-            {variante === "anonima" ? "Criar conta e pegar o guia" : "Abrir o guia"}
-          </a>
+          {variante === "anonima" ? (
+            <GuiaBonusBotao
+              guia={guia.slug}
+              tituloGuia={GUIAS[guia.slug]?.titulo ?? guia.titulo}
+              giftSlug={guia.rota}
+              utmContent={new URLSearchParams(href.split("?")[1]).get("utm_content")}
+              destino={href}
+            />
+          ) : (
+            <a href={href} className="btn-primary mt-4 sm:w-auto">
+              Abrir o guia
+            </a>
+          )}
         </div>
       </div>
     </aside>
