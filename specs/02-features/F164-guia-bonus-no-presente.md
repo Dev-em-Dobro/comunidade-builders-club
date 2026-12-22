@@ -97,10 +97,17 @@ código) passa a oferecer o guia:
 
 Presente sem guia de bônus: a pop-up da F078 continua igual.
 
-**Exceção, `claude222` (Roberto, 22/12):** o anônimo lê sem pop-up nenhuma
-(`presenteSemPopup`). O guia fica nos dois cards e no formulário do rodapé.
+**Exceção, `claude222` (Roberto, 22/12):** um cadastro só
+(`cadastroPelaPopupDoGuia`). Nada abre sozinho e o rodapé não tem formulário.
+O botão "Criar conta e pegar o guia" dos dois cards abre, por cima do presente,
+a pop-up do guia (F162: nome, e-mail, WhatsApp, perfil e aceite). Aqui ela
+fecha (×, Esc). Depois do cadastro a pessoa vai para o guia, com a tela do
+código (F162 4g) e `utm_content=bonus-claude222`. Quem já deixou os dados vê
+"Abrir o guia".
 
-- [ ] `/presentes/claude222` anônimo não abre pop-up; `/presentes/treino` abre
+- [ ] `/presentes/claude222` anônimo não abre pop-up sozinho nem mostra formulário no rodapé; `/presentes/treino` não muda
+- [ ] O botão do card abre a pop-up do guia; fechar volta à leitura; enviar abre o guia com a tela do código
+- [ ] Com o cadastro feito, o card mostra "Abrir o guia"
 
 ## Card do CRM no fim do presente (Roberto, 22/12)
 

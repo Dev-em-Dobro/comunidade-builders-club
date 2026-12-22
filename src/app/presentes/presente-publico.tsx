@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { NOME_PRODUTO } from "@/lib/produto";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -25,8 +25,10 @@ import {
   guiaBonusDoPresente,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
-  presenteSemPopup,
+  cadastroPelaPopupDoGuia,
+  cookieDoGuia,
 } from "@/lib/guias/catalogo";
+import { dadosLeadGuia } from "@/lib/guias/leads";
 import { PresenteGuiaBonus } from "@/app/presentes/presente-guia-bonus";
 import { PresenteOfertaCrm } from "@/app/presentes/presente-oferta-crm";
 
@@ -146,6 +148,16 @@ export async function PresentePublico({
   const guiaBonus = guiaBonusDoPresente(giftSlug);
   const guiaBonusHref = guiaBonus ? hrefGuiaBonus(guiaBonus, giftSlug) : null;
   const ofertaCrm = ofertaCrmDoPresente(giftSlug);
+  /** F164 — o cadastro deste presente é a pop-up do guia, aberta pelo card. */
+  const cadastroNaPopup = Boolean(guiaBonus) && cadastroPelaPopupDoGuia(giftSlug);
+  const leadDoGuia =
+    !user && guiaBonus && cadastroNaPopup
+      ? await dadosLeadGuia(
+          (await cookies()).get(cookieDoGuia(guiaBonus.slug))?.value,
+          guiaBonus.slug,
+        )
+      : null;
+  const varianteGuia = user ? "membro" : leadDoGuia ? "cadastrado" : "anonima";
 
   return (
     <div className="relative min-h-dvh">
@@ -197,8 +209,9 @@ export async function PresentePublico({
           <PresenteGuiaBonus
             guia={guiaBonus}
             href={guiaBonusHref}
-            variante={user ? "membro" : "anonima"}
+            variante={varianteGuia}
             formAnchorId={FORM_ANCHOR_ID}
+            naPopup={cadastroNaPopup}
             posicao="topo"
           />
         ) : null}
@@ -253,8 +266,9 @@ export async function PresentePublico({
           <PresenteGuiaBonus
             guia={guiaBonus}
             href={guiaBonusHref}
-            variante={user ? "membro" : "anonima"}
+            variante={varianteGuia}
             formAnchorId={FORM_ANCHOR_ID}
+            naPopup={cadastroNaPopup}
           />
         ) : null}
 
@@ -268,7 +282,7 @@ export async function PresentePublico({
           />
         ) : null}
 
-        {!user ? (
+        {!user && !cadastroNaPopup ? (
           <div id={FORM_ANCHOR_ID} className="mx-auto mt-8 w-full max-w-xl">
             {/* F083 — mesmo destino da pop-up: primeira aula, não Boas-vindas. */}
             <GiftSignupForm
@@ -296,7 +310,7 @@ export async function PresentePublico({
        */}
       {user ? (
         <PresentePosCadastroPopup />
-      ) : presenteSemPopup(gift.slug ?? slug) ? null : (
+      ) : cadastroNaPopup ? null : (
         <PresenteAulaPopup
           totalAulas={aulasGratuitas}
           giftSlug={gift.slug ?? slug}
