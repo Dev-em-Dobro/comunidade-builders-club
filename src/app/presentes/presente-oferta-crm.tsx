@@ -22,7 +22,7 @@ export function PresenteOfertaCrm({ oferta }: { oferta: OfertaCrm }) {
         <p className="mt-3 text-sm font-medium">{oferta.detalhe}</p>
       ) : null}
       <a
-        href={oferta.href}
+        href={oferta.clique}
         target="_blank"
         rel="noopener noreferrer"
         className="btn-primary mt-4 sm:w-auto"
