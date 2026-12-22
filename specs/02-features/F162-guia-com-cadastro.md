@@ -260,6 +260,30 @@ Builders Club. Como fica:
   leads sem conta: até 2 anos depois do último contato, ou até pedir exclusão
   ou cancelar o recebimento.
 
+### 4i. Clique no botão do produto (Roberto, 22/12)
+
+Roberto quer um relatório diário com quantas pessoas, vindas dos guias,
+abriram a página do CRM (ou do produto) e chegaram ao checkout. O clique no
+botão não era gravado: o link ia direto para fora do Club.
+
+- Os botões passam por uma rota do Club que **grava o clique e redireciona**
+  (302) para o mesmo endereço de antes, com as mesmas UTMs:
+  - barra do guia: `/r/guia/<guia>` → `guia.cta.href`;
+  - card do CRM no fim do presente (F164): `/r/guia/segredos-do-claude?presente=<slug>`
+    → `ofertaCrmDoPresente(slug).href`.
+  - links de produto **de dentro do guia** (ex. `crm-inicio`, `crm-meio`,
+    `crm-fim`): o HTML servido troca o `href` por `/r/guia/<guia>?para=<link>`
+    (o arquivo em disco não muda; o PDF continua com o link direto).
+- O destino sai do catálogo; o `para` só é aceito se for `https` em
+  `crmquevende.devemdobro.com`, `edicaorapida.devemdobro.com` ou `pay.hub.la`
+  (sem redirecionamento aberto). Guia, presente ou link fora da lista: 404.
+- Tabela `guia_cta_click`: `guia`, `gift_slug` (presente do card, ou nulo na
+  barra), `utm_content` do destino (ex. `crm-barra`, `crm-claude222`,
+  `pro-barra`), `lead_id` (cookie do guia, se houver), `user_id` (membro
+  logado, se houver), `created_at`. Uma linha por clique, sem dedupe; o
+  relatório conta cliques e pessoas distintas.
+- Clique de admin logado redireciona, mas não grava (como a visita, 4d).
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -301,3 +325,8 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] A conta nova tem `origin_gift_slug` do guia (ex. `guia-segredos-do-claude` ou `segredos01`)
 - [ ] Membro Free logado abre o guia sem pop-up e baixa o PDF; o botão leva direto aos presentes
 - [ ] A pop-up do Segredos do Claude mostra "Guia Segredos do Claude" e a frase nova
+- [ ] O botão da barra do guia aponta para `/r/guia/<guia>` e abre o mesmo destino de antes, com as UTMs
+- [ ] O card do CRM do `claude222` aponta para `/r/guia/segredos-do-claude?presente=claude222` e abre o CRM com `utm_content=crm-claude222`
+- [ ] Cada clique grava uma linha em `guia_cta_click` com guia, `utm_content` e o lead (cookie) quando houver
+- [ ] No guia aberto, os botões "Quero o CRM que vende" do texto apontam para `/r/guia/<guia>?para=...` e o clique grava `crm-inicio`/`crm-meio`/`crm-fim`
+- [ ] `/r/guia/nao-existe`, `?presente=nao-existe` e `?para=https://outro-site.com` devolvem 404; admin logado é redirecionado sem gravar
