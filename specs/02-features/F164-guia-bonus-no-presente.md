@@ -47,6 +47,10 @@ e vender um CRM por R$ 5.000 ou mais para as empresas." (Roberto, 21/12). O
 título e a frase são do card, guardados no mapa do bônus: o `titulo` e a
 `promessa` do catálogo de guias são os da pop-up (F162 4f) e não servem aqui.
 
+No celular a capa aparece **inteira**, centralizada em cima do texto, sem
+corte: a faixa de 160px mostrava só o lustre e a janela e escondia o título do
+guia (Roberto, 22/12). No computador ela segue ao lado do texto.
+
 - **Anônimo:** "Crie sua conta grátis no Builders Club e o guia abre na hora."
   Botão **Criar conta e pegar o guia**, âncora do formulário do rodapé. O
   bloco da promessa (F063) não aparece para ele nesse presente, porque também
@@ -72,6 +76,7 @@ A pop-up das aulas (F078) não muda.
 ## Critérios
 
 - [ ] `/presentes/treino` mostra o card do Segredos do Claude antes do título e de novo depois do presente
+- [ ] No celular, a capa do guia aparece inteira, com o título legível
 - [ ] Anônimo vê "Criar conta e pegar o guia" e o botão desce até o formulário; o bloco "Isto é uma amostra do que a gente faz" não aparece
 - [ ] Conta nova criada pelo formulário do rodapé abre `/guia-segredos-do-claude?...utm_content=bonus-treino` sem pop-up do guia
 - [ ] Membro logado vê "Abrir o guia" e o guia abre sem pop-up
