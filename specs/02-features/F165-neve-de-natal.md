@@ -21,7 +21,8 @@ segundos.
    de tela e passa por baixo de modais, do post aberto e do aviso de cookies.
 5. Quem pede menos movimento no sistema (`prefers-reduced-motion`) não vê.
 6. Flocos brancos no tema escuro e azulados no claro (branco some no fundo
-   claro). No celular caem menos flocos.
+   claro). São 84 flocos no computador e 32 no
+   celular (30% a menos que na estreia, a pedido do Roberto em 22/12).
 7. `?neve=1` em qualquer página logada mostra a neve de novo, ignorando a
    data e o limite do dia. Serve para conferir e gravar a tela. Não ignora
    o `prefers-reduced-motion`.

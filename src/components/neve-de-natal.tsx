@@ -121,7 +121,7 @@ export function NeveDeNatal() {
     window.addEventListener("resize", ajustarTamanho);
 
     const flocos = Array.from(
-      { length: largura < LARGURA_CELULAR ? 45 : 120 },
+      { length: largura < LARGURA_CELULAR ? 32 : 84 },
       (_, indice) => criarFloco(indice, largura, altura),
     );
 
