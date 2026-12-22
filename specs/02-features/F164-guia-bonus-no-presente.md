@@ -31,6 +31,7 @@ F162:
 | `treino` | `segredos-do-claude` |
 | `claude222` | `segredos-do-claude` (Roberto, 22/12) |
 | `sites-agencia` | `segredos-do-claude` (post de 23/12) |
+| `duet` | `segredos-do-claude` (post de 23/12) |
 | todo presente criado a partir de 22/12/2026 | `segredos-do-claude` (padrão, Roberto 22/12) |
 
 Presente com bônus **não** entra em `guiaDoPresente`: `/presentes/treino`
