@@ -100,6 +100,14 @@ R$ 97 à vista", botão "Quero o CRM que vende", levando à página de vendas
 `utm_campaign=segredos01` e `utm_content=crm-barra` (os 3 botões de dentro do
 guia usam `crm-inicio`, `crm-meio` e `crm-fim`).
 
+Sessão "O modelo certo pra cada tarefa" (Roberto, 21/12): o guia passa de 15
+para 18 páginas e de 5 para 6 segredos. A Parte 3 nova (págs. 9 a 11) fica entre
+"Você orquestra" e "CRM" e explica pra leigo: para que serve cada modelo atual
+(Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2), a comparação de preço por token, o
+que cada plano libera e 8 hábitos para gastar menos tokens. Nomes, preços e
+planos vêm da documentação oficial da Anthropic (platform.claude.com/docs,
+claude.com/pricing) e levam a data na página; rever quando sair modelo novo.
+
 ### 4c. Guia do Modo Caverna com o Claude (Roberto, 20/12)
 
 Terceiro guia: "90 dias pra aprender a criar e vender qualquer coisa usando IA
@@ -274,6 +282,7 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] `/guia-edicao-com-ia` abre a mesma página, com cadastro e sem menu
 - [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
+- [ ] O Segredos do Claude tem 18 páginas no HTML e no PDF, com a Parte 3 (modelos e tokens) nas págs. 9 a 11 e o índice batendo
 - [ ] `/guia-modo-caverna-2027` e `/presentes/caverna01` abrem o Guia do Modo Caverna com os perfis dele
 - [ ] A barra do Modo Caverna leva ao checkout do Pro com `utm_campaign=caverna01`
 - [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com/v-p1 com os UTMs de orgânico
