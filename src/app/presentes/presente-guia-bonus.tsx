@@ -1,4 +1,5 @@
-import type { Guia } from "@/lib/guias/catalogo";
+import { GuiaBonusBotao } from "@/app/presentes/guia-bonus-botao";
+import { GUIAS, type Guia } from "@/lib/guias/catalogo";
 
 /**
  * F164 — card do guia bônus num presente comum: antes do título e no fim.
@@ -10,6 +11,8 @@ import type { Guia } from "@/lib/guias/catalogo";
  *
  *   anônimo → "Criar conta e pegar o guia" (âncora do formulário, que leva
  *             direto ao guia depois do código)
+ *   anônimo com `naPopup` → o mesmo botão abre a pop-up do guia (F162)
+ *   cadastrado → já deixou os dados do guia: "Abrir o guia"
  *   membro  → "Abrir o guia" (membro logado lê o guia sem pop-up, F162 4g)
  */
 export function PresenteGuiaBonus({
@@ -18,13 +21,15 @@ export function PresenteGuiaBonus({
   variante,
   formAnchorId,
   posicao = "fim",
+  naPopup = false,
 }: {
   guia: Guia;
   href: string;
-  variante: "anonima" | "membro";
+  variante: "anonima" | "cadastrado" | "membro";
   formAnchorId: string;
   /** F164 — o mesmo card abre (antes do título) e fecha a leitura. */
   posicao?: "topo" | "fim";
+  naPopup?: boolean;
 }) {
   return (
     <aside className={`${posicao === "topo" ? "mt-6" : "mt-12"} overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-accent/[0.12] to-accent/[0.04]`}>
@@ -47,14 +52,26 @@ export function PresenteGuiaBonus({
           <p className="mt-3 text-sm font-medium">
             {variante === "anonima"
               ? "Crie sua conta grátis no Builders Club e o guia abre na hora."
-              : "Você já tem conta no Builders Club: o guia é seu."}
+              : variante === "cadastrado"
+                ? "Seu cadastro já está feito: o guia é seu."
+                : "Você já tem conta no Builders Club: o guia é seu."}
           </p>
-          <a
-            href={variante === "anonima" ? `#${formAnchorId}` : href}
-            className="btn-primary mt-4 sm:w-auto"
-          >
-            {variante === "anonima" ? "Criar conta e pegar o guia" : "Abrir o guia"}
-          </a>
+          {variante === "anonima" && naPopup ? (
+            <GuiaBonusBotao
+              guia={guia.slug}
+              tituloGuia={GUIAS[guia.slug]?.titulo ?? guia.titulo}
+              giftSlug={guia.rota}
+              utmContent={new URLSearchParams(href.split("?")[1]).get("utm_content")}
+              destino={href}
+            />
+          ) : (
+            <a
+              href={variante === "anonima" ? `#${formAnchorId}` : href}
+              className="btn-primary mt-4 sm:w-auto"
+            >
+              {variante === "anonima" ? "Criar conta e pegar o guia" : "Abrir o guia"}
+            </a>
+          )}
         </div>
       </div>
     </aside>

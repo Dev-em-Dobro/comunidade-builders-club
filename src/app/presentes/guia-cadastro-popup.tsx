@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   cadastrarGuiaAction,
@@ -21,18 +21,25 @@ type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
  * F162 — pop-up do guia. Não fecha: sem cadastro não há leitura (pedido do
  * dono). Mesmo texto nos 3 guias (F162 4f): nome, e-mail, WhatsApp com a
  * bandeira, "Qual dessas te descreve melhor?" e o consentimento obrigatório.
+ *
+ * F164 — num presente comum ela abre pelo botão do card do guia: aí fecha
+ * (`onFechar`) e, depois do cadastro, leva ao guia (`destino`).
  */
 export function GuiaCadastroPopup({
   guia,
   tituloGuia,
   giftSlug,
   utmContent,
+  destino,
+  onFechar,
 }: {
   guia: string;
   /** Nome do guia como aparece no texto: "Você solicitou o <tituloGuia>". */
   tituloGuia: string;
   giftSlug: string;
   utmContent: string | null;
+  destino?: string;
+  onFechar?: () => void;
 }) {
   const router = useRouter();
   const [nome, setNome] = useState("");
@@ -43,6 +50,22 @@ export function GuiaCadastroPopup({
   const [aceite, setAceite] = useState(false);
   const [erros, setErros] = useState<Erros>({});
   const [enviando, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (!onFechar) return;
+    const anterior = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onFechar?.();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      anterior?.focus?.();
+    };
+  }, [onFechar]);
 
   function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -72,7 +95,8 @@ export function GuiaCadastroPopup({
         if (r.ok) {
           // F162 4g (Roberto 21/12): depois do cadastro, a tela do código.
           marcarCodigoAposCadastro(guia);
-          router.refresh();
+          if (destino) window.location.assign(destino);
+          else router.refresh();
         } else setErros(r.erros);
       } catch {
         setErros({
@@ -103,8 +127,18 @@ export function GuiaCadastroPopup({
           role="dialog"
           aria-modal="true"
           aria-labelledby="guia-titulo"
-          className="w-full max-w-md rounded-t-2xl border border-[#1F2B29] bg-[#0E1514] p-5 shadow-2xl md:rounded-2xl sm:p-7"
+          className="relative w-full max-w-md rounded-t-2xl border border-[#1F2B29] bg-[#0E1514] p-5 text-[#ECEFEE] shadow-2xl md:rounded-2xl sm:p-7"
         >
+          {onFechar ? (
+            <button
+              type="button"
+              onClick={onFechar}
+              aria-label="Fechar"
+              className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-lg text-2xl leading-none text-[#A3AEAC] transition hover:text-[#ECEFEE]"
+            >
+              ×
+            </button>
+          ) : null}
           <div className="flex items-center gap-2.5">
             <MarcaBuildersClub />
             <span className="font-[family-name:var(--font-outfit)] text-xl font-bold tracking-tight">
