@@ -97,6 +97,11 @@ código) passa a oferecer o guia:
 
 Presente sem guia de bônus: a pop-up da F078 continua igual.
 
+**Exceção, `claude222` (Roberto, 22/12):** o anônimo lê sem pop-up nenhuma
+(`presenteSemPopup`). O guia fica nos dois cards e no formulário do rodapé.
+
+- [ ] `/presentes/claude222` anônimo não abre pop-up; `/presentes/treino` abre
+
 ## Card do CRM no fim do presente (Roberto, 22/12)
 
 Pedido no post dos 100 comandos (palavra CLAUDE222): além do guia, o presente

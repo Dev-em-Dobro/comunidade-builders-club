@@ -297,6 +297,13 @@ export type CadastroGuia = z.infer<typeof cadastroGuiaSchema>;
 export const TEXTO_ACEITE_GUIA =
   "Aceito receber os materiais, conteúdos e ofertas da Dev em Dobro por e-mail e WhatsApp. Posso cancelar quando quiser.";
 
+/** F164 — presentes que o anônimo lê sem a pop-up de cadastro (F078). */
+const PRESENTES_SEM_POPUP: ReadonlySet<string> = new Set(["claude222"]);
+
+export function presenteSemPopup(giftSlug: string | null | undefined): boolean {
+  return PRESENTES_SEM_POPUP.has(giftSlug?.trim().toLowerCase() ?? "");
+}
+
 /** F164 — presentes que fecham com o card do CRM que vende. */
 const PRESENTES_COM_CRM: ReadonlySet<string> = new Set(["claude222"]);
 
