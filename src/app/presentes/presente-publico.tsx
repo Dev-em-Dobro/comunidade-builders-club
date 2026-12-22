@@ -25,6 +25,7 @@ import {
   guiaBonusDoPresente,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
+  presenteSemPopup,
 } from "@/lib/guias/catalogo";
 import { PresenteGuiaBonus } from "@/app/presentes/presente-guia-bonus";
 import { PresenteOfertaCrm } from "@/app/presentes/presente-oferta-crm";
@@ -293,7 +294,9 @@ export async function PresentePublico({
        * um convite para se cadastrar, e a interrupção só atrapalharia
        * a leitura.
        */}
-      {!user ? (
+      {user ? (
+        <PresentePosCadastroPopup />
+      ) : presenteSemPopup(gift.slug ?? slug) ? null : (
         <PresenteAulaPopup
           totalAulas={aulasGratuitas}
           giftSlug={gift.slug ?? slug}
@@ -309,8 +312,6 @@ export async function PresentePublico({
               : null
           }
         />
-      ) : (
-        <PresentePosCadastroPopup />
       )}
     </div>
   );

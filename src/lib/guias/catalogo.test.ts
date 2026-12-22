@@ -10,6 +10,7 @@ import {
   guiaDoPresente,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
+  presenteSemPopup,
   isArquivoGuia,
   labelPerfil,
   normalizarTelefone,
@@ -172,4 +173,10 @@ test("F164 — claude222 traz o guia de bônus e o card do CRM", () => {
   );
   assert.equal(ofertaCrmDoPresente("treino"), null);
   assert.equal(ofertaCrmDoPresente(null), null);
+});
+
+test("F164 — claude222 não abre pop-up; os outros presentes abrem", () => {
+  assert.equal(presenteSemPopup("CLAUDE222"), true);
+  assert.equal(presenteSemPopup("treino"), false);
+  assert.equal(presenteSemPopup(null), false);
 });
