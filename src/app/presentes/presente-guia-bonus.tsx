@@ -33,7 +33,7 @@ export function PresenteGuiaBonus({
         <img
           src={guia.capa}
           alt={`Capa do guia ${guia.titulo}`}
-          className="h-40 w-full object-cover object-top sm:h-auto sm:w-44 sm:shrink-0"
+          className="mx-auto mt-5 h-auto w-52 rounded-xl border border-border/60 sm:mx-0 sm:mt-0 sm:w-44 sm:shrink-0 sm:rounded-none sm:border-0 sm:object-cover sm:object-top"
         />
         <div className="min-w-0 px-5 py-5 sm:px-6 sm:py-6">
           <p className="flex items-center gap-2 font-[family-name:var(--font-outfit)] text-xs font-semibold uppercase tracking-[0.12em] text-accent">
