@@ -6,7 +6,11 @@ import {
   isPaidMembership,
   isRestritoMembership,
 } from "@/lib/membership/capabilities";
-import { listPurchasedModuleIds, setLessonCompleted } from "@/lib/aulas";
+import {
+  listBoughtModuleIds,
+  listPurchasedModuleIds,
+  setLessonCompleted,
+} from "@/lib/aulas";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 
 export async function setLessonCompletedAction(
@@ -18,14 +22,17 @@ export async function setLessonCompletedAction(
   if (typeof completed !== "boolean") throw new Error("Estado inválido.");
   const { user, membership } = await requireActiveMember();
   const isPaid = isPaidMembership(membership);
-  const [purchased, garantia] = await Promise.all([
+  const [purchased, garantia, comprados] = await Promise.all([
     listPurchasedModuleIds({ email: user.email, isPaid }),
     carregarGarantiaCrm({ email: user.email, membership }),
+    listBoughtModuleIds(user.email),
   ]);
   await setLessonCompleted(user.id, lessonId, completed, {
     isPaid,
     purchased,
     restrito: isRestritoMembership(membership),
+    comprados,
+    verTudo: membership.role === "admin",
     recusarSe: (mod) => garantia.bloqueado(mod),
   });
   revalidatePath("/aulas");

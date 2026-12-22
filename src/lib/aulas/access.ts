@@ -28,6 +28,8 @@ export function lessonVideoId(opts: {
 export type ModuleAccessNode = {
   id?: string;
   freeAccess: boolean;
+  /** F163 — curso extra: só a compra libera, o plano não. */
+  extra?: boolean;
   slug?: string;
   parent?: ModuleAccessNode | null;
 };
@@ -40,6 +42,16 @@ export function moduleIsPurchased(
   let cur: ModuleAccessNode | null | undefined = mod;
   while (cur) {
     if (cur.id && purchased.has(cur.id)) return true;
+    cur = cur.parent;
+  }
+  return false;
+}
+
+/** F163 — módulo (ou ancestral) é curso extra, vendido à parte. */
+export function moduleIsExtra(mod: ModuleAccessNode): boolean {
+  let cur: ModuleAccessNode | null | undefined = mod;
+  while (cur) {
+    if (cur.extra) return true;
     cur = cur.parent;
   }
   return false;
@@ -60,7 +72,18 @@ export function canWatchLesson(
   purchased: ReadonlySet<string> = new Set(),
   /** F128 — conta restrita: módulo gratuito não libera, só o comprado. */
   restrito = false,
+  /**
+   * F163 — compras avulsas do membro mesmo sendo PRO/Elite
+   * (`listBoughtModuleIds`). Curso extra só abre com elas; sem o conjunto,
+   * o extra fica fechado para quem paga plano.
+   */
+  comprados: ReadonlySet<string> = purchased,
+  /** F163 — admin vê o curso extra sem comprar. */
+  verTudo = false,
 ): boolean {
+  if (moduleIsExtra(mod)) {
+    return verTudo || moduleIsPurchased(mod, comprados);
+  }
   return (
     isPaid ||
     (!restrito && moduleAllowsFree(mod)) ||

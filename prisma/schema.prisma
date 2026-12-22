@@ -491,6 +491,10 @@ model Module {
   freeAccess    Boolean  @default(false)
   /// F126 — produto Hubla que vende este módulo avulso (low ticket).
   hublaProductId String? @unique @map("hubla_product_id")
+  /// F163 — curso extra: vendido à parte, o plano (PRO/Elite) não libera.
+  extra         Boolean  @default(false)
+  /// F163 — link de compra do curso extra (checkout Hubla).
+  checkoutUrl   String?  @map("checkout_url")
   purchases     ModulePurchase[]
   /// F050 — módulo interno (subpasta). Null = primeiro nível do catálogo.
   parentId      String?

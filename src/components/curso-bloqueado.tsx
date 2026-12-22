@@ -13,7 +13,14 @@ import {
  * F154 — curso bloqueado para quem não tem plano pago: explica o curso
  * (capa, descrição, aulas) e leva para os planos, em vez de redirecionar.
  */
-export function CursoBloqueado({ mod }: { mod: AulaModuleCard }) {
+export function CursoBloqueado({
+  mod,
+  venda,
+}: {
+  mod: AulaModuleCard;
+  /** F163 — curso extra: vendido à parte, o botão compra em vez de planos. */
+  venda?: { checkoutUrl: string | null };
+}) {
   const aulas = flattenLessons(mod);
   const resumo = mod.description ? snippetFromBody(mod.description, 600) : null;
 
@@ -28,27 +35,47 @@ export function CursoBloqueado({ mod }: { mod: AulaModuleCard }) {
           <ModuleCover src={coverOf(mod)} title={mod.title} locked />
           <span className="absolute right-3 top-3 inline-flex items-center justify-center rounded-full bg-background/90 p-2 text-foreground shadow-sm">
             <LockMark className="h-5 w-5" />
-            <span className="sr-only">Curso dos planos PRO e Elite</span>
+            <span className="sr-only">
+              {venda ? "Curso extra, vendido à parte" : "Curso dos planos PRO e Elite"}
+            </span>
           </span>
         </div>
 
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-            Incluído no PRO e no Elite
+            {venda ? "Curso extra · vendido à parte" : "Incluído no PRO e no Elite"}
           </p>
           <h1 className="page-title mt-2">{mod.title}</h1>
           {resumo ? (
             <p className="mt-3 text-sm leading-relaxed text-muted">{resumo}</p>
           ) : null}
-          <p className="mt-4 text-sm leading-relaxed text-foreground">
-            Este curso faz parte dos planos do Builders Club. Assinando o PRO ou
-            o Elite, você libera ele e toda a formação, além das lives e da
-            comunidade.
-          </p>
+          {venda ? (
+            <p className="mt-4 text-sm leading-relaxed text-foreground">
+              Este é um curso extra: ele não faz parte do PRO nem do Elite.
+              Comprando uma vez, ele fica liberado na sua conta, junto com o
+              que você já tem.
+            </p>
+          ) : (
+            <p className="mt-4 text-sm leading-relaxed text-foreground">
+              Este curso faz parte dos planos do Builders Club. Assinando o PRO ou
+              o Elite, você libera ele e toda a formação, além das lives e da
+              comunidade.
+            </p>
+          )}
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Link href={hrefPlanos()} className="btn-primary">
-              Ver os planos
-            </Link>
+            {!venda ? (
+              <Link href={hrefPlanos()} className="btn-primary">
+                Ver os planos
+              </Link>
+            ) : venda.checkoutUrl ? (
+              <a href={venda.checkoutUrl} className="btn-primary">
+                Comprar o curso
+              </a>
+            ) : (
+              <span className="btn-primary pointer-events-none opacity-60">
+                Vendas abrem em breve
+              </span>
+            )}
             <Link href="/aulas" className="btn-ghost">
               Voltar para as aulas
             </Link>
