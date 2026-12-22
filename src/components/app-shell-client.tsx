@@ -20,9 +20,11 @@ import {
 } from "@/lib/spaces/constants";
 import { ClubImersaoBanner } from "@/components/club-imersao-banner";
 import { BastidoresBanner } from "@/components/bastidores-banner";
+import { NatalBanner } from "@/components/natal-banner";
 import { PresentePosCadastroPopup } from "@/components/presente-pos-cadastro-popup";
 import { SimularLoginBanner } from "@/components/simular-login-banner";
 import { faixaDoTopo } from "@/lib/eventos/bastidores";
+import { mostrarFaixaNatal } from "@/lib/natal/faixa";
 import {
   ICON_ADMIN,
   ICON_AULAS,
@@ -749,6 +751,7 @@ function ShellInner({
         {simulatingEmail ? (
           <SimularLoginBanner email={simulatingEmail} />
         ) : null}
+        {mostrarFaixaNatal({ isPaid, isAdmin }) ? <NatalBanner /> : null}
         {faixa === "imersao" ? (
           <ClubImersaoBanner />
         ) : (
