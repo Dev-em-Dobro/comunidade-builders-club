@@ -50,7 +50,8 @@ export type FaixaDoTopo = "imersao" | "bastidores";
 
 /**
  * F102 + F088 — o topo do Club carrega **uma** faixa por vez, nunca duas
- * empilhadas.
+ * empilhadas. Exceção: a faixa de Natal (F166) entra em cima desta até
+ * 25/12/2026 e é decidida à parte.
  *
  * A Imersão tem precedência enquanto existe (`imersaoAtiva`). Bastidores
  * fica com o resto. (A faixa da Black, F117, foi retirada em 01/12/2026.)
