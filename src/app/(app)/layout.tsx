@@ -10,6 +10,7 @@ import { temAceiteTermosEliteVigente } from "@/lib/membership/aceite-termos-elit
 import { precisaAceiteContratoConteudos } from "@/lib/membership/aceite-contrato-conteudos";
 import { datasAcompanhamentoElite } from "@/lib/legal/termos-elite";
 import { AppShell } from "@/components/app-shell";
+import { NeveDeNatal } from "@/components/neve-de-natal";
 import { GarantiaCienteModal } from "@/components/garantia-ciente-modal";
 import { TermosEliteModal } from "@/components/termos-elite-modal";
 import { ContratoConteudosModal } from "@/components/contrato-conteudos-modal";
@@ -91,6 +92,7 @@ export default async function AppSegmentLayout({
       avatarUrl={member.profile.avatarUrl}
       simulatingEmail={simulacao.active ? simulacao.email : null}
     >
+      <NeveDeNatal />
       {precisaCienteGarantia ? <GarantiaCienteModal /> : null}
       {pesquisa ? (
         <PesquisaPerfilModal modo={pesquisa.modo} produto={pesquisa.produto} />
