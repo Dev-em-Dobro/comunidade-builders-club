@@ -568,6 +568,33 @@ describe("processarWebhookHubla — código REAL com Prisma fake", () => {
       assert.equal(deliveries.get("edicao-fatura")!.erro, null);
     });
 
+    it("oferta de recuperação do CRM libera o módulo e o Kit de bônus; reembolso retira os dois", async () => {
+      const CRM_LEGACY = "gnAB3pdoYNfkfYiE6geW";
+      const RECUPERACAO = "LAYGsK0I3K8y7w4G8x3s";
+      modulosAvulsos.set(CRM_LEGACY, "mod-crm");
+      const compra = payloadFatura({ email: "i@teste.com", productId: CRM_LEGACY, offerId: RECUPERACAO });
+
+      await processar(compra, "recuperacao-1");
+      assert.ok(compras.has("i@teste.com|mod-crm"));
+      assert.equal(materiais.get("i@teste.com|kit-venda-crm"), KIT);
+      assert.equal(materiais.size, 1);
+      assert.equal(deliveries.get("recuperacao-1")!.status, "processed");
+      assert.equal(deliveries.get("recuperacao-1")!.erro, null);
+
+      await processar({ ...compra, type: "invoice.refunded" }, "recuperacao-2");
+      assert.equal(compras.size, 0);
+      assert.equal(materiais.size, 0);
+    });
+
+    it("as outras ofertas do CRM não dão o Kit de bônus", async () => {
+      modulosAvulsos.set(CRM, "mod-crm");
+      for (const offerId of ["Ali7VONm2EoVB5aYYsrd", "kGDZ0AGMFfpBeZNHGxDU"]) {
+        await processar(payloadFatura({ email: "j@teste.com", productId: CRM, offerId }), `normal-${offerId}`);
+      }
+      assert.ok(compras.has("j@teste.com|mod-crm"));
+      assert.equal(materiais.size, 0);
+    });
+
     it("evento só com produtos desconhecidos fica ignored", async () => {
       const r = await processar(
         payloadComBump("f@teste.com", [
