@@ -39,9 +39,10 @@ continua mostrando o presente.
 
 ### 2. O card
 
-O mesmo card aparece **duas vezes**: no topo, antes do título do presente
-(logo abaixo da barra "Olá, … Ver todos os presentes" de quem está logado), e
-depois do `<article>` (Roberto, 21/12, depois de ver a página no ar). O do topo
+O mesmo card aparece **duas vezes**: no topo, logo **abaixo** do título e da
+linha do autor, e depois do `<article>`. Até 23/12 ele ficava acima do título;
+o Roberto pediu pra descer, porque no celular a primeira tela mostrava só o
+guia e parecia que o presente prometido no post não tinha vindo. O do topo
 é exceção à F063 (oferta nunca antes do conteúdo): é um bônus grátis, não
 venda. O card tem a capa do
 guia, o selo "Bônus grátis", o título "Leve também o guia Segredos do
@@ -84,7 +85,7 @@ formulário do rodapé continuam iguais.
 
 ## Critérios
 
-- [ ] `/presentes/treino` mostra o card do Segredos do Claude antes do título e de novo depois do presente
+- [ ] `/presentes/treino` mostra o card do Segredos do Claude logo abaixo do título e de novo depois do presente
 - [ ] No celular, a capa do guia aparece inteira, com o título legível
 - [ ] Presente com bônus, anônimo: nada abre sozinho, sem formulário no rodapé e sem o bloco "Isto é uma amostra do que a gente faz"
 - [ ] O botão do card abre a pop-up do guia; fechar volta à leitura; enviar abre o guia com a tela do código e `utm_content=bonus-<presente>`
