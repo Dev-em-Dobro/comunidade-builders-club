@@ -202,19 +202,6 @@ export async function PresentePublico({
          */}
         <PresenteImersaoCta utmContent={utm.content} />
 
-        {/*
-         * F164 — o card do guia bônus também abre a página (Roberto, 21/12),
-         * antes do título. É o mesmo card do fim, nas mesmas variantes.
-         */}
-        {guiaBonus && guiaBonusHref ? (
-          <PresenteGuiaBonus
-            guia={guiaBonus}
-            href={guiaBonusHref}
-            variante={varianteGuia}
-            posicao="topo"
-          />
-        ) : null}
-
         <article className="mt-8">
           {/*
            * F076 — a capa abre o artigo. Antes, `imageUrl` só saía no PostMedia
@@ -241,6 +228,18 @@ export async function PresentePublico({
               year: "numeric",
             })}
           </p>
+          {/*
+           * F164 — o card do guia bônus vem logo abaixo do título (Roberto,
+           * 23/12). Acima dele, a página parecia entregar só o guia.
+           */}
+          {guiaBonus && guiaBonusHref ? (
+            <PresenteGuiaBonus
+              guia={guiaBonus}
+              href={guiaBonusHref}
+              variante={varianteGuia}
+              posicao="topo"
+            />
+          ) : null}
           <div className="mt-5 border-t border-border/70" />
           {showBody ? (
             <div className="mt-8">
