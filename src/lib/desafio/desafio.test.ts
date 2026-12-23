@@ -6,7 +6,7 @@ import {
 } from "./calendario";
 import { filterRows, teamRow, teamTotals, toCsv } from "./equipe";
 import { awaitingReply, challengeProgress } from "./progresso";
-import { checkinSchema, contactChangeSchema, enrollmentSchema, nextStatuses, undoStep } from "./regras";
+import { checkinSchema, closedValueSchema, contactChangeSchema, enrollmentSchema, nextStatuses, undoStep } from "./regras";
 
 const sp = (local: string) => new Date(`${local}-03:00`);
 
@@ -355,5 +355,14 @@ describe("fechamento de contato quente", () => {
   it("outras etapas seguem sem valor", () => {
     assert.equal(contactChangeSchema.safeParse({ ...base, status: "perdido" }).success, true);
     assert.equal(contactChangeSchema.safeParse({ id: "c1", previous: "listado", status: "abordado" }).success, true);
+  });
+});
+
+describe("editar valor de contato fechado", () => {
+  it("aceita só valor maior que zero", () => {
+    assert.equal(closedValueSchema.safeParse({ id: "c1" }).success, false);
+    assert.equal(closedValueSchema.safeParse({ id: "c1", closedValue: "0,00" }).success, false);
+    const ok = closedValueSchema.safeParse({ id: "c1", closedValue: " 850,5 " });
+    assert.equal(ok.success && ok.data.closedValue, "850.5");
   });
 });

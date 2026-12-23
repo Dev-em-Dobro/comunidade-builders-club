@@ -7,7 +7,7 @@ import { canDecideEnrollments, requireChallengeMember, requireChallengeParticipa
 import { dayInSaoPaulo, END, LAST_ENROLLMENT_DAY } from "@/lib/desafio/calendario";
 import { writeParticipantActivity } from "@/lib/desafio/operacoes";
 import { getParticipantProgress } from "@/lib/desafio/painel";
-import { CONTACT_STATUSES, checkinSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses, undoStep } from "@/lib/desafio/regras";
+import { CONTACT_STATUSES, checkinSchema, closedValueSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses, undoStep } from "@/lib/desafio/regras";
 
 type Result = { message: string; ok?: boolean };
 
@@ -102,6 +102,23 @@ export async function changeWarmContact(_: Result, form: FormData): Promise<Resu
     return true;
   });
   return result(ok, "Status atualizado.", "O contato mudou. Atualize a página.");
+}
+
+/** "Editar valor": grava ou corrige o valor de um contato já fechado, sem mexer na etapa, na data nem nos pontos. */
+export async function editClosedValue(_: Result, form: FormData): Promise<Result> {
+  const { member } = await requireChallengeParticipant();
+  const data = closedValueSchema.safeParse(Object.fromEntries(form));
+  if (!data.success) return { message: "Informe o valor do fechamento (ex.: 1200,00)." };
+  if (dayInSaoPaulo(new Date()) > END) return { message: "O desafio já terminou." };
+  const { id, closedValue } = data.data;
+  const ok = await writeParticipantActivity(member.user.id, async (tx) => {
+    const update = await tx.warmContact.updateMany({
+      where: { id, userId: member.user.id, status: "fechado" },
+      data: { closedValue },
+    });
+    return update.count > 0;
+  });
+  return result(ok, "Valor atualizado.", "O contato mudou. Atualize a página.");
 }
 
 const undoSchema = z.object({ id: z.string().min(1), current: z.enum(CONTACT_STATUSES) });
