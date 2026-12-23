@@ -725,4 +725,17 @@ Você vê criar o projeto, entender Git (repositório, commit, branch), subir o 
 
 ## Tarefa
 Suba o seu projeto no GitHub, conecte na Vercel e crie a branch \`feature/preview\`.`,
+
+  "gravacoes-das-lives-semanais/prospeccao-em-volume-com-claude-no-orion": `Nesta live a gente monta uma rotina diária de prospecção com o Claude operando o Orion pra você: ele separa os Leads, escreve as mensagens, confere quem respondeu e prepara os follow-ups. Você aprova o lote e conversa com quem respondeu.
+
+Na prática, a gente busca Leads de advocacia em São Paulo, roda o diagnóstico, escreve as abordagens, organiza o Funil e gera uma proposta em PDF, tudo ao vivo.
+
+## O que você leva
+- O setup que você faz uma vez só: extensão do Claude, Claude Desktop, Orion e WhatsApp Web
+- A rotina em 6 passos: coletar, diagnosticar, escrever, aprovar e enviar, follow-up e fechar
+- Os quatro horários agendados que mantêm a rotina rodando
+- As 8 regras pra liberar o envio automático e quanto subir por semana (10, 20 e 30 mensagens por dia)
+
+## Tarefa
+Instale a extensão e o Claude Desktop, colete um nicho em pelo menos duas cidades, diagnostique 20 Leads e envie 10 mensagens por dia durante 5 dias úteis. Na sexta, mande no grupo quantas enviou, quantas respostas teve e quantas reuniões marcou.`,
 };

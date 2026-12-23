@@ -3,7 +3,7 @@
  *
  * Cada item é um módulo do catálogo (casado pelo título, sem acento/caixa; ou
  * prefixo, quando `prefix: true`). Entram todas as aulas publicadas do módulo e
- * dos submódulos publicados. Relata o que não encontrou e não apaga nada.
+ * dos submódulos publicados. LESSON_WEEKS troca a semana de aulas avulsas. Relata o que não encontrou e não apaga nada.
  *
  * Uso: npx tsx scripts/seed-desafio-aulas.mts [--dry-run]
  * Banco: DATABASE_URL do .env (rode contra staging antes de produção).
@@ -24,16 +24,21 @@ const MAPPING: { week: number; title: string; prefix?: boolean }[] = [
   { week: 4, title: "CRM com IA" },
 ];
 
+// Aulas com semana própria, diferente da semana do módulo (casadas pelo slug).
+const LESSON_WEEKS: { week: number; slug: string }[] = [
+  { week: 4, slug: "prospeccao-em-volume-com-claude-no-orion" },
+];
+
 const dryRun = process.argv.includes("--dry-run");
 const db = new PrismaClient();
 const norm = (value: string) =>
   value.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[“”"']/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 
 const modules = await db.module.findMany({
-  select: { id: true, title: true, published: true, parentId: true, lessons: { where: { published: true }, orderBy: { sortOrder: "asc" }, select: { id: true, title: true } } },
+  select: { id: true, title: true, published: true, parentId: true, lessons: { where: { published: true }, orderBy: { sortOrder: "asc" }, select: { id: true, slug: true, title: true } } },
 });
 const children = (id: string) => modules.filter((module) => module.parentId === id && module.published);
-const lessonsUnder = (module: (typeof modules)[number]): { id: string; title: string }[] =>
+const lessonsUnder = (module: (typeof modules)[number]): { id: string; slug: string; title: string }[] =>
   [...module.lessons, ...children(module.id).flatMap(lessonsUnder)];
 
 const found = new Map<string, { week: number; label: string }>();
@@ -44,6 +49,11 @@ for (const item of MAPPING) {
   const lessons = matches.flatMap(lessonsUnder);
   if (!lessons.length) { missing.push(`semana ${item.week}: ${item.title}`); continue; }
   for (const lesson of lessons) found.set(lesson.id, { week: item.week, label: `${item.title} › ${lesson.title}` });
+}
+for (const item of LESSON_WEEKS) {
+  const lesson = modules.filter((module) => module.published).flatMap((module) => module.lessons).find((entry) => entry.slug === item.slug);
+  if (!lesson) { missing.push(`semana ${item.week}: aula ${item.slug}`); continue; }
+  found.set(lesson.id, { week: item.week, label: `aula › ${lesson.title}` });
 }
 
 for (const [, item] of found) console.log(`✓ semana ${item.week} · ${item.label}`);
