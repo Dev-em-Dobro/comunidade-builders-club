@@ -115,6 +115,9 @@ Pessoas próximas e negócios locais. Cadastro simples:
 - valor do fechamento **obrigatório** (maior que zero) ao marcar `fechado`:
   sem valor, o contato não muda de etapa e não ganha os pontos (17/12). Leads
   "Ganho" no Orion seguem sem essa exigência.
+- botão **"Editar valor"** em contato `fechado`: grava ou corrige o valor (maior
+  que zero) sem mudar a etapa, a data do fechamento nem os pontos (23/12). Só até
+  o fim do desafio.
 - botão **"Voltar etapa"** (com confirmação) em qualquer contato fora de `listado`,
   inclusive `fechado` e `perdido`: corrige um clique errado. O contato volta para
   a etapa anterior registrada e a mudança desfeita é **apagada** (não conta como
@@ -395,6 +398,7 @@ aula concluída ou check-in.
 - [ ] `/desafio` mostra dia, fase, missão e meta da semana corretos no fuso de SP
 - [ ] Contato quente: criar, mudar status, registrar retorno; `abordado` conta para a meta
 - [ ] Contato quente: "Fechado" só confirma com valor maior que zero; sem valor, nada muda
+- [ ] Contato quente fechado: "Editar valor" grava o valor sem mudar etapa, data nem pontos
 - [ ] Contato quente: "Voltar etapa" desfaz a última mudança (inclusive `fechado`/`perdido`) e tira os pontos e o selo dela
 - [ ] Marco da S2: contato que respondeu e já foi para briefing, proposta, fechado ou perdido não exige retorno registrado
 - [ ] Aulas obrigatórias: X de N, atrasadas ao fim da semana
