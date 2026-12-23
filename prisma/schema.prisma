@@ -877,7 +877,7 @@ model GuiaLead {
   /// Post de origem, vindo do caminho do presente (ex.: `vidia01-2026-12-16`).
   utmContent String?  @map("utm_content")
   nome       String
-  /// Só dígitos, com 55 na frente.
+  /// Só dígitos, com o DDI na frente (F162 4j).
   telefone   String
   /// Minúsculo. Obrigatório na pop-up desde 21/12; nulo nos cadastros antigos.
   email      String?

@@ -284,6 +284,26 @@ botão não era gravado: o link ia direto para fora do Club.
   relatório conta cliques e pessoas distintas.
 - Clique de admin logado redireciona, mas não grava (como a visita, 4d).
 
+### 4j. WhatsApp de outros países (Roberto, 23/12)
+
+Uma pessoa de Moçambique pediu o guia e a pop-up só aceitava número do Brasil.
+Vale para os 3 guias e substitui a regra de telefone brasileiro do 4, 4e e 4f:
+
+- À esquerda do campo, a bandeira e o DDI (`🇧🇷 +55`) viram um seletor de país.
+  O **Brasil vem escolhido**. Lista: países de língua portuguesa, América
+  Latina, EUA e Canadá, Europa, Japão e outros da Ásia, Oceania e África
+  (`GRUPOS_PAISES` em `src/lib/guias/telefone.ts`), mais "Outro país", em que a
+  pessoa digita o DDI junto.
+- O campo mostra só o número, agrupado como no país (`51 98354-8727`,
+  `84 123 4567`), com o exemplo do país escolhido.
+- Colar (ou o celular preencher) um número com `+` troca o país sozinho. DDI
+  repetido e zero de discagem nacional (`090...`) saem.
+- Servidor e pop-up usam a mesma regra: quantidade de dígitos do país; o Brasil
+  continua com DDD e o 9 do celular. "Outro país": 8 a 15 dígitos com o DDI.
+- `guia_lead.telefone` guarda só dígitos **com o DDI do país** (ex.
+  `258841234567`), pronto para o `wa.me`. Celular argentino é gravado com o 9
+  (`549...`). Sem migration.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -319,7 +339,10 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] Sem e-mail válido a pop-up não envia; o e-mail entra em `guia_lead.email` e no CSV
 - [ ] Cadastros antigos continuam no admin com o perfil que tinham
 - [ ] A pop-up dos 3 guias mostra "Cadastre-se para liberar o acesso", os 4 campos com asterisco e o botão "Liberar agora"
-- [ ] O WhatsApp aparece como `+55 51 98354-8727` e grava `5551983548727`
+- [ ] O WhatsApp do Brasil aparece como `🇧🇷 +55` e `51 98354-8727`, e grava `5551983548727`
+- [ ] Escolhendo Moçambique, `84 123 4567` libera o guia e grava `258841234567`
+- [ ] Colar `+258 84 123 4567` com o Brasil escolhido troca o país para Moçambique
+- [ ] Número com dígitos a menos para o país escolhido não envia, com o exemplo do país no erro
 - [ ] Sem escolher uma opção do select a pop-up não envia; um perfil fora da lista é recusado
 - [ ] Depois do cadastro, "Pegar os outros presentes" envia o código ao e-mail do cadastro e, com o código certo, cria a conta Free e abre `/spaces/presentes`
 - [ ] A conta nova tem `origin_gift_slug` do guia (ex. `guia-segredos-do-claude` ou `segredos01`)

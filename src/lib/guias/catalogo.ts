@@ -6,6 +6,7 @@
  * e-mail e consentimento) e depois a leitura, sem conta no Club.
  */
 import { z } from "zod";
+import { normalizarTelefone } from "./telefone";
 
 export type Guia = {
   /** Identificador do guia, nome da pasta em `content/guias/`. */
@@ -221,29 +222,6 @@ export function labelPerfil(id: string | null, guia?: string): string {
   return lista.find((p) => p.id === id)?.label ?? id;
 }
 
-/**
- * WhatsApp da pop-up: guarda só DDD + número (sem o 55) e mostra
- * "+55 51 98354-8727". Sem parênteses (Roberto, 21/12).
- */
-export function digitosWhatsapp(valor: string): string {
-  let d = valor.replace(/\D/g, "");
-  if (valor.trim().startsWith("+55") || d.length > 11) {
-    if (d.startsWith("55")) d = d.slice(2);
-  }
-  return d.slice(0, 11);
-}
-
-export function formatarWhatsapp(digitos: string): string {
-  const d = digitos.replace(/\D/g, "").slice(0, 11);
-  if (!d) return "";
-  const ddd = d.slice(0, 2);
-  const resto = d.slice(2);
-  if (!resto) return `+55 ${ddd}`;
-  const corte = resto.length > 4 ? resto.length - 4 : resto.length;
-  const numero = resto.length > 4 ? `${resto.slice(0, corte)}-${resto.slice(corte)}` : resto;
-  return `+55 ${ddd} ${numero}`;
-}
-
 /** Arquivos que a rota do guia serve, e só eles. */
 export const ARQUIVOS_GUIA = {
   "index.html": "text/html; charset=utf-8",
@@ -258,22 +236,6 @@ export function isArquivoGuia(nome: string): nome is ArquivoGuia {
 
 export function cookieDoGuia(slug: string): string {
   return `bc_guia_${slug.replace(/[^a-z0-9]/g, "_")}`;
-}
-
-/**
- * Telefone brasileiro → só dígitos com 55. DDD obrigatório.
- * Aceita "(11) 91234-5678", "+55 11 91234-5678", "11912345678".
- */
-export function normalizarTelefone(raw: string): string | null {
-  let d = raw.replace(/\D/g, "");
-  if (d.length === 12 || d.length === 13) {
-    if (!d.startsWith("55")) return null;
-    d = d.slice(2);
-  }
-  if (d.length !== 10 && d.length !== 11) return null;
-  if (d.startsWith("0")) return null;
-  if (d.length === 11 && d[2] !== "9") return null;
-  return `55${d}`;
 }
 
 export const cadastroGuiaSchema = z.object({
@@ -292,7 +254,7 @@ export const cadastroGuiaSchema = z.object({
       if (!n) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Só números, com DDD. Ex.: 51983548727",
+          message: "Confere o país e o número do WhatsApp",
         });
         return z.NEVER;
       }
