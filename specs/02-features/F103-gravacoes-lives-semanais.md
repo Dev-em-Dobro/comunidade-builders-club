@@ -34,7 +34,9 @@ Gravações das Lives Semanais          ← raiz, pago
 ├── Estratégias de prospecção para vender mais   ← cadastrada no admin
 ├── Skills — como usar para vender mais          ← cadastrada no admin
 ├── RaaS — Como cobrar pelo resultado do cliente
-└── Do código à produção                         ← live 2026-12-08
+├── Do código à produção                         ← live 2026-12-08
+├── (outras lives cadastradas no admin)
+└── Prospecção em volume com Claude no Orion     ← live 2026-12-22
 ```
 
 Próximas lives entram como novas aulas neste módulo (seed + publish),
@@ -70,6 +72,20 @@ Descrição no seed e em `aulas-descricoes-data.mts`.
 
 O trecho do Desafio é conteúdo da turma (F050), não do arquivo de
 lives: fica fora da gravação publicada.
+
+## Aula 3
+
+| Campo | Valor |
+|-------|--------|
+| Módulo | `gravacoes-das-lives-semanais` |
+| Slug | `prospeccao-em-volume-com-claude-no-orion` |
+| Título | Prospecção em volume com Claude no Orion |
+| Gravação | live de 2026-12-22 |
+| Corte | sem o fechamento da semana 3 do Desafio 45 dias (0:00–15:38) e sem o silêncio do fim; a aula começa na abertura dos slides (59:51) |
+| Panda `video_external_id` | `f6e75742-cead-48b4-b885-f894855ff906` |
+| Pasta Panda | `d5fa2de0-ae46-4967-be9c-41466511e796` |
+| `sortOrder` | 5 (última) |
+| Desafio 45 dias | obrigatória na semana 4 (F050) |
 
 ## Seed
 

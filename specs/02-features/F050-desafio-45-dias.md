@@ -180,7 +180,9 @@ Bancos continuam **separados**. O Orion expõe um endpoint de estatísticas
   - Semana 2: *Fundamentos do Builder Profissional* (com *Fundamentos GPT
     Maker*), *Claude Code*, *Codex*, *Grok Bots*
   - Semana 3: *Gravações das Lives Semanais*, *Criando um site premium*
-  - Semana 4: *CRM com IA*
+  - Semana 4: *CRM com IA* e a aula *Prospecção em volume com Claude no Orion*
+    (live de 22/12, do módulo *Gravações das Lives Semanais*; decisão de 23/12).
+    A semana definida por aula vale mais que a do módulo.
   - Semanas 5 a 7: sem aulas obrigatórias.
 - As aulas da semana entram no marco daquela semana.
 - Concluída = `LessonProgress.completedAt` preenchido (F011). Aula não concluída
