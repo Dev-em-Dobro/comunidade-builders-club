@@ -10,17 +10,24 @@ import { MarcaBuildersClub } from "@/components/pilha-de-blocos";
 import { marcarCodigoAposCadastro } from "@/app/presentes/guia-entrar-comunidade";
 import {
   PERFIS_CADASTRO,
-  formatarWhatsapp,
-  digitosWhatsapp,
   TEXTO_ACEITE_GUIA,
 } from "@/lib/guias/catalogo";
+import {
+  BRASIL,
+  GRUPOS_PAISES,
+  erroWhatsapp,
+  formatarWhatsapp,
+  lerWhatsapp,
+  normalizarTelefone,
+  paisPorId,
+} from "@/lib/guias/telefone";
 
 type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
 
 /**
  * F162 — pop-up do guia. Não fecha: sem cadastro não há leitura (pedido do
  * dono). Mesmo texto nos 3 guias (F162 4f): nome, e-mail, WhatsApp com a
- * bandeira, "Qual dessas te descreve melhor?" e o consentimento obrigatório.
+ * escolha do país (4j), "Qual dessas te descreve melhor?" e o consentimento obrigatório.
  *
  * F164 — num presente comum ela abre pelo botão do card do guia: aí fecha
  * (`onFechar`) e, depois do cadastro, leva ao guia (`destino`).
@@ -44,7 +51,8 @@ export function GuiaCadastroPopup({
   const router = useRouter();
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
-  /** Só os dígitos depois do +55 (DDD + número). */
+  const [pais, setPais] = useState(BRASIL);
+  /** Só os dígitos depois do DDI. */
   const [whats, setWhats] = useState("");
   const [perfil, setPerfil] = useState("");
   const [aceite, setAceite] = useState(false);
@@ -73,8 +81,8 @@ export function GuiaCadastroPopup({
     if (nome.trim().length < 2) locais.nome = "Escreva seu nome";
     if (!/^\S+@\S+\.\S+$/.test(email.trim()))
       locais.email = "Confere o e-mail, ex.: joao.silva@email.com";
-    if (whats.length < 10)
-      locais.telefone = "Só números, com DDD. Ex.: 51983548727";
+    const telefone = `+${pais.ddi}${whats}`;
+    if (!normalizarTelefone(telefone)) locais.telefone = erroWhatsapp(pais);
     if (!perfil) locais.perfil = "Selecione uma opção";
     if (!aceite) locais.aceite = "Marque a caixa pra liberar o acesso";
     setErros(locais);
@@ -87,7 +95,7 @@ export function GuiaCadastroPopup({
           giftSlug,
           utmContent,
           nome,
-          telefone: `55${whats}`,
+          telefone,
           email,
           perfil,
           aceite,
@@ -199,29 +207,75 @@ export function GuiaCadastroPopup({
               {erro(erros.email)}
             </label>
 
-            <label className="block text-sm font-medium">
-              Digite seu WhatsApp{obrigatorio}
+            <div className="text-sm font-medium">
+              <label htmlFor="guia-whatsapp">
+                Digite seu WhatsApp{obrigatorio}
+              </label>
               <div className="mt-1.5 flex overflow-hidden rounded-xl border border-[#1F2B29] bg-[#0A100F] focus-within:border-[#2DD4BF]">
-                <span
-                  className="flex shrink-0 items-center border-r border-[#1F2B29] px-3 text-xl leading-none"
-                  title="Brasil"
-                >
-                  <span aria-label="Brasil" role="img">
-                    🇧🇷
+                {/* O select nativo fica transparente por cima da bandeira. */}
+                <span className="relative flex shrink-0 items-center gap-1.5 border-r border-[#1F2B29] px-3 text-base focus-within:bg-[#1F2B29]">
+                  <span aria-hidden className="text-xl leading-none">
+                    {pais.bandeira}
                   </span>
+                  {pais.ddi ? <span aria-hidden>+{pais.ddi}</span> : null}
+                  <svg aria-hidden width="10" height="7" viewBox="0 0 12 8">
+                    <path
+                      d="M1 1l5 5 5-5"
+                      fill="none"
+                      stroke="#A3AEAC"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                  <select
+                    aria-label="País do WhatsApp"
+                    className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-base opacity-0"
+                    value={pais.id}
+                    onChange={(e) => {
+                      const novo = paisPorId(e.target.value);
+                      setPais(novo);
+                      setWhats(lerWhatsapp(whats, novo).digitos);
+                      setErros((a) => ({ ...a, telefone: undefined }));
+                    }}
+                  >
+                    {GRUPOS_PAISES.map((g) => (
+                      <optgroup
+                        key={g.nome}
+                        label={g.nome}
+                        className="bg-[#0E1514] text-[#A3AEAC]"
+                      >
+                        {g.paises.map((x) => (
+                          <option
+                            key={x.id}
+                            value={x.id}
+                            className="text-[#ECEFEE]"
+                          >
+                            {x.bandeira} {x.nome}
+                            {x.ddi ? ` (+${x.ddi})` : ""}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
                 </span>
                 <input
-                  className="w-full bg-transparent px-4 py-2.5 text-base text-[#ECEFEE] outline-none placeholder:text-[#5E6B69]"
-                  value={formatarWhatsapp(whats)}
-                  onChange={(e) => setWhats(digitosWhatsapp(e.target.value))}
-                  inputMode="numeric"
+                  id="guia-whatsapp"
+                  className="w-full min-w-0 bg-transparent px-4 py-2.5 text-base text-[#ECEFEE] outline-none placeholder:text-[#5E6B69]"
+                  value={formatarWhatsapp(whats, pais)}
+                  onChange={(e) => {
+                    const lido = lerWhatsapp(e.target.value, pais);
+                    setPais(lido.pais);
+                    setWhats(lido.digitos);
+                    setErros((a) => ({ ...a, telefone: undefined }));
+                  }}
+                  type="tel"
+                  inputMode="tel"
                   autoComplete="tel"
-                  placeholder="+55 51 98354-8727"
+                  placeholder={pais.exemplo}
                   required
                 />
               </div>
               {erro(erros.telefone)}
-            </label>
+            </div>
 
             <label className="block text-sm font-medium">
               Qual dessas te descreve melhor?{obrigatorio}

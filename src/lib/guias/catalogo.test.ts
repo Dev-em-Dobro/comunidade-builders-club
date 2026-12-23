@@ -5,17 +5,14 @@ import {
   cookieDoGuia,
   TEXTO_ACEITE_GUIA,
   destinoDoClique,
-  digitosWhatsapp,
   hrefCliqueGuia,
   rastrearLinksDoGuia,
-  formatarWhatsapp,
   guiaBonusDoPresente,
   guiaDoPresente,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
   isArquivoGuia,
   labelPerfil,
-  normalizarTelefone,
 } from "./catalogo";
 import { safeCallbackPath } from "../security/urls";
 
@@ -23,15 +20,6 @@ test("F162 — vidia01 abre o Guia da Edição com IA", () => {
   assert.equal(guiaDoPresente("vidia01")?.slug, "edicao-com-ia");
   assert.equal(guiaDoPresente("VIDIA01")?.slug, "edicao-com-ia");
   assert.equal(guiaDoPresente("setup"), null);
-});
-
-test("F162 — telefone brasileiro vira 55 + DDD + número", () => {
-  assert.equal(normalizarTelefone("(11) 91234-5678"), "5511912345678");
-  assert.equal(normalizarTelefone("+55 11 91234-5678"), "5511912345678");
-  assert.equal(normalizarTelefone("1132345678"), "551132345678");
-  assert.equal(normalizarTelefone("912345678"), null);
-  assert.equal(normalizarTelefone("11812345678"), null);
-  assert.equal(normalizarTelefone("4411912345678"), null);
 });
 
 test("F162 — cadastro exige nome, telefone e perfil", () => {
@@ -118,21 +106,6 @@ test("F162 — segredos01 e caverna01 abrem os guias deles; perfil antigo ainda 
   assert.equal(labelPerfil(null, "segredos-do-claude"), "—");
   assert.equal(labelPerfil("migrar"), "Quero migrar para a área de tecnologia");
   assert.equal(labelPerfil("empresa", "edicao-com-ia"), "Sou dono de empresa");
-});
-
-test("F162 4f — WhatsApp mostra +55 DDD número, sem parênteses", () => {
-  assert.equal(formatarWhatsapp(""), "");
-  assert.equal(formatarWhatsapp("5"), "+55 5");
-  assert.equal(formatarWhatsapp("51983"), "+55 51 983");
-  assert.equal(formatarWhatsapp("51983548727"), "+55 51 98354-8727");
-  assert.equal(formatarWhatsapp("5132345678"), "+55 51 3234-5678");
-  // Digitando dentro do campo já formatado, o +55 não entra nos dígitos.
-  assert.equal(digitosWhatsapp("+55 51 98354-8727"), "51983548727");
-  assert.equal(digitosWhatsapp("+55 55"), "55");
-  // Colado com ou sem o 55 do país, ou com parênteses.
-  assert.equal(digitosWhatsapp("5551983548727"), "51983548727");
-  assert.equal(digitosWhatsapp("(51) 98354-8727"), "51983548727");
-  assert.equal(digitosWhatsapp("55983548727"), "55983548727");
 });
 
 test("F164 — o presente treino traz o Segredos do Claude de bônus", () => {
