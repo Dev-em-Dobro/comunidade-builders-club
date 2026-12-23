@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma as db } from "@/lib/db";
 import { canDecideEnrollments, requireChallengeMember, requireChallengeParticipant, requireChallengeStaff } from "@/lib/desafio/acesso";
 import { dayInSaoPaulo, END, LAST_ENROLLMENT_DAY } from "@/lib/desafio/calendario";
+import { ProofError, prepareProof, type StoredProof } from "@/lib/desafio/comprovante";
 import { writeParticipantActivity } from "@/lib/desafio/operacoes";
 import { getParticipantProgress } from "@/lib/desafio/painel";
 import { CONTACT_STATUSES, checkinSchema, closedValueSchema, contactChangeSchema, contactSchema, enrollmentSchema, nextStatuses, undoStep } from "@/lib/desafio/regras";
@@ -88,6 +89,15 @@ export async function changeWarmContact(_: Result, form: FormData): Promise<Resu
   const { id, previous, status, closedValue } = data.data;
   const now = new Date();
   if (dayInSaoPaulo(now) > END) return { message: "O desafio já terminou." };
+  let proof: StoredProof | null = null;
+  if (status === "fechado") {
+    try {
+      proof = await prepareProof(form.get("proof"));
+    } catch (error) {
+      if (error instanceof ProofError) return { message: error.message };
+      throw error;
+    }
+  }
   const ok = await writeParticipantActivity(member.user.id, async (tx) => {
     const update = await tx.warmContact.updateMany({
       where: { id, userId: member.user.id, status: previous },
@@ -99,26 +109,58 @@ export async function changeWarmContact(_: Result, form: FormData): Promise<Resu
     });
     if (!update.count) return false;
     await tx.warmContactEvent.create({ data: { contactId: id, type: status, at: now } });
+    if (proof) {
+      await tx.warmContactProof.upsert({
+        where: { contactId: id }, create: { contactId: id, ...proof }, update: { ...proof, uploadedAt: now },
+      });
+    }
     return true;
   });
   return result(ok, "Status atualizado.", "O contato mudou. Atualize a página.");
 }
 
-/** "Editar valor": grava ou corrige o valor de um contato já fechado, sem mexer na etapa, na data nem nos pontos. */
-export async function editClosedValue(_: Result, form: FormData): Promise<Result> {
+/**
+ * "Valor e comprovante": grava ou corrige o valor de um contato já fechado e envia ou troca o
+ * comprovante, sem mexer na etapa, na data nem nos pontos. Sem comprovante salvo, o arquivo é obrigatório.
+ */
+export async function updateClosure(_: Result, form: FormData): Promise<Result> {
   const { member } = await requireChallengeParticipant();
   const data = closedValueSchema.safeParse(Object.fromEntries(form));
   if (!data.success) return { message: "Informe o valor do fechamento (ex.: 1200,00)." };
   if (dayInSaoPaulo(new Date()) > END) return { message: "O desafio já terminou." };
   const { id, closedValue } = data.data;
+  const file = form.get("proof");
+  const sent = file instanceof File && file.size > 0;
+  let proof: StoredProof | null = null;
+  if (sent) {
+    try {
+      proof = await prepareProof(file);
+    } catch (error) {
+      if (error instanceof ProofError) return { message: error.message };
+      throw error;
+    }
+  }
+  let missingProof = false;
   const ok = await writeParticipantActivity(member.user.id, async (tx) => {
-    const update = await tx.warmContact.updateMany({
+    const contact = await tx.warmContact.findFirst({
       where: { id, userId: member.user.id, status: "fechado" },
-      data: { closedValue },
+      select: { proof: { select: { contactId: true } } },
     });
-    return update.count > 0;
+    if (!contact) return false;
+    if (!proof && !contact.proof) {
+      missingProof = true;
+      return false;
+    }
+    await tx.warmContact.update({ where: { id }, data: { closedValue } });
+    if (proof) {
+      await tx.warmContactProof.upsert({
+        where: { contactId: id }, create: { contactId: id, ...proof }, update: { ...proof, uploadedAt: new Date() },
+      });
+    }
+    return true;
   });
-  return result(ok, "Valor atualizado.", "O contato mudou. Atualize a página.");
+  if (missingProof) return { message: "Anexe o comprovante do fechamento." };
+  return result(ok, proof ? "Valor e comprovante salvos." : "Valor atualizado.", "O contato mudou. Atualize a página.");
 }
 
 const undoSchema = z.object({ id: z.string().min(1), current: z.enum(CONTACT_STATUSES) });
@@ -147,6 +189,7 @@ export async function undoWarmContact(_: Result, form: FormData): Promise<Result
       },
     });
     if (!update.count) return false;
+    if (current === "fechado") await tx.warmContactProof.deleteMany({ where: { contactId: id } });
     await tx.warmContactEvent.deleteMany({
       where: step.previous === "listado"
         ? { contactId: id, OR: [{ id: step.eventId }, { type: { in: ["retorno", "agendamento"] } }] }

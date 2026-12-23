@@ -115,15 +115,25 @@ Pessoas próximas e negócios locais. Cadastro simples:
 - valor do fechamento **obrigatório** (maior que zero) ao marcar `fechado`:
   sem valor, o contato não muda de etapa e não ganha os pontos (17/12). Leads
   "Ganho" no Orion seguem sem essa exigência.
-- botão **"Editar valor"** em contato `fechado`: grava ou corrige o valor (maior
-  que zero) sem mudar a etapa, a data do fechamento nem os pontos (23/12). Só até
-  o fim do desafio.
+- **comprovante do fechamento obrigatório** ao marcar `fechado` (23/12): um
+  arquivo (print da conversa, contrato, print do pagamento na conta ou qualquer
+  outra prova de que o negócio foi fechado). Aceita jpg, png, webp ou pdf até
+  4 MB; imagens são reduzidas e regravadas em webp. Sem comprovante, o contato
+  não muda de etapa e não ganha os pontos. O arquivo é **privado**: só o dono do
+  contato e a equipe (admin/instructor) abrem, pela rota autenticada
+  `/desafio/comprovante/<contato>`; nunca vira link público (ADR-012).
+- botão **"Valor e comprovante"** em contato `fechado`: grava ou corrige o valor
+  (maior que zero) e envia ou troca o comprovante, sem mudar a etapa, a data do
+  fechamento nem os pontos (23/12). Quem fechou antes da regra e está sem
+  comprovante vê **"Enviar comprovante"** e precisa mandar o arquivo junto. Os
+  fechamentos antigos sem comprovante mantêm os pontos; o painel da equipe os
+  marca como "sem comprovante". Só até o fim do desafio.
 - botão **"Voltar etapa"** (com confirmação) em qualquer contato fora de `listado`,
   inclusive `fechado` e `perdido`: corrige um clique errado. O contato volta para
   a etapa anterior registrada e a mudança desfeita é **apagada** (não conta como
   histórico, ponto nem selo). Ao voltar de `abordado` para `listado`, o contato
   deixa de contar como abordagem e perde os retornos e o retorno agendado; ao
-  voltar de `fechado`, o valor do fechamento é apagado. Só até o fim do desafio.
+  voltar de `fechado`, o valor e o comprovante do fechamento são apagados. Só até o fim do desafio.
 
 Só o dono vê os próprios contatos; admin/instructor veem no painel da equipe.
 
@@ -341,6 +351,9 @@ entregar entra com a fatia C). Link a partir do `/admin`.
 - Filtros: **atrasados**, sem check-in, sem conta Orion, com proposta aberta.
 - Totais da turma: inscritos, % em dia, abordagens, propostas, vendas.
 - Exportar CSV.
+- Aba **Fechamentos**: todo contato quente em `fechado`, com aluno, contato,
+  data do fechamento, valor e o comprovante (abre na rota autenticada) ou o
+  aviso "sem comprovante".
 - **Ver como aluno** (só admin): simula o login do inscrito e abre o `/desafio`
   dele; parar a simulação volta para este painel. Ver
   `F151-ver-desafio-como-aluno.md`.
@@ -361,6 +374,9 @@ aula concluída ou check-in.
 - `WarmContact` (userId, name, kind, note, status, approachedAt, followUps,
   closedValue, timestamps) + `WarmContactEvent` (contactId, type, at) para
   pontos e farol por data
+- `WarmContactProof` (contactId único, fileName, contentType, size, data em
+  bytes, uploadedAt) — comprovante privado do fechamento, guardado no Postgres
+  (ADR-012)
 - `ChallengeCheckin` (userId, week, blocker, portfolioUrl?, soldThisWeek,
   soldValue?, submittedAt) — único por (userId, week)
 - `ChallengeRequiredLesson` (lessonId, phase)
@@ -398,7 +414,10 @@ aula concluída ou check-in.
 - [ ] `/desafio` mostra dia, fase, missão e meta da semana corretos no fuso de SP
 - [ ] Contato quente: criar, mudar status, registrar retorno; `abordado` conta para a meta
 - [ ] Contato quente: "Fechado" só confirma com valor maior que zero; sem valor, nada muda
-- [ ] Contato quente fechado: "Editar valor" grava o valor sem mudar etapa, data nem pontos
+- [ ] Contato quente: "Fechado" só confirma com comprovante (jpg/png/webp/pdf até 4 MB)
+- [ ] Contato quente fechado: "Valor e comprovante" grava valor e arquivo sem mudar etapa, data nem pontos
+- [ ] Comprovante abre só para o dono do contato e para admin/instructor; qualquer outro recebe 404
+- [ ] Painel da equipe: aba Fechamentos com o comprovante ou "sem comprovante"
 - [ ] Contato quente: "Voltar etapa" desfaz a última mudança (inclusive `fechado`/`perdido`) e tira os pontos e o selo dela
 - [ ] Marco da S2: contato que respondeu e já foi para briefing, proposta, fechado ou perdido não exige retorno registrado
 - [ ] Aulas obrigatórias: X de N, atrasadas ao fim da semana
