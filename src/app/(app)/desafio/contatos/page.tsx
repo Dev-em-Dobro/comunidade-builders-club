@@ -1,5 +1,5 @@
 import type { WarmContact, WarmContactEvent } from "@prisma/client";
-import { changeWarmContact, createWarmContact, followUpWarmContact, undoWarmContact } from "@/actions/desafio";
+import { changeWarmContact, createWarmContact, editClosedValue, followUpWarmContact, undoWarmContact } from "@/actions/desafio";
 import { ActionButton, ChallengeForm, Disclosure } from "@/components/desafio/forms";
 import { ChallengeHeading, ChallengeNav, Field, StatCard, displayTitle, field } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
@@ -192,6 +192,19 @@ function ContactCard({ contact, today, ended }: { contact: Contact; today: strin
             </details>
           )}
         </div>
+      )}
+      {!ended && contact.status === "fechado" && (
+        <details>
+          <summary className="cursor-pointer text-xs text-muted hover:text-foreground">
+            {contact.closedValue ? "Editar valor" : "Informar valor"}
+          </summary>
+          <ChallengeForm action={editClosedValue} submit="Salvar valor" className="mt-2">
+            <input type="hidden" name="id" value={contact.id} />
+            <Field label="Valor fechado (R$)"><input name="closedValue" inputMode="decimal" className={field} placeholder="1200,00" maxLength={14}
+              defaultValue={contact.closedValue ? Number(contact.closedValue).toFixed(2).replace(".", ",") : ""}
+              required pattern="\s*\d{1,10}([.,]\d{1,2})?\s*" title="Valor em reais, ex.: 1200,00" /></Field>
+          </ChallengeForm>
+        </details>
       )}
       <UndoButton contact={contact} ended={ended} />
     </article>

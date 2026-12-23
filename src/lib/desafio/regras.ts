@@ -61,6 +61,11 @@ export const contactChangeSchema = z.object({
   path: ["closedValue"], message: "Informe o valor do fechamento.",
 });
 
+export const closedValueSchema = z.object({
+  id: z.string().min(1),
+  closedValue: amount,
+}).refine((data) => Number(data.closedValue) > 0);
+
 export const checkinSchema = z.object({
   week: z.coerce.number().int().min(1).max(7),
   blocker: z.string().trim().min(1).max(500),
