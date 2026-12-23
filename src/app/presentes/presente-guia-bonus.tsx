@@ -2,7 +2,7 @@ import { GuiaBonusBotao } from "@/app/presentes/guia-bonus-botao";
 import { GUIAS, type Guia } from "@/lib/guias/catalogo";
 
 /**
- * F164 — card do guia bônus num presente comum: antes do título e no fim.
+ * F164 — card do guia bônus num presente comum: abaixo do título e no fim.
  *
  * O presente entrega o que o post prometeu; o card oferece um segundo
  * material, o guia, para quem cria a conta grátis no Club. Fica depois do
@@ -22,7 +22,7 @@ export function PresenteGuiaBonus({
   guia: Guia;
   href: string;
   variante: "anonima" | "cadastrado" | "membro";
-  /** F164 — o mesmo card abre (antes do título) e fecha a leitura. */
+  /** F164 — o mesmo card abre (abaixo do título) e fecha a leitura. */
   posicao?: "topo" | "fim";
 }) {
   return (
