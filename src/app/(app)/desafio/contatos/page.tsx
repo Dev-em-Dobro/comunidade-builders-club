@@ -1,5 +1,5 @@
 import type { WarmContact, WarmContactEvent } from "@prisma/client";
-import { changeWarmContact, createWarmContact, editClosedValue, followUpWarmContact, undoWarmContact } from "@/actions/desafio";
+import { changeWarmContact, createWarmContact, updateClosure, followUpWarmContact, undoWarmContact } from "@/actions/desafio";
 import { ActionButton, ChallengeForm, Disclosure } from "@/components/desafio/forms";
 import { ChallengeHeading, ChallengeNav, Field, StatCard, displayTitle, field } from "@/components/desafio/ui";
 import { challengeNow, requireChallengeParticipant } from "@/lib/desafio/acesso";
@@ -12,7 +12,7 @@ import { isStaff } from "@/lib/membership/require-member";
 
 export const dynamic = "force-dynamic";
 
-type Contact = WarmContact & { events: WarmContactEvent[] };
+type Contact = WarmContact & { events: WarmContactEvent[]; proof: { fileName: string; uploadedAt: Date } | null };
 
 const COLUMNS = ["listado", "abordado", "respondeu", "briefing", "proposta", "fechado"] as const;
 const NEXT_LABEL: Partial<Record<Contact["status"], string>> = {
@@ -25,6 +25,17 @@ const EVENT_LABEL: Record<WarmContactEvent["type"], string> = {
 };
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const small = "inline-flex min-h-9 items-center justify-center rounded-lg px-2.5 text-xs font-semibold transition-colors disabled:opacity-60";
+
+/** F050 — comprovante do fechamento (ADR-012): arquivo privado, só o aluno e a equipe abrem. */
+function ProofField({ required, current }: { required: boolean; current?: string }) {
+  const hint = `${current ? `Atual: ${current}. ` : ""}Pode ser o print da conversa, o contrato, o print do pagamento na conta ou qualquer prova de que o negócio foi fechado. Jpg, png, webp ou pdf, até 4 MB. Só você e a equipe veem.`;
+  return (
+    <Field label={current ? "Trocar comprovante (opcional)" : "Comprovante do fechamento"} hint={hint}>
+      <input type="file" name="proof" accept="image/jpeg,image/png,image/webp,application/pdf" required={required}
+        className="mt-1.5 block w-full text-sm font-normal file:mr-3 file:rounded-lg file:border-0 file:bg-surface file:px-3 file:py-2 file:text-sm file:font-medium" />
+    </Field>
+  );
+}
 
 function UndoButton({ contact, ended }: { contact: Contact; ended: boolean }) {
   const step = !ended && undoStep(contact.status, contact.events);
@@ -179,6 +190,7 @@ function ContactCard({ contact, today, ended }: { contact: Contact; today: strin
                 <input type="hidden" name="status" value="fechado" />
                 <Field label="Valor fechado (R$)"><input name="closedValue" inputMode="decimal" className={field} placeholder="1200,00" maxLength={14}
                   required pattern="\s*\d{1,10}([.,]\d{1,2})?\s*" title="Valor em reais, ex.: 1200,00" /></Field>
+                <ProofField required />
               </ChallengeForm>
             </details>
           )}
@@ -193,16 +205,21 @@ function ContactCard({ contact, today, ended }: { contact: Contact; today: strin
           )}
         </div>
       )}
+      {contact.status === "fechado" && (contact.proof
+        ? <a href={`/desafio/comprovante/${contact.id}`} target="_blank" rel="noopener noreferrer"
+            className="self-start text-xs font-medium text-accent hover:underline">Ver comprovante</a>
+        : <span className="self-start rounded-full bg-[#fee2e2] px-2 py-0.5 text-[11px] font-semibold text-[#991b1b]">Falta o comprovante</span>)}
       {!ended && contact.status === "fechado" && (
-        <details>
+        <details open={!contact.proof || undefined}>
           <summary className="cursor-pointer text-xs text-muted hover:text-foreground">
-            {contact.closedValue ? "Editar valor" : "Informar valor"}
+            {contact.proof ? "Valor e comprovante" : "Enviar comprovante"}
           </summary>
-          <ChallengeForm action={editClosedValue} submit="Salvar valor" className="mt-2">
+          <ChallengeForm action={updateClosure} submit="Salvar" className="mt-2">
             <input type="hidden" name="id" value={contact.id} />
             <Field label="Valor fechado (R$)"><input name="closedValue" inputMode="decimal" className={field} placeholder="1200,00" maxLength={14}
               defaultValue={contact.closedValue ? Number(contact.closedValue).toFixed(2).replace(".", ",") : ""}
               required pattern="\s*\d{1,10}([.,]\d{1,2})?\s*" title="Valor em reais, ex.: 1200,00" /></Field>
+            <ProofField required={!contact.proof} current={contact.proof?.fileName} />
           </ChallengeForm>
         </details>
       )}

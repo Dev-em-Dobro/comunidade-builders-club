@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   experimental: {
     optimizePackageImports: ["better-auth"],
+    /** F050 / ADR-012 — comprovante do fechamento vai pela Server Action (arquivo até 4 MB). */
+    serverActions: { bodySizeLimit: "5mb" },
     /** Client navigations reusam RSC por alguns segundos — menos “5s a cada clique”. */
     staleTimes: {
       dynamic: 30,

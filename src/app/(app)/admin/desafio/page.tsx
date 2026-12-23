@@ -6,13 +6,14 @@ import { Farol, Field, StatCard, brandEyebrow, displayTitle, field, panel, plura
 import { canDecideEnrollments, challengeNow, requireChallengeStaff } from "@/lib/desafio/acesso";
 import { challengeMoment, dayInSaoPaulo } from "@/lib/desafio/calendario";
 import { TEAM_FILTERS, filterRows, isTeamFilter, teamRow, teamTotals, type TeamRow } from "@/lib/desafio/equipe";
+import { getClosures } from "@/lib/desafio/dados";
 import { getRankingSources, getTeamDashboard } from "@/lib/desafio/painel";
 import { prizeWinners } from "@/lib/desafio/premios";
 import { buildRanking } from "@/lib/desafio/ranking";
 
 export const dynamic = "force-dynamic";
 
-const TABS = { inscritos: "Inscritos", pendentes: "Cadastros pendentes", premios: "Prêmios a entregar", outros: "Recusados e removidos" } as const;
+const TABS = { inscritos: "Inscritos", pendentes: "Cadastros pendentes", fechamentos: "Fechamentos", premios: "Prêmios a entregar", outros: "Recusados e removidos" } as const;
 type Tab = keyof typeof TABS;
 const applied = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
 
@@ -36,11 +37,15 @@ export default async function TeamChallengePage({ searchParams }: {
     }] : []),
     ranking, dayInSaoPaulo(now),
   );
+  const closures = (await getClosures())
+    .map((contact) => ({ ...contact, closedAt: contact.events[0]?.at ?? null }))
+    .sort((a, b) => (b.closedAt?.getTime() ?? 0) - (a.closedAt?.getTime() ?? 0));
   const approved = rows.filter((row) => row.status === "aprovado");
   const byTab: Record<Tab, TeamRow[]> = {
     inscritos: approved,
     pendentes: rows.filter((row) => row.status === "pendente"),
     premios: [],
+    fechamentos: [],
     outros: rows.filter((row) => row.status === "recusado" || row.status === "removido"),
   };
   const visible = tab === "inscritos" ? filterRows(approved, filter) : byTab[tab];
@@ -72,7 +77,7 @@ export default async function TeamChallengePage({ searchParams }: {
         {(Object.keys(TABS) as Tab[]).map((key) => (
           <Link key={key} href={query({ aba: key, filtro: undefined })} aria-current={tab === key ? "page" : undefined}
             className={`shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium ${tab === key ? "bg-accent text-white shadow-sm" : "text-muted hover:bg-surface hover:text-foreground"}`}>
-            {TABS[key]} ({key === "premios" ? prizes.reduce((sum, prize) => sum + prize.winners.length, 0) : byTab[key].length})
+            {TABS[key]} ({key === "premios" ? prizes.reduce((sum, prize) => sum + prize.winners.length, 0) : key === "fechamentos" ? closures.length : byTab[key].length})
           </Link>
         ))}
       </nav>
@@ -99,7 +104,7 @@ export default async function TeamChallengePage({ searchParams }: {
         </div>
       )}
 
-      {tab === "premios" ? (
+      {tab === "fechamentos" ? <ClosuresTable closures={closures} /> : tab === "premios" ? (
         <ul className="space-y-3">
           {prizes.map((prize) => (
             <li key={prize.id} className={`${panel} space-y-2`}>
@@ -133,6 +138,55 @@ export default async function TeamChallengePage({ searchParams }: {
           Verde: no ritmo da meta e registro nos últimos 2 dias · Amarelo: abaixo do ritmo ou 2–3 dias parado · Vermelho: 4+ dias parado ou marco anterior não batido (S4–S5: só falta de check-in).
         </p>
       )}
+    </div>
+  );
+}
+
+const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const closedDay = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" });
+
+/** F050 — contatos quentes fechados com o comprovante (rota autenticada, ADR-012). */
+function ClosuresTable({ closures }: { closures: (Awaited<ReturnType<typeof getClosures>>[number] & { closedAt: Date | null })[] }) {
+  const th = "px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted";
+  const td = "px-3 py-3 align-top text-sm";
+  if (!closures.length) return <p className={`${panel} text-sm text-muted`}>Nenhum fechamento ainda.</p>;
+  const missing = closures.filter((closure) => !closure.proof).length;
+  return (
+    <div className="space-y-2">
+      <p className="text-xs text-muted">{plural(closures.length, "fechamento", "fechamentos")} · {plural(missing, "sem comprovante", "sem comprovante")}</p>
+      <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+        <table className="w-full min-w-[720px] border-collapse">
+          <thead className="border-b border-border">
+            <tr>
+              <th scope="col" className={th}>Aluno</th>
+              <th scope="col" className={th}>Contato</th>
+              <th scope="col" className={th}>Fechado em</th>
+              <th scope="col" className={th}>Valor</th>
+              <th scope="col" className={th}>Comprovante</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {closures.map((closure) => (
+              <tr key={closure.id}>
+                <td className={td}>
+                  <p className="font-semibold">{closure.user.profile?.displayName || closure.user.name}</p>
+                  <p className="text-xs text-muted">{closure.user.email}</p>
+                </td>
+                <td className={td}>{closure.name}</td>
+                <td className={td}>{closure.closedAt ? closedDay.format(closure.closedAt) : "—"}</td>
+                <td className={td}>{closure.closedValue ? money.format(Number(closure.closedValue)) : <span className="text-muted">sem valor</span>}</td>
+                <td className={td}>
+                  {closure.proof
+                    ? <a href={`/desafio/comprovante/${closure.id}`} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                        {closure.proof.contentType === "application/pdf" ? "Baixar pdf" : "Ver imagem"}
+                      </a>
+                    : <span className="rounded-full bg-[#fee2e2] px-2 py-0.5 text-[11px] font-semibold text-[#991b1b]">sem comprovante</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

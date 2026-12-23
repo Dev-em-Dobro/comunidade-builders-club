@@ -11,7 +11,11 @@ export const getRequiredLessons = cache(() => db.challengeRequiredLesson.findMan
 export const getContacts = cache((userId: string) => db.warmContact.findMany({
   where: { userId },
   orderBy: { createdAt: "desc" },
-  include: { events: { orderBy: [{ at: "asc" }, { id: "asc" }] } },
+  include: {
+    events: { orderBy: [{ at: "asc" }, { id: "asc" }] },
+    // Só a presença do comprovante; os bytes saem pela rota autenticada (ADR-012).
+    proof: { select: { fileName: true, uploadedAt: true } },
+  },
 }));
 
 export const getCheckins = cache((userId: string) => db.challengeCheckin.findMany({
@@ -34,4 +38,15 @@ export const getEnrollments = cache(() => db.challengeEnrollment.findMany({
     warmContacts: { orderBy: { createdAt: "desc" }, include: { events: { orderBy: [{ at: "asc" }, { id: "asc" }] } } },
     challengeCheckins: { orderBy: { week: "desc" } },
   } } },
+}));
+
+/** F050 — painel da equipe: todos os contatos quentes fechados, com aluno e presença do comprovante. */
+export const getClosures = cache(() => db.warmContact.findMany({
+  where: { status: "fechado", user: { challengeEnrollment: { status: "aprovado" } } },
+  select: {
+    id: true, name: true, closedValue: true,
+    user: { select: { name: true, email: true, profile: { select: { displayName: true } } } },
+    events: { where: { type: "fechado" }, orderBy: { at: "desc" }, take: 1, select: { at: true } },
+    proof: { select: { fileName: true, contentType: true, uploadedAt: true } },
+  },
 }));
