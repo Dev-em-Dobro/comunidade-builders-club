@@ -650,9 +650,23 @@ model WarmContact {
   createdAt    DateTime           @default(now())
   updatedAt    DateTime           @updatedAt
   events       WarmContactEvent[]
+  proof        WarmContactProof?
 
   @@index([userId])
   @@map("warm_contact")
+}
+
+/// F050 — comprovante privado do fechamento (ADR-012). Só dono e equipe abrem.
+model WarmContactProof {
+  contactId   String      @id
+  contact     WarmContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  fileName    String
+  contentType String
+  size        Int
+  data        Bytes
+  uploadedAt  DateTime    @default(now())
+
+  @@map("warm_contact_proof")
 }
 
 model WarmContactEvent {
