@@ -6,6 +6,8 @@
 // e-mails e fatura, e o webhook aplica um por um (CRM → módulo, Kit/Sites →
 // materiais, Club → plano).
 
+import { produtoBonusDaOferta, produtoDeMaterialHubla } from "@/lib/entregaveis/avulsos";
+import { offerIdsDoEvento } from "./normalizar";
 import type {
   HublaCobrancaCampos,
   HublaWebhookPayload,
@@ -85,4 +87,30 @@ export function itensDoPayload(payload: HublaWebhookPayload): HublaWebhookPayloa
       },
     };
   });
+}
+
+/**
+ * Acrescenta um item por material que a oferta dá de bônus (ex.: Kit de venda
+ * na oferta de recuperação do CRM). Vale para liberar e para reembolso, porque
+ * o item herda o tipo e os e-mails do evento. Se o material já veio como
+ * produto da compra, não repete.
+ */
+export function comBonusDaOferta(itens: HublaWebhookPayload[]): HublaWebhookPayload[] {
+  const jaTem = new Set(
+    itens.map((i) => produtoDeMaterialHubla(i.event?.products?.[0]?.id ?? i.event?.product?.id)),
+  );
+  const extras: HublaWebhookPayload[] = [];
+  for (const item of itens) {
+    if (!item.event) continue;
+    for (const offerId of offerIdsDoEvento(item.event)) {
+      const bonus = produtoBonusDaOferta(offerId);
+      if (!bonus || jaTem.has(bonus)) continue;
+      jaTem.add(bonus);
+      extras.push({
+        ...item,
+        event: { ...item.event, product: { id: bonus }, products: [{ id: bonus }] },
+      });
+    }
+  }
+  return extras.length > 0 ? [...itens, ...extras] : itens;
 }

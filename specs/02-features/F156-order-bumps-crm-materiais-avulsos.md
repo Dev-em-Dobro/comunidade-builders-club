@@ -119,6 +119,15 @@ Aplicado em:
 `kit-de-venda-do-crm.zip` (zip pronto com o PDF). Aparece para PRO e Elite
 também. O PDF vem do Roberto; sem ele, o download responde 404.
 
+### 7. Kit de bônus na oferta de recuperação do CRM
+
+Pedido do Roberto em 2026-12-23. A oferta `LAYGsK0I3K8y7w4G8x3s` (CRM a R$ 67,
+para quem abandonou o checkout) dá o Kit de venda de bônus. O Kit não é um
+produto dessa compra, então não vem em `products[]`: o webhook reconhece a
+oferta (`PRODUTO_BONUS_POR_OFERTA`, em `avulsos.ts`) e trata o Kit como mais um
+item do evento. Mesmo registro, mesmo e-mail de acesso e mesma retirada no
+reembolso do Kit comprado. As outras ofertas do CRM não mudam.
+
 ## Fora do escopo
 
 - Nada muda para quem já é PRO ou Elite, nem no módulo do CRM.
@@ -137,3 +146,4 @@ também. O PDF vem do Roberto; sem ele, o download responde 404.
 - [ ] Free sem compra recebe 403 nas APIs de arquivo; com compra recebe o arquivo; PRO segue vendo tudo
 - [ ] Menu "Materiais de apoio" aberto para free com compra
 - [ ] Migration aplicada em HML e produção
+- [ ] Compra da oferta `LAYGsK0I3K8y7w4G8x3s` libera o módulo do CRM e `kit-venda-crm`; reembolso retira os dois
