@@ -171,6 +171,13 @@ const GUIA_BONUS_DO_PRESENTE: Record<
     promessa:
       "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
   },
+  // Presente de 27/10 refeito em 23/12; o reel sai em 24/12.
+  sistema: {
+    guia: "segredos-do-claude",
+    titulo: "Segredos do Claude",
+    promessa:
+      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+  },
 };
 
 /** F164 (Roberto, 22/12) — todo presente criado a partir daqui nasce com o bônus. */

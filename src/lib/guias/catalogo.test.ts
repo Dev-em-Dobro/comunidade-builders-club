@@ -182,6 +182,7 @@ test("F164 — presente novo nasce com o guia de bônus; antigo sem mapa, não",
   assert.equal(guiaBonusDoPresente("qualquer", new Date("2026-12-21T12:00:00Z")), null);
   assert.equal(guiaBonusDoPresente("sites-agencia", new Date("2026-12-20T12:00:00Z"))?.slug, "segredos-do-claude");
   assert.equal(guiaBonusDoPresente("duet", new Date("2026-12-07T12:00:00Z"))?.slug, "segredos-do-claude");
+  assert.equal(guiaBonusDoPresente("sistema", new Date("2026-10-27T12:00:00Z"))?.slug, "segredos-do-claude");
 });
 
 test("F162 4i — clique da barra e do card do CRM sai do catálogo", () => {
