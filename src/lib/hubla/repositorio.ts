@@ -18,7 +18,7 @@ import { emailDoEvento, offerIdsDoEvento, productIdDoEvento } from "./normalizar
 import { mapaOfertasHubla, mapaProdutosHubla, type PlanoPagoHubla } from "./produtos";
 import { aplicarAulaAvulsa, interpretarAulaAvulsa, moduloDaAulaAvulsa } from "./aula-avulsa";
 import { aplicarMaterialAvulso } from "./material-avulso";
-import { itensDoPayload } from "./itens";
+import { comBonusDaOferta, itensDoPayload } from "./itens";
 import {
   materiaisDoProdutoHubla,
   produtoDeMaterialHubla,
@@ -761,7 +761,7 @@ export async function processarWebhookHubla(
     // F156 — bump no mesmo evento: cada produto é um item. Um item não impede
     // o outro; se algum falhar, a entrega fica 'error' e o reenvio reaplica
     // tudo (todas as operações são idempotentes).
-    const itens = itensDoPayload(payload as HublaWebhookPayload);
+    const itens = comBonusDaOferta(itensDoPayload(payload as HublaWebhookPayload));
     const resultados: ResultadoItem[] = [];
     for (const item of itens) {
       try {

@@ -30,6 +30,17 @@ const PRODUTO_POR_LEGACY_ID: Readonly<Record<string, string>> = {
   vct67rtQMgO8LIUQXzOD: HUBLA_PRODUCT_ID_KIT_EDICAO_PRONTA,
 };
 
+/** Hubla "CRM com IA · Recuperação · R$ 67 + Kit de bônus" (carrinho abandonado). */
+export const HUBLA_OFFER_ID_CRM_RECUPERACAO = "LAYGsK0I3K8y7w4G8x3s";
+
+/**
+ * Oferta Hubla → produto de material que vai de bônus. O bônus não é um item
+ * da compra, então não aparece em `products[]`.
+ */
+const PRODUTO_BONUS_POR_OFERTA: Readonly<Record<string, string>> = {
+  [HUBLA_OFFER_ID_CRM_RECUPERACAO]: HUBLA_PRODUCT_ID_KIT_VENDA_CRM,
+};
+
 function temChave(obj: object, chave: string): boolean {
   return Object.prototype.hasOwnProperty.call(obj, chave);
 }
@@ -40,6 +51,12 @@ export function produtoDeMaterialHubla(productId: string | null | undefined): st
   if (!id) return null;
   const canonico = temChave(PRODUTO_POR_LEGACY_ID, id) ? PRODUTO_POR_LEGACY_ID[id]! : id;
   return temChave(MATERIAIS_POR_PRODUTO_HUBLA, canonico) ? canonico : null;
+}
+
+/** Produto de material que esta oferta dá de bônus, ou `null`. */
+export function produtoBonusDaOferta(offerId: string | null | undefined): string | null {
+  const id = offerId?.trim();
+  return id && temChave(PRODUTO_BONUS_POR_OFERTA, id) ? PRODUTO_BONUS_POR_OFERTA[id]! : null;
 }
 
 /** Slugs vendidos por este produto (id ou legacyId), ou `null` se ele não vende material. */
