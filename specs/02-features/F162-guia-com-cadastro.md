@@ -325,7 +325,7 @@ até lá o funil roda como está. A pop-up não muda.
 - Frases da capa:
   - `migrar`: "Ganhe experiência e dinheiro enquanto migra pra tecnologia"
   - `primeira_profissao`: "Comece na tecnologia com um projeto de verdade, sem
-    experiência e, o melhor: sem saber programação"
+    experiência e sem saber programar"
   - `dev` (proposta): "Transforme o que você já sabe em projetos de R$ 5.000 ou mais"
   - `empresa` (proposta): "Use o Claude pra atender melhor e vender mais na sua
     empresa". Quer usar, não revender.
