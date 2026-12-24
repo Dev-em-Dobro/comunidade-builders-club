@@ -9,7 +9,7 @@ import { registrarCliqueGuia } from "@/lib/guias/cliques";
  * F162 4i — botão do produto dos guias: grava o clique e redireciona (302)
  * para o destino do catálogo. O destino nunca vem da URL.
  *
- * - `/r/guia/<guia>`: barra do guia.
+ * - `/r/guia/<guia>`: barra do guia (`?perfil=` segue para a página do CRM, 4k).
  * - `/r/guia/segredos-do-claude?presente=<slug>`: card do CRM do presente (F164).
  * - `/r/guia/<guia>?para=<link>`: link de produto de dentro do guia (só hosts da lista).
  * - Admin logado é redirecionado sem gravar (4d).
@@ -20,7 +20,11 @@ export async function GET(
 ) {
   const { slug } = await params;
   const sp = req.nextUrl.searchParams;
-  const destino = destinoDoClique(slug, { presente: sp.get("presente"), para: sp.get("para") });
+  const destino = destinoDoClique(slug, {
+    presente: sp.get("presente"),
+    para: sp.get("para"),
+    perfil: sp.get("perfil"),
+  });
   if (!destino) return new NextResponse("Não encontrado", { status: 404 });
 
   try {

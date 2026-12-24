@@ -1,6 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
-import { hrefCliqueGuia, type Guia } from "@/lib/guias/catalogo";
+import { hrefBarraGuia, perfilDoGuia, type Guia } from "@/lib/guias/catalogo";
 import { leadQueLibera } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
 import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
@@ -25,10 +25,13 @@ export async function GuiaComCadastro({
   guia,
   giftSlug,
   utm,
+  perfilPedido = null,
 }: {
   guia: Guia;
   giftSlug: string;
   utm: GiftUtm;
+  /** F162 4k — `?perfil=` da URL: só vale para admin, para revisar cada versão. */
+  perfilPedido?: string | null;
 }) {
   const membro = await membroLogado();
   const admin = membro?.admin ?? false;
@@ -46,9 +49,12 @@ export async function GuiaComCadastro({
   }
 
   const jar = await cookies();
-  const lead = membro
-    ? null
-    : await leadQueLibera((nome) => jar.get(nome)?.value, guia.slug);
+  const cadastro = await leadQueLibera((nome) => jar.get(nome)?.value, guia.slug);
+  const lead = membro ? null : cadastro;
+  // F162 4k — vale também para quem já confirmou o código e virou membro.
+  const pedido = admin ? perfilDoGuia(guia.slug, perfilPedido) : null;
+  const perfil = pedido ?? perfilDoGuia(guia.slug, cadastro?.perfil);
+  const qsPedido = pedido ? `?perfil=${pedido}` : "";
   const liberado = Boolean(membro || lead);
 
   return (
@@ -58,7 +64,7 @@ export async function GuiaComCadastro({
         {liberado ? (
           <div className="flex items-center gap-2">
             <a
-              href={`/api/guias/${guia.slug}/guia.pdf`}
+              href={`/api/guias/${guia.slug}/guia.pdf${qsPedido}`}
               className="shrink-0 rounded-full bg-[#2DD4BF] px-4 py-1.5 text-sm font-bold text-[#04211E] transition hover:bg-[#5EEAD4]"
             >
               Baixar PDF
@@ -84,7 +90,7 @@ export async function GuiaComCadastro({
       {liberado ? (
         <div className="relative min-h-0 flex-1">
           <iframe
-            src={`/api/guias/${guia.slug}/index.html`}
+            src={`/api/guias/${guia.slug}/index.html${qsPedido}`}
             title={guia.titulo}
             className="h-full w-full border-0 bg-[#1a1f1e]"
           />
@@ -100,7 +106,7 @@ export async function GuiaComCadastro({
                 ) : null}
               </div>
               <a
-                href={hrefCliqueGuia(guia.slug)}
+                href={hrefBarraGuia(guia.slug, perfil)}
                 target="_blank"
                 rel="noopener"
                 className="flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[#2DD4BF] px-4 py-2.5 text-xs shadow-[0_10px_28px_rgba(0,0,0,.55)] sm:shadow-none font-bold uppercase tracking-wide text-[#04211E] transition hover:bg-[#5EEAD4] sm:py-2"

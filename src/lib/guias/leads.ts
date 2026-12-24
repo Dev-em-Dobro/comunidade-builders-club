@@ -35,6 +35,8 @@ export type LeadLiberado = {
   id: string;
   nome: string;
   email: string | null;
+  /** F162 4k — escolhe a versão do guia. */
+  perfil: string | null;
   giftSlug: string;
   createdAt: Date;
 };
@@ -55,7 +57,7 @@ export async function leadQueLibera(
   if (candidatos.length === 0) return null;
   const leads = await prisma.guiaLead.findMany({
     where: { id: { in: candidatos.map((c) => c.id) } },
-    select: { id: true, guia: true, nome: true, email: true, giftSlug: true, createdAt: true },
+    select: { id: true, guia: true, nome: true, email: true, perfil: true, giftSlug: true, createdAt: true },
   });
   for (const { tipo, id } of candidatos) {
     const lead = leads.find((l) => l.id === id && l.guia === tipo);

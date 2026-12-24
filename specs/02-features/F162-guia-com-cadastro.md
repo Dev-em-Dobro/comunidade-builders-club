@@ -304,6 +304,48 @@ Vale para os 3 guias e substitui a regra de telefone brasileiro do 4, 4e e 4f:
   `258841234567`), pronto para o `wa.me`. Celular argentino é gravado com o 9
   (`549...`). Sem migration.
 
+### 4k. Segredos do Claude por perfil (Roberto, 24/12)
+
+O perfil marcado na pop-up ("Qual dessas te descreve melhor?") muda os textos
+do guia. Em produção desde 24/12, com ok do
+Roberto. A pop-up não muda.
+
+- A página é sempre a mesma. O servidor lê o perfil do cadastro (cookie do guia
+  → `guia_lead.perfil`) e monta o HTML com os textos daquele perfil. Vale também
+  depois que a pessoa confirma o código e vira membro.
+- Perfis com versão própria: `migrar`, `primeira_profissao`, `dev`, `empresa`.
+  Sem perfil, com perfil antigo (`freela`, `nenhuma`) ou membro sem cadastro no
+  aparelho: o guia padrão.
+- O que muda (blocos `<!--bloco:nome-->` do `index.html`): frase da capa, frase
+  do índice (pág. 2), card do CRM (págs. 2 e 14), introdução (pág. 3), exercício
+  (pág. 17) e conclusão (pág. 18). O miolo é igual para todos.
+- Textos em `content/guias/segredos-do-claude/perfis/<perfil>.html`; PDF próprio
+  em `perfis/<perfil>.pdf`. Depois de mudar texto, rodar
+  `node scripts/gerar-pdf-guia.cjs segredos-do-claude`.
+- Frases da capa:
+  - `migrar`: "Ganhe experiência e dinheiro enquanto migra pra tecnologia"
+  - `primeira_profissao`: "Comece na tecnologia com um projeto de verdade, sem
+    experiência e sem saber programar"
+  - `dev` (proposta): "Transforme o que você já sabe em projetos de R$ 5.000 ou mais"
+  - `empresa` (proposta): "Use o Claude pra atender melhor e vender mais na sua
+    empresa". Quer usar, não revender.
+- A introdução responde a dois medos: não conseguir entregar (o Claude faz a
+  parte técnica) e não conseguir vender (a IA ajuda e o template já dá para
+  mostrar funcionando). **Não prometer** aula de conseguir cliente no CRM de
+  R$ 97: isso está no Kit de venda (F156).
+- Copy: "você, seu, sua", nunca "tu, teu". O valor é "R$ 5.000 ou mais", nunca
+  "até R$ 5.000", no guia inteiro e em todas as versões.
+- Copy (24/12): o guia inteiro, padrão e perfis, não usa "estudar", "aprender",
+  "curso", "aula" nem "ensinar". Fala do que a pessoa recebe e consegue fazer: o
+  template está pronto para usar. Sem prometer mais do que o guia e o CRM entregam.
+- Link do CRM: os botões do guia, da barra e do PDF ganham `perfil=<id>`, com as
+  UTMs de antes. A página do CRM ainda não usa o parâmetro.
+- Versão que a pessoa viu, sem coluna nova: `guia_cta_click.lead_id` →
+  `guia_lead.perfil`, nos cliques a partir do dia da publicação. Os cadastros do
+  perfil no mesmo período são a base da comparação. O PDF não grava clique.
+- Admin abre qualquer versão com `/guia-segredos-do-claude?perfil=<id>`. Para os
+  demais o parâmetro é ignorado.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -353,3 +395,9 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] Cada clique grava uma linha em `guia_cta_click` com guia, `utm_content` e o lead (cookie) quando houver
 - [ ] No guia aberto, os botões "Quero o CRM que vende" do texto apontam para `/r/guia/<guia>?para=...` e o clique grava `crm-inicio`/`crm-meio`/`crm-fim`
 - [ ] `/r/guia/nao-existe`, `?presente=nao-existe` e `?para=https://outro-site.com` devolvem 404; admin logado é redirecionado sem gravar
+- [ ] Cadastro com cada um dos 4 perfis abre a capa, a introdução, os cards, o exercício e a conclusão daquele perfil, no HTML e no PDF
+- [ ] Depois de confirmar o código (membro logado), a versão do perfil continua
+- [ ] Perfil antigo (`freela`) e membro sem cadastro veem o guia padrão
+- [ ] Os botões do CRM levam `perfil=<id>` e mantêm `utm_content` (`crm-inicio`, `crm-meio`, `crm-fim`, `crm-barra`)
+- [ ] `?perfil=` só muda a versão para admin
+- [ ] Nenhuma versão diz "até R$ 5.000"
