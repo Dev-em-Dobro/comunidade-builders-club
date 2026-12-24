@@ -185,8 +185,14 @@ Bancos continuam **separados**. O Orion expõe um endpoint de estatísticas
     A semana definida por aula vale mais que a do módulo.
   - Semanas 5 a 7: sem aulas obrigatórias.
 - As aulas da semana entram no marco daquela semana.
+- **Prazo da aula no marco** (decisão de 24/12): da semana 3 em diante, a aula
+  conta no marco se for concluída até o **fechamento do check-in** daquela
+  semana (terça seguinte, 19h de Brasília), e não só até o fim da semana. Vale
+  retroativo para a semana 3. Semanas 1 e 2 seguem contando até o fim da
+  semana (sem recálculo). Só o prazo das aulas muda: frias, quentes e
+  interessados continuam medidos dentro das datas da semana.
 - Concluída = `LessonProgress.completedAt` preenchido (F011). Aula não concluída
-  até o fim da sua semana fica **atrasada** e continua listada no Hoje.
+  dentro do prazo acima fica **atrasada** e continua listada no Hoje.
 - Painel mostra "Aulas obrigatórias: X de N" com links para as que faltam.
 - Risco: hoje concluir é um clique. Se o player do Panda reportar tempo
   assistido, exigir % mínimo numa iteração futura.

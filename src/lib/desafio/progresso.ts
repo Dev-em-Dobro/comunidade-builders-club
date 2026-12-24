@@ -1,7 +1,7 @@
 import type { ChallengeCheckin, ChallengeEnrollment, WarmContact, WarmContactEvent } from "@prisma/client";
 import type { ColdStats } from "./orion";
 import { activeDays, challengeBadges, scoreChallenge, streaks } from "./pontos";
-import { addDays, canCheckIn, checkinWindow, dayDistance, dayInSaoPaulo, END, START, weekOn, WEEKS } from "./calendario";
+import { addDays, canCheckIn, checkinWindow, dayDistance, dayInSaoPaulo, END, lessonDeadline, START, weekOn, WEEKS } from "./calendario";
 
 type Contact = WarmContact & { events: WarmContactEvent[] };
 type Lesson = { lessonId: string; week: number };
@@ -44,8 +44,9 @@ export function challengeProgress<T extends Lesson>({
   const completionById = new Map(completions.map((completion) => [completion.lessonId, completion.completedAt]));
   const lessonsWithProgress = lessons.map((lesson) => {
     const completedAt = completionById.get(lesson.lessonId);
-    const end = WEEKS[lesson.week - 1]?.end ?? END;
-    return { ...lesson, completedAt, overdue: !completedAt && today > end };
+    const week = WEEKS[lesson.week - 1];
+    const overdue = !completedAt && (week ? now >= lessonDeadline(week) : today > END);
+    return { ...lesson, completedAt, overdue };
   });
   // F157 — fase 1 primeiro: na recuperação (ou no cadastro novo), abordagens
   // feitas desde o início da fase 1 completam a meta da S1 antes de contar na
@@ -89,7 +90,7 @@ export function challengeProgress<T extends Lesson>({
     const completed = lessonsWithProgress.filter((lesson) =>
       lesson.week === week.number && lesson.completedAt && (week.number === 1 && borrow
         ? lesson.completedAt <= borrow.lessonsUntil
-        : dayInSaoPaulo(lesson.completedAt) <= week.end),
+        : lesson.completedAt < lessonDeadline(week)),
     ).length;
     const contactsToFollow = contacts.filter((contact) => {
       const history = contact.events.filter((event) => dayInSaoPaulo(event.at) <= week.end);
