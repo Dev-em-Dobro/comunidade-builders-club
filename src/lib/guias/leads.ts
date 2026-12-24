@@ -25,30 +25,17 @@ export async function criarLeadGuia(
   return lead.id;
 }
 
-/** F162 4g — nome e e-mail do cadastro, para entrar na comunidade sem redigitar. */
+/** F162 4g — nome e e-mail do cadastro, para entrar na comunidade sem redigitar; 4k — e o perfil. */
 export async function dadosLeadGuia(
   leadId: string | undefined,
   guia: string,
-): Promise<{ nome: string; email: string | null } | null> {
+): Promise<{ nome: string; email: string | null; perfil: string | null } | null> {
   if (!leadId || leadId.length > 40) return null;
   const lead = await prisma.guiaLead.findUnique({
     where: { id: leadId },
-    select: { guia: true, nome: true, email: true },
+    select: { guia: true, nome: true, email: true, perfil: true },
   });
-  return lead?.guia === guia ? { nome: lead.nome, email: lead.email } : null;
-}
-
-/** O cookie só abre o guia se aponta para um cadastro desse guia. */
-export async function leadLiberaGuia(
-  leadId: string | undefined,
-  guia: string,
-): Promise<boolean> {
-  if (!leadId || leadId.length > 40) return false;
-  const lead = await prisma.guiaLead.findUnique({
-    where: { id: leadId },
-    select: { guia: true },
-  });
-  return lead?.guia === guia;
+  return lead?.guia === guia ? { nome: lead.nome, email: lead.email, perfil: lead.perfil } : null;
 }
 
 export async function listarLeadsGuia(opts: { guia?: string; limite?: number }) {
