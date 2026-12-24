@@ -7,7 +7,9 @@ import {
   destinoDoClique,
   hrefCliqueGuia,
   rastrearLinksDoGuia,
-  guiaBonusDoPresente,
+  CARD_ATUAL,
+  guiaPorSlug,
+  guiaBonusDosPresentes,
   guiaDoPresente,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
@@ -108,23 +110,35 @@ test("F162 — segredos01 e caverna01 abrem os guias deles; perfil antigo ainda 
   assert.equal(labelPerfil("empresa", "edicao-com-ia"), "Sou dono de empresa");
 });
 
-test("F164 — o presente treino traz o Segredos do Claude de bônus", () => {
-  assert.equal(guiaBonusDoPresente("treino")?.slug, "segredos-do-claude");
-  assert.equal(guiaBonusDoPresente("TREINO")?.slug, "segredos-do-claude");
-  assert.equal(guiaBonusDoPresente("setup"), null);
-  assert.equal(guiaBonusDoPresente(null), null);
-  // O card tem texto próprio, não o da pop-up do guia.
-  assert.equal(guiaBonusDoPresente("treino")?.titulo, "Segredos do Claude");
-  assert.equal(
-    guiaBonusDoPresente("treino")?.promessa,
-    "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais para as empresas.",
-  );
-  // Bônus não transforma o presente em guia com cadastro.
+test("F164 — o card é um só para todos os presentes", () => {
+  const guia = guiaBonusDosPresentes();
+  assert.equal(guia.slug, CARD_ATUAL);
+  assert.ok(guiaPorSlug(guia.slug));
+  // Card não transforma o presente em guia com cadastro.
   assert.equal(guiaDoPresente("treino"), null);
 });
 
+test("F164 — cada card aponta para o guia dele, com texto próprio", () => {
+  const segredos = guiaBonusDosPresentes("segredos-do-claude");
+  assert.equal(segredos.rota, "guia-segredos-do-claude");
+  assert.equal(segredos.titulo, "Segredos do Claude");
+  assert.equal(
+    segredos.promessa,
+    "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+  );
+  const caverna = guiaBonusDosPresentes("modo-caverna-2027");
+  assert.equal(caverna.rota, "guia-modo-caverna-2027");
+  assert.equal(caverna.titulo, "Modo Caverna com o Claude");
+  assert.match(hrefGuiaBonus(caverna, "setup"), /^\/guia-modo-caverna-2027\?.*utm_content=bonus-setup$/);
+});
+
+test("F164 — slug longo não estoura o utm_content do cadastro", () => {
+  const href = hrefGuiaBonus(guiaBonusDosPresentes(), "a".repeat(80));
+  assert.equal(new URLSearchParams(href.split("?")[1]).get("utm_content")?.length, 80);
+});
+
 test("F164 — link do bônus marca a origem e passa no callback do cadastro", () => {
-  const guia = guiaBonusDoPresente("treino")!;
+  const guia = guiaBonusDosPresentes("segredos-do-claude");
   const href = hrefGuiaBonus(guia, "treino");
   assert.equal(
     href,
@@ -139,8 +153,7 @@ test("F162 4h — texto do aceite gravado é o da caixa", () => {
   assert.match(TEXTO_ACEITE_GUIA, /Posso cancelar quando quiser\.$/);
 });
 
-test("F164 — claude222 traz o guia de bônus e o card do CRM", () => {
-  assert.equal(guiaBonusDoPresente("claude222")?.slug, "segredos-do-claude");
+test("F164 — claude222 traz o card do CRM", () => {
   assert.equal(guiaDoPresente("claude222"), null);
   assert.equal(
     ofertaCrmDoPresente("CLAUDE222")?.href,
@@ -148,13 +161,6 @@ test("F164 — claude222 traz o guia de bônus e o card do CRM", () => {
   );
   assert.equal(ofertaCrmDoPresente("treino"), null);
   assert.equal(ofertaCrmDoPresente(null), null);
-});
-
-test("F164 — presente novo nasce com o guia de bônus; antigo sem mapa, não", () => {
-  assert.equal(guiaBonusDoPresente("qualquer", new Date("2026-12-23T12:00:00Z"))?.slug, "segredos-do-claude");
-  assert.equal(guiaBonusDoPresente("qualquer", new Date("2026-12-21T12:00:00Z")), null);
-  assert.equal(guiaBonusDoPresente("sites-agencia", new Date("2026-12-20T12:00:00Z"))?.slug, "segredos-do-claude");
-  assert.equal(guiaBonusDoPresente("duet", new Date("2026-12-07T12:00:00Z"))?.slug, "segredos-do-claude");
 });
 
 test("F162 4i — clique da barra e do card do CRM sai do catálogo", () => {
