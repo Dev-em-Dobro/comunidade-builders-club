@@ -2,6 +2,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { cookieDoGuia, isArquivoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
+import { sanitizeUtmValue } from "@/lib/gifts/origem";
 import { lerArquivoGuia } from "@/lib/guias/arquivos";
 import { leadLiberaGuia } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest, { params }: Params) {
   // F162 4i — links de produto do HTML passam pela rota que grava o clique.
   const body =
     arquivo === "index.html"
-      ? Buffer.from(rastrearLinksDoGuia(lido.body.toString("utf8"), guia), "utf8")
+      ? Buffer.from(rastrearLinksDoGuia(lido.body.toString("utf8"), guia, sanitizeUtmValue(request.nextUrl.searchParams.get("origem"))), "utf8")
       : lido.body;
   return new NextResponse(new Uint8Array(body), { status: 200, headers: headersOut });
 }

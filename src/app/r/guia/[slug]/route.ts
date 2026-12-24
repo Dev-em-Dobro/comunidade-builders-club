@@ -20,7 +20,7 @@ export async function GET(
 ) {
   const { slug } = await params;
   const sp = req.nextUrl.searchParams;
-  const destino = destinoDoClique(slug, { presente: sp.get("presente"), para: sp.get("para") });
+  const destino = destinoDoClique(slug, { presente: sp.get("presente"), para: sp.get("para"), origem: sp.get("origem") });
   if (!destino) return new NextResponse("Não encontrado", { status: 404 });
 
   try {

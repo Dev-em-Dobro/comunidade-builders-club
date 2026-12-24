@@ -283,6 +283,12 @@ botão não era gravado: o link ia direto para fora do Club.
   logado, se houver), `created_at`. Uma linha por clique, sem dedupe; o
   relatório conta cliques e pessoas distintas.
 - Clique de admin logado redireciona, mas não grava (como a visita, 4d).
+- A **origem da visita ao guia** segue junto para o produto, em `utm_term`, no
+  formato `<meio>.<utm_content>`: quem abriu o guia pelo botão da DM do
+  CLAUDE222 chega à página do CRM (e ao checkout) com `utm_term=dm.claude222`.
+  As outras UTMs não mudam. Vai no parâmetro `origem` da rota, na barra e nos
+  links de dentro do guia; sem UTM na visita, ou com valor fora do formato, o
+  link fica como antes. O PDF não leva a origem.
 
 ### 4j. WhatsApp de outros países (Roberto, 23/12)
 

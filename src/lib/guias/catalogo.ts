@@ -6,6 +6,7 @@
  * e-mail e consentimento) e depois a leitura, sem conta no Club.
  */
 import { z } from "zod";
+import { sanitizeUtmValue } from "../gifts/origem";
 import { normalizarTelefone } from "./telefone";
 
 export type Guia = {
@@ -282,13 +283,29 @@ export function ofertaCrmDoPresente(giftSlug: string | null | undefined): Oferta
     utm_campaign: slug,
     utm_content: `crm-${slug}`,
   }).toString();
-  return { detalhe, botao, href: url.toString(), clique: hrefCliqueGuia("segredos-do-claude", slug) };
+  return { detalhe, botao, href: url.toString(), clique: hrefCliqueGuia("segredos-do-claude", { presente: slug }) };
 }
 
 /** F162 4i — link do botão do produto, pela rota que grava o clique. */
-export function hrefCliqueGuia(guiaSlug: string, presente?: string): string {
+export function hrefCliqueGuia(
+  guiaSlug: string,
+  opts: { presente?: string; para?: string; origem?: string | null } = {},
+): string {
   const base = `/r/guia/${encodeURIComponent(guiaSlug)}`;
-  return presente ? `${base}?presente=${encodeURIComponent(presente)}` : base;
+  const qs = [
+    opts.presente ? `presente=${encodeURIComponent(opts.presente)}` : null,
+    opts.para ? `para=${encodeURIComponent(opts.para)}` : null,
+    opts.origem ? `origem=${encodeURIComponent(opts.origem)}` : null,
+  ].filter(Boolean);
+  return qs.length ? `${base}?${qs.join("&")}` : base;
+}
+
+/** F162 4i — de onde veio a visita ao guia, ex. `dm.claude222`. Sem palavra: null. */
+export function origemDoGuia(utm: { medium?: string | null; content?: string | null }): string | null {
+  const content = sanitizeUtmValue(utm.content);
+  if (!content) return null;
+  const medium = sanitizeUtmValue(utm.medium);
+  return sanitizeUtmValue(medium ? `${medium}.${content}` : content);
 }
 
 export type DestinoClique = { href: string; giftSlug: string | null; utmContent: string | null };
@@ -318,21 +335,22 @@ export function linkDeProduto(raw: string | null | undefined): string | null {
  * F162 4i — no HTML servido do guia, os links de produto passam pela rota do
  * clique (`/r/guia/<guia>?para=<link>`). O arquivo em disco não muda.
  */
-export function rastrearLinksDoGuia(html: string, guiaSlug: string): string {
+export function rastrearLinksDoGuia(html: string, guiaSlug: string, origem?: string | null): string {
   return html.replace(/href="(https:\/\/[^"]+)"/g, (todo, bruto: string) => {
     const link = linkDeProduto(bruto.replace(/&amp;/g, "&"));
-    return link ? `href="${hrefCliqueGuia(guiaSlug)}?para=${encodeURIComponent(link)}"` : todo;
+    return link ? `href="${hrefCliqueGuia(guiaSlug, { para: link, origem }).replace(/&/g, "&amp;")}"` : todo;
   });
 }
 
 /**
  * F162 4i — para onde o clique vai. Sem nada: a barra do guia (catálogo).
  * `presente`: o card do CRM daquele presente (catálogo). `para`: link de
- * dentro do guia, só se for de um site de produto da lista.
+ * dentro do guia, só se for de um site de produto da lista. `origem`: de onde
+ * a pessoa veio, vai em `utm_term` sem mexer nas outras UTMs.
  */
 export function destinoDoClique(
   guiaSlug: string,
-  opts: { presente?: string | null; para?: string | null } = {},
+  opts: { presente?: string | null; para?: string | null; origem?: string | null } = {},
 ): DestinoClique | null {
   const guia = guiaPorSlug(guiaSlug);
   if (!guia) return null;
@@ -348,5 +366,11 @@ export function destinoDoClique(
     if (!link) return null;
     href = link;
   }
-  return { href, giftSlug, utmContent: new URL(href).searchParams.get("utm_content") };
+  const url = new URL(href);
+  const origem = sanitizeUtmValue(opts.origem);
+  if (origem) {
+    url.searchParams.set("utm_term", origem);
+    href = url.toString();
+  }
+  return { href, giftSlug, utmContent: url.searchParams.get("utm_content") };
 }

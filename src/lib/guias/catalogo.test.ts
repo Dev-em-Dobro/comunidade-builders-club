@@ -6,6 +6,7 @@ import {
   TEXTO_ACEITE_GUIA,
   destinoDoClique,
   hrefCliqueGuia,
+  origemDoGuia,
   rastrearLinksDoGuia,
   CARD_ATUAL,
   guiaPorSlug,
@@ -182,6 +183,34 @@ test("F162 4i — clique da barra e do card do CRM sai do catálogo", () => {
   assert.equal(destinoDoClique("segredos-do-claude", { presente: "treino" }), null);
   assert.equal(destinoDoClique("modo-caverna-2027", { presente: "claude222" }), null);
   assert.equal(destinoDoClique("__proto__"), null);
+});
+
+test("F162 4i — a palavra da DM segue até o produto em utm_term", () => {
+  const origem = origemDoGuia({ medium: "dm", content: "claude222" });
+  assert.equal(origem, "dm.claude222");
+  assert.equal(origemDoGuia({ medium: "dm", content: null }), null);
+  assert.equal(origemDoGuia({ medium: null, content: "a b" }), null);
+  assert.equal(
+    hrefCliqueGuia("segredos-do-claude", { origem }),
+    "/r/guia/segredos-do-claude?origem=dm.claude222",
+  );
+
+  const barra = destinoDoClique("segredos-do-claude", { origem });
+  const p = new URL(barra!.href).searchParams;
+  assert.equal(p.get("utm_term"), "dm.claude222");
+  assert.equal(p.get("utm_medium"), "guia-segredos-do-claude");
+  assert.equal(barra?.utmContent, "crm-barra");
+
+  const para = "https://crmquevende.devemdobro.com/v-p1?utm_content=crm-meio";
+  assert.match(
+    rastrearLinksDoGuia(`<a href="${para}">x</a>`, "segredos-do-claude", origem),
+    /utm_content%3Dcrm-meio&amp;origem=dm\.claude222"/,
+  );
+  assert.equal(
+    destinoDoClique("segredos-do-claude", { para, origem })?.href,
+    `${para}&utm_term=dm.claude222`,
+  );
+  assert.equal(destinoDoClique("segredos-do-claude", { para, origem: "<x>" })?.href, para);
 });
 
 test("F162 4i — links de produto dentro do guia passam pela rota do clique", () => {
