@@ -136,60 +136,33 @@ export function guiaDoPresente(giftSlug: string): Guia | null {
 }
 
 /**
- * F164 — guia que vem de BÔNUS dentro de um presente comum (o presente
- * continua sendo o presente; o guia aparece num card no fim da leitura e
- * abre para quem cria a conta grátis no Club).
+ * F164 — cards que a página do presente sabe mostrar. O título e a frase são do
+ * card: os do catálogo de guias são os da pop-up e mudam com ela.
  */
-const GUIA_BONUS_DO_PRESENTE: Record<
-  string,
-  { guia: string; titulo: string; promessa: string }
-> = {
-  // Texto próprio do card (Roberto, 21/12): o `titulo` e a `promessa` do
-  // catálogo são os da pop-up do guia e mudam com ela.
-  treino: {
-    guia: "segredos-do-claude",
-    titulo: "Segredos do Claude",
-    promessa:
-      "Como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais para as empresas.",
-  },
-  claude222: {
-    guia: "segredos-do-claude",
+const CARDS_DO_PRESENTE = {
+  "segredos-do-claude": {
     titulo: "Segredos do Claude",
     promessa:
       "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
   },
-  // Criado em 20/12, mas o post sai em 23/12.
-  "sites-agencia": {
-    guia: "segredos-do-claude",
-    titulo: "Segredos do Claude",
+  "modo-caverna-2027": {
+    titulo: "Modo Caverna com o Claude",
     promessa:
-      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+      "90 dias pra aprender a criar e vender qualquer coisa usando IA em 2027, mês a mês, com o plano na mão.",
   },
-  // Criado antes de 22/12, mas o post sai em 23/12.
-  duet: {
-    guia: "segredos-do-claude",
-    titulo: "Segredos do Claude",
-    promessa:
-      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
-  },
-};
+} as const;
 
-/** F164 (Roberto, 22/12) — todo presente criado a partir daqui nasce com o bônus. */
-const BONUS_PADRAO_DESDE = new Date("2026-12-22T00:00:00-03:00");
-const BONUS_PADRAO = GUIA_BONUS_DO_PRESENTE.claude222!;
+/**
+ * F164 (Roberto, 23/12) — o card que está em TODOS os presentes, antigos e
+ * novos. Para trocar o card do site inteiro, mude só esta linha.
+ */
+export const CARD_ATUAL: keyof typeof CARDS_DO_PRESENTE = "segredos-do-claude";
 
-/** Guia do bônus, com o título e a frase do card no lugar dos da pop-up. */
-export function guiaBonusDoPresente(
-  giftSlug: string | null | undefined,
-  criadoEm?: Date,
-): Guia | null {
-  const slug = giftSlug?.trim().toLowerCase();
-  if (!slug) return null;
-  const b =
-    GUIA_BONUS_DO_PRESENTE[slug] ??
-    (criadoEm && criadoEm >= BONUS_PADRAO_DESDE ? BONUS_PADRAO : undefined);
-  const guia = b ? GUIAS[b.guia] : undefined;
-  return b && guia ? { ...guia, titulo: b.titulo, promessa: b.promessa } : null;
+/** Guia do card da página do presente, com o título e a frase do card. */
+export function guiaBonusDosPresentes(
+  card: keyof typeof CARDS_DO_PRESENTE = CARD_ATUAL,
+): Guia {
+  return { ...GUIAS[card]!, ...CARDS_DO_PRESENTE[card] };
 }
 
 /**
@@ -202,7 +175,8 @@ export function hrefGuiaBonus(guia: Guia, giftSlug: string): string {
     utm_source: "builders",
     utm_medium: "presente",
     utm_campaign: origem,
-    utm_content: `bonus-${origem}`,
+    // O cadastro do guia recusa utm_content com mais de 80 caracteres.
+    utm_content: `bonus-${origem}`.slice(0, 80),
   });
   return `/${guia.rota}?${qs.toString()}`;
 }

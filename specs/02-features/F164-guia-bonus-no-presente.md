@@ -21,21 +21,24 @@ um bônus, não troca a página pelo guia com cadastro da F162.
 
 ## Regra
 
-### 1. Catálogo de bônus (`src/lib/guias/catalogo.ts`)
+### 1. Uma página só para todos os presentes (Roberto, 23/12)
 
-`guiaBonusDoPresente(slug)` liga o slug de um presente comum a um guia da
-F162:
+Todo presente comum, **antigo ou novo**, usa a mesma página
+(`src/app/presentes/presente-publico.tsx`). Só o miolo muda: título, capa e
+texto. O card é o mesmo em todos e fica num lugar só,
+`src/lib/guias/catalogo.ts`: a linha `CARD_ATUAL` diz qual card aparece.
 
-| Presente | Guia bônus |
-|---|---|
-| `treino` | `segredos-do-claude` |
-| `claude222` | `segredos-do-claude` (Roberto, 22/12) |
-| `sites-agencia` | `segredos-do-claude` (post de 23/12) |
-| `duet` | `segredos-do-claude` (post de 23/12) |
-| todo presente criado a partir de 22/12/2026 | `segredos-do-claude` (padrão, Roberto 22/12) |
+| Card | Leva para | Situação |
+|---|---|---|
+| `segredos-do-claude` | `/guia-segredos-do-claude` | no ar em todos |
+| `modo-caverna-2027` | `/guia-modo-caverna-2027` | pronto, para o evento |
 
-Presente com bônus **não** entra em `guiaDoPresente`: `/presentes/treino`
-continua mostrando o presente.
+Para trocar o card do site inteiro, mude o valor de `CARD_ATUAL`. Não há mais
+lista de presentes nem data de corte (até 23/12, só os criados desde 22/12 e os
+do mapa tinham o card), nem texto próprio por presente.
+
+O presente **não** vira guia: quem é guia com cadastro está em
+`guiaDoPresente` (ex.: `vidia01`) e tem a página da F162, sem este card.
 
 ### 2. O card
 
@@ -46,9 +49,9 @@ guia e parecia que o presente prometido no post não tinha vindo. O do topo
 é exceção à F063 (oferta nunca antes do conteúdo): é um bônus grátis, não
 venda. O card tem a capa do
 guia, o selo "Bônus grátis", o título "Leve também o guia Segredos do
-Claude" e a frase "Como usar o Claude pra criar sistemas sem saber programar,
-e vender um CRM por R$ 5.000 ou mais para as empresas." (Roberto, 21/12). O
-título e a frase são do card, guardados no mapa do bônus: o `titulo` e a
+Claude" e a frase "Como usar o Claude pra criar sites e sistemas sem saber
+programar, e vender para as empresas.". O título e a frase são do card,
+guardados em `CARDS_DO_PRESENTE`: o `titulo` e a
 `promessa` do catálogo de guias são os da pop-up (F162 4f) e não servem aqui.
 
 No celular a capa aparece **inteira**, centralizada em cima do texto, sem
@@ -65,8 +68,7 @@ guia (Roberto, 22/12). No computador ela segue ao lado do texto.
 
 ### 3. Um cadastro só: a pop-up do guia (Roberto, 22/12)
 
-Vale para **todo** presente com guia de bônus ("todos a partir de agora serão
-assim"). Substitui a pop-up que abria sozinha e o formulário do rodapé.
+Vale para **todo** presente. Substitui a pop-up que abria sozinha e o formulário do rodapé.
 
 - Nada abre sozinho: a pessoa lê o presente inteiro.
 - O rodapé não tem formulário.
@@ -80,19 +82,20 @@ Link do guia:
 para a visita do guia em `gift_visit` mostrar que veio do bônus. A conta
 continua atribuída ao presente (cookie de origem F059, first-touch).
 
-Presente sem guia de bônus (os antigos): a pop-up das aulas (F078) e o
-formulário do rodapé continuam iguais.
+A pop-up das aulas (F078), a promessa para anônimo (F063) e o formulário do
+rodapé saíram da página do presente. O formulário segue em `/cadastro`.
 
 ## Critérios
 
 - [ ] `/presentes/treino` mostra o card do Segredos do Claude logo abaixo do título e de novo depois do presente
 - [ ] No celular, a capa do guia aparece inteira, com o título legível
-- [ ] Presente com bônus, anônimo: nada abre sozinho, sem formulário no rodapé e sem o bloco "Isto é uma amostra do que a gente faz"
+- [ ] Qualquer presente, anônimo: nada abre sozinho, sem formulário no rodapé e sem o bloco "Isto é uma amostra do que a gente faz"
 - [ ] O botão do card abre a pop-up do guia; fechar volta à leitura; enviar abre o guia com a tela do código e `utm_content=bonus-<presente>`
 - [ ] Com o cadastro feito, o card mostra "Abrir o guia"
-- [ ] Presente novo, fora do mapa, já nasce com o card
+- [ ] Presente antigo (ex.: `/presentes/setup`) e presente novo têm o mesmo card, nos dois lugares
+- [ ] Trocar `CARD_ATUAL` troca o card em todos os presentes
 - [ ] Membro logado vê "Abrir o guia" e o guia abre sem pop-up
-- [ ] Presentes sem bônus continuam iguais (promessa, cadastro levando à primeira aula)
+- [ ] `/presentes/vidia01` continua abrindo o guia dele, sem o card
 - [ ] `/presentes/treino/segredo04` grava a visita do presente com `utm_content=segredo04`
 
 ## Card do CRM no fim do presente (Roberto, 22/12)
