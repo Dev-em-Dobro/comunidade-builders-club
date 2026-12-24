@@ -1,11 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   cadastroGuiaSchema,
   cookieDoGuia,
   TEXTO_ACEITE_GUIA,
   destinoDoClique,
+  hrefBarraGuia,
   hrefCliqueGuia,
+  montarGuiaDoPerfil,
+  perfilDoGuia,
+  PERFIS_CADASTRO,
   rastrearLinksDoGuia,
   CARD_ATUAL,
   guiaPorSlug,
@@ -245,4 +251,48 @@ test("F162 4i — links de produto dentro do guia passam pela rota do clique", (
   assert.equal(destinoDoClique("segredos-do-claude", { para: "https://evil.com/?utm_content=x" }), null);
   assert.equal(destinoDoClique("segredos-do-claude", { para: "http://pay.hub.la/x" }), null);
   assert.equal(destinoDoClique("segredos-do-claude", { para: "javascript:alert(1)" }), null);
+});
+
+test("F162 4k — perfil do guia: só as 4 opções da pop-up e só no Segredos do Claude", () => {
+  for (const p of PERFIS_CADASTRO) assert.equal(perfilDoGuia("segredos-do-claude", p.id), p.id);
+  assert.equal(perfilDoGuia("segredos-do-claude", "freela"), null);
+  assert.equal(perfilDoGuia("segredos-do-claude", null), null);
+  assert.equal(perfilDoGuia("segredos-do-claude", "../x"), null);
+  assert.equal(perfilDoGuia("modo-caverna-2027", "dev"), null);
+});
+
+test("F162 4k — a barra passa o perfil para a página do CRM sem perder as UTMs", () => {
+  assert.equal(hrefBarraGuia("segredos-do-claude", null), "/r/guia/segredos-do-claude");
+  assert.equal(hrefBarraGuia("segredos-do-claude", "migrar"), "/r/guia/segredos-do-claude?perfil=migrar");
+  const u = new URL(destinoDoClique("segredos-do-claude", { perfil: "migrar" })!.href);
+  assert.equal(u.searchParams.get("perfil"), "migrar");
+  assert.equal(u.searchParams.get("utm_content"), "crm-barra");
+  assert.doesNotMatch(destinoDoClique("segredos-do-claude", { perfil: "x&y" })!.href, /perfil/);
+  assert.doesNotMatch(destinoDoClique("modo-caverna-2027", { perfil: "dev" })!.href, /perfil/);
+});
+
+test("F162 4k — os 4 perfis trocam todos os blocos e mais nada", () => {
+  const dir = path.join(process.cwd(), "content/guias/segredos-do-claude");
+  const base = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  const nomes = (s: string) => [...s.matchAll(/<!--bloco:([a-z-]+)-->/g)].map((m) => m[1]);
+  const miolo = (s: string) =>
+    s.replace(/<!--bloco:[a-z-]+-->[\s\S]*?<!--\/bloco-->/g, "").replace(/&amp;perfil=\w+/g, "");
+  assert.equal(nomes(base).length, 8);
+  for (const { id } of PERFIS_CADASTRO) {
+    const textos = fs.readFileSync(path.join(dir, "perfis", `${id}.html`), "utf8");
+    assert.deepEqual(nomes(textos), nomes(base), id);
+    const html = montarGuiaDoPerfil(base, textos, id);
+    // O miolo sai sem os blocos (que aqui já não têm marca) e deve bater com o do guia padrão.
+    let resto = html.replace(/&amp;perfil=\w+/g, "");
+    for (const m of textos.matchAll(/<!--bloco:[a-z-]+-->([\s\S]*?)<!--\/bloco-->/g)) {
+      assert.ok(resto.includes(m[1]!), `${id}: bloco ausente`);
+      resto = resto.replace(m[1]!, () => "");
+    }
+    assert.equal(resto, miolo(base), id);
+    assert.equal(html.split(`&amp;perfil=${id}"`).length - 1, 3, `${id}: 3 links do CRM`);
+    assert.doesNotMatch(textos, /\b(tu|teu|tua|teus|tuas)\b|até R\$/i);
+    const rastreado = rastrearLinksDoGuia(html, "segredos-do-claude");
+    assert.equal(rastreado.split(`%26perfil%3D${id}"`).length - 1, 3);
+  }
+  assert.doesNotMatch(base, /até R\$(&nbsp;| )5\.000/i);
 });

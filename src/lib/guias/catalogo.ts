@@ -95,7 +95,7 @@ export const GUIAS: Record<string, Guia> = {
     slug: "segredos-do-claude",
     titulo: "Guia Segredos do Claude",
     promessa:
-      "Preencha seus dados para ter acesso gratuito ao guia de como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por até R$ 5.000 pras empresas.",
+      "Preencha seus dados para ter acesso gratuito ao guia de como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais pras empresas.",
     capa: "/guias/segredos-do-claude-capa.jpg",
     rota: "guia-segredos-do-claude",
     cta: {
@@ -196,6 +196,46 @@ export function labelPerfil(id: string | null, guia?: string): string {
   return lista.find((p) => p.id === id)?.label ?? id;
 }
 
+/** F162 4k — perfis que têm uma versão própria do guia (as opções da pop-up). */
+export type PerfilGuia = (typeof PERFIS_CADASTRO)[number]["id"];
+
+/** Guias com textos por perfil em `content/guias/<guia>/perfis/<perfil>.html`. */
+const GUIAS_COM_PERFIL: ReadonlySet<string> = new Set(["segredos-do-claude"]);
+
+/** Perfil que muda o guia, ou `null` = guia padrão (sem perfil, perfil antigo ou outro guia). */
+export function perfilDoGuia(guiaSlug: string, perfil: string | null | undefined): PerfilGuia | null {
+  if (!GUIAS_COM_PERFIL.has(guiaSlug)) return null;
+  return PERFIS_CADASTRO.find((p) => p.id === perfil)?.id ?? null;
+}
+
+const HOST_CRM = "crmquevende.devemdobro.com";
+
+/** F162 4k — passa o perfil adiante no link da página do CRM (`perfil=<id>`). */
+export function linkComPerfil(href: string, perfil: PerfilGuia | null): string {
+  if (!perfil) return href;
+  const url = new URL(href);
+  if (url.hostname !== HOST_CRM) return href;
+  url.searchParams.set("perfil", perfil);
+  return url.toString();
+}
+
+const BLOCO = /<!--bloco:([a-z-]+)-->([\s\S]*?)<!--\/bloco-->/g;
+
+/**
+ * F162 4k — monta o guia de um perfil: troca os trechos marcados
+ * `<!--bloco:nome-->…<!--/bloco-->` pelos do arquivo do perfil e põe o perfil
+ * nos links do CRM. Trecho que o perfil não traz fica como no guia padrão.
+ */
+export function montarGuiaDoPerfil(html: string, textos: string, perfil: PerfilGuia): string {
+  const blocos = new Map([...textos.matchAll(BLOCO)].map((m) => [m[1]!, m[2]!]));
+  return html
+    .replace(BLOCO, (todo, nome: string) => blocos.get(nome) ?? todo)
+    .replace(/href="(https:\/\/[^"]+)"/g, (todo, bruto: string) => {
+      const link = linkDeProduto(bruto.replace(/&amp;/g, "&"));
+      return link ? `href="${linkComPerfil(link, perfil).replace(/&/g, "&amp;")}"` : todo;
+    });
+}
+
 /** Arquivos que a rota do guia serve, e só eles. */
 export const ARQUIVOS_GUIA = {
   "index.html": "text/html; charset=utf-8",
@@ -291,11 +331,17 @@ export function hrefCliqueGuia(guiaSlug: string, presente?: string): string {
   return presente ? `${base}?presente=${encodeURIComponent(presente)}` : base;
 }
 
+/** F162 4k — link da barra do guia, com o perfil da pessoa quando houver. */
+export function hrefBarraGuia(guiaSlug: string, perfil: PerfilGuia | null): string {
+  const base = hrefCliqueGuia(guiaSlug);
+  return perfil ? `${base}?perfil=${perfil}` : base;
+}
+
 export type DestinoClique = { href: string; giftSlug: string | null; utmContent: string | null };
 
 /** F162 4i — sites de produto para onde os links de dentro do guia podem levar. */
 const HOSTS_PRODUTO: ReadonlySet<string> = new Set([
-  "crmquevende.devemdobro.com",
+  HOST_CRM,
   "edicaorapida.devemdobro.com",
   "pay.hub.la",
 ]);
@@ -332,7 +378,7 @@ export function rastrearLinksDoGuia(html: string, guiaSlug: string): string {
  */
 export function destinoDoClique(
   guiaSlug: string,
-  opts: { presente?: string | null; para?: string | null } = {},
+  opts: { presente?: string | null; para?: string | null; perfil?: string | null } = {},
 ): DestinoClique | null {
   const guia = guiaPorSlug(guiaSlug);
   if (!guia) return null;
@@ -347,6 +393,8 @@ export function destinoDoClique(
     const link = linkDeProduto(opts.para);
     if (!link) return null;
     href = link;
+  } else {
+    href = linkComPerfil(href, perfilDoGuia(guia.slug, opts.perfil));
   }
   return { href, giftSlug, utmContent: new URL(href).searchParams.get("utm_content") };
 }
