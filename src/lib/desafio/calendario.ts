@@ -161,6 +161,14 @@ export function checkinWindow(week: ChallengeWeek) {
   };
 }
 
+/**
+ * F050 — até quando uma aula da semana conta no marco: da semana 3 em diante,
+ * até o fechamento do check-in (terça, 19h); antes, até o fim da semana.
+ */
+export function lessonDeadline(week: ChallengeWeek) {
+  return week.number >= 3 ? checkinWindow(week).closes : new Date(`${addDays(week.end, 1)}T00:00:00-03:00`);
+}
+
 export function canCheckIn(week: ChallengeWeek, joinedWeek: number, now: Date) {
   const { opens, closes } = checkinWindow(week);
   return week.number >= joinedWeek && now >= opens && now < closes;

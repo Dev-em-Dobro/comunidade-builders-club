@@ -3,7 +3,6 @@ import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { NOME_PRODUTO } from "@/lib/produto";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { GiftSignupForm } from "@/components/gift-signup-form";
 import { MarkdownBody } from "@/lib/markdown";
 import { PostMedia } from "@/components/post-media";
 import { OptimizedMediaImage } from "@/components/optimized-media-image";
@@ -17,12 +16,9 @@ import { giftLinkView } from "@/lib/gifts/link";
 import { GIFT_UTM_DEFAULTS, sanitizeUtmValue } from "@/lib/gifts/origem";
 import { PresentePromessa } from "@/app/presentes/presente-promessa";
 import { PresenteImersaoCta } from "@/app/presentes/presente-imersao-cta";
-import { PresenteAulaPopup } from "@/app/presentes/presente-aula-popup";
 import { PresentePosCadastroPopup } from "@/components/presente-pos-cadastro-popup";
-import { contarAulasGratuitas } from "@/lib/aulas";
-import { AULA_ABERTURA_HREF } from "@/lib/presentes/popup-aula";
 import {
-  guiaBonusDoPresente,
+  guiaBonusDosPresentes,
   hrefGuiaBonus,
   ofertaCrmDoPresente,
   cookieDoGuia,
@@ -30,9 +26,6 @@ import {
 import { dadosLeadGuia } from "@/lib/guias/leads";
 import { PresenteGuiaBonus } from "@/app/presentes/presente-guia-bonus";
 import { PresenteOfertaCrm } from "@/app/presentes/presente-oferta-crm";
-
-/** Âncora do CTA "Criar conta grátis" do bloco de promessa (F063). */
-const FORM_ANCHOR_ID = "criar-conta";
 
 export type GiftUtm = {
   source: string | null;
@@ -111,13 +104,6 @@ export async function PresentePublico({
     : null;
   const isPaid = membership ? isPaidMembership(membership) : false;
 
-  /**
-   * F078 — a pop-up promete "as N primeiras aulas" e o N é contado, não
-   * escrito. Só consulta para sessão anônima: quem já tem conta não vê a modal,
-   * e a página do Presente é o caminho mais quente do funil.
-   */
-  const aulasGratuitas = user ? 0 : await contarAulasGratuitas();
-
   const link = giftLinkView({
     title: gift.title,
     body: gift.body,
@@ -140,24 +126,21 @@ export async function PresentePublico({
   const showBody = link ? link.showBody : gift.body.trim().length > 0;
 
   /**
-   * F164 — presente com guia de bônus: card antes do título e no fim
-   * da leitura. Todo presente criado desde 22/12/2026 tem.
+   * F164 — a página é a mesma para todo presente, antigo ou novo: só o miolo
+   * (título, capa e texto) muda. O card do guia vem do catálogo, num lugar só,
+   * abaixo do título e no fim da leitura. O cadastro é a pop-up do guia, aberta
+   * pelo card: nada abre sozinho e não há formulário no rodapé.
    */
   const giftSlug = gift.slug ?? slug;
-  const guiaBonus = guiaBonusDoPresente(giftSlug, gift.createdAt);
-  const guiaBonusHref = guiaBonus ? hrefGuiaBonus(guiaBonus, giftSlug) : null;
+  const guiaBonus = guiaBonusDosPresentes();
+  const guiaBonusHref = hrefGuiaBonus(guiaBonus, giftSlug);
   const ofertaCrm = ofertaCrmDoPresente(giftSlug);
-  /**
-   * F164 — com guia de bônus, o cadastro é a pop-up do guia, aberta pelo card:
-   * nada abre sozinho e não há formulário no rodapé.
-   */
-  const leadDoGuia =
-    !user && guiaBonus
-      ? await dadosLeadGuia(
-          (await cookies()).get(cookieDoGuia(guiaBonus.slug))?.value,
-          guiaBonus.slug,
-        )
-      : null;
+  const leadDoGuia = user
+    ? null
+    : await dadosLeadGuia(
+        (await cookies()).get(cookieDoGuia(guiaBonus.slug))?.value,
+        guiaBonus.slug,
+      );
   const varianteGuia = user ? "membro" : leadDoGuia ? "cadastrado" : "anonima";
 
   return (
@@ -232,14 +215,12 @@ export async function PresentePublico({
            * F164 — o card do guia bônus vem logo abaixo do título (Roberto,
            * 23/12). Acima dele, a página parecia entregar só o guia.
            */}
-          {guiaBonus && guiaBonusHref ? (
-            <PresenteGuiaBonus
-              guia={guiaBonus}
-              href={guiaBonusHref}
-              variante={varianteGuia}
-              posicao="topo"
-            />
-          ) : null}
+          <PresenteGuiaBonus
+            guia={guiaBonus}
+            href={guiaBonusHref}
+            variante={varianteGuia}
+            posicao="topo"
+          />
           <div className="mt-5 border-t border-border/70" />
           {showBody ? (
             <div className="mt-8">
@@ -257,55 +238,19 @@ export async function PresentePublico({
         </article>
 
         {/*
-         * F063 — a promessa fecha a leitura e abre a oferta. Depois do
-         * <article>, antes do formulário; some para quem já é pago.
+         * F063 — a oferta fecha a leitura, depois do <article>; a promessa
+         * some para quem já é pago.
          */}
-        {guiaBonus && guiaBonusHref ? (
-          <PresenteGuiaBonus
-            guia={guiaBonus}
-            href={guiaBonusHref}
-            variante={varianteGuia}
-          />
-        ) : null}
+        <PresenteGuiaBonus guia={guiaBonus} href={guiaBonusHref} variante={varianteGuia} />
 
         {ofertaCrm ? <PresenteOfertaCrm oferta={ofertaCrm} /> : null}
 
-        {/* F164 — com bônus, o anônimo já tem o "criar conta" no card acima. */}
-        {!isPaid && !(guiaBonus && !user) ? (
-          <PresentePromessa
-            variante={user ? "free" : "anonima"}
-            formAnchorId={FORM_ANCHOR_ID}
-          />
-        ) : null}
-
-        {!user && !guiaBonus ? (
-          <div id={FORM_ANCHOR_ID} className="mx-auto mt-8 w-full max-w-xl">
-            {/* F083 — mesmo destino da pop-up: primeira aula, não Boas-vindas. */}
-            <GiftSignupForm
-              redirectTo={AULA_ABERTURA_HREF}
-              giftSlug={gift.slug ?? slug}
-              giftTitle={title}
-            />
-          </div>
-        ) : null}
+        {/* F164 — o anônimo já tem o "criar conta" no card acima. */}
+        {user && !isPaid ? <PresentePromessa /> : null}
       </main>
       </div>
 
-      {/*
-       * F078 / F118 — pop-up da aula (centrada no md+, rodapé abaixo).
-       * Só para quem não tem conta: quem já é membro não ganha nada com
-       * um convite para se cadastrar, e a interrupção só atrapalharia
-       * a leitura.
-       */}
-      {user ? (
-        <PresentePosCadastroPopup />
-      ) : guiaBonus ? null : (
-        <PresenteAulaPopup
-          totalAulas={aulasGratuitas}
-          giftSlug={gift.slug ?? slug}
-          giftTitle={title}
-        />
-      )}
+      {user ? <PresentePosCadastroPopup /> : null}
     </div>
   );
 }
