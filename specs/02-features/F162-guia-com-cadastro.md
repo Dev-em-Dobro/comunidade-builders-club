@@ -335,6 +335,9 @@ até lá o funil roda como está. A pop-up não muda.
   R$ 97: isso está no Kit de venda (F156).
 - Copy: "você, seu, sua", nunca "tu, teu". O valor é "R$ 5.000 ou mais", nunca
   "até R$ 5.000", no guia inteiro e em todas as versões.
+- Copy (24/12): o guia inteiro, padrão e perfis, não usa "estudar", "aprender",
+  "curso", "aula" nem "ensinar". Fala do que a pessoa recebe e consegue fazer: o
+  template está pronto para usar. Sem prometer mais do que o guia e o CRM entregam.
 - Link do CRM: os botões do guia, da barra e do PDF ganham `perfil=<id>`, com as
   UTMs de antes. A página do CRM ainda não usa o parâmetro.
 - Versão que a pessoa viu, sem coluna nova: `guia_cta_click.lead_id` →
