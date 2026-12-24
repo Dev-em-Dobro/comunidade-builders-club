@@ -252,4 +252,12 @@ test("F162 4k — os 4 perfis trocam todos os blocos e mais nada", () => {
     assert.equal(rastreado.split(`%26perfil%3D${id}"`).length - 1, 3);
   }
   assert.doesNotMatch(base, /até R\$(&nbsp;| )5\.000/i);
+  // Roberto, 24/12: o guia fala de resultado, não de estudo.
+  for (const f of ["index.html", ...PERFIS_CADASTRO.map((p) => `perfis/${p.id}.html`)]) {
+    const texto = fs
+      .readFileSync(path.join(dir, f), "utf8")
+      .replace(/base64,[A-Za-z0-9+/=]+/g, "")
+      .replace(/<[^>]+>/g, " ");
+    assert.doesNotMatch(texto, /estud[aeo]|aprend|\bcursos?\b|\baulas?\b|\bensin/i, f);
+  }
 });
