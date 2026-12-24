@@ -307,8 +307,8 @@ Vale para os 3 guias e substitui a regra de telefone brasileiro do 4, 4e e 4f:
 ### 4k. Segredos do Claude por perfil (Roberto, 24/12)
 
 O perfil marcado na pop-up ("Qual dessas te descreve melhor?") muda os textos
-do guia. **Só vai para produção a partir de 1º de janeiro**, com ok do Roberto:
-até lá o funil roda como está. A pop-up não muda.
+do guia. Em produção desde 24/12, com ok do
+Roberto. A pop-up não muda.
 
 - A página é sempre a mesma. O servidor lê o perfil do cadastro (cookie do guia
   → `guia_lead.perfil`) e monta o HTML com os textos daquele perfil. Vale também
