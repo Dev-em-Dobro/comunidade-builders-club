@@ -78,13 +78,13 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong className="font-medium text-foreground">
-              Cadastro nos guias gratuitos (F162):
+              Cadastro nos guias e presentes gratuitos (F162, F167):
             </strong>{" "}
             nome, e-mail, WhatsApp, a opção que melhor te descreve, o post de
             origem e o registro do aceite (data, hora e texto da caixa
-            marcada). Ao tocar em &ldquo;Pegar os outros presentes&rdquo; e
-            confirmar o código enviado ao seu e-mail, criamos sua conta grátis
-            no Builders Club.
+            marcada). Ao confirmar o código enviado ao seu e-mail, criamos sua
+            conta grátis no Builders Club e guardamos nela os presentes que
+            você pediu.
           </li>
         </ul>
       </section>
@@ -139,9 +139,9 @@ export default function PrivacidadePage() {
           </li>
           <li>
             <strong className="font-medium text-foreground">
-              Liberação do guia (necessário):
+              Liberação do guia ou presente (necessário):
             </strong>{" "}
-            depois do cadastro num guia gratuito, um cookie guarda que você já
+            depois do cadastro num guia ou presente gratuito, um cookie guarda que você já
             se cadastrou, para não pedir os dados de novo naquele navegador.
             Dura até 1 ano.
           </li>

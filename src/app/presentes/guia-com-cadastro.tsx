@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
-import { cookieDoGuia, hrefBarraGuia, perfilDoGuia, type Guia } from "@/lib/guias/catalogo";
-import { dadosLeadGuia } from "@/lib/guias/leads";
+import { hrefBarraGuia, perfilDoGuia, type Guia } from "@/lib/guias/catalogo";
+import { leadQueLibera } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
 import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
 import type { GiftUtm } from "@/app/presentes/presente-publico";
@@ -48,8 +48,8 @@ export async function GuiaComCadastro({
     });
   }
 
-  const leadId = (await cookies()).get(cookieDoGuia(guia.slug))?.value;
-  const cadastro = await dadosLeadGuia(leadId, guia.slug);
+  const jar = await cookies();
+  const cadastro = await leadQueLibera((nome) => jar.get(nome)?.value, guia.slug);
   const lead = membro ? null : cadastro;
   // F162 4k — vale também para quem já confirmou o código e virou membro.
   const pedido = admin ? perfilDoGuia(guia.slug, perfilPedido) : null;
