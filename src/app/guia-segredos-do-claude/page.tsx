@@ -20,5 +20,12 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default async function GuiaSegredosDoClaudePage({ searchParams }: Props) {
   const sp = await searchParams;
-  return <GuiaComCadastro guia={guia} giftSlug={guia.rota} utm={utmFromSearch(sp)} />;
+  return (
+    <GuiaComCadastro
+      guia={guia}
+      giftSlug={guia.rota}
+      utm={utmFromSearch(sp)}
+      perfilPedido={typeof sp.perfil === "string" ? sp.perfil : null}
+    />
+  );
 }
