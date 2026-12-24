@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
-import { cookieDoGuia, hrefCliqueGuia, type Guia } from "@/lib/guias/catalogo";
-import { dadosLeadGuia } from "@/lib/guias/leads";
+import { hrefCliqueGuia, type Guia } from "@/lib/guias/catalogo";
+import { leadQueLibera } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
 import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
 import type { GiftUtm } from "@/app/presentes/presente-publico";
@@ -45,8 +45,10 @@ export async function GuiaComCadastro({
     });
   }
 
-  const leadId = (await cookies()).get(cookieDoGuia(guia.slug))?.value;
-  const lead = membro ? null : await dadosLeadGuia(leadId, guia.slug);
+  const jar = await cookies();
+  const lead = membro
+    ? null
+    : await leadQueLibera((nome) => jar.get(nome)?.value, guia.slug);
   const liberado = Boolean(membro || lead);
 
   return (

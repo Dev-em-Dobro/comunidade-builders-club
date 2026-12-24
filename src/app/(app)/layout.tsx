@@ -17,6 +17,9 @@ import { ContratoConteudosModal } from "@/components/contrato-conteudos-modal";
 import { getImpersonationState } from "@/lib/auth/impersonation";
 import { estadoPesquisa } from "@/lib/pesquisa-perfil/repositorio";
 import { PesquisaPerfilModal } from "@/components/pesquisa-perfil-modal";
+import { AvisoMeuPresente } from "@/components/aviso-meu-presente";
+import { listarPresentesPedidos } from "@/lib/gifts/meus-presentes-repositorio";
+import { presenteDoAviso } from "@/lib/gifts/meus-presentes";
 import { temMaterialComprado } from "@/lib/entregaveis/compras";
 
 export default async function AppSegmentLayout({
@@ -75,6 +78,23 @@ export default async function AppSegmentLayout({
           membership: member.membership,
         });
 
+  // F167 — aviso do presente pedido; não disputa tela com as janelas acima.
+  const presentePedido =
+    precisaCienteGarantia ||
+    pesquisa ||
+    simulacao.active ||
+    isRestritoMembership(member.membership)
+      ? null
+      : presenteDoAviso(
+          await listarPresentesPedidos({
+            userId: member.user.id,
+            email: member.user.email,
+            originGiftSlug: member.membership.originGiftSlug,
+            originAt: member.membership.originAt,
+          }),
+          new Date(),
+        );
+
   // F156 — menu "Materiais de apoio" aberto para quem comprou material avulso.
   const temMateriais = isPaid ? false : await temMaterialComprado(member.user.email);
 
@@ -98,6 +118,9 @@ export default async function AppSegmentLayout({
         <PesquisaPerfilModal modo={pesquisa.modo} produto={pesquisa.produto} />
       ) : null}
       {children}
+      {presentePedido ? (
+        <AvisoMeuPresente titulo={presentePedido.titulo} href={presentePedido.href} />
+      ) : null}
     </AppShell>
   );
 }

@@ -68,6 +68,9 @@ guia (Roberto, 22/12). No computador ela segue ao lado do texto.
 
 ### 3. Um cadastro só: a pop-up do guia (Roberto, 22/12)
 
+> **Atualizado pela [F167](F167-cadastro-para-abrir-presente.md) (24/12):** o presente
+> passa a pedir o cadastro antes da leitura. O card e a pop-up do guia seguem como abaixo.
+
 Vale para **todo** presente. Substitui a pop-up que abria sozinha e o formulário do rodapé.
 
 - Nada abre sozinho: a pessoa lê o presente inteiro.

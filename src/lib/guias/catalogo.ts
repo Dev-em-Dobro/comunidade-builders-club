@@ -212,8 +212,24 @@ export function cookieDoGuia(slug: string): string {
   return `bc_guia_${slug.replace(/[^a-z0-9]/g, "_")}`;
 }
 
+/** F167 — valor de `guia_lead.guia` de quem se cadastrou para abrir um presente. */
+export const CADASTRO_PRESENTES = "presentes";
+
+/**
+ * F167 — cadastros que liberam `alvo` (um guia ou os presentes), do mais
+ * específico para o mais geral. Um cadastro só: o do presente abre os guias, e
+ * o de qualquer guia abre os presentes.
+ */
+export function cadastrosQueLiberam(alvo: string): string[] {
+  return alvo === CADASTRO_PRESENTES
+    ? [CADASTRO_PRESENTES, ...Object.keys(GUIAS)]
+    : [alvo, CADASTRO_PRESENTES];
+}
+
 export const cadastroGuiaSchema = z.object({
-  guia: z.string().refine((s) => s in GUIAS, "Guia inválido"),
+  guia: z
+    .string()
+    .refine((s) => s === CADASTRO_PRESENTES || guiaPorSlug(s) !== null, "Guia inválido"),
   giftSlug: z.string().min(1).max(80),
   utmContent: z.string().max(80).nullable(),
   nome: z

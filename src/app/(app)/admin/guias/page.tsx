@@ -1,5 +1,5 @@
 import { requireAdminOrRedirect } from "@/lib/membership/require-member";
-import { GUIAS, labelPerfil } from "@/lib/guias/catalogo";
+import { CADASTRO_PRESENTES, GUIAS, labelPerfil } from "@/lib/guias/catalogo";
 import { listarLeadsGuia, resumoLeadsGuia } from "@/lib/guias/leads";
 
 export const dynamic = "force-dynamic";
@@ -17,16 +17,16 @@ export default async function AdminGuiasPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Cadastros dos guias</h1>
+        <h1 className="text-2xl font-bold">Cadastros dos guias e presentes</h1>
         <a href="/api/admin/guias" className="btn-primary text-sm">
           Exportar CSV
         </a>
       </div>
       <p className="mt-1 text-sm text-muted">
-        Lista separada: quem se cadastra num guia não ganha conta no Club.
+        Lista separada: quem se cadastra só ganha conta no Club depois de confirmar o e-mail.
       </p>
 
-      {Object.values(GUIAS).map((g) => {
+      {[{ slug: CADASTRO_PRESENTES, titulo: "Presentes" }, ...Object.values(GUIAS)].map((g) => {
         const total = porGuia.find((x) => x.guia === g.slug)?._count._all ?? 0;
         const perfis = porPerfil.filter((x) => x.guia === g.slug);
         const origens = porOrigem.filter((x) => x.guia === g.slug);

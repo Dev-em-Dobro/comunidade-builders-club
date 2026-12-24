@@ -1,9 +1,9 @@
 // F162 — serve o guia (HTML e PDF) só para quem se cadastrou ou membro logado do Club (4g).
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookieDoGuia, isArquivoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
+import { isArquivoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
 import { lerArquivoGuia } from "@/lib/guias/arquivos";
-import { leadLiberaGuia } from "@/lib/guias/leads";
+import { leadQueLibera } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
 
 export const dynamic = "force-dynamic";
@@ -16,8 +16,8 @@ export async function GET(request: NextRequest, { params }: Params) {
   if (!isArquivoGuia(arquivo)) {
     return NextResponse.json({ erro: "Não encontrado" }, { status: 404 });
   }
-  const leadId = request.cookies.get(cookieDoGuia(guia))?.value;
-  if (!(await leadLiberaGuia(leadId, guia)) && !(await membroLogado())) {
+  const lead = await leadQueLibera((nome) => request.cookies.get(nome)?.value, guia);
+  if (!lead && !(await membroLogado())) {
     return NextResponse.json({ erro: "Cadastro necessário" }, { status: 403 });
   }
   const lido = await lerArquivoGuia(guia, arquivo);

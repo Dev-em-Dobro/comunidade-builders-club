@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { cookies, headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { cookieDoGuia, destinoDoClique } from "@/lib/guias/catalogo";
+import { cadastrosQueLiberam, cookieDoGuia, destinoDoClique } from "@/lib/guias/catalogo";
 import { registrarCliqueGuia } from "@/lib/guias/cliques";
 
 /**
@@ -31,7 +31,11 @@ export async function GET(
           ?.role === "admin"
       : false;
     if (!admin) {
-      const leadId = (await cookies()).get(cookieDoGuia(slug))?.value ?? null;
+      const jar = await cookies();
+      const leadId =
+        cadastrosQueLiberam(slug)
+          .map((tipo) => jar.get(cookieDoGuia(tipo))?.value)
+          .find(Boolean) ?? null;
       await registrarCliqueGuia(slug, destino, { leadId, userId });
     }
   } catch (e) {
