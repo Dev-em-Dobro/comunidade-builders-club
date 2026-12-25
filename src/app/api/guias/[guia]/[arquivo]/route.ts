@@ -1,10 +1,10 @@
 // F162 — serve o guia (HTML e PDF) só para quem se cadastrou ou membro logado do Club (4g).
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookieDoGuia, isArquivoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
+import { isArquivoGuia, perfilDoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
 import { sanitizeUtmValue } from "@/lib/gifts/origem";
 import { lerArquivoGuia } from "@/lib/guias/arquivos";
-import { leadLiberaGuia } from "@/lib/guias/leads";
+import { leadQueLibera } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
 
 export const dynamic = "force-dynamic";
@@ -17,11 +17,17 @@ export async function GET(request: NextRequest, { params }: Params) {
   if (!isArquivoGuia(arquivo)) {
     return NextResponse.json({ erro: "Não encontrado" }, { status: 404 });
   }
-  const leadId = request.cookies.get(cookieDoGuia(guia))?.value;
-  if (!(await leadLiberaGuia(leadId, guia)) && !(await membroLogado())) {
+  const [lead, membro] = await Promise.all([
+    leadQueLibera((nome) => request.cookies.get(nome)?.value, guia),
+    membroLogado(),
+  ]);
+  if (!lead && !membro) {
     return NextResponse.json({ erro: "Cadastro necessário" }, { status: 403 });
   }
-  const lido = await lerArquivoGuia(guia, arquivo);
+  // F162 4k — versão do perfil marcado no cadastro; só o admin escolhe pela URL.
+  const pedido = membro?.admin ? request.nextUrl.searchParams.get("perfil") : null;
+  const perfil = perfilDoGuia(guia, pedido ?? lead?.perfil);
+  const lido = await lerArquivoGuia(guia, arquivo, perfil);
   if (!lido) {
     return NextResponse.json({ erro: "Não encontrado" }, { status: 404 });
   }

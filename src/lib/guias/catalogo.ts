@@ -96,7 +96,7 @@ export const GUIAS: Record<string, Guia> = {
     slug: "segredos-do-claude",
     titulo: "Guia Segredos do Claude",
     promessa:
-      "Preencha seus dados para ter acesso gratuito ao guia de como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por até R$ 5.000 pras empresas.",
+      "Preencha seus dados para ter acesso gratuito ao guia de como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais pras empresas.",
     capa: "/guias/segredos-do-claude-capa.jpg",
     rota: "guia-segredos-do-claude",
     cta: {
@@ -197,6 +197,46 @@ export function labelPerfil(id: string | null, guia?: string): string {
   return lista.find((p) => p.id === id)?.label ?? id;
 }
 
+/** F162 4k — perfis que têm uma versão própria do guia (as opções da pop-up). */
+export type PerfilGuia = (typeof PERFIS_CADASTRO)[number]["id"];
+
+/** Guias com textos por perfil em `content/guias/<guia>/perfis/<perfil>.html`. */
+const GUIAS_COM_PERFIL: ReadonlySet<string> = new Set(["segredos-do-claude"]);
+
+/** Perfil que muda o guia, ou `null` = guia padrão (sem perfil, perfil antigo ou outro guia). */
+export function perfilDoGuia(guiaSlug: string, perfil: string | null | undefined): PerfilGuia | null {
+  if (!GUIAS_COM_PERFIL.has(guiaSlug)) return null;
+  return PERFIS_CADASTRO.find((p) => p.id === perfil)?.id ?? null;
+}
+
+const HOST_CRM = "crmquevende.devemdobro.com";
+
+/** F162 4k — passa o perfil adiante no link da página do CRM (`perfil=<id>`). */
+export function linkComPerfil(href: string, perfil: PerfilGuia | null): string {
+  if (!perfil) return href;
+  const url = new URL(href);
+  if (url.hostname !== HOST_CRM) return href;
+  url.searchParams.set("perfil", perfil);
+  return url.toString();
+}
+
+const BLOCO = /<!--bloco:([a-z-]+)-->([\s\S]*?)<!--\/bloco-->/g;
+
+/**
+ * F162 4k — monta o guia de um perfil: troca os trechos marcados
+ * `<!--bloco:nome-->…<!--/bloco-->` pelos do arquivo do perfil e põe o perfil
+ * nos links do CRM. Trecho que o perfil não traz fica como no guia padrão.
+ */
+export function montarGuiaDoPerfil(html: string, textos: string, perfil: PerfilGuia): string {
+  const blocos = new Map([...textos.matchAll(BLOCO)].map((m) => [m[1]!, m[2]!]));
+  return html
+    .replace(BLOCO, (todo, nome: string) => blocos.get(nome) ?? todo)
+    .replace(/href="(https:\/\/[^"]+)"/g, (todo, bruto: string) => {
+      const link = linkDeProduto(bruto.replace(/&amp;/g, "&"));
+      return link ? `href="${linkComPerfil(link, perfil).replace(/&/g, "&amp;")}"` : todo;
+    });
+}
+
 /** Arquivos que a rota do guia serve, e só eles. */
 export const ARQUIVOS_GUIA = {
   "index.html": "text/html; charset=utf-8",
@@ -213,8 +253,24 @@ export function cookieDoGuia(slug: string): string {
   return `bc_guia_${slug.replace(/[^a-z0-9]/g, "_")}`;
 }
 
+/** F167 — valor de `guia_lead.guia` de quem se cadastrou para abrir um presente. */
+export const CADASTRO_PRESENTES = "presentes";
+
+/**
+ * F167 — cadastros que liberam `alvo` (um guia ou os presentes), do mais
+ * específico para o mais geral. Um cadastro só: o do presente abre os guias, e
+ * o de qualquer guia abre os presentes.
+ */
+export function cadastrosQueLiberam(alvo: string): string[] {
+  return alvo === CADASTRO_PRESENTES
+    ? [CADASTRO_PRESENTES, ...Object.keys(GUIAS)]
+    : [alvo, CADASTRO_PRESENTES];
+}
+
 export const cadastroGuiaSchema = z.object({
-  guia: z.string().refine((s) => s in GUIAS, "Guia inválido"),
+  guia: z
+    .string()
+    .refine((s) => s === CADASTRO_PRESENTES || guiaPorSlug(s) !== null, "Guia inválido"),
   giftSlug: z.string().min(1).max(80),
   utmContent: z.string().max(80).nullable(),
   nome: z
@@ -289,12 +345,13 @@ export function ofertaCrmDoPresente(giftSlug: string | null | undefined): Oferta
 /** F162 4i — link do botão do produto, pela rota que grava o clique. */
 export function hrefCliqueGuia(
   guiaSlug: string,
-  opts: { presente?: string; para?: string; origem?: string | null } = {},
+  opts: { presente?: string; para?: string; perfil?: PerfilGuia | null; origem?: string | null } = {},
 ): string {
   const base = `/r/guia/${encodeURIComponent(guiaSlug)}`;
   const qs = [
     opts.presente ? `presente=${encodeURIComponent(opts.presente)}` : null,
     opts.para ? `para=${encodeURIComponent(opts.para)}` : null,
+    opts.perfil ? `perfil=${opts.perfil}` : null,
     opts.origem ? `origem=${encodeURIComponent(opts.origem)}` : null,
   ].filter(Boolean);
   return qs.length ? `${base}?${qs.join("&")}` : base;
@@ -308,11 +365,16 @@ export function origemDoGuia(utm: { medium?: string | null; content?: string | n
   return sanitizeUtmValue(medium ? `${medium}.${content}` : content);
 }
 
+/** F162 4k — link da barra do guia, com o perfil da pessoa quando houver. */
+export function hrefBarraGuia(guiaSlug: string, perfil: PerfilGuia | null, origem?: string | null): string {
+  return hrefCliqueGuia(guiaSlug, { perfil, origem });
+}
+
 export type DestinoClique = { href: string; giftSlug: string | null; utmContent: string | null };
 
 /** F162 4i — sites de produto para onde os links de dentro do guia podem levar. */
 const HOSTS_PRODUTO: ReadonlySet<string> = new Set([
-  "crmquevende.devemdobro.com",
+  HOST_CRM,
   "edicaorapida.devemdobro.com",
   "pay.hub.la",
 ]);
@@ -350,7 +412,7 @@ export function rastrearLinksDoGuia(html: string, guiaSlug: string, origem?: str
  */
 export function destinoDoClique(
   guiaSlug: string,
-  opts: { presente?: string | null; para?: string | null; origem?: string | null } = {},
+  opts: { presente?: string | null; para?: string | null; perfil?: string | null; origem?: string | null } = {},
 ): DestinoClique | null {
   const guia = guiaPorSlug(guiaSlug);
   if (!guia) return null;
@@ -365,6 +427,8 @@ export function destinoDoClique(
     const link = linkDeProduto(opts.para);
     if (!link) return null;
     href = link;
+  } else {
+    href = linkComPerfil(href, perfilDoGuia(guia.slug, opts.perfil));
   }
   const url = new URL(href);
   const origem = sanitizeUtmValue(opts.origem);

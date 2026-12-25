@@ -31,6 +31,9 @@ type Erros = Extract<CadastroGuiaResultado, { ok: false }>["erros"];
  *
  * F164 — num presente comum ela abre pelo botão do card do guia: aí fecha
  * (`onFechar`) e, depois do cadastro, leva ao guia (`destino`).
+ *
+ * F167 — a mesma pop-up libera um presente comum: `presente` é o título dele, e
+ * `entrarHref` leva quem já tem conta ao login e de volta.
  */
 export function GuiaCadastroPopup({
   guia,
@@ -39,6 +42,8 @@ export function GuiaCadastroPopup({
   utmContent,
   destino,
   onFechar,
+  presente,
+  entrarHref,
 }: {
   guia: string;
   /** Nome do guia como aparece no texto: "Você solicitou o <tituloGuia>". */
@@ -47,6 +52,8 @@ export function GuiaCadastroPopup({
   utmContent: string | null;
   destino?: string;
   onFechar?: () => void;
+  presente?: string;
+  entrarHref?: string;
 }) {
   const router = useRouter();
   const [nome, setNome] = useState("");
@@ -162,9 +169,19 @@ export function GuiaCadastroPopup({
             para liberar o acesso
           </h1>
           <p className="mt-2 text-sm leading-snug text-[#A3AEAC] sm:text-[15px] sm:leading-relaxed">
-            Você solicitou o{" "}
-            <strong className="text-[#ECEFEE]">{tituloGuia}</strong>. Para ter
-            acesso a ele, acesse a comunidade Builders Club.
+            {presente ? (
+              <>
+                Você pediu o presente{" "}
+                <strong className="text-[#ECEFEE]">{presente}</strong>. Preencha
+                seus dados e ele abre na hora.
+              </>
+            ) : (
+              <>
+                Você solicitou o{" "}
+                <strong className="text-[#ECEFEE]">{tituloGuia}</strong>. Para
+                ter acesso a ele, acesse a comunidade Builders Club.
+              </>
+            )}
           </p>
           <p className="mt-3 rounded-xl border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-4 py-3 text-sm leading-snug text-[#C9D1CF]">
             <strong className="text-[#2DD4BF]">Na comunidade</strong> você
@@ -172,9 +189,11 @@ export function GuiaCadastroPopup({
             aplica IA nas nossas próprias empresas pra faturar mais de 5 dígitos
             por mês, sem programação.
           </p>
-          <p className="mt-3 text-sm font-medium text-[#ECEFEE] sm:text-[15px]">
-            Preencha seus dados abaixo.
-          </p>
+          {presente ? null : (
+            <p className="mt-3 text-sm font-medium text-[#ECEFEE] sm:text-[15px]">
+              Preencha seus dados abaixo.
+            </p>
+          )}
 
           <form onSubmit={enviar} noValidate className="mt-4 space-y-3">
             <label className="block text-sm font-medium">
@@ -347,6 +366,17 @@ export function GuiaCadastroPopup({
             >
               {enviando ? "Liberando..." : "Liberar agora"}
             </button>
+            {entrarHref ? (
+              <p className="text-center text-sm text-[#A3AEAC]">
+                Já tem conta?{" "}
+                <a
+                  href={entrarHref}
+                  className="inline-block py-1 font-semibold text-[#2DD4BF] underline"
+                >
+                  Entrar
+                </a>
+              </p>
+            ) : null}
           </form>
         </div>
       </div>

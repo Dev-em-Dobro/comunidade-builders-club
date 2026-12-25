@@ -187,6 +187,24 @@ describe("contatos e progresso", () => {
     assert.equal(p.lessons.find((l) => l.lessonId === "s3")!.overdue, false);
   });
 
+  it("da S3 em diante, aula conta no marco até o fechamento do check-in (terça, 19h)", () => {
+    const lessons = [{ lessonId: "s2", week: 2 }, { lessonId: "s3", week: 3 }];
+    const at = (s2: string, s3: string, now: string) => challengeProgress({
+      enrollment: enrollment(), contacts: [], checkins: [], lessons, now: sp(now),
+      completions: [{ lessonId: "s2", completedAt: sp(s2) }, { lessonId: "s3", completedAt: sp(s3) }],
+    }).weeks;
+    // Terça 22/12 14:29: conta na S3. Terça 15/12: não conta na S2 (regra antiga mantida).
+    const ok = at("2026-12-15T14:00:00", "2026-12-22T14:29:00", "2026-12-23T10:00:00");
+    assert.deepEqual([ok[1]!.completed, ok[2]!.completed], [0, 1]);
+    // 19h em ponto já está fora.
+    assert.equal(at("2026-12-14T10:00:00", "2026-12-22T19:00:00", "2026-12-23T10:00:00")[2]!.completed, 0);
+    // Antes do fechamento a aula não aparece como atrasada.
+    const p = challengeProgress({
+      enrollment: enrollment(), contacts: [], checkins: [], lessons, completions: [], now: sp("2026-12-22T18:00:00"),
+    });
+    assert.deepEqual(p.lessons.map((l) => l.overdue), [true, false]);
+  });
+
   it("S3: Hoje avisa os interessados sem próximo passo, com a lista do marco", () => {
     const replied: Parameters<typeof contact>[0] = [["abordado", "2026-12-03T10:00:00"], ["respondeu", "2026-12-09T10:00:00"]];
     const at = (contacts: ReturnType<typeof contact>[], now: string, over: Partial<ChallengeEnrollment> = {}) => challengeProgress({

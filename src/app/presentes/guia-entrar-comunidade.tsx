@@ -44,6 +44,41 @@ export function GuiaEntrarComunidade({
   );
 }
 
+/**
+ * F167 — quem abriu o presente só com o cadastro: confirmar o e-mail cria a
+ * conta e guarda o presente em "Meus presentes".
+ */
+export function GuardarPresente({
+  nome,
+  email,
+}: {
+  nome: string;
+  email: string;
+}) {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm">
+      <span>Guarde este presente na sua conta pra achar depois.</span>
+      <button
+        type="button"
+        onClick={() => setAberto(true)}
+        className="font-semibold text-accent hover:underline"
+      >
+        Confirmar meu e-mail
+      </button>
+      {aberto ? (
+        <ConfirmarEmailCodigo
+          nome={nome}
+          email={email}
+          destino={null}
+          voltarTexto="Voltar pro presente"
+          onVoltar={() => setAberto(false)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
 const CHAVE_CODIGO = "bc_guia_codigo";
 
 /** Chamado pela pop-up do guia logo depois do cadastro (mesma aba). */
@@ -63,10 +98,12 @@ export function CodigoAposCadastro({
   guia,
   nome,
   email,
+  voltarTexto = "Ler o guia primeiro",
 }: {
   guia: string;
   nome: string;
   email: string;
+  voltarTexto?: string;
 }) {
   const [aberto, setAberto] = useState(false);
   useEffect(() => {
@@ -86,7 +123,7 @@ export function CodigoAposCadastro({
       nome={nome}
       email={email}
       destino={null}
-      voltarTexto="Ler o guia primeiro"
+      voltarTexto={voltarTexto}
       onVoltar={fechar}
       antesDeEntrar={() => {
         try {
