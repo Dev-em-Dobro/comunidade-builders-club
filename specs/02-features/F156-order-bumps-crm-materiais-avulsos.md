@@ -128,6 +128,15 @@ oferta (`PRODUTO_BONUS_POR_OFERTA`, em `avulsos.ts`) e trata o Kit como mais um
 item do evento. Mesmo registro, mesmo e-mail de acesso e mesma retirada no
 reembolso do Kit comprado. As outras ofertas do CRM não mudam.
 
+### 8. Kit de bônus na oferta de R$ 97 do CRM
+
+Pedido do Roberto em 2026-12-25: o Kit sai do order bump do checkout de R$ 97
+(`Ali7VONm2EoVB5aYYsrd`) e vira bônus de toda compra dessa oferta, pela mesma
+regra da seção 7. Vale para compras que chegarem depois do deploy; quem já
+comprou não ganha nada novo. Compra com o Kit ainda no order bump (a virada do
+checkout acontece depois do deploy) libera o Kit uma vez só. A oferta de R$ 147
+não muda.
+
 ## Fora do escopo
 
 - Nada muda para quem já é PRO ou Elite, nem no módulo do CRM.
@@ -147,3 +156,4 @@ reembolso do Kit comprado. As outras ofertas do CRM não mudam.
 - [ ] Menu "Materiais de apoio" aberto para free com compra
 - [ ] Migration aplicada em HML e produção
 - [ ] Compra da oferta `LAYGsK0I3K8y7w4G8x3s` libera o módulo do CRM e `kit-venda-crm`; reembolso retira os dois
+- [ ] Compra da oferta `Ali7VONm2EoVB5aYYsrd` (R$ 97) libera o módulo do CRM e `kit-venda-crm`, com ou sem o Kit no order bump; reembolso retira os dois
