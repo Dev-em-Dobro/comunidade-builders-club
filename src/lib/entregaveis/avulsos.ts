@@ -32,6 +32,8 @@ const PRODUTO_POR_LEGACY_ID: Readonly<Record<string, string>> = {
 
 /** Hubla "CRM com IA · Recuperação · R$ 67 + Kit de bônus" (carrinho abandonado). */
 export const HUBLA_OFFER_ID_CRM_RECUPERACAO = "LAYGsK0I3K8y7w4G8x3s";
+/** Hubla "CRM com IA · Dev que revende · R$ 97": o Kit saiu do order bump e virou bônus. */
+export const HUBLA_OFFER_ID_CRM_97 = "Ali7VONm2EoVB5aYYsrd";
 
 /**
  * Oferta Hubla → produto de material que vai de bônus. O bônus não é um item
@@ -39,6 +41,7 @@ export const HUBLA_OFFER_ID_CRM_RECUPERACAO = "LAYGsK0I3K8y7w4G8x3s";
  */
 const PRODUTO_BONUS_POR_OFERTA: Readonly<Record<string, string>> = {
   [HUBLA_OFFER_ID_CRM_RECUPERACAO]: HUBLA_PRODUCT_ID_KIT_VENDA_CRM,
+  [HUBLA_OFFER_ID_CRM_97]: HUBLA_PRODUCT_ID_KIT_VENDA_CRM,
 };
 
 function temChave(obj: object, chave: string): boolean {

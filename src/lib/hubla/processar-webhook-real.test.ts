@@ -568,8 +568,11 @@ describe("processarWebhookHubla — código REAL com Prisma fake", () => {
       assert.equal(deliveries.get("edicao-fatura")!.erro, null);
     });
 
+    const CRM_LEGACY = "gnAB3pdoYNfkfYiE6geW";
+    const KIT_LEGACY = "IGJMjFL1JsEtwyyrxgKs";
+    const CRM_97 = "Ali7VONm2EoVB5aYYsrd";
+
     it("oferta de recuperação do CRM libera o módulo e o Kit de bônus; reembolso retira os dois", async () => {
-      const CRM_LEGACY = "gnAB3pdoYNfkfYiE6geW";
       const RECUPERACAO = "LAYGsK0I3K8y7w4G8x3s";
       modulosAvulsos.set(CRM_LEGACY, "mod-crm");
       const compra = payloadFatura({ email: "i@teste.com", productId: CRM_LEGACY, offerId: RECUPERACAO });
@@ -586,11 +589,37 @@ describe("processarWebhookHubla — código REAL com Prisma fake", () => {
       assert.equal(materiais.size, 0);
     });
 
-    it("as outras ofertas do CRM não dão o Kit de bônus", async () => {
+    it("CRM de R$ 97 → libera o CRM e o Kit de bônus; reembolso retira os dois", async () => {
+      modulosAvulsos.set(CRM_LEGACY, "mod-crm");
+      const compra = payloadFatura({ email: "k@teste.com", productId: CRM_LEGACY, offerId: CRM_97 });
+
+      await processar(compra, "crm97-1");
+      assert.ok(compras.has("k@teste.com|mod-crm"));
+      assert.equal(materiais.get("k@teste.com|kit-venda-crm"), KIT);
+      assert.equal(materiais.size, 1);
+
+      await processar({ ...compra, type: "invoice.refunded" }, "crm97-2");
+      assert.equal(compras.size, 0);
+      assert.equal(materiais.size, 0);
+    });
+
+    it("CRM de R$ 97 com o Kit ainda no order bump não repete o Kit", async () => {
+      modulosAvulsos.set(CRM_LEGACY, "mod-crm");
+      await processar(
+        payloadComBump("l@teste.com", [
+          { id: CRM_LEGACY, offers: [{ id: CRM_97, isOrderBump: false }] },
+          { id: KIT_LEGACY, offers: [{ id: "Fr5xnKAMSvY9peHHVItg", isOrderBump: true }] },
+        ]),
+        "crm97-3",
+      );
+      assert.equal(materiais.get("l@teste.com|kit-venda-crm"), KIT);
+      assert.equal(materiais.size, 1);
+      assert.equal(deliveries.get("crm97-3")!.erro, null);
+    });
+
+    it("a oferta de R$ 147 do CRM não dá o Kit de bônus", async () => {
       modulosAvulsos.set(CRM, "mod-crm");
-      for (const offerId of ["Ali7VONm2EoVB5aYYsrd", "kGDZ0AGMFfpBeZNHGxDU"]) {
-        await processar(payloadFatura({ email: "j@teste.com", productId: CRM, offerId }), `normal-${offerId}`);
-      }
+      await processar(payloadFatura({ email: "j@teste.com", productId: CRM, offerId: "kGDZ0AGMFfpBeZNHGxDU" }), "normal-147");
       assert.ok(compras.has("j@teste.com|mod-crm"));
       assert.equal(materiais.size, 0);
     });
