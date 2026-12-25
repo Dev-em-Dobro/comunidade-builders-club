@@ -24,6 +24,7 @@ export async function GET(
     presente: sp.get("presente"),
     para: sp.get("para"),
     perfil: sp.get("perfil"),
+    origem: sp.get("origem"),
   });
   if (!destino) return new NextResponse("Não encontrado", { status: 404 });
 

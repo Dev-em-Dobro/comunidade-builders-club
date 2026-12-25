@@ -1,6 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { recordGiftVisit } from "@/lib/gifts";
-import { hrefBarraGuia, perfilDoGuia, type Guia } from "@/lib/guias/catalogo";
+import { hrefBarraGuia, origemDoGuia, perfilDoGuia, type Guia } from "@/lib/guias/catalogo";
 import { leadQueLibera } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
 import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
@@ -56,6 +56,11 @@ export async function GuiaComCadastro({
   const perfil = pedido ?? perfilDoGuia(guia.slug, cadastro?.perfil);
   const qsPedido = pedido ? `?perfil=${pedido}` : "";
   const liberado = Boolean(membro || lead);
+  const origem = origemDoGuia(utm);
+  const qsGuia = new URLSearchParams({
+    ...(pedido ? { perfil: pedido } : {}),
+    ...(origem ? { origem } : {}),
+  }).toString();
 
   return (
     <div className="flex h-dvh flex-col bg-[#050807] text-[#ECEFEE]">
@@ -90,7 +95,7 @@ export async function GuiaComCadastro({
       {liberado ? (
         <div className="relative min-h-0 flex-1">
           <iframe
-            src={`/api/guias/${guia.slug}/index.html${qsPedido}`}
+            src={`/api/guias/${guia.slug}/index.html${qsGuia ? `?${qsGuia}` : ""}`}
             title={guia.titulo}
             className="h-full w-full border-0 bg-[#1a1f1e]"
           />
@@ -106,7 +111,7 @@ export async function GuiaComCadastro({
                 ) : null}
               </div>
               <a
-                href={hrefBarraGuia(guia.slug, perfil)}
+                href={hrefBarraGuia(guia.slug, perfil, origem)}
                 target="_blank"
                 rel="noopener"
                 className="flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-[#2DD4BF] px-4 py-2.5 text-xs shadow-[0_10px_28px_rgba(0,0,0,.55)] sm:shadow-none font-bold uppercase tracking-wide text-[#04211E] transition hover:bg-[#5EEAD4] sm:py-2"
