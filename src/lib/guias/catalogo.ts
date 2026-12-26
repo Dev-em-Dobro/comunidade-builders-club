@@ -100,7 +100,7 @@ export const GUIAS: Record<string, Guia> = {
     // os do nome antigo: o link já circula e o relatório conta por eles (F162 4l).
     titulo: "Guia Como ganhar dinheiro com o Claude em 3 passos",
     promessa:
-      "Escolha o nicho, monte o sistema com o Claude e venda por R$ 5.000 ou mais, sem saber programar.",
+      "A IA programa. Você vende por R$ 5.000 ou mais.",
     capa: "/guias/ganhar-dinheiro-claude-3-passos-capa.jpg",
     nomePdf: "ganhar-dinheiro-com-o-claude-em-3-passos",
     rota: "guia-segredos-do-claude",
@@ -148,7 +148,7 @@ export function guiaDoPresente(giftSlug: string): Guia | null {
 const CARDS_DO_PRESENTE = {
   "segredos-do-claude": {
     titulo: "Como ganhar dinheiro com o Claude em 3 passos",
-    promessa: "Crie um sistema e venda por R$ 5.000 ou mais, sem saber programar.",
+    promessa: "A IA programa. Você vende por R$ 5.000 ou mais.",
   },
   "modo-caverna-2027": {
     titulo: "Modo Caverna com o Claude",

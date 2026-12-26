@@ -131,7 +131,7 @@ test("F164 — cada card aponta para o guia dele, com texto próprio", () => {
   assert.equal(segredos.titulo, "Como ganhar dinheiro com o Claude em 3 passos");
   assert.equal(
     segredos.promessa,
-    "Crie um sistema e venda por R$ 5.000 ou mais, sem saber programar.",
+    "A IA programa. Você vende por R$ 5.000 ou mais.",
   );
   const caverna = guiaBonusDosPresentes("modo-caverna-2027");
   assert.equal(caverna.rota, "guia-modo-caverna-2027");

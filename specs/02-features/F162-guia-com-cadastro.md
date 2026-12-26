@@ -355,7 +355,7 @@ Roberto. A pop-up não muda.
 ### 4l. Segredos do Claude vira "3 passos" (Roberto, 26/12)
 
 O guia passa a se chamar **Como ganhar dinheiro com o Claude em 3 passos**, com a
-frase "Crie um sistema e venda por R$ 5.000 ou mais, sem saber programar". Troca
+frase "A IA programa. Você vende por R$ 5.000 ou mais." (Roberto, 26/12). Troca
 para todo mundo, sem teste A/B: a comparação é antes e depois (até 24/12: 46
 cadastros em 389 aberturas, 11,8%). Vale sobre o que 4b, 4e e 4k dizem de título,
 páginas e partes.
