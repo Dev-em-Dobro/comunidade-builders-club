@@ -362,7 +362,7 @@ páginas e partes.
   (F164), guia padrão, 4 perfis, PDFs e o nome do PDF baixado
   (`ganhar-dinheiro-com-o-claude-em-3-passos.pdf`). A capa pública tem arquivo novo.
   Capa (Roberto, 26/12): os dois fechando um negócio no mesmo clima de hotel, com o
-  boneco do Claude na mesa e o logo em bronze antigo na parede. Sem notebook.
+  boneco do Claude de óculos escuros na mesa e o logo em bronze antigo na parede. Sem notebook.
 - O guia tem 19 páginas, na ordem dos passos:
   1. **Escolha** (págs. 5 a 8): onde cada nicho perde cliente, o CRM e como a Dev em
      Dobro usa na própria empresa.
