@@ -100,7 +100,7 @@ export const GUIAS: Record<string, Guia> = {
     titulo: "Guia Como ganhar dinheiro com o Claude em 3 passos",
     promessa:
       "A IA programa. Você vende por R$ 5.000 ou mais.",
-    capa: "/guias/ganhar-dinheiro-claude-3-passos-capa.jpg",
+    capa: "/guias/ganhar-dinheiro-claude-3-passos-capa-2.jpg",
     nomePdf: "ganhar-dinheiro-com-o-claude-em-3-passos",
     rota: "guia-segredos-do-claude",
     cta: {
