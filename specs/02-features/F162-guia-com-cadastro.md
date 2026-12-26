@@ -389,7 +389,7 @@ páginas e partes.
 - Sem promessa de ganho: a introdução e a página de preço dizem que o resultado
   depende de quantas empresas a pessoa procurar.
 
-### 4m. Nome da pessoa no guia (ideia do Roberto, 26/12; publicação depende do ok dele)
+### 4m. Nome da pessoa no guia (Roberto, 26/12)
 
 - No guia dos 3 passos, o primeiro nome do cadastro aparece em 3 lugares: capa
   ("Preparado para Maria"), abertura ("Maria, leia isto primeiro") e exercício
