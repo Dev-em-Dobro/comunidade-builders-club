@@ -16,6 +16,8 @@ export type Guia = {
   promessa: string;
   /** Capa borrada atrás da pop-up (arquivo em `public/`). */
   capa: string;
+  /** Nome do PDF baixado, sem extensão. Padrão: o slug. */
+  nomePdf?: string;
   /** Endereço próprio da página (sem /presentes), ex.: "guia-edicao-com-ia". */
   rota: string;
   /** Barra fixa embaixo do guia, levando ao produto pago. */
@@ -60,7 +62,7 @@ export const PERFIS = [
   { id: "nenhuma", label: "Nenhuma das opções" },
 ] as const satisfies readonly { id: PerfilId; label: string }[];
 
-/** Perfis do Segredos do Claude. */
+/** Perfis do guia dos 3 passos (antigo Segredos do Claude). */
 export const PERFIS_SEGREDOS = [
   { id: "freela", label: "Quero vender sistemas pra empresas" },
   { id: "empresa", label: "Tenho empresa" },
@@ -93,10 +95,13 @@ export const GUIAS: Record<string, Guia> = {
   },
   "segredos-do-claude": {
     slug: "segredos-do-claude",
-    titulo: "Guia Segredos do Claude",
+    // Desde 26/12 o guia se chama "3 passos". Slug, rota, presente e UTMs seguem
+    // os do nome antigo: o link já circula e o relatório conta por eles (F162 4l).
+    titulo: "Guia Como ganhar dinheiro com o Claude em 3 passos",
     promessa:
-      "Preencha seus dados para ter acesso gratuito ao guia de como usar o Claude pra criar sistemas sem saber programar, e vender um CRM por R$ 5.000 ou mais pras empresas.",
-    capa: "/guias/segredos-do-claude-capa.jpg",
+      "Escolha o nicho, monte o sistema com o Claude e venda por R$ 5.000 ou mais, sem saber programar.",
+    capa: "/guias/ganhar-dinheiro-claude-3-passos-capa.jpg",
+    nomePdf: "ganhar-dinheiro-com-o-claude-em-3-passos",
     rota: "guia-segredos-do-claude",
     cta: {
       produto: "CRM que vende",
@@ -141,9 +146,8 @@ export function guiaDoPresente(giftSlug: string): Guia | null {
  */
 const CARDS_DO_PRESENTE = {
   "segredos-do-claude": {
-    titulo: "Segredos do Claude",
-    promessa:
-      "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+    titulo: "Como ganhar dinheiro com o Claude em 3 passos",
+    promessa: "Crie um sistema e venda por R$ 5.000 ou mais, sem saber programar.",
   },
   "modo-caverna-2027": {
     titulo: "Modo Caverna com o Claude",
