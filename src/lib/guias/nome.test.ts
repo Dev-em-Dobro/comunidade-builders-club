@@ -25,7 +25,7 @@ test("F162 4m — o guia tem os 3 lugares e nenhum nome guardado", () => {
   const html = fs.readFileSync(arquivo, "utf8");
   const lugares = [...html.matchAll(/<!--nome:(\w+)-->/g)].map((m) => m[1]);
   assert.deepEqual(lugares, ["capa", "abertura", "exercicio"]);
-  assert.doesNotMatch(html, /Preparado para/);
+  assert.doesNotMatch(html, /class="para"/);
   const com = porNomeNoGuia(html, "maria souza");
   assert.equal(com.match(/Maria/g)?.length, 3);
   assert.doesNotMatch(com, /<!--nome:/);

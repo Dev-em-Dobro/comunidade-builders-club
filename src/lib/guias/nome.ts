@@ -22,7 +22,7 @@ export function primeiroNome(nome: string | null | undefined): string | null {
 }
 
 const TRECHOS: Record<string, (nome: string) => string> = {
-  capa: (nome) => `<div class="para">Preparado para <b>${nome}</b></div>`,
+  capa: (nome) => `<div class="para">Para ${nome}</div>`,
   abertura: (nome) => `${nome}, leia isto primeiro`,
   exercicio: (nome) => `${nome}, agora é com você`,
 };
