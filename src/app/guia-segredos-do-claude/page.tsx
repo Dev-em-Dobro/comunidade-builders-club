@@ -4,7 +4,8 @@ import { GuiaComCadastro } from "@/app/presentes/guia-com-cadastro";
 import { utmFromSearch } from "@/app/presentes/presente-publico";
 
 /**
- * F162 — endereço próprio do Segredos do Claude, fora de /presentes.
+ * F162 — endereço próprio do guia "Como ganhar dinheiro com o Claude em 3
+ * passos" (antigo Segredos do Claude; o link não mudou), fora de /presentes.
  * Mesma página do presente SEGREDOS01: cadastro antes, sem menu do Club.
  */
 export const dynamic = "force-dynamic";

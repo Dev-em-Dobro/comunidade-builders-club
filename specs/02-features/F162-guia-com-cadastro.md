@@ -32,7 +32,7 @@ Um guia é ligado a um slug de presente. Começa com um:
 | Presente | Guia | Pasta | Título |
 |---|---|---|---|
 | `vidia01` | `edicao-com-ia` | `content/guias/edicao-com-ia/` | Guia da Edição com IA |
-| `segredos01` | `segredos-do-claude` | `content/guias/segredos-do-claude/` | Guia Segredos do Claude |
+| `segredos01` | `segredos-do-claude` | `content/guias/segredos-do-claude/` | Guia Como ganhar dinheiro com o Claude em 3 passos (4l) |
 | `caverna01` | `modo-caverna-2027` | `content/guias/modo-caverna-2027/` | Guia do Modo Caverna com o Claude |
 
 Arquivos do guia: `index.html` (leitura, responsivo) e `guia.pdf` (download).
@@ -352,6 +352,43 @@ Roberto. A pop-up não muda.
 - Admin abre qualquer versão com `/guia-segredos-do-claude?perfil=<id>`. Para os
   demais o parâmetro é ignorado.
 
+### 4l. Segredos do Claude vira "3 passos" (Roberto, 26/12)
+
+O guia passa a se chamar **Como ganhar dinheiro com o Claude em 3 passos**, com a
+frase "A IA programa. Você vende por R$ 5.000 ou mais." (Roberto, 26/12). Troca
+para todo mundo, sem teste A/B: a comparação é antes e depois (até 24/12: 46
+cadastros em 389 aberturas, 11,8%). Vale sobre o que 4b, 4e e 4k dizem de título,
+páginas e partes.
+
+- **Não muda nada interno:** slug `segredos-do-claude`, pasta, cookie, rota
+  `/guia-segredos-do-claude`, presente `segredos01` e UTMs. O link já circula em
+  DM, posts e bio, e o relatório diário conta por esses nomes. O que separa os dois
+  períodos é o horário da publicação em produção.
+- Muda o que a pessoa lê: capa, pop-up, título da página, card dos presentes
+  (F164), guia padrão, 4 perfis, PDFs e o nome do PDF baixado
+  (`ganhar-dinheiro-com-o-claude-em-3-passos.pdf`). A capa pública tem arquivo novo.
+  Capa (Roberto, 26/12): os dois fechando um negócio no mesmo clima de hotel, com o
+  boneco do Claude na mesa e o logo em bronze antigo na parede. Sem notebook.
+- O guia tem 19 páginas, na ordem dos passos:
+  1. **Escolha** (págs. 5 a 8): onde cada nicho perde cliente, o CRM e como a Dev em
+     Dobro usa na própria empresa.
+  2. **Monte** (págs. 9 a 13): o app, o contexto, os modelos e os tokens.
+  3. **Venda** (págs. 14 a 17): contato, conversa de 5 minutos, preço e "Se o dono
+     achar caro".
+
+  Depois, o exercício (18) e o próximo passo (19). Os cards do CRM ficam nas págs.
+  2, 17 e 19, com os mesmos `utm_content`.
+- Regras de venda (Roberto, 26/12, via projeto Funil de marketing): nicho com dono
+  que tem dinheiro, R$ 250 ou mais por cliente, bastante entrada e mercado firme;
+  contato por ligação, áudio ou visita, nunca só texto; vende cliente novo e agenda
+  cheia, não "um CRM"; site, hospedagem, domínio, ferramentas e anúncio pagos pelo
+  cliente, no nome dele.
+- Caso da cafeteria sem nome nem faturamento, e sem usar como prova de que o leitor
+  consegue o mesmo. Não publicar número de vendas do CRM nem a marca do CRM antigo.
+- Os perfis mantêm a frase da capa e trocam os mesmos 8 blocos.
+- Sem promessa de ganho: a introdução e a página de preço dizem que o resultado
+  depende de quantas empresas a pessoa procurar.
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a
@@ -374,7 +411,8 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] `/guia-edicao-com-ia` abre a mesma página, com cadastro e sem menu
 - [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
-- [ ] O Segredos do Claude tem 18 páginas no HTML e no PDF, com a Parte 3 (modelos e tokens) nas págs. 9 a 11 e o índice batendo
+- [ ] O guia dos 3 passos (4l) tem 19 páginas no HTML e nos 5 PDFs, com o índice batendo e sem o nome antigo
+- [ ] `/guia-segredos-do-claude` e `/presentes/segredos01`, com ou sem UTM, abrem o guia novo e contam em `gift_visit` como antes
 - [ ] `/guia-modo-caverna-2027` e `/presentes/caverna01` abrem o Guia do Modo Caverna com os perfis dele
 - [ ] A barra do Modo Caverna leva ao checkout do Pro com `utm_campaign=caverna01`
 - [ ] A barra do Segredos do Claude leva à página crmquevende.devemdobro.com/v-p1 com os UTMs de orgânico
@@ -395,7 +433,7 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] Depois do cadastro, "Pegar os outros presentes" envia o código ao e-mail do cadastro e, com o código certo, cria a conta Free e abre `/spaces/presentes`
 - [ ] A conta nova tem `origin_gift_slug` do guia (ex. `guia-segredos-do-claude` ou `segredos01`)
 - [ ] Membro Free logado abre o guia sem pop-up e baixa o PDF; o botão leva direto aos presentes
-- [ ] A pop-up do Segredos do Claude mostra "Guia Segredos do Claude" e a frase nova
+- [ ] A pop-up do guia mostra "Guia Como ganhar dinheiro com o Claude em 3 passos"
 - [ ] O botão da barra do guia aponta para `/r/guia/<guia>` e abre o mesmo destino de antes, com as UTMs
 - [ ] O card do CRM do `claude222` aponta para `/r/guia/segredos-do-claude?presente=claude222` e abre o CRM com `utm_content=crm-claude222`
 - [ ] Cada clique grava uma linha em `guia_cta_click` com guia, `utm_content` e o lead (cookie) quando houver
