@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { cookieDoGuia, guiaPorSlug, isArquivoGuia, perfilDoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
 import { lerArquivoGuia } from "@/lib/guias/arquivos";
 import { dadosLeadGuia } from "@/lib/guias/leads";
+import { porNomeNoGuia } from "@/lib/guias/nome";
 import { membroLogado } from "@/lib/membership/require-member";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,11 @@ export async function GET(request: NextRequest, { params }: Params) {
   // F162 4i — links de produto do HTML passam pela rota que grava o clique.
   const body =
     arquivo === "index.html"
-      ? Buffer.from(rastrearLinksDoGuia(lido.body.toString("utf8"), guia), "utf8")
+      ? Buffer.from(
+          // F162 4m — nome do cadastro deste navegador; o link sozinho não leva nome.
+          rastrearLinksDoGuia(porNomeNoGuia(lido.body.toString("utf8"), lead?.nome), guia),
+          "utf8",
+        )
       : lido.body;
   return new NextResponse(new Uint8Array(body), { status: 200, headers: headersOut });
 }
