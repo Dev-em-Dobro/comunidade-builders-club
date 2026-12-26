@@ -392,7 +392,7 @@ páginas e partes.
 ### 4m. Nome da pessoa no guia (Roberto, 26/12)
 
 - No guia dos 3 passos, o primeiro nome do cadastro aparece em 3 lugares: capa
-  ("Preparado para Maria"), abertura ("Maria, leia isto primeiro") e exercício
+  ("Para Maria", bem pequeno, embaixo à esquerda), abertura ("Maria, leia isto primeiro") e exercício
   ("Maria, agora é com você").
 - O nome vem do cadastro ligado ao cookie do navegador. Quem recebe o link
   compartilhado faz o próprio cadastro e vê o próprio nome.
