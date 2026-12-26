@@ -310,6 +310,6 @@ test("F162 4l — 3 passos: nome novo, link, presente e UTMs de antes", () => {
   assert.match(guia.cta.href, /utm_medium=guia-segredos-do-claude&utm_campaign=segredos01/);
   assert.ok(fs.existsSync(path.join(process.cwd(), "public", guia.capa)));
   const html = fs.readFileSync(path.join(process.cwd(), "content/guias/segredos-do-claude/index.html"), "utf8");
-  assert.equal(html.match(/<section class="page/g)?.length, 17);
+  assert.equal(html.match(/<section class="page/g)?.length, 19);
   for (const n of [1, 2, 3]) assert.ok(html.includes(`PASSO ${n} DE 3`));
 });

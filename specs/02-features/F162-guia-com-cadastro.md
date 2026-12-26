@@ -369,13 +369,22 @@ páginas e partes.
   (`ganhar-dinheiro-com-o-claude-em-3-passos.pdf`). A capa pública tem arquivo novo.
   Capa (Roberto, 26/12): os dois fechando um negócio no mesmo clima de hotel, com o
   boneco do Claude na mesa e o logo em bronze antigo na parede. Sem notebook.
-- O guia tem 17 páginas, na ordem dos passos:
-  1. **Escolha** (págs. 5 a 7): onde cada nicho perde cliente (página nova) e o CRM.
-  2. **Monte** (págs. 8 a 12): o app, o contexto, os modelos e os tokens.
-  3. **Venda** (págs. 13 a 15): abordagem, preço e "Se o dono achar caro" (novo).
+- O guia tem 19 páginas, na ordem dos passos:
+  1. **Escolha** (págs. 5 a 8): onde cada nicho perde cliente, o CRM e como a Dev em
+     Dobro usa na própria empresa.
+  2. **Monte** (págs. 9 a 13): o app, o contexto, os modelos e os tokens.
+  3. **Venda** (págs. 14 a 17): contato, conversa de 5 minutos, preço e "Se o dono
+     achar caro".
 
-  Depois, o exercício (16) e o próximo passo (17). Os cards do CRM ficam nas págs.
-  2, 15 e 17, com os mesmos `utm_content`.
+  Depois, o exercício (18) e o próximo passo (19). Os cards do CRM ficam nas págs.
+  2, 17 e 19, com os mesmos `utm_content`.
+- Regras de venda (Roberto, 26/12, via projeto Funil de marketing): nicho com dono
+  que tem dinheiro, R$ 250 ou mais por cliente, bastante entrada e mercado firme;
+  contato por ligação, áudio ou visita, nunca só texto; vende cliente novo e agenda
+  cheia, não "um CRM"; site, hospedagem, domínio, ferramentas e anúncio pagos pelo
+  cliente, no nome dele.
+- Caso da cafeteria sem nome nem faturamento, e sem usar como prova de que o leitor
+  consegue o mesmo. Não publicar número de vendas do CRM nem a marca do CRM antigo.
 - Os perfis mantêm a frase da capa e trocam os mesmos 8 blocos.
 - Sem promessa de ganho: a introdução e a página de preço dizem que o resultado
   depende de quantas empresas a pessoa procurar.
@@ -402,7 +411,7 @@ lista dos últimos cadastros e o botão de exportar CSV.
 - [ ] `/guia-edicao-com-ia` abre a mesma página, com cadastro e sem menu
 - [ ] Depois do cadastro, a barra fixa do Edição Rápida aparece embaixo e o botão abre a página de venda
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01` abrem o Segredos do Claude com os perfis dele
-- [ ] O guia dos 3 passos (4l) tem 17 páginas no HTML e nos 5 PDFs, com o índice batendo e sem o nome antigo
+- [ ] O guia dos 3 passos (4l) tem 19 páginas no HTML e nos 5 PDFs, com o índice batendo e sem o nome antigo
 - [ ] `/guia-segredos-do-claude` e `/presentes/segredos01`, com ou sem UTM, abrem o guia novo e contam em `gift_visit` como antes
 - [ ] `/guia-modo-caverna-2027` e `/presentes/caverna01` abrem o Guia do Modo Caverna com os perfis dele
 - [ ] A barra do Modo Caverna leva ao checkout do Pro com `utm_campaign=caverna01`
