@@ -367,6 +367,8 @@ páginas e partes.
 - Muda o que a pessoa lê: capa, pop-up, título da página, card dos presentes
   (F164), guia padrão, 4 perfis, PDFs e o nome do PDF baixado
   (`ganhar-dinheiro-com-o-claude-em-3-passos.pdf`). A capa pública tem arquivo novo.
+  Capa (Roberto, 26/12): os dois fechando um negócio no mesmo clima de hotel, com o
+  boneco do Claude na mesa e o logo em bronze antigo na parede. Sem notebook.
 - O guia tem 17 páginas, na ordem dos passos:
   1. **Escolha** (págs. 5 a 7): onde cada nicho perde cliente (página nova) e o CRM.
   2. **Monte** (págs. 8 a 12): o app, o contexto, os modelos e os tokens.
