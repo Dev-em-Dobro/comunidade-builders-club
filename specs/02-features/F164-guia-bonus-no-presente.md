@@ -49,8 +49,8 @@ guia e parecia que o presente prometido no post não tinha vindo. O do topo
 é exceção à F063 (oferta nunca antes do conteúdo): é um bônus grátis, não
 venda. O card tem a capa do
 guia, o selo "Bônus grátis", o título "Leve também o guia Como ganhar
-dinheiro com o Claude em 3 passos" e a frase "Crie um sistema e venda por
-R$ 5.000 ou mais, sem saber programar." (nome novo desde 26/12, F162 4l). O título e a frase são do card,
+dinheiro com o Claude em 3 passos" e a frase "A IA programa. Você vende
+por R$ 5.000 ou mais." (nome novo desde 26/12, F162 4l). O título e a frase são do card,
 guardados em `CARDS_DO_PRESENTE`: o `titulo` e a
 `promessa` do catálogo de guias são os da pop-up (F162 4f) e não servem aqui.
 
