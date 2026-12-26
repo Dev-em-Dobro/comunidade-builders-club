@@ -389,6 +389,17 @@ páginas e partes.
 - Sem promessa de ganho: a introdução e a página de preço dizem que o resultado
   depende de quantas empresas a pessoa procurar.
 
+### 4m. Nome da pessoa no guia (Roberto, 26/12)
+
+- No guia dos 3 passos, o primeiro nome do cadastro aparece em 3 lugares: capa
+  ("Para Maria", bem pequeno, embaixo à esquerda), abertura ("Maria, leia isto primeiro") e exercício
+  ("Maria, agora é com você").
+- O nome vem do cadastro ligado ao cookie do navegador. Quem recebe o link
+  compartilhado faz o próprio cadastro e vê o próprio nome.
+- Nome vazio, com número ou símbolo, comprido demais ou de teste: guia padrão.
+- O PDF fica sem nome: ele é encaminhado para outras pessoas, e escrever nele
+  pediria uma biblioteca nova (ADR).
+
 ### 5. Lista no admin
 
 `/admin/guias` (só admin): total por guia, por perfil e por `utm_content`, a

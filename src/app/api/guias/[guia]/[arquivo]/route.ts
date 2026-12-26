@@ -5,6 +5,7 @@ import { guiaPorSlug, isArquivoGuia, perfilDoGuia, rastrearLinksDoGuia } from "@
 import { sanitizeUtmValue } from "@/lib/gifts/origem";
 import { lerArquivoGuia } from "@/lib/guias/arquivos";
 import { leadQueLibera } from "@/lib/guias/leads";
+import { porNomeNoGuia } from "@/lib/guias/nome";
 import { membroLogado } from "@/lib/membership/require-member";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +43,15 @@ export async function GET(request: NextRequest, { params }: Params) {
   // F162 4i — links de produto do HTML passam pela rota que grava o clique.
   const body =
     arquivo === "index.html"
-      ? Buffer.from(rastrearLinksDoGuia(lido.body.toString("utf8"), guia, sanitizeUtmValue(request.nextUrl.searchParams.get("origem"))), "utf8")
+      ? Buffer.from(
+          rastrearLinksDoGuia(
+            // F162 4m — nome do cadastro deste navegador; o link sozinho não leva nome.
+            porNomeNoGuia(lido.body.toString("utf8"), lead?.nome),
+            guia,
+            sanitizeUtmValue(request.nextUrl.searchParams.get("origem")),
+          ),
+          "utf8",
+        )
       : lido.body;
   return new NextResponse(new Uint8Array(body), { status: 200, headers: headersOut });
 }
