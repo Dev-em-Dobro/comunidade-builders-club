@@ -1,7 +1,7 @@
 // F162 — serve o guia (HTML e PDF) só para quem se cadastrou ou membro logado do Club (4g).
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookieDoGuia, isArquivoGuia, perfilDoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
+import { cookieDoGuia, guiaPorSlug, isArquivoGuia, perfilDoGuia, rastrearLinksDoGuia } from "@/lib/guias/catalogo";
 import { lerArquivoGuia } from "@/lib/guias/arquivos";
 import { dadosLeadGuia } from "@/lib/guias/leads";
 import { membroLogado } from "@/lib/membership/require-member";
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest, { params }: Params) {
     "X-Content-Type-Options": "nosniff",
   };
   if (arquivo === "guia.pdf") {
-    headersOut["Content-Disposition"] = `attachment; filename="${guia}.pdf"`;
+    headersOut["Content-Disposition"] = `attachment; filename="${guiaPorSlug(guia)?.nomePdf ?? guia}.pdf"`;
   }
   // F162 4i — links de produto do HTML passam pela rota que grava o clique.
   const body =

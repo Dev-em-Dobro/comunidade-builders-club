@@ -127,10 +127,10 @@ test("F164 — o card é um só para todos os presentes", () => {
 test("F164 — cada card aponta para o guia dele, com texto próprio", () => {
   const segredos = guiaBonusDosPresentes("segredos-do-claude");
   assert.equal(segredos.rota, "guia-segredos-do-claude");
-  assert.equal(segredos.titulo, "Segredos do Claude");
+  assert.equal(segredos.titulo, "Como ganhar dinheiro com o Claude em 3 passos");
   assert.equal(
     segredos.promessa,
-    "Como usar o Claude pra criar sites e sistemas sem saber programar, e vender para as empresas.",
+    "Crie um sistema e venda por R$ 5.000 ou mais, sem saber programar.",
   );
   const caverna = guiaBonusDosPresentes("modo-caverna-2027");
   assert.equal(caverna.rota, "guia-modo-caverna-2027");
@@ -302,5 +302,19 @@ test("F162 4k — os 4 perfis trocam todos os blocos e mais nada", () => {
       .replace(/base64,[A-Za-z0-9+/=]+/g, "")
       .replace(/<[^>]+>/g, " ");
     assert.doesNotMatch(texto, /estud[aeo]|aprend|\bcursos?\b|\baulas?\b|\bensin/i, f);
+    // F162 4l: o nome antigo não aparece mais para quem lê.
+    assert.doesNotMatch(texto, /segredos?\b|\bpartes? \d/i, f);
   }
+});
+
+test("F162 4l — 3 passos: nome novo, link, presente e UTMs de antes", () => {
+  const guia = guiaPorSlug("segredos-do-claude")!;
+  assert.match(guia.titulo, /Como ganhar dinheiro com o Claude em 3 passos/);
+  assert.equal(guia.rota, "guia-segredos-do-claude");
+  assert.equal(guiaDoPresente("segredos01")?.slug, guia.slug);
+  assert.match(guia.cta.href, /utm_medium=guia-segredos-do-claude&utm_campaign=segredos01/);
+  assert.ok(fs.existsSync(path.join(process.cwd(), "public", guia.capa)));
+  const html = fs.readFileSync(path.join(process.cwd(), "content/guias/segredos-do-claude/index.html"), "utf8");
+  assert.equal(html.match(/<section class="page/g)?.length, 17);
+  for (const n of [1, 2, 3]) assert.ok(html.includes(`PASSO ${n} DE 3`));
 });

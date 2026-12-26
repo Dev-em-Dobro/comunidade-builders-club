@@ -48,9 +48,9 @@ o Roberto pediu pra descer, porque no celular a primeira tela mostrava só o
 guia e parecia que o presente prometido no post não tinha vindo. O do topo
 é exceção à F063 (oferta nunca antes do conteúdo): é um bônus grátis, não
 venda. O card tem a capa do
-guia, o selo "Bônus grátis", o título "Leve também o guia Segredos do
-Claude" e a frase "Como usar o Claude pra criar sites e sistemas sem saber
-programar, e vender para as empresas.". O título e a frase são do card,
+guia, o selo "Bônus grátis", o título "Leve também o guia Como ganhar
+dinheiro com o Claude em 3 passos" e a frase "Crie um sistema e venda por
+R$ 5.000 ou mais, sem saber programar." (nome novo desde 26/12, F162 4l). O título e a frase são do card,
 guardados em `CARDS_DO_PRESENTE`: o `titulo` e a
 `promessa` do catálogo de guias são os da pop-up (F162 4f) e não servem aqui.
 
@@ -87,7 +87,7 @@ rodapé saíram da página do presente. O formulário segue em `/cadastro`.
 
 ## Critérios
 
-- [ ] `/presentes/treino` mostra o card do Segredos do Claude logo abaixo do título e de novo depois do presente
+- [ ] `/presentes/treino` mostra o card do guia dos 3 passos logo abaixo do título e de novo depois do presente
 - [ ] No celular, a capa do guia aparece inteira, com o título legível
 - [ ] Qualquer presente, anônimo: nada abre sozinho, sem formulário no rodapé e sem o bloco "Isto é uma amostra do que a gente faz"
 - [ ] O botão do card abre a pop-up do guia; fechar volta à leitura; enviar abre o guia com a tela do código e `utm_content=bonus-<presente>`
