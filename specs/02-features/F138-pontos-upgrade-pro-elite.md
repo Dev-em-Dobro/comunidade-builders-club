@@ -34,8 +34,8 @@ no código-fonte da página.
    (cadeado de material só-Elite e modal de upgrade de quem é PRO).
 7. **Copy única** (`COPY_EVOLUA_ELITE`), usada no banner e no modal de upgrade
    de quem é PRO: garantia de 90 dias, lives toda semana, grupo de WhatsApp,
-   Orion PRO por 90 dias, revisão da primeira proposta, resposta em 24h e
-   Modelo de CMS.
+   revisão da primeira proposta, resposta em 24h e Modelo de CMS. (Orion PRO
+   por 90 dias saiu da lista em 2026-12-08: o PRO novo já ganha, F149.)
 8. **Link do grupo Elite**: `/metodo` só lê `whatsappEliteUrl()` quando o
    membro é Elite; para os demais a prop vai `null`. A URL não aparece em HTML,
    payload RSC nem resposta de API para quem não é Elite.

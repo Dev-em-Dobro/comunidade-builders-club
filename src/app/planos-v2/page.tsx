@@ -107,7 +107,7 @@ export default async function PlanosV1Page({ searchParams }: Props) {
           {isElite
             ? "Você já está no Elite. Orion, reunião semanal e o restante do Club já entram no seu plano."
             : highlightElite && isPaid
-              ? "Você já tem o PRO, com Orion no plano Free. O Elite libera reunião semanal, material extra, Orion com limites de Pro e a garantia de 90 dias condicionada à lista."
+              ? "Você já tem o PRO, com acesso ao Orion. O Elite libera reunião semanal, material extra e a garantia de 90 dias condicionada à lista."
               : copy.body}
         </p>
 

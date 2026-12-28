@@ -160,7 +160,7 @@ const ITENS_PRO: OfferHighlight[] = [
   },
   {
     texto:
-      "Orion: a máquina pra prospectar clientes qualificados em minutos, com telefone, prioridade e a abordagem pronta (40 por mês no plano Free)",
+      "Orion: a máquina pra prospectar clientes qualificados em minutos, com telefone, prioridade e a abordagem pronta. 90 dias no plano Pro (300 por mês), depois segue no Free com 40 por mês",
   },
   {
     texto:
