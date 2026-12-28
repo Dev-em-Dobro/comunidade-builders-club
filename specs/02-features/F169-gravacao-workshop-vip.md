@@ -1,0 +1,78 @@
+# F169 — Gravação do Workshop Liberdade com IA para quem tem o ingresso VIP
+
+## Status
+Em implementação — 2026-12-28
+
+Depende de: [F126](F126-aula-avulsa-hubla.md) (compra avulsa por produto Hubla),
+[F127](F127-email-acesso-compra.md) (e-mail de acesso),
+[F163](F163-cursos-extras.md) (módulo que o plano não libera).
+
+## Contexto
+
+Pedido do lançamento, autorizado pelo Roberto em 2026-12-28. O Workshop
+Liberdade com IA tem o sábado, 9 de janeiro de 2027, grátis, e o domingo, 10
+de janeiro, só para quem compra o ingresso VIP (R$ 29), das 9h às 12h. O VIP
+inclui a gravação, que fica dentro do Club.
+
+## Regra
+
+### Compra
+
+| Campo | Valor |
+|-------|-------|
+| Produto Hubla | `00EL3JeVm8oKZV0LI9MW` (legacyId `0oWTR1fxBW9kxcll3NcZ`) |
+| Oferta | `00EL3JeVm8oKZV0LI9MW`, R$ 29 à vista |
+| Módulo | `workshop-liberdade-com-ia`, `extra` true, `checkout_url` da oferta |
+
+- A compra libera **só** este módulo (`module_purchase`). Não mexe em plano nem
+  em allowlist: conta nova nasce restrita (F128), PRO e Elite seguem fechados.
+- A Hubla manda `customer.member_added` com o id do produto e
+  `invoice.payment_succeeded` com o legacyId. Os dois valem e mandam um e-mail só.
+- **Acesso vitalício:** o produto é do tipo evento na Hubla, que pode tirar o
+  participante depois da data. `customer.member_removed` só retira o acesso
+  quando a última fatura foi reembolsada ou contestada (`lastInvoice.status`
+  `refunded` ou `chargeback`). `invoice.refunded` sempre retira.
+
+### E-mail
+
+Texto próprio: a gravação está garantida na conta, fica na área depois do
+domingo, 10 de janeiro, sem prazo para assistir. Não diz que já dá para assistir.
+
+### Quem vê
+
+| Conta | `/aulas` | `/aulas/workshop-liberdade-com-ia` |
+|-------|----------|-------------------------------------|
+| Comprou (qualquer plano) | seção **Seu workshop**, no topo | a gravação |
+| Admin | idem | a gravação |
+| Não comprou (inclusive PRO e Elite) | não aparece | página do ingresso, com o link da Hubla |
+
+Fica fora da seção Cursos extras: quem não comprou não vê nada mudar.
+
+### Até a gravação entrar
+
+O módulo tem uma aula, `gravacao-do-workshop`, sem vídeo e com a descrição
+começando em "Em breve". No lugar do vídeo aparece "A gravação entra aqui
+depois de 10 de janeiro". Quando o vídeo entrar, a descrição deve ser trocada.
+
+### Nomes
+
+Nos textos, sempre "Roberto e Ricardo Dias".
+
+## Banco
+
+Sem migration própria; usa as colunas da F163. Módulo e aula:
+`scripts/sql/f169-workshop-vip.sql` (idempotente; não sobrescreve o que já existe).
+
+## Fora do escopo
+
+- Link da transmissão ao vivo e lembretes do evento.
+- Subir a gravação (depois de 10 de janeiro).
+
+## Critérios
+
+- [ ] Compra do VIP libera só o módulo do workshop, com ou sem conta
+- [ ] Os dois avisos da Hubla geram uma compra e um e-mail
+- [ ] Fim do evento na Hubla não tira o acesso; reembolso tira
+- [ ] Comprador vê "Seu workshop" no topo e o aviso de 10 de janeiro
+- [ ] PRO e Elite sem o VIP não veem o módulo na lista e não abrem a aula
+- [ ] Comprador só do VIP continua sem os módulos do PRO e do Elite

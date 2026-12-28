@@ -16,10 +16,13 @@ import {
 export function CursoBloqueado({
   mod,
   venda,
+  ingresso = false,
 }: {
   mod: AulaModuleCard;
   /** F163 — curso extra: vendido à parte, o botão compra em vez de planos. */
   venda?: { checkoutUrl: string | null };
+  /** F169 — textos do ingresso VIP no lugar dos de curso extra. */
+  ingresso?: boolean;
 }) {
   const aulas = flattenLessons(mod);
   const resumo = mod.description ? snippetFromBody(mod.description, 600) : null;
@@ -36,20 +39,34 @@ export function CursoBloqueado({
           <span className="absolute right-3 top-3 inline-flex items-center justify-center rounded-full bg-background/90 p-2 text-foreground shadow-sm">
             <LockMark className="h-5 w-5" />
             <span className="sr-only">
-              {venda ? "Curso extra, vendido à parte" : "Curso dos planos PRO e Elite"}
+              {ingresso
+                ? "Gravação do ingresso VIP"
+                : venda
+                  ? "Curso extra, vendido à parte"
+                  : "Curso dos planos PRO e Elite"}
             </span>
           </span>
         </div>
 
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-            {venda ? "Curso extra · vendido à parte" : "Incluído no PRO e no Elite"}
+            {ingresso
+              ? "Ingresso VIP"
+              : venda
+                ? "Curso extra · vendido à parte"
+                : "Incluído no PRO e no Elite"}
           </p>
           <h1 className="page-title mt-2">{mod.title}</h1>
           {resumo ? (
             <p className="mt-3 text-sm leading-relaxed text-muted">{resumo}</p>
           ) : null}
-          {venda ? (
+          {ingresso ? (
+            <p className="mt-4 text-sm leading-relaxed text-foreground">
+              A gravação é de quem tem o ingresso VIP. Ela não faz parte do PRO
+              nem do Elite. Comprando uma vez, fica liberada na sua conta, sem
+              prazo para assistir.
+            </p>
+          ) : venda ? (
             <p className="mt-4 text-sm leading-relaxed text-foreground">
               Este é um curso extra: ele não faz parte do PRO nem do Elite.
               Comprando uma vez, ele fica liberado na sua conta, junto com o
@@ -69,7 +86,7 @@ export function CursoBloqueado({
               </Link>
             ) : venda.checkoutUrl ? (
               <a href={venda.checkoutUrl} className="btn-primary">
-                Comprar o curso
+                {ingresso ? "Quero o ingresso VIP" : "Comprar o curso"}
               </a>
             ) : (
               <span className="btn-primary pointer-events-none opacity-60">
@@ -83,7 +100,7 @@ export function CursoBloqueado({
         </div>
       </div>
 
-      {aulas.length > 0 ? (
+      {aulas.length > 0 && !ingresso ? (
         <section className="mt-10" aria-label="Aulas do curso">
           <h2 className="font-[family-name:var(--font-outfit)] text-lg font-semibold">
             {aulas.length === 1 ? "1 aula" : `${aulas.length} aulas`} neste curso

@@ -13,6 +13,7 @@ import {
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { ordenarCatalogo } from "@/lib/aulas/fundamentos";
+import { separarWorkshop } from "@/lib/aulas/workshop";
 import { EmptyState } from "@/components/empty-state";
 import { BuscaAulasBarra } from "@/components/busca-aulas-barra";
 import { UpgradeEliteBanner } from "@/components/upgrade-elite-banner";
@@ -58,7 +59,7 @@ export default async function AulasPage() {
   // compra (mesmo de PRO/Elite). Mapeados como conta restrita: o card abre
   // só se o curso foi comprado. Admin vê todos abertos.
   const isAdmin = member.membership.role === "admin";
-  const extrasTodos = modules
+  const extrasMapeados = modules
     .filter((mod) => mod.extra)
     .map((mod) =>
       mapModule(
@@ -70,6 +71,13 @@ export default async function AulasPage() {
         null,
       ),
     );
+  // F169 — a gravação do workshop só aparece para quem tem o ingresso VIP, no topo.
+  const { workshop, extras: extrasTodos } = separarWorkshop(
+    extrasMapeados,
+    comprados,
+    isAdmin,
+  );
+  const soWorkshop = workshop !== null && comprados.size === 1;
   const extraComprado = (mod: AulaModuleCard): boolean =>
     isAdmin || comprados.has(mod.id);
   // F154 — conta restrita: "Seus cursos" (comprados) em cima e "Outros
@@ -91,6 +99,8 @@ export default async function AulasPage() {
             é a última coisa que ela lê antes de escolher onde clicar. */}
         {isPaid
           ? "Escolha um módulo para ver as aulas."
+          : soWorkshop
+            ? "Seu workshop está logo abaixo. PRO e Elite abrem a formação completa — nicho, prospecção, abordagem e fechamento."
           : restrito
             ? purchased.size > 0
               ? "Seu curso está liberado logo abaixo. PRO e Elite abrem os outros treinamentos — nicho, prospecção, abordagem e fechamento."
@@ -105,6 +115,25 @@ export default async function AulasPage() {
 
       {/* F138 — PRO vê o convite para o Elite; Elite e free não. */}
       {ofereceUpgradeElite(member.membership) ? <UpgradeEliteBanner /> : null}
+
+      {workshop ? (
+        <section aria-labelledby="seu-workshop" className="mt-8">
+          <h2
+            id="seu-workshop"
+            className="font-[family-name:var(--font-outfit)] text-xl font-semibold"
+          >
+            Seu workshop
+          </h2>
+          <div className="-mt-4">
+            <AulasCatalog modules={[workshop]} isPaid={false} />
+          </div>
+          {seus.length === 0 ? (
+            <h2 className="-mb-4 mt-12 font-[family-name:var(--font-outfit)] text-xl font-semibold">
+              {isPaid ? "Sua formação" : "Outros treinamentos"}
+            </h2>
+          ) : null}
+        </section>
+      ) : null}
 
       {catalog.length === 0 ? (
         <div className="mt-8">
