@@ -1,12 +1,15 @@
 // F127 — conteúdo do e-mail de acesso após a compra. Sem dependência de Next
 // nem de envio: só monta assunto e texto, para dar para testar.
 
+import { WORKSHOP_TITULO } from "@/lib/aulas/workshop";
 import { NOME_PRODUTO } from "@/lib/produto";
 
 export type CompraEmail =
   | { tipo: "modulo"; tituloModulo: string }
   /** F156 — material de apoio avulso (order bump do CRM). */
   | { tipo: "material"; titulos: string[] }
+  /** F169 — ingresso VIP: a gravação entra depois do evento. */
+  | { tipo: "workshop" }
   | { tipo: "pro" }
   | { tipo: "elite" };
 
@@ -25,6 +28,13 @@ export function conteudoCompraEmail(compra: CompraEmail): ConteudoCompraEmail {
       subject: `Seu acesso ao ${titulo} — ${NOME_PRODUTO}`,
       titulo: `Seu acesso ao ${titulo}`,
       liberado: `As aulas do ${titulo} já estão liberadas para você no ${NOME_PRODUTO}.`,
+    };
+  }
+  if (compra.tipo === "workshop") {
+    return {
+      subject: `Seu acesso ao ${WORKSHOP_TITULO} — ${NOME_PRODUTO}`,
+      titulo: `Seu acesso ao ${WORKSHOP_TITULO}`,
+      liberado: `Seu ingresso VIP está confirmado e a gravação do ${WORKSHOP_TITULO} está garantida na sua conta do ${NOME_PRODUTO}. Ela fica na sua área depois do domingo, 10 de janeiro, sem prazo para assistir.`,
     };
   }
   if (compra.tipo === "material") {

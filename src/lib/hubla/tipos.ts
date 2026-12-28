@@ -55,6 +55,8 @@ export type HublaWebhookEvent = {
     status?: string;
     type?: string;
     payer?: { email?: string; id?: string };
+    /** Última fatura da assinatura (vem em `customer.member_removed`). */
+    lastInvoice?: { status?: string };
   } & HublaCobrancaCampos;
   invoice?: {
     payer?: { email?: string };
