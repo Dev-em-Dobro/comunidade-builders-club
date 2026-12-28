@@ -51,7 +51,9 @@ interna:
 3. **Preview** de 2 linhas do corpo, 16px, `text-muted`.
 4. **Rodapé de interações com ícones** no lugar de texto corrido:
    coração (reações), balão (comentários), olho (leituras). Número ao
-   lado do ícone. O `⋯` vira ícone de verdade.
+   lado do ícone. O `⋯` vira ícone de verdade. O **balão é clicável**:
+   abre o post já na seção de comentários (`/posts/[id]#comentarios`),
+   também quando o número é 0. O olho é só informação.
 
 A imagem do post continua como está (abaixo do preview). **Não** entra
 a miniatura de capa à direita da referência.
@@ -145,6 +147,7 @@ apontar para `127.0.0.1`/`localhost`. Idempotente.
 
 - [x] Na listagem o título é o elemento mais forte do card
 - [x] Reações, comentários e leituras aparecem como ícone + número
+- [x] Na visão reduzida, clicar no balão abre o post nos comentários
 - [x] Nenhuma miniatura de capa nova na listagem
 - [x] `/posts/[id]` abre com `h1` visível (não mais `sr-only`)
 - [x] Corpo do post entre 70 e 80 caracteres por linha no desktop (74)
