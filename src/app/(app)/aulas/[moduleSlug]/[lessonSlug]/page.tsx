@@ -27,6 +27,7 @@ import {
   pandaEmbedUrl,
 } from "@/lib/aulas";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
+import { WORKSHOP_SLUG } from "@/lib/aulas/workshop";
 import { getPost } from "@/lib/posts";
 import { MarkLessonCompleteButton } from "@/components/mark-lesson-complete-button";
 import {
@@ -235,8 +236,9 @@ export default async function LessonPage({ params }: Props) {
                         Em breve
                       </p>
                       <p className="mt-2 max-w-sm text-sm text-muted">
-                        Esta aula ainda não foi gravada. Volte quando o
-                        conteúdo estiver no ar.
+                        {moduleSlug === WORKSHOP_SLUG
+                          ? "A gravação entra aqui depois de 10 de janeiro. O seu acesso já está garantido."
+                          : "Esta aula ainda não foi gravada. Volte quando o conteúdo estiver no ar."}
                       </p>
                     </>
                   ) : (

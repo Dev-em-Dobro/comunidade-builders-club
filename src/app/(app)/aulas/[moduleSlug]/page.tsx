@@ -12,6 +12,7 @@ import {
 } from "@/lib/aulas";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
+import { WORKSHOP_SLUG } from "@/lib/aulas/workshop";
 import { EmptyState } from "@/components/empty-state";
 import { AulaBreadcrumb } from "@/components/aula-breadcrumb";
 import { CursoBloqueado } from "@/components/curso-bloqueado";
@@ -69,7 +70,13 @@ export default async function AulasModulePage({ params, searchParams }: Props) {
       member.membership.role === "admin" ||
       findModulePath(catalog, moduleSlug).some((m) => comprados.has(m.id));
     if (!comprou) {
-      return <CursoBloqueado mod={mod} venda={{ checkoutUrl: raiz.checkoutUrl ?? null }} />;
+      return (
+        <CursoBloqueado
+          mod={mod}
+          venda={{ checkoutUrl: raiz.checkoutUrl ?? null }}
+          ingresso={raiz.slug === WORKSHOP_SLUG}
+        />
+      );
     }
     if (first) redirect(`/aulas/${first.moduleSlug}/${first.slug}`);
   }

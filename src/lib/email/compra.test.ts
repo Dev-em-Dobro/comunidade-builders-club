@@ -10,6 +10,15 @@ describe("conteudoCompraEmail — F127", () => {
     assert.match(c.liberado, /CRM com IA/);
   });
 
+  it("workshop promete a gravação para depois do evento, sem dizer que já dá para assistir", () => {
+    const c = conteudoCompraEmail({ tipo: "workshop" });
+    assert.equal(c.subject, "Seu acesso ao Workshop Liberdade com IA — Builders Club");
+    assert.equal(categoriaDoEmail({ subject: c.subject }), "compra");
+    assert.match(c.liberado, /gravação/);
+    assert.match(c.liberado, /10 de janeiro/);
+    assert.doesNotMatch(c.liberado, /aulas|já estão/);
+  });
+
   it("PRO e Elite têm assunto próprio", () => {
     assert.equal(conteudoCompraEmail({ tipo: "pro" }).subject, "Seu acesso PRO — Builders Club");
     assert.equal(conteudoCompraEmail({ tipo: "elite" }).subject, "Seu acesso Elite — Builders Club");
