@@ -108,18 +108,9 @@ try {
   await browser.close();
 }
 
-// 4. Mídias que já existem: capa do curso CRM e um estilo animado do próprio kit.
+// 4. Mídias que já existem: capa do curso CRM e o vídeo de exemplo do Edição Rápida.
 sh("convert", [join(raiz, "public/10-crm.png"), "-resize", "1280x720", "-quality", "82", join(saida, "crm.webp")]);
-// webp animado → mp4 (respeita prefers-reduced-motion) + pôster num quadro com o título.
-const kit = join(tmp, "kit-edicao");
-mkdirSync(kit);
-sh("convert", [join(conteudo, "12-KIT-EDICAO-PRONTA/opus/hanazi-caption.webp"), "-coalesce", join(kit, "f%03d.png")]);
-sh("convert", [join(kit, "f030.png"), "-resize", "960x540", "-quality", "85", join(saida, "kit-edicao-pronta.webp")]);
-sh("ffmpeg", [
-  "-y", "-loglevel", "error", "-framerate", "16.67", "-i", join(kit, "f%03d.png"),
-  "-vf", "scale=960:540:flags=lanczos,format=yuv420p", "-r", "30",
-  "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-an", "-movflags", "+faststart",
-  join(saida, "kit-edicao-pronta.mp4"),
-]);
+// Kit Edição Pronta: trechos de um vídeo nosso editado com IA.
+sh("bash", [join(raiz, "scripts/capas-materiais/kit-edicao-pronta.sh")]);
 
 console.log(`Capas em ${saida}`);
