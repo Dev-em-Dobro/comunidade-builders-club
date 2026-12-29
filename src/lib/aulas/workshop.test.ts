@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
-import { separarWorkshop, WORKSHOP_SLUG } from "./workshop";
+import { comCapaDoWorkshop, separarWorkshop, WORKSHOP_CAPA, WORKSHOP_SLUG } from "./workshop";
 
 const extras = [
   { id: "emp", slug: "empresa-autonoma-com-ia" },
@@ -22,5 +23,16 @@ describe("separarWorkshop — F169", () => {
 
   it("admin recebe sem comprar", () => {
     assert.equal(separarWorkshop(extras, new Set(), true).workshop?.id, "work");
+  });
+});
+
+describe("comCapaDoWorkshop — F169", () => {
+  it("sem capa no banco, usa a capa padrão, que existe em public/", () => {
+    assert.equal(comCapaDoWorkshop({ coverImageUrl: null }).coverImageUrl, WORKSHOP_CAPA);
+    assert.ok(existsSync(`public${WORKSHOP_CAPA}`));
+  });
+
+  it("com capa no banco, mantém a do banco", () => {
+    assert.equal(comCapaDoWorkshop({ coverImageUrl: "/outra.png" }).coverImageUrl, "/outra.png");
   });
 });
