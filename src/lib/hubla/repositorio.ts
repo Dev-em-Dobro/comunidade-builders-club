@@ -16,7 +16,12 @@ import { addAllowedEmail, findUserByEmail, removeAllowedEmail } from "@/lib/memb
 import { interpretarEventoHubla } from "./interpretar";
 import { emailDoEvento, offerIdsDoEvento, productIdDoEvento } from "./normalizar";
 import { mapaOfertasHubla, mapaProdutosHubla, type PlanoPagoHubla } from "./produtos";
-import { aplicarAulaAvulsa, interpretarAulaAvulsa, moduloDaAulaAvulsa } from "./aula-avulsa";
+import {
+  aplicarAulaAvulsa,
+  ehIngressoWorkshop,
+  interpretarAulaAvulsa,
+  moduloDaAulaAvulsa,
+} from "./aula-avulsa";
 import { aplicarMaterialAvulso } from "./material-avulso";
 import { comBonusDaOferta, itensDoPayload } from "./itens";
 import {
@@ -621,10 +626,13 @@ async function processarItemHubla(
       // F127 — depois do acesso; nenhuma das duas lança.
       const chave = chaveCompraModulo(modulo.id);
       if (acaoAvulsa.acao === "liberar") {
-        await avisarCompra(acaoAvulsa.emails, chave, {
-          tipo: "modulo",
-          tituloModulo: modulo.title,
-        });
+        await avisarCompra(
+          acaoAvulsa.emails,
+          chave,
+          ehIngressoWorkshop(productId)
+            ? { tipo: "workshop" }
+            : { tipo: "modulo", tituloModulo: modulo.title },
+        );
       } else {
         await esquecerAvisoCompra(acaoAvulsa.emails, [chave]);
       }

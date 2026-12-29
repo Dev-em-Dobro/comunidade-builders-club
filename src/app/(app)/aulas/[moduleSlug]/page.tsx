@@ -12,12 +12,14 @@ import {
 } from "@/lib/aulas";
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
+import { WORKSHOP_SLUG } from "@/lib/aulas/workshop";
 import { EmptyState } from "@/components/empty-state";
 import { AulaBreadcrumb } from "@/components/aula-breadcrumb";
 import { CursoBloqueado } from "@/components/curso-bloqueado";
 import {
   findModuleBySlug,
   findModulePath,
+  findRootContaining,
   flattenLessons,
   mapModule,
 } from "@/components/aulas-catalog";
@@ -59,6 +61,25 @@ export default async function AulasModulePage({ params, searchParams }: Props) {
 
   const aulas = flattenLessons(mod);
   const first = aulas[0];
+
+  // F163 — curso extra: o plano não libera, só a compra (admin vê tudo).
+  // Sem compra, a página do curso vende o extra em vez de levar aos planos.
+  const raiz = findRootContaining(catalog, moduleSlug);
+  if (raiz?.extra) {
+    const comprou =
+      member.membership.role === "admin" ||
+      findModulePath(catalog, moduleSlug).some((m) => comprados.has(m.id));
+    if (!comprou) {
+      return (
+        <CursoBloqueado
+          mod={mod}
+          venda={{ checkoutUrl: raiz.checkoutUrl ?? null }}
+          ingresso={raiz.slug === WORKSHOP_SLUG}
+        />
+      );
+    }
+    if (first) redirect(`/aulas/${first.moduleSlug}/${first.slug}`);
+  }
   // F154 — sem plano pago e sem nenhuma aula liberada aqui: página que explica
   // o curso e leva aos planos. `?bloqueado=1` vem da aula travada e mostra a
   // página direto (sem redirecionar de novo, nunca dá loop).

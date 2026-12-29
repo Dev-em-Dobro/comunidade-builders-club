@@ -373,6 +373,17 @@ function CreateModuleForm({ modules }: { modules: AdminModule[] }) {
         <input type="checkbox" name="freeAccess" /> Livre para o plano gratuito
         (este módulo e os filhos)
       </label>
+      {/* F163 — curso extra: fora do PRO e do Elite, só a compra libera. */}
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="extra" /> Curso extra (vendido à parte,
+        fora do PRO e do Elite)
+      </label>
+      <input
+        name="checkoutUrl"
+        type="url"
+        className="input"
+        placeholder="Link de compra do curso extra (https://pay.hub.la/...)"
+      />
       <button type="submit" className="btn-primary">
         Criar módulo
       </button>

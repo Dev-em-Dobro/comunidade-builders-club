@@ -394,6 +394,65 @@ describe("processarWebhookHubla — código REAL com Prisma fake", () => {
     });
   });
 
+  describe("F169: ingresso VIP do Workshop", () => {
+    const VIP = "00EL3JeVm8oKZV0LI9MW";
+    const VIP_LEGACY = "0oWTR1fxBW9kxcll3NcZ";
+    const compraVip = (email: string, productId: string, type = "customer.member_added") => ({
+      ...payloadFatura({ email, productId, offerId: VIP }),
+      type,
+    });
+    const saida = (email: string, statusFatura: string) => {
+      const p = compraVip(email, VIP, "customer.member_removed");
+      return {
+        ...p,
+        event: {
+          ...p.event,
+          subscription: { status: "inactive", lastInvoice: { status: statusFatura } },
+        },
+      };
+    };
+
+    beforeEach(() => modulosAvulsos.set(VIP, "mod-workshop"));
+
+    it("libera só o módulo do workshop, sem allowlist nem plano", async () => {
+      const { membershipId } = usuarioFree("vip@teste.com");
+      const r = await processar(compraVip("vip@teste.com", VIP), "vip-1");
+      assert.deepEqual(r, { ignorado: false });
+      assert.deepEqual([...compras], ["vip@teste.com|mod-workshop"]);
+      assert.equal(allowed.size, 0);
+      assert.equal(memberships.get(membershipId)!.tier, "free");
+    });
+
+    it("fatura com o legacyId também libera", async () => {
+      await processar(
+        compraVip("vip@teste.com", VIP_LEGACY, "invoice.payment_succeeded"),
+        "vip-2",
+      );
+      assert.deepEqual([...compras], ["vip@teste.com|mod-workshop"]);
+    });
+
+    it("saída da Hubla com a fatura paga (fim do evento) mantém o acesso", async () => {
+      compras.add("vip@teste.com|mod-workshop");
+      const r = await processar(saida("vip@teste.com", "paid"), "vip-3");
+      assert.equal(r.ignorado, true);
+      assert.ok(compras.has("vip@teste.com|mod-workshop"));
+    });
+
+    for (const status of ["refunded", "chargeback"]) {
+      it(`saída com a fatura ${status} retira o acesso`, async () => {
+        compras.add("vip@teste.com|mod-workshop");
+        await processar(saida("vip@teste.com", status), `vip-4-${status}`);
+        assert.equal(compras.size, 0);
+      });
+    }
+
+    it("fatura reembolsada (legacyId) retira o acesso", async () => {
+      compras.add("vip@teste.com|mod-workshop");
+      await processar(compraVip("vip@teste.com", VIP_LEGACY, "invoice.refunded"), "vip-5");
+      assert.equal(compras.size, 0);
+    });
+  });
+
   describe("F156: order bumps do CRM (materiais avulsos e Pro)", () => {
     const CRM = "prod-crm";
     const SITES = "vtG9Fo7VV6o4JfXqwelc";
