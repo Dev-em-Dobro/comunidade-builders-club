@@ -6,12 +6,13 @@
  */
 export const FAIXA_WORKSHOP = {
   selo: "Workshop",
-  /** A primeira parte do nome recebe o destaque em teal. */
+  /** Quebra entre as duas partes no celular. */
   nome: ["Liberdade", "com IA"],
   /** A segunda frase recebe o destaque em teal. */
   frase: ["Todo mundo está usando IA.", "Quase ninguém está lucrando com ela."],
   quando: "Sábado, 9 de janeiro, das 9h às 12h (Brasília)",
-  apoio: "Ao vivo, online e gratuito, com Roberto e Ricardo Dias",
+  apoio: "Ao vivo, online e gratuito",
+  quem: "com Roberto e Ricardo Dias",
   cta: "Quero participar de graça",
   url: "https://lives.devemdobro.com/liberdadecomia?utm_source=comunidade&utm_medium=banner&utm_content=banner-comunidade",
 } as const;

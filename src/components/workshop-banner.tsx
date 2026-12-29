@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Cinzel, Cormorant_Garamond, Ubuntu } from "next/font/google";
 import { FAIXA_WORKSHOP } from "@/lib/workshop/faixa";
 
@@ -18,7 +17,7 @@ const cormorant = Cormorant_Garamond({
 });
 const ubuntu = Ubuntu({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "700"],
   display: "swap",
   preload: false,
 });
@@ -26,8 +25,11 @@ const ubuntu = Ubuntu({
 /**
  * F171 — convite do Workshop Liberdade com IA, em cima da faixa de Bastidores.
  *
- * HTML e `@container` pelos motivos da F102. As cores são literais porque é
- * peça de campanha, igual nos dois temas: noite, teal e o ouro só na moeda.
+ * A arte é só o fundo, sem texto; a copy é HTML por cima, pelos motivos da
+ * F102. Três composições, pela largura da própria faixa (`@container`):
+ * celular até 672px, intermediária até 58rem e a completa daí em diante. As
+ * medidas em `cqw` vêm do modelo da arte. Cores literais: peça de campanha,
+ * igual nos dois temas.
  */
 export function WorkshopBanner() {
   const [nomeA, nomeB] = FAIXA_WORKSHOP.nome;
@@ -38,56 +40,45 @@ export function WorkshopBanner() {
       href={FAIXA_WORKSHOP.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${ubuntu.className} group @container relative block overflow-hidden border-b border-white/10 bg-[#050807] px-4 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2dd4bf] @2xl:px-8`}
+      className={`${ubuntu.className} group @container relative block overflow-hidden border-b border-white/10 bg-[#050807] text-[#ecefee] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2dd4bf]`}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_160%_at_100%_50%,rgba(45,212,191,0.16)_0%,transparent_100%)]"
-      />
-
-      <div className="relative flex flex-col gap-3 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-6">
-        <div className="flex min-w-0 items-center gap-3.5 @2xl:gap-5">
-          <Image
-            src="/banners/workshop-moeda.webp"
-            alt=""
-            width={96}
-            height={96}
-            className="size-16 shrink-0 @2xl:size-20 @4xl:size-24"
-          />
-
-          <div className="flex min-w-0 flex-col gap-1.5 @4xl:flex-row @4xl:items-center @4xl:gap-7">
-            <h2
-              className={`${cinzel.className} shrink-0 text-[21px] leading-[1.1] text-[#ecefee] @4xl:text-[28px]`}
-            >
-              <span className="mb-0.5 block text-[10px] tracking-[0.16em] text-[#2dd4bf] @4xl:text-[12px]">
-                {FAIXA_WORKSHOP.selo}
-              </span>
-              <span className="text-[#2dd4bf]">{nomeA}</span>{" "}
-              <span className="whitespace-nowrap @4xl:block">
-                {nomeB}
-              </span>
-            </h2>
-
-            <div className="min-w-0">
-              {/* A Cormorant some abaixo de 24px: no estreito a frase não entra. */}
-              <p
-                className={`${cormorant.className} hidden text-[24px] leading-[1.05] text-[#ecefee] @4xl:block`}
-              >
-                {fraseA} <em className="inline-block text-[#2dd4bf]">{fraseB}</em>
-              </p>
-              <p className="text-pretty text-[12.5px] leading-snug text-[#ecefee] @4xl:mt-1.5 @4xl:text-[13px]">
-                <strong className="font-bold">{FAIXA_WORKSHOP.quando}.</strong>{" "}
-                {FAIXA_WORKSHOP.apoio}.
-              </p>
-            </div>
-          </div>
+      <div className="flex min-h-[200px] flex-col justify-center bg-[url(/banners/workshop-faixa-mobile.webp)] bg-[length:390px_200px] bg-[position:right_top] bg-no-repeat px-[18px] py-3 @2xl:min-h-[180px] @2xl:items-start @2xl:bg-[url(/banners/workshop-faixa-desktop.webp)] @2xl:bg-[length:auto_100%] @2xl:px-7 @min-[58rem]:h-[160px] @min-[58rem]:min-h-0 @min-[58rem]:flex-row @min-[58rem]:items-center @min-[58rem]:justify-start @min-[58rem]:gap-[clamp(24px,calc(8cqw-54px),76px)] @min-[58rem]:py-0 @min-[58rem]:pl-[clamp(28px,calc(5cqw-23px),60px)]">
+        <div className="@min-[58rem]:shrink-0">
+          <h2 className={cinzel.className}>
+            <span className="block text-[11px] leading-none tracking-[0.34em] text-[#2dd4bf] uppercase @2xl:text-[12px]">
+              {FAIXA_WORKSHOP.selo}
+            </span>
+            <span className="mt-1.5 -ml-px block text-[28px] leading-[1.02] [font-variant:small-caps] @2xl:text-[31px] @2xl:leading-none @2xl:whitespace-nowrap @min-[58rem]:text-[clamp(31px,calc(1.2cqw+19px),38px)]">
+              {nomeA} <br className="@2xl:hidden" />
+              {nomeB}
+            </span>
+          </h2>
+          <p className="mt-2.5 text-[13px] leading-[1.36] text-[#d3dad8] @sm:text-[14px] @2xl:mt-2 @2xl:whitespace-nowrap">
+            <strong className="block font-medium text-[#ecefee]">
+              {FAIXA_WORKSHOP.quando}
+            </strong>
+            <span className="text-[13px] @2xl:text-[14px]">
+              {FAIXA_WORKSHOP.apoio},{" "}
+              <br className="hidden @min-[58rem]:block" />
+              {FAIXA_WORKSHOP.quem}
+            </span>
+          </p>
         </div>
 
-        {/* Não é <button>: o alvo do clique é o <a> que embrulha a faixa. */}
-        <span className="flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#2dd4bf] px-5 py-2.5 text-[13px] font-bold whitespace-nowrap text-[#04211e] transition-transform group-hover:-translate-y-0.5">
-          {FAIXA_WORKSHOP.cta}
-          <span aria-hidden>→</span>
-        </span>
+        <div className="@min-[58rem]:shrink-0 @min-[58rem]:border-l @min-[58rem]:border-[#2dd4bf]/30 @min-[58rem]:pl-[clamp(24px,calc(8cqw-54px),76px)]">
+          <p
+            className={`${cormorant.className} hidden text-[clamp(24px,calc(1cqw+14px),30px)] leading-[1.04] whitespace-nowrap @min-[58rem]:block`}
+          >
+            {fraseA}
+            <br />
+            <em className="text-[#2dd4bf]">{fraseB}</em>
+          </p>
+          {/* Não é <button>: o alvo do clique é o <a> que embrulha a faixa. */}
+          <span className="mt-[11px] flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#2dd4bf] px-6 text-[16px] font-bold whitespace-nowrap text-[#04211e] transition-transform group-hover:-translate-y-0.5 @2xl:inline-flex @min-[58rem]:mt-[13px]">
+            {FAIXA_WORKSHOP.cta}
+            <span aria-hidden>→</span>
+          </span>
+        </div>
       </div>
     </a>
   );

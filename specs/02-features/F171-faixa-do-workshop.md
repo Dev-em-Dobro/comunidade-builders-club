@@ -1,7 +1,7 @@
 # F171 — Faixa do Workshop Liberdade com IA
 
 ## Status
-Implementada — 2026-12-29, aguardando publicação
+Implementada — 2026-12-29, publicação pedida para 2026-12-30 de manhã
 
 ## Problema
 
@@ -21,13 +21,13 @@ um banner para todos os membros, free e PRO, com clique para a inscrição.
    admin). O convite é gratuito e não vende plano.
 4. **Sai sozinha** em 09/01/2027 12:00, horário de Brasília, quando o workshop
    termina.
-5. É HTML, não imagem, pelos motivos da F102. Cores e letras seguem o brand
-   book do evento: fundo noite, teal no destaque e no botão, ouro só na moeda;
-   Cinzel no nome, Cormorant Garamond na frase (nunca abaixo de 24px), Ubuntu
-   no resto.
+5. O fundo é arte do projeto Criador de capas (mãos, moeda e vitral), sem
+   texto; a copy é HTML por cima, pelos motivos da F102. Cores e letras seguem
+   o brand book do evento: fundo noite, teal no destaque e no botão, ouro só na
+   moeda; Cinzel no nome, Cormorant Garamond na frase, Ubuntu no resto.
 6. A frase "Todo mundo está usando IA. Quase ninguém está lucrando com ela."
-   só entra quando a faixa tem 896px úteis ou mais (notebook e desktop). Abaixo
-   disso ficam nome, data, apoio e botão.
+   só entra quando a faixa tem 58rem ou mais (notebook e desktop). Abaixo disso ficam nome, data,
+   apoio e botão.
 7. Cita só o dia 9. Nomes: "Roberto e Ricardo Dias".
 8. Não dispensável, como as outras faixas.
 
