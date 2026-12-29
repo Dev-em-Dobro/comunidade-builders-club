@@ -48,6 +48,12 @@ domingo, 10 de janeiro, sem prazo para assistir. Não diz que já dá para assis
 
 Fica fora da seção Cursos extras: quem não comprou não vê nada mudar.
 
+### Capa
+
+O cartão de **Seu workshop** usa `public/16-workshop-liberdade-com-ia.jpg`
+(16:9, 1600x900, aprovada pelo Roberto em 2026-12-29). Se o módulo tiver
+`coverImageUrl` no banco, vale a do banco.
+
 ### Até a gravação entrar
 
 O módulo tem uma aula, `gravacao-do-workshop`, sem vídeo e com a descrição
@@ -74,5 +80,6 @@ Sem migration própria; usa as colunas da F163. Módulo e aula:
 - [ ] Os dois avisos da Hubla geram uma compra e um e-mail
 - [ ] Fim do evento na Hubla não tira o acesso; reembolso tira
 - [ ] Comprador vê "Seu workshop" no topo e o aviso de 10 de janeiro
+- [ ] O cartão mostra a capa do workshop, não o fundo teal com o título
 - [ ] PRO e Elite sem o VIP não veem o módulo na lista e não abrem a aula
 - [ ] Comprador só do VIP continua sem os módulos do PRO e do Elite

@@ -13,7 +13,7 @@ import {
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { ordenarCatalogo } from "@/lib/aulas/fundamentos";
-import { separarWorkshop } from "@/lib/aulas/workshop";
+import { comCapaDoWorkshop, separarWorkshop } from "@/lib/aulas/workshop";
 import { EmptyState } from "@/components/empty-state";
 import { BuscaAulasBarra } from "@/components/busca-aulas-barra";
 import { UpgradeEliteBanner } from "@/components/upgrade-elite-banner";
@@ -125,7 +125,7 @@ export default async function AulasPage() {
             Seu workshop
           </h2>
           <div className="-mt-4">
-            <AulasCatalog modules={[workshop]} isPaid={false} />
+            <AulasCatalog modules={[comCapaDoWorkshop(workshop)]} isPaid={false} />
           </div>
           {seus.length === 0 ? (
             <h2 className="-mb-4 mt-12 font-[family-name:var(--font-outfit)] text-xl font-semibold">
