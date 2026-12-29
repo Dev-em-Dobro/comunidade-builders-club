@@ -1,7 +1,9 @@
 # F165 — Neve de Natal na comunidade
 
 ## Status
-Em implementação — 2026-12-22
+Retirada — 2026-12-29. A neve parou sozinha em 26/12; depois, a pedido do
+Roberto, o componente, a regra de quando mostrar e os testes foram removidos.
+`?neve=1` deixou de funcionar.
 
 ## Problema
 
