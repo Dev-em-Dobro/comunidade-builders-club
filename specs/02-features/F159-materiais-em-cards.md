@@ -27,7 +27,9 @@ perto do catálogo de aulas, que já usa cards com capa.
 4. Mídia por material:
    - **Arsenal de sites** — vídeo passando pelos 12 templates;
    - **Seu portfólio pronto** — a página do portfólio numa janela de navegador;
-   - **Kit Edição Pronta** — um dos estilos animados do próprio kit, em vídeo;
+   - **Kit Edição Pronta** — trechos de um vídeo nosso editado com IA (o exemplo
+     do Edição Rápida): abertura com título e legenda, corte de pausas
+     e título animado, mudo e em loop;
    - **Kit de venda do CRM** — páginas do PDF do kit;
    - **Modelo de CRM** — a capa do curso CRM com IA;
    - demais (prompts, contrato, scripts, briefing, precificação, CMS,

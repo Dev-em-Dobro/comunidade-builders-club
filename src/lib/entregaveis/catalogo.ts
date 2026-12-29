@@ -165,7 +165,7 @@ export const ENTREGAVEIS: Entregavel[] = [
   {
     // F158 — upsell do Edição Rápida com IA; só quem compra o kit abre.
     slug: "kit-edicao-pronta",
-    capa: capa("kit-edicao-pronta", { video: "/capas-materiais/kit-edicao-pronta.mp4" }),
+    capa: capa("kit-edicao-pronta-v2", { video: "/capas-materiais/kit-edicao-pronta-v2.mp4" }),
     titulo: "Kit Edição Pronta",
     descricao:
       "Estilos de edição, legendas, trilhas e comandos prontos para editar seus vídeos com IA no estilo da Dev em Dobro.",
