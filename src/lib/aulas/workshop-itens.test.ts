@@ -56,6 +56,12 @@ describe("itensDoIngresso — F169", () => {
     }
   });
 
+  it("todo item tem uma capa que existe em public/", () => {
+    for (const i of itensDoIngresso(base)) {
+      assert.ok(existsSync(`public${i.capa}`), i.capa);
+    }
+  });
+
   it("a gravação abre quando o vídeo entra, sem depender da data", () => {
     const [, gravacao] = itensDoIngresso({ ...base, temGravacao: true });
     assert.equal(gravacao.liberado, true);

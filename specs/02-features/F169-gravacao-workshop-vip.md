@@ -70,6 +70,8 @@ No topo da página do workshop, só para quem comprou (e admin), dois cartões:
 | Playbook de 45 dias (PDF) | cadeado, "Abre no domingo, 10 de janeiro, às 12h" | 10/01/2027 12:00 de Brasília, **e** o PDF publicado |
 | Gravação do workshop | cadeado, "prevista para 11 de janeiro" | quando o vídeo entra na aula, sem data automática |
 
+- Cada cartão tem uma imagem: o playbook usa a mesma da página de venda do VIP
+  (`public/17-playbook-45-dias.webp`) e a gravação, a capa do workshop.
 - Passada a data sem o conteúdo pronto, o aviso vira "Entra aqui em breve".
 - O PDF fica em `content/workshop/playbook-45-dias.pdf` (fora de `public/`) e
   sai só por `/api/workshop/playbook`, que confere compra e data no servidor.
