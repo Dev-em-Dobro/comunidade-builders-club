@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
-import { comCapaDoWorkshop, separarWorkshop, WORKSHOP_CAPA, WORKSHOP_SLUG } from "./workshop";
+import { comCapaDoWorkshop, ofertaDoWorkshop, separarWorkshop, WORKSHOP_CAPA, WORKSHOP_SLUG } from "./workshop";
 
 const extras = [
   { id: "emp", slug: "empresa-autonoma-com-ia" },
@@ -34,5 +34,36 @@ describe("comCapaDoWorkshop — F169", () => {
 
   it("com capa no banco, mantém a do banco", () => {
     assert.equal(comCapaDoWorkshop({ coverImageUrl: "/outra.png" }).coverImageUrl, "/outra.png");
+  });
+});
+
+describe("ofertaDoWorkshop — F169", () => {
+  const link = "https://pay.hub.la/vip";
+  const lista = [
+    { id: "emp", slug: "empresa-autonoma-com-ia", checkoutUrl: "https://x" },
+    { id: "work", slug: WORKSHOP_SLUG, checkoutUrl: link },
+  ];
+  const antes = new Date("2027-01-10T11:59:59-03:00");
+
+  it("quem não tem o VIP recebe o cartão com o link de compra", () => {
+    const o = ofertaDoWorkshop(lista, new Set(["emp"]), antes);
+    assert.equal(o?.id, "work");
+    assert.equal(o?.checkoutUrl, link);
+  });
+
+  it("quem já comprou não recebe", () => {
+    assert.equal(ofertaDoWorkshop(lista, new Set(["work"]), antes), null);
+  });
+
+  it("some no domingo ao meio-dia de Brasília, quando a live acaba", () => {
+    assert.equal(
+      ofertaDoWorkshop(lista, new Set(), new Date("2027-01-10T12:00:00-03:00")),
+      null,
+    );
+  });
+
+  it("sem link de compra, não aparece", () => {
+    const semLink = [{ id: "work", slug: WORKSHOP_SLUG, checkoutUrl: null }];
+    assert.equal(ofertaDoWorkshop(semLink, new Set(), antes), null);
   });
 });
