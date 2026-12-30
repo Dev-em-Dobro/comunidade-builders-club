@@ -3,7 +3,7 @@ import { CARD_WORKSHOP_PRESENTE as CARD } from "@/lib/workshop/convite";
 
 /**
  * F172 — convite do workshop dentro do presente, nos dois lugares do card do
- * guia (F164), que volta quando o workshop começa. Cores literais: peça de
+ * guia (F164), que volta em 10/01/2027. Cores literais: peça de
  * campanha, igual nos dois temas.
  */
 export function PresenteConviteWorkshop({ posicao }: { posicao: "topo" | "fim" }) {

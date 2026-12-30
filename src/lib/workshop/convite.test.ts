@@ -5,6 +5,7 @@ import {
   AVISO_WORKSHOP,
   CARD_WORKSHOP_PRESENTE,
   CONVITE_POS_CADASTRO,
+  cardDoPresente,
   fraseDoConvite,
   mostrarConviteWorkshop,
 } from "./convite";
@@ -13,6 +14,13 @@ describe("convites do workshop — F172", () => {
   it("saem às 9h do dia 9 de janeiro, no horário de Brasília", () => {
     assert.equal(mostrarConviteWorkshop(new Date("2027-01-09T08:59:59-03:00")), true);
     assert.equal(mostrarConviteWorkshop(new Date("2027-01-09T09:00:00-03:00")), false);
+  });
+
+  it("card do presente: convite até 12h do dia 9, guia de volta no dia 10", () => {
+    assert.equal(cardDoPresente(new Date("2027-01-09T11:59:59-03:00")), "workshop");
+    assert.equal(cardDoPresente(new Date("2027-01-09T12:00:00-03:00")), null);
+    assert.equal(cardDoPresente(new Date("2027-01-09T23:59:59-03:00")), null);
+    assert.equal(cardDoPresente(new Date("2027-01-10T00:00:00-03:00")), "guia");
   });
 
   it("cada lugar tem a própria marcação, na mesma campanha", () => {

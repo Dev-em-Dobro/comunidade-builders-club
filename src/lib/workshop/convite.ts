@@ -4,12 +4,13 @@
  * Sem dependência de Next.
  */
 import type { PerfilGuia } from "../guias/catalogo";
+import { FAIXA_WORKSHOP_FIM } from "./faixa";
 
 function linkInscricao(conteudo: string): string {
   return `https://lives.devemdobro.com/liberdadecomia?utm_source=comunidade&utm_medium=organico&utm_campaign=workshop-liberdade&utm_content=${conteudo}`;
 }
 
-/** Os convites saem quando o workshop começa: 09/01/2027 9:00 em Brasília. */
+/** A tela e o aviso saem quando o workshop começa: 09/01/2027 9:00 em Brasília. */
 export const CONVITE_WORKSHOP_FIM = new Date("2027-01-09T09:00:00-03:00");
 
 export function mostrarConviteWorkshop(agora: Date = new Date()): boolean {
@@ -55,7 +56,7 @@ export const AVISO_WORKSHOP = {
   url: linkInscricao("aviso"),
 } as const;
 
-/** Card dentro do presente, no lugar do card do guia (F164) até o workshop começar. */
+/** Card dentro do presente, no lugar do card do guia (F164). */
 export const CARD_WORKSHOP_PRESENTE = {
   selo: "Workshop ao vivo e grátis",
   nome: ["Liberdade", "com IA"],
@@ -68,3 +69,15 @@ export const CARD_WORKSHOP_PRESENTE = {
     fim: linkInscricao("presente-fim"),
   },
 } as const;
+
+/** O card do guia volta aos presentes em 10/01/2027, no horário de Brasília. */
+export const GUIA_VOLTA_AOS_PRESENTES = new Date("2027-01-10T00:00:00-03:00");
+
+/**
+ * Card do presente: o convite até o workshop terminar (dá para entrar com ele
+ * ao vivo), nenhum no resto do sábado e o guia a partir do dia 10.
+ */
+export function cardDoPresente(agora: Date = new Date()): "workshop" | "guia" | null {
+  if (agora < FAIXA_WORKSHOP_FIM) return "workshop";
+  return agora < GUIA_VOLTA_AOS_PRESENTES ? null : "guia";
+}

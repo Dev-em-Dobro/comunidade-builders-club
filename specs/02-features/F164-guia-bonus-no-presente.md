@@ -40,7 +40,7 @@ do mapa tinham o card), nem texto próprio por presente.
 O presente **não** vira guia: quem é guia com cadastro está em
 `guiaDoPresente` (ex.: `vidia01`) e tem a página da F162, sem este card.
 
-> **Até 09/01/2027 9:00 (Brasília):** o convite do workshop
+> **Até 10/01/2027 0:00 (Brasília)** este card não aparece: o convite do workshop
 > ([F172](F172-convites-do-workshop.md) §3) ocupa os dois lugares deste card.
 
 ### 2. O card

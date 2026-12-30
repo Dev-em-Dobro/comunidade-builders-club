@@ -37,17 +37,20 @@ Roberto em 2026-12-30.
 
 - Pedido do Roberto em 2026-12-30. Em todo presente comum, o convite fica nos
   dois lugares do card do guia bônus ([F164](F164-guia-bonus-no-presente.md)):
-  abaixo do título e no fim. **Substitui** o card do guia, que volta sozinho
-  quando o convite sai. O card do CRM (F164) não muda.
+  abaixo do título e no fim. **Substitui** o card do guia. O card do CRM
+  (F164) não muda.
+- O convite sai em 09/01/2027 às 12:00 (Brasília), quando o workshop termina, e
+  o card do guia volta sozinho em 10/01/2027 às 0:00 (data do Roberto). Entre
+  os dois não há card.
 - Igual para membro e para quem só fez o cadastro. O botão abre a inscrição em
   nova aba (`utm_content=presente-topo` e `presente-fim`).
 - Páginas de guia (F162) não têm o card.
 
-### 4. Todos
+### 4. Prazos e links
 
 - Links com `utm_source=comunidade`, `utm_medium=organico` e
   `utm_campaign=workshop-liberdade`.
-- Saem sozinhos em 09/01/2027 às 9:00 (Brasília), quando o workshop começa.
+- A tela e o aviso saem sozinhos em 09/01/2027 às 9:00 (Brasília), quando o workshop começa.
 - Não citam "comente LIBERDADE".
 
 ## Critérios
@@ -55,9 +58,9 @@ Roberto em 2026-12-30.
 1. Depois do cadastro, a ordem é: tela do código, convite, presente (ou guia)
 2. O convite não volta ao recarregar depois de seguir ou se inscrever
 3. O aviso aparece para todo membro e o número some ao abrir o sininho
-4. A partir de 09/01/2027 9:00 nenhum deles aparece
+4. A partir de 09/01/2027 9:00 a tela e o aviso não aparecem
 5. Todo presente comum mostra o convite no topo e no fim, sem o card do guia;
-   depois do prazo o card do guia volta nos dois lugares
+   em 10/01/2027 o card do guia volta nos dois lugares
 
 ## Fora de escopo
 

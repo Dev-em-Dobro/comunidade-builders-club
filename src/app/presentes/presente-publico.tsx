@@ -36,7 +36,7 @@ import {
 import { MEUS_PRESENTES_HREF, acabouDeSeCadastrar } from "@/lib/gifts/meus-presentes";
 import { safeCallbackPath } from "@/lib/security/urls";
 import { PresenteConviteWorkshop } from "@/app/presentes/presente-convite-workshop";
-import { mostrarConviteWorkshop } from "@/lib/workshop/convite";
+import { cardDoPresente } from "@/lib/workshop/convite";
 import { PresenteGuiaBonus } from "@/app/presentes/presente-guia-bonus";
 import { PresenteOfertaCrm } from "@/app/presentes/presente-oferta-crm";
 
@@ -163,19 +163,19 @@ export async function PresentePublico({
   const leadDoGuia = user ? null : await leadQueLibera(lerCookie, guiaBonus.slug);
   const varianteGuia = user ? "membro" : leadDoGuia ? "cadastrado" : "anonima";
 
-  /** F172 — até o workshop começar, o convite ocupa os dois lugares do card do guia. */
-  const conviteNoCard = mostrarConviteWorkshop();
+  /** F172 — o convite do workshop ocupa os dois lugares; o guia volta em 10/01/2027. */
+  const cardAtual = cardDoPresente();
   const card = (posicao: "topo" | "fim") =>
-    conviteNoCard ? (
+    cardAtual === "workshop" ? (
       <PresenteConviteWorkshop posicao={posicao} />
-    ) : (
+    ) : cardAtual === "guia" ? (
       <PresenteGuiaBonus
         guia={guiaBonus}
         href={guiaBonusHref}
         variante={varianteGuia}
         posicao={posicao}
       />
-    );
+    ) : null;
 
   const capa = gift.imageUrl ? (
     <div className="mb-6 overflow-hidden rounded-2xl bg-surface/60">
