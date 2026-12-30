@@ -49,6 +49,12 @@ export const BASTIDORES = {
 export type FaixaDoTopo = "imersao" | "bastidores";
 
 /**
+ * Bastidores sai do topo durante a campanha do Workshop (F171) e volta sozinha
+ * neste instante: 10/01/2027 00:00 em Brasília, o dia seguinte ao workshop.
+ */
+export const BASTIDORES_VOLTA_EM = new Date("2027-01-10T00:00:00-03:00");
+
+/**
  * F102 + F088 — o topo do Club carrega **uma** faixa por vez, nunca duas
  * empilhadas. Exceções decididas à parte, em cima desta: a faixa de Natal
  * (F166), até 25/12/2026, e a do Workshop (F171), até 09/01/2027 às 12h.
@@ -61,11 +67,14 @@ export type FaixaDoTopo = "imersao" | "bastidores";
  * justamente o público que ainda tem o que comprar. Quem não vê é só o Elite
  * (e staff, que `isEliteMembership` também devolve como Elite): convidar quem
  * já é seria vender o que a pessoa tem.
+ *
+ * `null` = nenhuma das duas: a pausa de Bastidores até `BASTIDORES_VOLTA_EM`.
  */
 export function faixaDoTopo(opts: {
   isElite: boolean;
   agora?: Date;
-}): FaixaDoTopo {
-  if (!opts.isElite && imersaoAtiva(opts.agora ?? new Date())) return "imersao";
-  return "bastidores";
+}): FaixaDoTopo | null {
+  const agora = opts.agora ?? new Date();
+  if (!opts.isElite && imersaoAtiva(agora)) return "imersao";
+  return agora < BASTIDORES_VOLTA_EM ? null : "bastidores";
 }

@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 import { BASTIDORES, faixaDoTopo } from "./bastidores";
 
 const DURANTE_IMERSAO = new Date("2026-09-22T10:00:00-03:00");
-const DEPOIS_DA_IMERSAO = new Date("2026-09-24T10:00:00-03:00");
 
 describe("faixaDoTopo — uma faixa por vez no topo (F102)", () => {
   it("Free vê a Imersão enquanto ela existe", () => {
@@ -23,30 +22,25 @@ describe("faixaDoTopo — uma faixa por vez no topo (F102)", () => {
     );
   });
 
-  it("Elite vê Bastidores mesmo durante a Imersão", () => {
+  it("Elite não vê a Imersão, e Bastidores está em pausa", () => {
     // Convidar quem já é Elite para o evento que vende Elite seria vender o
     // que a pessoa tem. Staff cai aqui também (isEliteMembership).
-    assert.equal(
-      faixaDoTopo({ isElite: true, agora: DURANTE_IMERSAO }),
-      "bastidores",
-    );
+    assert.equal(faixaDoTopo({ isElite: true, agora: DURANTE_IMERSAO }), null);
   });
 
-  it("depois que a Imersão passa, todo mundo cai em Bastidores", () => {
+  it("Bastidores fica fora do topo até 10/01/2027 e volta sozinha", () => {
     for (const isElite of [true, false]) {
-      assert.equal(
-        faixaDoTopo({ isElite, agora: DEPOIS_DA_IMERSAO }),
-        "bastidores",
-      );
-    }
-  });
-
-  it("nunca devolve as duas — o retorno é uma faixa só", () => {
-    for (const isElite of [true, false]) {
-      for (const agora of [DURANTE_IMERSAO, DEPOIS_DA_IMERSAO]) {
-        assert.ok(
-          ["imersao", "bastidores"].includes(faixaDoTopo({ isElite, agora })),
-        );
+      for (const agora of [
+        new Date("2026-12-30T20:00:00-03:00"),
+        new Date("2027-01-09T23:59:59-03:00"),
+      ]) {
+        assert.equal(faixaDoTopo({ isElite, agora }), null);
+      }
+      for (const agora of [
+        new Date("2027-01-10T00:00:00-03:00"),
+        new Date("2027-02-01T10:00:00-03:00"),
+      ]) {
+        assert.equal(faixaDoTopo({ isElite, agora }), "bastidores");
       }
     }
   });
