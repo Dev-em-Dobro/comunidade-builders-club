@@ -44,9 +44,17 @@ domingo, 10 de janeiro, sem prazo para assistir. Não diz que já dá para assis
 |-------|----------|-------------------------------------|
 | Comprou (qualquer plano) | seção **Seu workshop**, no topo | a gravação |
 | Admin | idem | a gravação |
-| Não comprou (inclusive PRO e Elite) | não aparece | página do ingresso, com o link da Hubla |
+| Não comprou (inclusive PRO e Elite) | cartão do ingresso, com cadeado e botão de compra, até 10/01/2027 12:00 de Brasília | página do ingresso, com o link da Hubla |
 
-Fica fora da seção Cursos extras: quem não comprou não vê nada mudar.
+Fica fora da seção Cursos extras.
+
+### Cartão do ingresso para quem não tem o VIP (2026-12-30)
+
+O Roberto perguntou se dava para comprar o VIP pela área e pediu para ver como
+ficaria. No topo de `/aulas`, no lugar de "Seu workshop": capa com cadeado, o
+que o ingresso traz e o botão que leva direto ao `checkout_url` do módulo.
+Sem `checkout_url`, não aparece. Some sozinho no domingo, 10/01/2027, às 12:00
+de Brasília, quando a live acaba, porque o texto vende o ao vivo.
 
 ### Capa
 
@@ -71,7 +79,9 @@ No topo da página do workshop, só para quem comprou (e admin), dois cartões:
 | Gravação do workshop | cadeado, "prevista para 11 de janeiro" | quando o vídeo entra na aula, sem data automática |
 
 - Cada cartão tem uma imagem: o playbook usa a mesma da página de venda do VIP
-  (`public/17-playbook-45-dias.webp`) e a gravação, a capa do workshop.
+  (`public/17-playbook-45-dias.webp`) e a gravação, a arte
+  com "Gravação do Workshop" escrito (`public/18-gravacao-do-workshop.jpg`, pedido do
+  Roberto em 2026-12-30).
 - Passada a data sem o conteúdo pronto, o aviso vira "Entra aqui em breve".
 - O PDF fica em `content/workshop/playbook-45-dias.pdf` (fora de `public/`) e
   sai só por `/api/workshop/playbook`, que confere compra e data no servidor.
@@ -103,7 +113,8 @@ Texto dos dois dias em quem já tem o módulo: `scripts/sql/f169-gravacao-dois-d
 - [ ] Fim do evento na Hubla não tira o acesso; reembolso tira
 - [ ] Comprador vê "Seu workshop" no topo e o aviso de 10 de janeiro
 - [ ] O cartão mostra a capa do workshop, não o fundo teal com o título
-- [ ] PRO e Elite sem o VIP não veem o módulo na lista e não abrem a aula
+- [ ] PRO e Elite sem o VIP veem só o cartão do ingresso, com cadeado, e não abrem a aula
+- [ ] Quem já tem o VIP não vê o cartão do ingresso; depois de 10/01 às 12h ninguém vê
 - [ ] Comprador só do VIP continua sem os módulos do PRO e do Elite
 - [ ] Comprador vê o playbook e a gravação com cadeado e a data de cada um
 - [ ] A rota do PDF recusa quem não comprou e recusa todo mundo antes da data

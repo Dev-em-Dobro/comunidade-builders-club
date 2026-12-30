@@ -56,6 +56,11 @@ describe("itensDoIngresso — F169", () => {
     }
   });
 
+  it("a gravação usa a capa que diz Gravação do Workshop, não a do módulo", () => {
+    const [, gravacao] = itensDoIngresso(base);
+    assert.equal(gravacao.capa, "/18-gravacao-do-workshop.jpg");
+  });
+
   it("todo item tem uma capa que existe em public/", () => {
     for (const i of itensDoIngresso(base)) {
       assert.ok(existsSync(`public${i.capa}`), i.capa);

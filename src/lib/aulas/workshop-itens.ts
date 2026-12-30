@@ -1,8 +1,6 @@
 // F169 — o que o ingresso VIP dá, visível desde a compra e aberto na data.
 // Sem dependência de Next nem de banco.
 
-import { WORKSHOP_CAPA } from "./workshop";
-
 /** Fim do domingo do VIP: o playbook abre aqui. */
 export const PLAYBOOK_ABRE_EM = new Date("2027-01-10T12:00:00-03:00");
 /** Previsão da gravação; quem libera de fato é o vídeo entrar na aula. */
@@ -15,6 +13,8 @@ export const PLAYBOOK_PRONTO: boolean = false;
 export const PLAYBOOK_HREF = "/api/workshop/playbook";
 /** A mesma imagem da página de venda do VIP. */
 export const PLAYBOOK_CAPA = "/17-playbook-45-dias.webp";
+/** A arte do workshop com "Gravação do Workshop" escrito. */
+export const GRAVACAO_CAPA = "/18-gravacao-do-workshop.jpg";
 
 export type ItemDoIngresso = {
   id: "playbook" | "gravacao";
@@ -61,7 +61,7 @@ export function itensDoIngresso({
       id: "gravacao",
       titulo: "Gravação do workshop",
       descricao: "Os dois dias, sábado e domingo, com acesso vitalício.",
-      capa: WORKSHOP_CAPA,
+      capa: GRAVACAO_CAPA,
       liberado: temGravacao,
       aviso: temGravacao
         ? "Liberada, é só dar o play aqui embaixo"

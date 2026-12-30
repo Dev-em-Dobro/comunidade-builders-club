@@ -13,10 +13,15 @@ import {
 import { carregarGarantiaCrm } from "@/lib/aulas/garantia-crm-membro";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { ordenarCatalogo } from "@/lib/aulas/fundamentos";
-import { comCapaDoWorkshop, separarWorkshop } from "@/lib/aulas/workshop";
+import {
+  comCapaDoWorkshop,
+  ofertaDoWorkshop,
+  separarWorkshop,
+} from "@/lib/aulas/workshop";
 import { EmptyState } from "@/components/empty-state";
 import { BuscaAulasBarra } from "@/components/busca-aulas-barra";
 import { UpgradeEliteBanner } from "@/components/upgrade-elite-banner";
+import { WorkshopOferta } from "@/components/workshop-oferta";
 import {
   AulasCatalog,
   mapModule,
@@ -77,6 +82,8 @@ export default async function AulasPage() {
     comprados,
     isAdmin,
   );
+  // F169 — quem não tem o VIP vê o cartão do ingresso, com o botão de compra.
+  const oferta = workshop ? null : ofertaDoWorkshop(extrasMapeados, comprados);
   const soWorkshop = workshop !== null && comprados.size === 1;
   const extraComprado = (mod: AulaModuleCard): boolean =>
     isAdmin || comprados.has(mod.id);
@@ -115,6 +122,14 @@ export default async function AulasPage() {
 
       {/* F138 — PRO vê o convite para o Elite; Elite e free não. */}
       {ofereceUpgradeElite(member.membership) ? <UpgradeEliteBanner /> : null}
+
+      {oferta ? (
+        <WorkshopOferta
+          titulo={oferta.title}
+          capa={oferta.coverImageUrl}
+          checkoutUrl={oferta.checkoutUrl}
+        />
+      ) : null}
 
       {workshop ? (
         <section aria-labelledby="seu-workshop" className="mt-8">

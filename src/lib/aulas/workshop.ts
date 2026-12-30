@@ -34,3 +34,20 @@ export function separarWorkshop<T extends { id: string; slug: string }>(
     extras: extras.filter((m) => m.slug !== WORKSHOP_SLUG),
   };
 }
+
+/** Fim da live do domingo: depois disso o cartão de venda sai de `/aulas`. */
+const OFERTA_ATE = new Date("2027-01-10T12:00:00-03:00");
+
+/** O workshop como oferta, para quem ainda não tem o ingresso VIP. */
+export function ofertaDoWorkshop<
+  T extends { id: string; slug: string; checkoutUrl?: string | null },
+>(
+  extras: readonly T[],
+  comprados: ReadonlySet<string>,
+  agora: Date = new Date(),
+): (T & { checkoutUrl: string }) | null {
+  if (agora >= OFERTA_ATE) return null;
+  const workshop = extras.find((m) => m.slug === WORKSHOP_SLUG);
+  if (!workshop?.checkoutUrl || comprados.has(workshop.id)) return null;
+  return { ...workshop, checkoutUrl: workshop.checkoutUrl };
+}
