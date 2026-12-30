@@ -35,6 +35,7 @@ describe("itensDoIngresso — F169", () => {
     assert.match(playbook.aviso, /10 de janeiro, às 12h/);
     assert.equal(gravacao.liberado, false);
     assert.match(gravacao.aviso, /11 de janeiro/);
+    assert.match(gravacao.descricao, /sábado e domingo/);
   });
 
   it("na data, com o PDF pronto, o playbook ganha o link", () => {
@@ -52,6 +53,12 @@ describe("itensDoIngresso — F169", () => {
     for (const i of itens) {
       assert.equal(i.liberado, false);
       assert.doesNotMatch(i.aviso, /janeiro/);
+    }
+  });
+
+  it("todo item tem uma capa que existe em public/", () => {
+    for (const i of itensDoIngresso(base)) {
+      assert.ok(existsSync(`public${i.capa}`), i.capa);
     }
   });
 

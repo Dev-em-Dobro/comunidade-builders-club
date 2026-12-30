@@ -12,7 +12,7 @@ Depende de: [F126](F126-aula-avulsa-hubla.md) (compra avulsa por produto Hubla),
 Pedido do lançamento, autorizado pelo Roberto em 2026-12-28. O Workshop
 Liberdade com IA tem o sábado, 9 de janeiro de 2027, grátis, e o domingo, 10
 de janeiro, só para quem compra o ingresso VIP (R$ 29), das 9h às 12h. O VIP
-inclui a gravação, que fica dentro do Club.
+inclui a gravação **dos dois dias** (Roberto, 2026-12-30), que fica dentro do Club.
 
 ## Regra
 
@@ -35,7 +35,7 @@ inclui a gravação, que fica dentro do Club.
 
 ### E-mail
 
-Texto próprio: a gravação está garantida na conta, fica na área depois do
+Texto próprio: a gravação dos dois dias está garantida na conta, fica na área depois do
 domingo, 10 de janeiro, sem prazo para assistir. Não diz que já dá para assistir.
 
 ### Quem vê
@@ -57,8 +57,8 @@ O cartão de **Seu workshop** usa `public/16-workshop-liberdade-com-ia.jpg`
 ### Até a gravação entrar
 
 O módulo tem uma aula, `gravacao-do-workshop`, sem vídeo e com a descrição
-começando em "Em breve". No lugar do vídeo aparece "A gravação entra aqui
-depois de 10 de janeiro". Quando o vídeo entrar, a descrição deve ser trocada.
+começando em "Em breve". No lugar do vídeo aparece "A gravação dos
+dois dias entra aqui depois de 10 de janeiro". Quando o vídeo entrar, a descrição deve ser trocada.
 
 ### O que vem com o ingresso (2026-12-30)
 
@@ -70,6 +70,8 @@ No topo da página do workshop, só para quem comprou (e admin), dois cartões:
 | Playbook de 45 dias (PDF) | cadeado, "Abre no domingo, 10 de janeiro, às 12h" | 10/01/2027 12:00 de Brasília, **e** o PDF publicado |
 | Gravação do workshop | cadeado, "prevista para 11 de janeiro" | quando o vídeo entra na aula, sem data automática |
 
+- Cada cartão tem uma imagem: o playbook usa a mesma da página de venda do VIP
+  (`public/17-playbook-45-dias.webp`) e a gravação, a capa do workshop.
 - Passada a data sem o conteúdo pronto, o aviso vira "Entra aqui em breve".
 - O PDF fica em `content/workshop/playbook-45-dias.pdf` (fora de `public/`) e
   sai só por `/api/workshop/playbook`, que confere compra e data no servidor.
@@ -87,6 +89,7 @@ Nos textos, sempre "Roberto e Ricardo Dias".
 
 Sem migration própria; usa as colunas da F163. Módulo e aula:
 `scripts/sql/f169-workshop-vip.sql` (idempotente; não sobrescreve o que já existe).
+Texto dos dois dias em quem já tem o módulo: `scripts/sql/f169-gravacao-dois-dias.sql`.
 
 ## Fora do escopo
 

@@ -1,4 +1,5 @@
 import type { ItemDoIngresso } from "@/lib/aulas/workshop-itens";
+import { SafeImage as Image } from "@/components/safe-image";
 import { LockMark } from "@/components/aulas-catalog";
 
 /** F169 — o que vem com o ingresso VIP, com cadeado até a data de cada item. */
@@ -15,8 +16,18 @@ export function WorkshopItens({ itens }: { itens: readonly ItemDoIngresso[] }) {
         {itens.map((item) => (
           <li
             key={item.id}
-            className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm"
+            className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
           >
+            <div className="relative aspect-video w-full bg-surface">
+              <Image
+                src={item.capa}
+                alt=""
+                fill
+                className="h-full w-full object-cover object-top"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+            <div className="flex items-start gap-3 p-4">
             <span
               className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                 item.liberado
@@ -50,6 +61,7 @@ export function WorkshopItens({ itens }: { itens: readonly ItemDoIngresso[] }) {
                   Baixar o PDF
                 </a>
               ) : null}
+            </div>
             </div>
           </li>
         ))}

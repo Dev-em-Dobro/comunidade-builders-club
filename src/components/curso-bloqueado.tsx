@@ -62,8 +62,8 @@ export function CursoBloqueado({
           ) : null}
           {ingresso ? (
             <p className="mt-4 text-sm leading-relaxed text-foreground">
-              A gravação é de quem tem o ingresso VIP. Ela não faz parte do PRO
-              nem do Elite. Comprando uma vez, fica liberada na sua conta, sem
+              A gravação dos dois dias é de quem tem o ingresso VIP. Ela não faz
+              parte do PRO nem do Elite. Comprando uma vez, fica liberada na sua conta, sem
               prazo para assistir.
             </p>
           ) : venda ? (

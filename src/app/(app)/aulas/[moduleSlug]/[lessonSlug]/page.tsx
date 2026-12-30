@@ -248,7 +248,7 @@ export default async function LessonPage({ params }: Props) {
                       </p>
                       <p className="mt-2 max-w-sm text-sm text-muted">
                         {moduleSlug === WORKSHOP_SLUG
-                          ? "A gravação entra aqui depois de 10 de janeiro. O seu acesso já está garantido."
+                          ? "A gravação dos dois dias entra aqui depois de 10 de janeiro. O seu acesso já está garantido."
                           : "Esta aula ainda não foi gravada. Volte quando o conteúdo estiver no ar."}
                       </p>
                     </>

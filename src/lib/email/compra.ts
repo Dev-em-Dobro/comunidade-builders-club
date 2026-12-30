@@ -34,7 +34,7 @@ export function conteudoCompraEmail(compra: CompraEmail): ConteudoCompraEmail {
     return {
       subject: `Seu acesso ao ${WORKSHOP_TITULO} — ${NOME_PRODUTO}`,
       titulo: `Seu acesso ao ${WORKSHOP_TITULO}`,
-      liberado: `Seu ingresso VIP está confirmado e a gravação do ${WORKSHOP_TITULO} está garantida na sua conta do ${NOME_PRODUTO}. Ela fica na sua área depois do domingo, 10 de janeiro, sem prazo para assistir.`,
+      liberado: `Seu ingresso VIP está confirmado e a gravação dos dois dias do ${WORKSHOP_TITULO} está garantida na sua conta do ${NOME_PRODUTO}. Ela fica na sua área depois do domingo, 10 de janeiro, sem prazo para assistir.`,
     };
   }
   if (compra.tipo === "material") {
