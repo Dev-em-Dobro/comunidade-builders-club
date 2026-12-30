@@ -13,6 +13,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  /** F169 — o PDF do playbook vai junto da rota que o entrega. */
+  outputFileTracingIncludes: {
+    "/api/workshop/playbook": ["./content/workshop/**/*"],
+  },
   experimental: {
     optimizePackageImports: ["better-auth"],
     /** F050 / ADR-012 — comprovante do fechamento vai pela Server Action (arquivo até 4 MB). */

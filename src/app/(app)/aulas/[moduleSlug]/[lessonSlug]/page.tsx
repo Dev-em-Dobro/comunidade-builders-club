@@ -28,6 +28,7 @@ import {
 } from "@/lib/aulas";
 import { listPublishedModules } from "@/lib/aulas/published-modules";
 import { WORKSHOP_SLUG } from "@/lib/aulas/workshop";
+import { itensDoIngresso } from "@/lib/aulas/workshop-itens";
 import { getPost } from "@/lib/posts";
 import { MarkLessonCompleteButton } from "@/components/mark-lesson-complete-button";
 import {
@@ -40,6 +41,7 @@ import { EmptyState } from "@/components/empty-state";
 import { AulaBreadcrumb } from "@/components/aula-breadcrumb";
 import { AulaCourseSidebar } from "@/components/aula-course-sidebar";
 import { AulaDetailsTabs } from "@/components/aula-details-tabs";
+import { WorkshopItens } from "@/components/workshop-itens";
 import { LessonUpgradeCta } from "@/components/lesson-upgrade-cta";
 import { AulaPlanosBuildersCta } from "@/components/aula-planos-builders-cta";
 import {
@@ -193,6 +195,15 @@ export default async function LessonPage({ params }: Props) {
   return (
     <div className="mx-auto w-full max-w-7xl">
       <AulaBreadcrumb path={breadcrumbPath} />
+
+      {moduleSlug === WORKSHOP_SLUG && canWatch ? (
+        <WorkshopItens
+          itens={itensDoIngresso({
+            agora: new Date(),
+            temGravacao: Boolean(embed),
+          })}
+        />
+      ) : null}
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
         {aulaEmTexto ? null : (

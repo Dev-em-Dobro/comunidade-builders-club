@@ -60,6 +60,25 @@ O módulo tem uma aula, `gravacao-do-workshop`, sem vídeo e com a descrição
 começando em "Em breve". No lugar do vídeo aparece "A gravação entra aqui
 depois de 10 de janeiro". Quando o vídeo entrar, a descrição deve ser trocada.
 
+### O que vem com o ingresso (2026-12-30)
+
+Pedido do Roberto: mostrar desde a compra o que o VIP dá, fechado até a data.
+No topo da página do workshop, só para quem comprou (e admin), dois cartões:
+
+| Item | Antes | Abre |
+|------|-------|------|
+| Playbook de 45 dias (PDF) | cadeado, "Abre no domingo, 10 de janeiro, às 12h" | 10/01/2027 12:00 de Brasília, **e** o PDF publicado |
+| Gravação do workshop | cadeado, "prevista para 11 de janeiro" | quando o vídeo entra na aula, sem data automática |
+
+- Passada a data sem o conteúdo pronto, o aviso vira "Entra aqui em breve".
+- O PDF fica em `content/workshop/playbook-45-dias.pdf` (fora de `public/`) e
+  sai só por `/api/workshop/playbook`, que confere compra e data no servidor.
+- Para publicar o PDF: pôr o arquivo nesse caminho e trocar `PLAYBOOK_PRONTO`
+  para `true` em `src/lib/aulas/workshop-itens.ts`. Pode subir antes do dia 10:
+  continua fechado até a data.
+- O meio-dia do dia 10 é decisão do Roberto (30/12): antes disso a live ainda não
+  acabou. A previsão de 11/01 da gravação é proposta, à espera do ok dele.
+
 ### Nomes
 
 Nos textos, sempre "Roberto e Ricardo Dias".
@@ -83,3 +102,5 @@ Sem migration própria; usa as colunas da F163. Módulo e aula:
 - [ ] O cartão mostra a capa do workshop, não o fundo teal com o título
 - [ ] PRO e Elite sem o VIP não veem o módulo na lista e não abrem a aula
 - [ ] Comprador só do VIP continua sem os módulos do PRO e do Elite
+- [ ] Comprador vê o playbook e a gravação com cadeado e a data de cada um
+- [ ] A rota do PDF recusa quem não comprou e recusa todo mundo antes da data
