@@ -44,6 +44,9 @@ Roberto em 2026-12-30.
   os dois não há card.
 - Igual para membro e para quem só fez o cadastro. O botão abre a inscrição em
   nova aba (`utm_content=presente-topo` e `presente-fim`).
+- Imagem: as mãos com a moeda (capa v2 do Workshop), sem foto de pessoas. Frase:
+  "Veja como construir uma empresa com IA e não depender mais de CLT." (Roberto,
+  2026-12-30).
 - Páginas de guia (F162) não têm o card.
 
 ### 4. Prazos e links
