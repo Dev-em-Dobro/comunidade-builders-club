@@ -50,9 +50,9 @@ export type FaixaDoTopo = "imersao" | "bastidores";
 
 /**
  * Bastidores sai do topo durante a campanha do Workshop (F171) e volta sozinha
- * neste instante: 10/01/2027 00:00 em Brasília, o dia seguinte ao workshop.
+ * neste instante: 11/01/2027 00:00 em Brasília, o dia seguinte ao fim do workshop (9 e 10/01).
  */
-export const BASTIDORES_VOLTA_EM = new Date("2027-01-10T00:00:00-03:00");
+export const BASTIDORES_VOLTA_EM = new Date("2027-01-11T00:00:00-03:00");
 
 /**
  * F102 + F088 — o topo do Club carrega **uma** faixa por vez, nunca duas

@@ -8,9 +8,9 @@ Implementada — 2026-09-24. Branch `feature/F102-live-bastidores-publica`
 **A faixa é HTML, não imagem** (decisão 6). As duas artes provisórias em WebP
 foram removidas do repositório junto com o `alt` que duplicava a copy.
 
-**Em pausa até 10/01/2027** (pedido do Roberto, 30/12/2026): a faixa sai do topo
+**Em pausa até 11/01/2027** (pedido do Roberto, 30/12/2026): a faixa sai do topo
 para todo mundo durante a campanha do Workshop (F171) e volta sozinha em
-10/01/2027 às 00h de Brasília (`BASTIDORES_VOLTA_EM`). O link `/r/bastidores`
+11/01/2027 às 00h de Brasília (`BASTIDORES_VOLTA_EM`). O link `/r/bastidores`
 continua funcionando. Os critérios 1 e 7 valem fora dessa pausa.
 
 Renumerada de F099 para F102 em 2026-09-24: `F099` já tinha sido usado por
