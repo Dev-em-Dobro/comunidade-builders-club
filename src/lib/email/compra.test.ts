@@ -14,7 +14,7 @@ describe("conteudoCompraEmail — F127", () => {
     const c = conteudoCompraEmail({ tipo: "workshop" });
     assert.equal(c.subject, "Seu acesso ao Workshop Liberdade com IA — Builders Club");
     assert.equal(categoriaDoEmail({ subject: c.subject }), "compra");
-    assert.match(c.liberado, /gravação/);
+    assert.match(c.liberado, /gravação dos dois dias/);
     assert.match(c.liberado, /10 de janeiro/);
     assert.doesNotMatch(c.liberado, /aulas|já estão/);
   });

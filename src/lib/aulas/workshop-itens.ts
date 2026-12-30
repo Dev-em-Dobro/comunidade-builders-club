@@ -54,7 +54,7 @@ export function itensDoIngresso({
     {
       id: "gravacao",
       titulo: "Gravação do workshop",
-      descricao: "Pra rever quando quiser, com acesso vitalício.",
+      descricao: "Os dois dias, sábado e domingo, com acesso vitalício.",
       liberado: temGravacao,
       aviso: temGravacao
         ? "Liberada, é só dar o play aqui embaixo"
