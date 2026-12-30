@@ -27,6 +27,7 @@ describe("mostrarFaixaWorkshop — F171", () => {
     assert.deepEqual(Object.fromEntries(url.searchParams), {
       utm_source: "comunidade",
       utm_medium: "banner",
+      utm_campaign: "workshop-liberdade",
       utm_content: "banner-comunidade",
     });
   });

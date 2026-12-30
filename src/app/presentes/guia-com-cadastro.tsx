@@ -6,6 +6,7 @@ import { membroLogado } from "@/lib/membership/require-member";
 import { PRESENTES_SPACE_SLUG } from "@/lib/spaces/constants";
 import type { GiftUtm } from "@/app/presentes/presente-publico";
 import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
+import { ConviteWorkshop } from "@/app/presentes/convite-workshop";
 import { CodigoAposCadastro, GuiaEntrarComunidade } from "@/app/presentes/guia-entrar-comunidade";
 
 /**
@@ -90,6 +91,13 @@ export async function GuiaComCadastro({
 
       {lead?.email ? (
         <CodigoAposCadastro guia={guia.slug} nome={lead.nome} email={lead.email} />
+      ) : null}
+      {liberado ? (
+        <ConviteWorkshop
+          material="guia"
+          perfil={cadastro?.perfil}
+          codigoDe={lead?.email ? guia.slug : null}
+        />
       ) : null}
 
       {liberado ? (

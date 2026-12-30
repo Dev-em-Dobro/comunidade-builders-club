@@ -1,0 +1,56 @@
+/**
+ * F172 — convites do Workshop Liberdade com IA fora da faixa (F171): a tela
+ * depois do cadastro e o aviso do sininho. Copy e links vivem aqui.
+ * Sem dependência de Next.
+ */
+import type { PerfilGuia } from "../guias/catalogo";
+
+function linkInscricao(conteudo: string): string {
+  return `https://lives.devemdobro.com/liberdadecomia?utm_source=comunidade&utm_medium=organico&utm_campaign=workshop-liberdade&utm_content=${conteudo}`;
+}
+
+/** Os dois convites saem quando o workshop começa: 09/01/2027 9:00 em Brasília. */
+export const CONVITE_WORKSHOP_FIM = new Date("2027-01-09T09:00:00-03:00");
+
+export function mostrarConviteWorkshop(agora: Date = new Date()): boolean {
+  return agora < CONVITE_WORKSHOP_FIM;
+}
+
+export type MaterialPedido = "presente" | "guia";
+
+export const CONVITE_POS_CADASTRO = {
+  titulo: (material: MaterialPedido) =>
+    `Seu ${material} tá liberado. Quer guardar sua vaga no workshop também?`,
+  quando: "Sábado, 9/1, das 9h às 12h. Ao vivo, online e de graça.",
+  cta: "Guardar minha vaga grátis",
+  seguir: (material: MaterialPedido) => `Abrir meu ${material}`,
+  url: linkInscricao("pos-cadastro"),
+} as const;
+
+const FRASE_PADRAO =
+  "A gente mostra como começar uma empresa de uma pessoa só com IA, sem largar o emprego.";
+
+const FRASE_POR_PERFIL: Record<PerfilGuia, string> = {
+  migrar:
+    "A gente mostra como começar com um cliente seu, sem largar o emprego de hoje.",
+  primeira_profissao:
+    "A gente mostra como começar atendendo uma empresa da sua cidade, sem experiência e sem saber programar.",
+  dev: "Você já programa. A gente mostra como achar empresa que paga e usar a IA pra entregar.",
+  empresa:
+    "A gente mostra na prática como levar a IA pra dentro de uma empresa. Dá pra começar pela sua.",
+};
+
+/** Segunda frase da tela, pelo perfil marcado no cadastro. */
+export function fraseDoConvite(perfil: string | null | undefined): string {
+  return perfil && Object.prototype.hasOwnProperty.call(FRASE_POR_PERFIL, perfil)
+    ? FRASE_POR_PERFIL[perfil as PerfilGuia]
+    : FRASE_PADRAO;
+}
+
+/** Aviso do sininho: igual para todo membro, sem linha em `notification`. */
+export const AVISO_WORKSHOP = {
+  titulo: "Workshop grátis no sábado, 9/1",
+  texto:
+    "Das 9h às 12h, ao vivo: como começar uma empresa de uma pessoa só com IA. É de graça pra todo membro. Guarde a sua vaga.",
+  url: linkInscricao("aviso"),
+} as const;

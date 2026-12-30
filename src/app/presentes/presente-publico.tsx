@@ -27,6 +27,7 @@ import {
   leadQueLibera,
   registrarPedidoDePresente,
 } from "@/lib/guias/leads";
+import { ConviteWorkshop } from "@/app/presentes/convite-workshop";
 import { GuiaCadastroPopup } from "@/app/presentes/guia-cadastro-popup";
 import {
   CodigoAposCadastro,
@@ -316,6 +317,11 @@ export async function PresentePublico({
           voltarTexto="Ler o presente primeiro"
         />
       ) : null}
+      <ConviteWorkshop
+        material="presente"
+        perfil={cadastro?.perfil}
+        codigoDe={lead?.email ? CADASTRO_PRESENTES : null}
+      />
     </div>
   );
 }

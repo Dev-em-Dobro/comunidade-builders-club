@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import { completarCadastroPresenteAction } from "@/actions/gifts";
+import {
+  CHAVE_CODIGO,
+  CHAVE_CONVITE,
+  EVENTO_CODIGO_FECHADO,
+} from "@/app/presentes/marcas-pos-cadastro";
 
 const DESTINO = "/spaces/presentes";
 
@@ -79,12 +84,11 @@ export function GuardarPresente({
   );
 }
 
-const CHAVE_CODIGO = "bc_guia_codigo";
-
 /** Chamado pela pop-up do guia logo depois do cadastro (mesma aba). */
 export function marcarCodigoAposCadastro(guia: string) {
   try {
     sessionStorage.setItem(CHAVE_CODIGO, guia);
+    sessionStorage.setItem(CHAVE_CONVITE, "1");
   } catch {}
 }
 
@@ -117,6 +121,7 @@ export function CodigoAposCadastro({
       sessionStorage.removeItem(CHAVE_CODIGO);
     } catch {}
     setAberto(false);
+    window.dispatchEvent(new Event(EVENTO_CODIGO_FECHADO));
   };
   return (
     <ConfirmarEmailCodigo

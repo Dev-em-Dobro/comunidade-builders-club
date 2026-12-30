@@ -5,6 +5,7 @@ import {
   NOTIFICATION_LABELS,
 } from "@/lib/notifications";
 import { markAllReadAction } from "@/actions/notifications";
+import { AvisoWorkshopNaLista } from "@/components/aviso-workshop";
 import { EmptyState } from "@/components/empty-state";
 import { NotificationLink } from "@/components/notification-link";
 
@@ -32,6 +33,8 @@ export default async function NotificacoesPage() {
         </Link>
         .
       </p>
+
+      <AvisoWorkshopNaLista />
 
       {items.length === 0 ? (
         <div className="mt-8">
