@@ -16,9 +16,9 @@ export function PresenteConviteWorkshop({ posicao }: { posicao: "topo" | "fim" }
         <div className="relative aspect-[4/3] sm:aspect-auto sm:w-56 sm:shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/banners/workshop-presente.webp"
-            alt="Roberto e Ricardo Dias"
-            className="absolute inset-0 h-full w-full object-cover object-top sm:object-[45%_0]"
+            src="/banners/workshop-presente-maos.webp"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover sm:object-left"
           />
         </div>
         <div className="min-w-0 px-5 py-5 sm:px-6 sm:py-6">
