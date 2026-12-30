@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { markReadAction } from "@/actions/notifications";
+import { AvisoWorkshopLink, useAvisoWorkshop } from "@/components/aviso-workshop";
 
 export type NotifPreview = {
   id: string;
@@ -88,6 +89,8 @@ export function NotificationBell({
   const rootRef = useRef<HTMLDivElement>(null);
   const knownIdsRef = useRef<Set<string>>(new Set(initialItems.map((i) => i.id)));
   const router = useRouter();
+  const aviso = useAvisoWorkshop();
+  const naoLidas = unread + (aviso.novo ? 1 : 0);
 
   useEffect(() => {
     setUnread(initialUnread);
@@ -171,12 +174,13 @@ export function NotificationBell({
         onClick={() => {
           void ensureBrowserPermission();
           setOpen((v) => !v);
+          aviso.marcarLido();
         }}
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={
-          unread > 0
-            ? `Notificações (${unread} não lidas)`
+          naoLidas > 0
+            ? `Notificações (${naoLidas} não lidas)`
             : "Notificações"
         }
       >
@@ -188,7 +192,7 @@ export function NotificationBell({
             Notificações
           </>
         )}
-        {unread > 0 ? (
+        {naoLidas > 0 ? (
           <span
             className={
               compact
@@ -196,7 +200,7 @@ export function NotificationBell({
                 : "ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-white"
             }
           >
-            {compact ? null : unread > 99 ? "99+" : unread}
+            {compact ? null : naoLidas > 99 ? "99+" : naoLidas}
           </span>
         ) : null}
       </button>
@@ -211,6 +215,7 @@ export function NotificationBell({
           <p className="px-2 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
             Recentes
           </p>
+          {aviso.ativo ? <AvisoWorkshopLink /> : null}
           {items.length === 0 ? (
             <p className="px-2 py-4 text-sm text-muted">
               Nenhuma notificação nova.

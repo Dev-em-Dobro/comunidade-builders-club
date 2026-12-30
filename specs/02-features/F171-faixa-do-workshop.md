@@ -15,8 +15,9 @@ um banner para todos os membros, free e PRO, com clique para a inscrição.
    que continua. É exceção temporária à regra de uma faixa por vez, como foi a
    de Natal (F166).
 2. O clique em qualquer ponto abre a página de inscrição em nova aba, com
-   `utm_source=comunidade`, `utm_medium=banner` e
-   `utm_content=banner-comunidade`.
+   `utm_source=comunidade`, `utm_medium=banner`,
+   `utm_campaign=workshop-liberdade` e `utm_content=banner-comunidade`. A
+   campanha entrou em 2026-12-30: sem ela a inscrição ficava fora da conta.
 3. **Quem vê:** todo membro logado (gratuito, compra avulsa, PRO, Elite e
    admin). O convite é gratuito e não vende plano.
 4. **Sai sozinha** em 09/01/2027 12:00, horário de Brasília, quando o workshop
@@ -35,12 +36,13 @@ um banner para todos os membros, free e PRO, com clique para a inscrição.
 ## Critérios
 
 1. Conta gratuita, avulsa, PRO e Elite veem a faixa em cima da de Bastidores
-2. O clique abre a inscrição em nova aba, com as três UTMs
+2. O clique abre a inscrição em nova aba, com as quatro UTMs
 3. A partir de 09/01/2027 12:00 (Brasília) a faixa não aparece
 4. Todo o texto legível e sem corte de 320px a 1920px, nos dois temas
 
 ## Fora de escopo
 
-- Páginas públicas (login, presentes, guias)
+- Páginas públicas (login, presentes, guias): o convite depois do cadastro e o
+  aviso do sininho são a F172
 - Divulgação do domingo VIP (F169)
 - Ligar e desligar pelo admin

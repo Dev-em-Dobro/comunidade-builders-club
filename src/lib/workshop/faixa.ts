@@ -14,7 +14,7 @@ export const FAIXA_WORKSHOP = {
   apoio: "Ao vivo, online e gratuito",
   quem: "com Roberto e Ricardo Dias",
   cta: "Quero participar de graça",
-  url: "https://lives.devemdobro.com/liberdadecomia?utm_source=comunidade&utm_medium=banner&utm_content=banner-comunidade",
+  url: "https://lives.devemdobro.com/liberdadecomia?utm_source=comunidade&utm_medium=banner&utm_campaign=workshop-liberdade&utm_content=banner-comunidade",
 } as const;
 
 /** Primeiro instante sem a faixa: fim do workshop, 09/01/2027 12:00 em Brasília. */
