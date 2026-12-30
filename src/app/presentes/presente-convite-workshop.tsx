@@ -30,7 +30,14 @@ export function PresenteConviteWorkshop({ posicao }: { posicao: "topo" | "fim" }
           >
             {CARD.nome[0]} <span className="text-[#2dd4bf]">{CARD.nome[1]}</span>
           </h2>
-          <p className="mt-2 text-balance text-[15px] leading-relaxed text-[#d3dad8]">{CARD.frase}</p>
+          {CARD.texto.map((paragrafo) => (
+            <p
+              key={paragrafo}
+              className="mt-2 text-pretty text-[15px] leading-relaxed text-[#d3dad8]"
+            >
+              {paragrafo}
+            </p>
+          ))}
           <p className="mt-3 text-sm leading-relaxed text-[#d3dad8]">
             <strong className="block font-semibold text-[#ecefee]">{CARD.quando}</strong>
             {CARD.apoio}
