@@ -28,16 +28,16 @@ describe("faixaDoTopo — uma faixa por vez no topo (F102)", () => {
     assert.equal(faixaDoTopo({ isElite: true, agora: DURANTE_IMERSAO }), null);
   });
 
-  it("Bastidores fica fora do topo até 10/01/2027 e volta sozinha", () => {
+  it("Bastidores fica fora do topo até 11/01/2027 e volta sozinha", () => {
     for (const isElite of [true, false]) {
       for (const agora of [
         new Date("2026-12-30T20:00:00-03:00"),
-        new Date("2027-01-09T23:59:59-03:00"),
+        new Date("2027-01-10T23:59:59-03:00"),
       ]) {
         assert.equal(faixaDoTopo({ isElite, agora }), null);
       }
       for (const agora of [
-        new Date("2027-01-10T00:00:00-03:00"),
+        new Date("2027-01-11T00:00:00-03:00"),
         new Date("2027-02-01T10:00:00-03:00"),
       ]) {
         assert.equal(faixaDoTopo({ isElite, agora }), "bastidores");
