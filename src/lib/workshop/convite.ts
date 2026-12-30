@@ -60,7 +60,11 @@ export const AVISO_WORKSHOP = {
 export const CARD_WORKSHOP_PRESENTE = {
   selo: "Workshop ao vivo e grátis",
   nome: ["Liberdade", "com IA"],
-  frase: "Veja como construir uma empresa com IA e não depender mais de CLT.",
+  /** Texto do Roberto (30/12/2026), um parágrafo por item. */
+  texto: [
+    "Esta moeda é o seu convite. Entre com a gente no sábado, monte a sua empresa com ferramentas simples de IA e aprenda a cobrar de donos de empresa pelos seus serviços.",
+    "Sem contratar ninguém, sem largar o emprego e sem precisar de experiência.",
+  ],
   quando: "Sábado, 9 de janeiro, das 9h às 12h (Brasília)",
   apoio: "Online, com Roberto e Ricardo Dias",
   cta: "Guardar minha vaga grátis",
