@@ -3,7 +3,9 @@ import { describe, it } from "node:test";
 import { PERFIS_CADASTRO } from "../guias/catalogo";
 import {
   AVISO_WORKSHOP,
+  CARD_WORKSHOP_PRESENTE,
   CONVITE_POS_CADASTRO,
+  cardDoPresente,
   fraseDoConvite,
   mostrarConviteWorkshop,
 } from "./convite";
@@ -14,10 +16,19 @@ describe("convites do workshop — F172", () => {
     assert.equal(mostrarConviteWorkshop(new Date("2027-01-09T09:00:00-03:00")), false);
   });
 
+  it("card do presente: convite até 12h do dia 9, guia de volta no dia 10", () => {
+    assert.equal(cardDoPresente(new Date("2027-01-09T11:59:59-03:00")), "workshop");
+    assert.equal(cardDoPresente(new Date("2027-01-09T12:00:00-03:00")), null);
+    assert.equal(cardDoPresente(new Date("2027-01-09T23:59:59-03:00")), null);
+    assert.equal(cardDoPresente(new Date("2027-01-10T00:00:00-03:00")), "guia");
+  });
+
   it("cada lugar tem a própria marcação, na mesma campanha", () => {
     for (const [link, conteudo] of [
       [CONVITE_POS_CADASTRO.url, "pos-cadastro"],
       [AVISO_WORKSHOP.url, "aviso"],
+      [CARD_WORKSHOP_PRESENTE.url.topo, "presente-topo"],
+      [CARD_WORKSHOP_PRESENTE.url.fim, "presente-fim"],
     ] as const) {
       const url = new URL(link);
       assert.equal(url.origin + url.pathname, "https://lives.devemdobro.com/liberdadecomia");

@@ -35,6 +35,8 @@ import {
 } from "@/app/presentes/guia-entrar-comunidade";
 import { MEUS_PRESENTES_HREF, acabouDeSeCadastrar } from "@/lib/gifts/meus-presentes";
 import { safeCallbackPath } from "@/lib/security/urls";
+import { PresenteConviteWorkshop } from "@/app/presentes/presente-convite-workshop";
+import { cardDoPresente } from "@/lib/workshop/convite";
 import { PresenteGuiaBonus } from "@/app/presentes/presente-guia-bonus";
 import { PresenteOfertaCrm } from "@/app/presentes/presente-oferta-crm";
 
@@ -161,6 +163,20 @@ export async function PresentePublico({
   const leadDoGuia = user ? null : await leadQueLibera(lerCookie, guiaBonus.slug);
   const varianteGuia = user ? "membro" : leadDoGuia ? "cadastrado" : "anonima";
 
+  /** F172 — o convite do workshop ocupa os dois lugares; o guia volta em 10/01/2027. */
+  const cardAtual = cardDoPresente();
+  const card = (posicao: "topo" | "fim") =>
+    cardAtual === "workshop" ? (
+      <PresenteConviteWorkshop posicao={posicao} />
+    ) : cardAtual === "guia" ? (
+      <PresenteGuiaBonus
+        guia={guiaBonus}
+        href={guiaBonusHref}
+        variante={varianteGuia}
+        posicao={posicao}
+      />
+    ) : null;
+
   const capa = gift.imageUrl ? (
     <div className="mb-6 overflow-hidden rounded-2xl bg-surface/60">
       <OptimizedMediaImage
@@ -273,12 +289,7 @@ export async function PresentePublico({
            * F164 — o card do guia bônus vem logo abaixo do título (Roberto,
            * 23/12). Acima dele, a página parecia entregar só o guia.
            */}
-          <PresenteGuiaBonus
-            guia={guiaBonus}
-            href={guiaBonusHref}
-            variante={varianteGuia}
-            posicao="topo"
-          />
+          {card("topo")}
           <div className="mt-5 border-t border-border/70" />
           {showBody ? (
             <div className="mt-8">
@@ -299,7 +310,7 @@ export async function PresentePublico({
          * F063 — a oferta fecha a leitura, depois do <article>; a promessa
          * some para quem já é pago.
          */}
-        <PresenteGuiaBonus guia={guiaBonus} href={guiaBonusHref} variante={varianteGuia} />
+        {card("fim")}
 
         {ofertaCrm ? <PresenteOfertaCrm oferta={ofertaCrm} /> : null}
 

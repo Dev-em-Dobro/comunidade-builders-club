@@ -1,15 +1,16 @@
 /**
  * F172 — convites do Workshop Liberdade com IA fora da faixa (F171): a tela
- * depois do cadastro e o aviso do sininho. Copy e links vivem aqui.
+ * depois do cadastro, o aviso do sininho e o card dos presentes. Copy e links vivem aqui.
  * Sem dependência de Next.
  */
 import type { PerfilGuia } from "../guias/catalogo";
+import { FAIXA_WORKSHOP_FIM } from "./faixa";
 
 function linkInscricao(conteudo: string): string {
   return `https://lives.devemdobro.com/liberdadecomia?utm_source=comunidade&utm_medium=organico&utm_campaign=workshop-liberdade&utm_content=${conteudo}`;
 }
 
-/** Os dois convites saem quando o workshop começa: 09/01/2027 9:00 em Brasília. */
+/** A tela e o aviso saem quando o workshop começa: 09/01/2027 9:00 em Brasília. */
 export const CONVITE_WORKSHOP_FIM = new Date("2027-01-09T09:00:00-03:00");
 
 export function mostrarConviteWorkshop(agora: Date = new Date()): boolean {
@@ -54,3 +55,29 @@ export const AVISO_WORKSHOP = {
     "Das 9h às 12h, ao vivo: como começar uma empresa de uma pessoa só com IA. É de graça pra todo membro. Guarde a sua vaga.",
   url: linkInscricao("aviso"),
 } as const;
+
+/** Card dentro do presente, no lugar do card do guia (F164). */
+export const CARD_WORKSHOP_PRESENTE = {
+  selo: "Workshop ao vivo e grátis",
+  nome: ["Liberdade", "com IA"],
+  frase: "Todo mundo está usando IA. Quase ninguém está lucrando com ela.",
+  quando: "Sábado, 9 de janeiro, das 9h às 12h (Brasília)",
+  apoio: "Online, com Roberto e Ricardo Dias",
+  cta: "Guardar minha vaga grátis",
+  url: {
+    topo: linkInscricao("presente-topo"),
+    fim: linkInscricao("presente-fim"),
+  },
+} as const;
+
+/** O card do guia volta aos presentes em 10/01/2027, no horário de Brasília. */
+export const GUIA_VOLTA_AOS_PRESENTES = new Date("2027-01-10T00:00:00-03:00");
+
+/**
+ * Card do presente: o convite até o workshop terminar (dá para entrar com ele
+ * ao vivo), nenhum no resto do sábado e o guia a partir do dia 10.
+ */
+export function cardDoPresente(agora: Date = new Date()): "workshop" | "guia" | null {
+  if (agora < FAIXA_WORKSHOP_FIM) return "workshop";
+  return agora < GUIA_VOLTA_AOS_PRESENTES ? null : "guia";
+}
