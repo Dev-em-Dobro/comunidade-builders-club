@@ -1,18 +1,5 @@
-import { Bebas_Neue, Inter } from "next/font/google";
+import { bebas, inter } from "@/components/workshop-fontes";
 import { FAIXA_WORKSHOP } from "@/lib/workshop/faixa";
-
-// Letras do evento, só desta faixa: sem preload, para não pesar nas outras telas.
-const bebas = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-  preload: false,
-});
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-});
 
 /**
  * F171 — convite do Workshop Liberdade com IA, em cima da faixa de Bastidores.

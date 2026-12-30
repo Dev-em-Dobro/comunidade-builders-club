@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { PERFIS_CADASTRO } from "../guias/catalogo";
 import {
   AVISO_WORKSHOP,
+  CARD_WORKSHOP_PRESENTE,
   CONVITE_POS_CADASTRO,
   fraseDoConvite,
   mostrarConviteWorkshop,
@@ -18,6 +19,8 @@ describe("convites do workshop — F172", () => {
     for (const [link, conteudo] of [
       [CONVITE_POS_CADASTRO.url, "pos-cadastro"],
       [AVISO_WORKSHOP.url, "aviso"],
+      [CARD_WORKSHOP_PRESENTE.url.topo, "presente-topo"],
+      [CARD_WORKSHOP_PRESENTE.url.fim, "presente-fim"],
     ] as const) {
       const url = new URL(link);
       assert.equal(url.origin + url.pathname, "https://lives.devemdobro.com/liberdadecomia");

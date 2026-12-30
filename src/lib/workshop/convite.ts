@@ -1,6 +1,6 @@
 /**
  * F172 — convites do Workshop Liberdade com IA fora da faixa (F171): a tela
- * depois do cadastro e o aviso do sininho. Copy e links vivem aqui.
+ * depois do cadastro, o aviso do sininho e o card dos presentes. Copy e links vivem aqui.
  * Sem dependência de Next.
  */
 import type { PerfilGuia } from "../guias/catalogo";
@@ -9,7 +9,7 @@ function linkInscricao(conteudo: string): string {
   return `https://lives.devemdobro.com/liberdadecomia?utm_source=comunidade&utm_medium=organico&utm_campaign=workshop-liberdade&utm_content=${conteudo}`;
 }
 
-/** Os dois convites saem quando o workshop começa: 09/01/2027 9:00 em Brasília. */
+/** Os convites saem quando o workshop começa: 09/01/2027 9:00 em Brasília. */
 export const CONVITE_WORKSHOP_FIM = new Date("2027-01-09T09:00:00-03:00");
 
 export function mostrarConviteWorkshop(agora: Date = new Date()): boolean {
@@ -53,4 +53,18 @@ export const AVISO_WORKSHOP = {
   texto:
     "Das 9h às 12h, ao vivo: como começar uma empresa de uma pessoa só com IA. É de graça pra todo membro. Guarde a sua vaga.",
   url: linkInscricao("aviso"),
+} as const;
+
+/** Card dentro do presente, no lugar do card do guia (F164) até o workshop começar. */
+export const CARD_WORKSHOP_PRESENTE = {
+  selo: "Workshop ao vivo e grátis",
+  nome: ["Liberdade", "com IA"],
+  frase: "Todo mundo está usando IA. Quase ninguém está lucrando com ela.",
+  quando: "Sábado, 9 de janeiro, das 9h às 12h (Brasília)",
+  apoio: "Online, com Roberto e Ricardo Dias",
+  cta: "Guardar minha vaga grátis",
+  url: {
+    topo: linkInscricao("presente-topo"),
+    fim: linkInscricao("presente-fim"),
+  },
 } as const;
