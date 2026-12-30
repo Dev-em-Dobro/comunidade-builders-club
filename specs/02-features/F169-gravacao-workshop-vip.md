@@ -50,7 +50,7 @@ Fica fora da seção Cursos extras: quem não comprou não vê nada mudar.
 
 ### Capa
 
-O cartão de **Seu workshop** usa `public/16-workshop-liberdade-com-ia.jpg`
+O cartão de **Seu workshop** usa `public/16-workshop-liberdade-com-ia-v2.jpg`
 (16:9, 1600x900, aprovada pelo Roberto em 2026-12-29). Se o módulo tiver
 `coverImageUrl` no banco, vale a do banco.
 

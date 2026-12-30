@@ -6,7 +6,7 @@
 export const WORKSHOP_SLUG = "workshop-liberdade-com-ia";
 export const WORKSHOP_TITULO = "Workshop Liberdade com IA";
 /** Capa do cartão enquanto o módulo não tiver uma no banco (`coverImageUrl`). */
-export const WORKSHOP_CAPA = "/16-workshop-liberdade-com-ia.jpg";
+export const WORKSHOP_CAPA = "/16-workshop-liberdade-com-ia-v2.jpg";
 
 /** Devolve o workshop com capa: a do banco, se houver; senão a padrão. */
 export function comCapaDoWorkshop<T extends { coverImageUrl: string | null }>(
